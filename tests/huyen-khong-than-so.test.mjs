@@ -65,3 +65,17 @@ test("thần số học: số chủ đạo, tên, biểu đồ, đỉnh cao", ()
   assert.equal(T.namCaNhan(12, 3, 2026), 7);
   assert.equal(T.thangCaNhan(12, 3, 2026, 1), 8);
 });
+
+test("âm lịch: Tết riêng của Việt Nam (giờ GMT+7) và đổi qua lại", () => {
+  const L = require("../lich-ngay-tot.js");
+  // Các năm Tết Việt Nam khác Trung Quốc do lệch múi giờ.
+  for (const [d, m, y] of [[29, 1, 1968], [21, 1, 1985], [17, 2, 2007], [2, 2, 2030]]) {
+    const r = L.solarToLunar(d, m, y);
+    assert.deepEqual([r.day, r.month, r.year], [1, 1, y], `Tết ${y}`);
+  }
+  for (let jd = L.jdFromDate(1, 1, 1900); jd < L.jdFromDate(1, 1, 2101); jd += 37) {
+    const [d, m, y] = L.jdToDate(jd);
+    const r = L.solarToLunar(d, m, y);
+    assert.deepEqual(L.lunarToSolar(r.day, r.month, r.year, r.leap), [d, m, y]);
+  }
+});
