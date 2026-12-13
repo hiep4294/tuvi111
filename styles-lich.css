@@ -86,3 +86,9 @@
   .lich-today-head { align-items: flex-start; flex-direction: column; }
   .gp-person { min-width: 0; width: 100%; }
 }
+
+/* Vận hạn năm, tuổi hợp, ngũ hành */
+#tab-vanhan h3, #tab-tuoihop h3 { margin: 14px 0 6px; font-size: 16px; }
+#tab-tuoihop form + div:empty { display: none; }
+#tab-tuoihop .lich-form { margin-top: 12px; }
+#tab-tuoihop .lich-badge[title] { cursor: help; }

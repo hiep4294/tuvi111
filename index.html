@@ -97,6 +97,8 @@
         <button class="tab-button" data-tab="huong">Hướng hợp</button>
         <button class="tab-button" data-tab="giapha">Gia phả &amp; ngày giỗ</button>
         <button class="tab-button" data-tab="kinhdich">Kinh Dịch</button>
+        <button class="tab-button" data-tab="vanhan">Vận hạn năm</button>
+        <button class="tab-button" data-tab="tuoihop">Tuổi hợp &amp; ngũ hành</button>
       </nav>
 
       <section id="tab-chart" class="tab-panel active">
@@ -450,6 +452,81 @@
         <p class="lich-note">Lập quẻ theo Mai Hoa Dịch Số (năm chi, tháng, ngày âm lịch và giờ; hoặc hai số bạn nghĩ ra) và cách gieo 3 đồng xu (mặt ngửa 3, mặt sấp 2). Thứ tự quẻ theo Văn Vương. Lời giải là tóm tắt ngắn để tham khảo.</p>
       </section>
 
+      <section id="tab-vanhan" class="tab-panel">
+        <form id="vhForm" class="card selector-bar lich-form">
+          <label>Năm sinh (âm lịch)
+            <input id="vhBirthYear" type="number" min="1600" max="2600" required>
+          </label>
+          <label>Giới tính
+            <select id="vhGender">
+              <option value="1">Nam</option>
+              <option value="-1">Nữ</option>
+            </select>
+          </label>
+          <label>Năm xem
+            <input id="vhYear" type="number" min="1600" max="2700" required>
+          </label>
+          <button id="vhFromBirth" type="button">Lấy từ thông tin sinh</button>
+          <button class="primary-button" type="submit">Xem vận hạn</button>
+        </form>
+        <div id="vhResult"></div>
+        <p class="lich-note">Sao Cửu diệu và hạn tính theo tuổi mụ và giới tính, theo bảng phổ thông ở Việt Nam. Kim lâu: tuổi mụ chia 9 dư 1, 3, 6, 8. Hoang ốc: 6 cung, 10 tuổi khởi ở Nhất Cát. Tam tai theo nhóm tam hợp của tuổi. Đại hạn, tiểu hạn, lưu Thái Tuế và lưu nguyệt lấy từ lá số đã lập; lưu nguyệt dùng Đẩu quân theo phép Nam phái phổ biến. Chỉ để tham khảo.</p>
+      </section>
+
+      <section id="tab-tuoihop" class="tab-panel">
+        <form id="thForm" class="card selector-bar lich-form">
+          <label>Xem cho
+            <select id="thLoai">
+              <option value="vo_chong">Vợ chồng</option>
+              <option value="lam_an">Làm ăn, hợp tác</option>
+            </select>
+          </label>
+          <label>Người 1: năm sinh âm lịch
+            <input id="thYear1" type="number" min="1600" max="2600" required>
+          </label>
+          <label>Người 1: giới tính
+            <select id="thGender1"><option value="1">Nam</option><option value="-1">Nữ</option></select>
+          </label>
+          <label>Người 2: năm sinh âm lịch
+            <input id="thYear2" type="number" min="1600" max="2600" required>
+          </label>
+          <label>Người 2: giới tính
+            <select id="thGender2"><option value="-1">Nữ</option><option value="1">Nam</option></select>
+          </label>
+          <button class="primary-button" type="submit">Xem tuổi hợp</button>
+        </form>
+        <div id="thResult"></div>
+
+        <form id="lnForm" class="card selector-bar lich-form">
+          <label>Năm sinh gia chủ (âm lịch)
+            <input id="lnBirthYear" type="number" min="1600" max="2600" required>
+          </label>
+          <label>Năm định làm nhà, động thổ
+            <input id="lnYear" type="number" min="1600" max="2700" required>
+          </label>
+          <button class="primary-button" type="submit">Xem tuổi làm nhà</button>
+        </form>
+        <div id="lnResult"></div>
+
+        <form id="nhForm" class="card selector-bar lich-form">
+          <label>Lấy hành theo
+            <select id="nhNguon">
+              <option value="menh">Mệnh năm sinh (nạp âm)</option>
+              <option value="dungthan">Dụng thần Bát tự (cần lập lá số)</option>
+            </select>
+          </label>
+          <label>Năm sinh (âm lịch)
+            <input id="nhBirthYear" type="number" min="1600" max="2600">
+          </label>
+          <label>Kiểm tra tên (không bắt buộc)
+            <input id="nhTen" type="text" maxlength="60" placeholder="Ví dụ: Nguyễn Minh Lâm">
+          </label>
+          <button class="primary-button" type="submit">Xem màu, số, tên hợp</button>
+        </form>
+        <div id="nhResult"></div>
+        <p class="lich-note">Tuổi hợp: so 5 yếu tố (mệnh nạp âm, thiên can, địa chi, cung phi Bát trạch, ngũ hành cung phi) cho vợ chồng, 3 yếu tố đầu cho làm ăn; mỗi yếu tố 0 đến 2 điểm rồi quy về thang 10. Năm cưới xét Kim lâu theo tuổi mụ cô dâu. Tuổi làm nhà tránh Kim lâu, Hoang ốc xấu, Tam tai; mượn tuổi lấy người không phạm và không xung năm. Màu và số theo hành sinh, hành khắc; số theo Hà đồ. Tên gợi ý theo nghĩa chữ Hán, các trường phái khác có thể tính theo số nét. Dụng thần lấy từ chỉ báo cân bằng sơ bộ của Bát tự, chưa phải phép định Dụng thần chuyên sâu.</p>
+      </section>
+
       <section id="tab-json" class="tab-panel">
         <div class="card json-toolbar">
           <button id="copyJsonButton" type="button">Sao chép JSON</button>
@@ -480,6 +557,8 @@
   <script src="lich-ui.js?v=1.0.0" defer></script>
   <script src="gia-pha.js?v=1.0.0" defer></script>
   <script src="kinh-dich.js?v=1.0.0" defer></script>
+  <script src="van-han.js?v=1.0.0" defer></script>
+  <script src="van-han-ui.js?v=1.0.0" defer></script>
   <script src="autonomous.js?v=1.30" defer></script>
   <script src="webgpu-failure-guard.js?v=1.25" defer></script>
   <script src="offline-summary.js?v=2.2.0" defer></script>
