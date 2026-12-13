@@ -160,6 +160,12 @@ async function readJsonResponse(response) {
   catch (_) { return { error: text }; }
 }
 
+// Worker 1.2 bắt buộc mã truy cập; dùng chung ô "Mã cầu nối".
+function accessHeader() {
+  const token = ($("bridgeToken")?.value || localStorage.getItem("tuvi-bridge-token") || "").trim();
+  return token ? { "X-Tuvi-Token": token } : {};
+}
+
 async function testGeminiConnection(options = {}) {
   const silent = Boolean(options.silent);
   const endpoint = normalizeEndpoint($("geminiEndpoint").value || localStorage.getItem(GEMINI_ENDPOINT_KEY));
@@ -211,7 +217,7 @@ async function requestGeminiPart(endpoint, prompt, model, partIndex) {
     try {
       const response = await fetch(geminiAnalyzeUrl(endpoint), {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        headers: { "Content-Type": "application/json", "Accept": "application/json", ...accessHeader() },
         body: JSON.stringify({
           prompt,
           model,

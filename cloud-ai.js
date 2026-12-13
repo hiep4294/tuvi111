@@ -5,7 +5,6 @@
   const PROVIDER = "tuvi-cloud-provider";
   const KEY = "tuvi-cloud-key";
   const TOKEN = "tuvi-bridge-token";
-  const DEFAULT_BRIDGE_ENDPOINT = "https://baohanh.103-161-17-148.sslip.io/tuvi-bridge";
   const DEFAULT_TIMEOUT_MS = 90000;
   const MODELS = { anthropic: "claude-sonnet-5-5", openai: "gpt-5-mini" };
 
@@ -18,6 +17,18 @@
     }
     return url.href.replace(/\/+$/, "").replace(/\/(health|analyze)$/, "");
   }
+
+  // Địa chỉ cầu nối mặc định đọc từ thẻ <meta name="tuvi-bridge-endpoint"> trong index.html.
+  // Nên trỏ tới Cloudflare Worker; Worker mới biết địa chỉ VPS (secret BRIDGE_URL), nên trang web không lộ IP máy chủ.
+  function defaultBridgeEndpoint() {
+    try {
+      const value = root.document?.querySelector?.('meta[name="tuvi-bridge-endpoint"]')?.getAttribute?.("content") || "";
+      return workerBase(value.trim());
+    } catch (_) {
+      return "";
+    }
+  }
+  const DEFAULT_BRIDGE_ENDPOINT = defaultBridgeEndpoint();
 
   function settings({ bridge = false } = {}) {
     try {
@@ -101,7 +112,7 @@
 
   async function verifyToken(token, { timeoutMs = 8000 } = {}) {
     const { endpoint } = settings({ bridge: true });
-    if (!endpoint) return "offline";
+    if (!endpoint) return "unconfigured";
     try {
       return await request(endpoint + "/analyze", workerHeaders({ token }), {}, undefined, timeoutMs, (response) => {
         if (response.status === 400 || response.ok) return "ok";
@@ -175,7 +186,7 @@
     if (config.mode === "worker") {
       const health = await workerHealth(config);
       if (health.providers && !Object.values(health.providers).some(Boolean)) throw new Error("Worker chưa cấu hình khóa API.");
-      return health.service === "tuvi-bridge" ? "ChatGPT (trò chuyện)" : "Worker";
+      return health.service === "tuvi-bridge" || health.providers?.bridge ? "ChatGPT (trò chuyện)" : "Worker";
     }
     const { base, headers } = directApi(config);
     const model = MODELS[config.provider];

@@ -92,3 +92,5 @@
 #tab-tuoihop form + div:empty { display: none; }
 #tab-tuoihop .lich-form { margin-top: 12px; }
 #tab-tuoihop .lich-badge[title] { cursor: help; }
+
+.update-notice { margin: 0 0 12px; padding: 10px 14px; font-size: 14px; color: #5a4236; background: #fff7e6; border-left: 4px solid #c9822b; }

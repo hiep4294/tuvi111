@@ -33,12 +33,14 @@ assert.match(html, /script-src[^;]*https:\/\/cdn\.jsdelivr\.net/);
 assert.match(html, /connect-src[^;]*https:\/\/huggingface\.co/);
 assert.match(html, /connect-src[^;]*https:\/\/\*\.huggingface\.co/);
 assert.match(html, /connect-src[^;]*https:\/\/\*\.xethub\.hf\.co/);
-for (const origin of ["https://*.workers.dev", "https://baohanh.103-161-17-148.sslip.io", "https://api.anthropic.com", "https://api.openai.com"]) {
+for (const origin of ["https://*.workers.dev", "https://api.anthropic.com", "https://api.openai.com"]) {
   assert.ok(html.match(/connect-src[^;]*/)[0].includes(origin));
 }
+// Không để lộ IP máy chủ VPS trong trang web công khai.
+assert.doesNotMatch(html, /\d{1,3}[-.]\d{1,3}[-.]\d{1,3}[-.]\d{1,3}\.sslip\.io/);
 assert.doesNotMatch(html, /connect-src[^;]*chatgpt\.com/);
 assert.match(html, /autonomous\.js\?v=1\.30/);
-assert.match(html, /cloud-ai\.js\?v=1\.3\.0" defer><\/script>\s*<script src="analysis-choice\.js\?v=1\.30" defer><\/script>\s*<script src="ai-lite-router\.js\?v=1.8.0" defer/);
+assert.match(html, /cloud-ai\.js\?v=1\.4\.0" defer><\/script>\s*<script src="analysis-choice\.js\?v=1\.31" defer><\/script>\s*<script src="ai-lite-router\.js\?v=1.8.0" defer/);
 
 // Deterministic engine remains the FACT/CALC authority and always renders Local Rules first.
 assert.match(app, /renderOfflineSummary\(state\.chart\)/);

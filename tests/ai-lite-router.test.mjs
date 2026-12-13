@@ -237,6 +237,9 @@ test("failed bridge health restores the report and identifies the offline home P
   const { window, output, local, storage } = router();
   storage.set("tuvi-bridge-token", "demo");
   Object.assign(window, { URL, AbortController, setTimeout, clearTimeout });
+  const query = window.document.querySelector?.bind(window.document);
+  window.document.querySelector = (selector) => selector === 'meta[name="tuvi-bridge-endpoint"]'
+    ? { getAttribute: () => "https://bridge.example.workers.dev" } : query?.(selector);
   const calls = [];
   window.fetch = async url => { calls.push(url); return new Response(null, { status: 502 }); };
   vm.runInNewContext(readFileSync(join(root, "cloud-ai.js"), "utf8"), window);
