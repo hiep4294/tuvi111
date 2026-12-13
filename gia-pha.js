@@ -319,16 +319,27 @@
     }).catch((err) => notify(`Không nhập được: ${err.message}`)).finally(() => { event.target.value = ""; });
   }
 
-  function exportIcs() {
-    const now = new Date();
-    const curLunar = L.solarToLunar(now.getDate(), now.getMonth() + 1, now.getFullYear()).year;
-    const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  /* Gập dòng ICS theo RFC 5545: tối đa 75 byte UTF-8 mỗi dòng, không cắt giữa ký tự. */
+  function foldIcs(line) {
+    const enc = new TextEncoder();
+    const out = [];
+    let cur = "", size = 0, limit = 75;
+    for (const ch of line) {
+      const n = enc.encode(ch).length;
+      if (size + n > limit) { out.push(cur); cur = " "; size = 1; limit = 75; }
+      cur += ch; size += n;
+    }
+    out.push(cur);
+    return out.join("\r\n");
+  }
+
+  function taoIcs(list, curLunar, stamp, soNam = 10) {
     const escIcs = (s) => String(s).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
     const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//tuvi111//gia-pha//VI", "CALSCALE:GREGORIAN"];
     let count = 0;
-    for (const p of people) {
+    for (const p of list) {
       if (!p.deceased || !p.deathLunar) continue;
-      for (let ly = curLunar; ly < curLunar + 10; ly++) {
+      for (let ly = curLunar; ly < curLunar + soNam; ly++) {
         if (p.deathLunar.year && ly <= p.deathLunar.year) continue;
         const g = gioInYear(p.deathLunar, ly);
         if (!g) continue;
@@ -337,17 +348,30 @@
         lines.push("BEGIN:VEVENT", `UID:${p.id}-${ly}@tuvi111`, `DTSTAMP:${stamp}`,
           `DTSTART;VALUE=DATE:${g.y}${pad(g.m)}${pad(g.d)}`, `DTEND;VALUE=DATE:${next[2]}${pad(next[1])}${pad(next[0])}`,
           `SUMMARY:${escIcs(`Giỗ ${p.name} (${g.lunarDay}/${p.deathLunar.month} âm lịch)`)}`,
-          `DESCRIPTION:${escIcs(lan || "Ngày giỗ")}`, "END:VEVENT");
+          `DESCRIPTION:${escIcs((lan ? lan + ". " : "") + "Hôm trước là ngày tiên thường.")}`,
+          "TRANSP:TRANSPARENT",
+          // Nhắc 3 ngày trước lúc 9 giờ sáng để chuẩn bị, và 9 giờ sáng ngày tiên thường.
+          "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${escIcs(`3 ngày nữa giỗ ${p.name}`)}`, "TRIGGER:-P2DT15H", "END:VALARM",
+          "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${escIcs(`Mai giỗ ${p.name}, hôm nay tiên thường`)}`, "TRIGGER:-PT15H", "END:VALARM",
+          "END:VEVENT");
         count++;
       }
     }
     lines.push("END:VCALENDAR");
-    if (!count) return notify("Chưa có ngày giỗ để xuất.");
-    download("lich-gio.ics", lines.join("\r\n"), "text/calendar");
-    notify(`Đã tạo ${count} ngày giỗ cho 10 năm tới.`);
+    return { text: lines.map(foldIcs).join("\r\n") + "\r\n", count };
   }
 
-  window.GiaPha = { list: () => people.map(view), upcomingGio, gioInYear };
+  function exportIcs() {
+    const now = new Date();
+    const curLunar = L.solarToLunar(now.getDate(), now.getMonth() + 1, now.getFullYear()).year;
+    const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    const { text, count } = taoIcs(people, curLunar, stamp);
+    if (!count) return notify("Chưa có ngày giỗ để xuất.");
+    download("lich-gio.ics", text, "text/calendar");
+    notify(`Đã tạo ${count} ngày giỗ cho 10 năm tới, có nhắc trước 3 ngày và ngày tiên thường.`);
+  }
+
+  window.GiaPha = { list: () => people.map(view), upcomingGio, gioInYear, taoIcs, foldIcs };
 
   function init() {
     el("giaPhaAddButton").addEventListener("click", () => openForm());
