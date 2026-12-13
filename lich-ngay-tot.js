@@ -354,28 +354,31 @@
       reasons.push(`${k} ${heavy ? "−4" : "−2"}`);
     }
 
-    let tuoi = null;
-    if (Number.isInteger(opts.birthLunarYear)) {
-      const by = canChiYear(opts.birthLunarYear);
-      tuoi = { canChi: name(by), notes: [] };
+    // Đối chiếu một hoặc nhiều tuổi (ví dụ cô dâu và chú rể): ngày xung bất kỳ tuổi nào là ngày xấu.
+    const years = [...new Set([opts.birthLunarYear, ...(Array.isArray(opts.birthLunarYears) ? opts.birthLunarYears : [])].filter(Number.isInteger))];
+    const tuoiList = years.map((y) => {
+      const by = canChiYear(y);
+      const t = { nam: y, canChi: name(by), notes: [] };
       if (chiXung(day.chi, by.chi)) {
         const tk = canXung(day.can, by.can);
         score -= tk ? 5 : 4;
         hardBad = true;
-        tuoi.notes.push(tk ? "Thiên khắc địa xung với tuổi" : "Ngày xung tuổi");
+        t.notes.push(tk ? "Thiên khắc địa xung với tuổi" : "Ngày xung tuổi");
         reasons.push(`${tk ? "Thiên khắc địa xung" : "Xung"} tuổi ${name(by)} ${tk ? "−5" : "−4"}`);
       } else if (chiHinh(day.chi, by.chi)) {
         score -= 1;
-        tuoi.notes.push("Ngày hình tuổi");
+        t.notes.push("Ngày hình tuổi");
         reasons.push(`Hình tuổi ${name(by)} −1`);
       }
       if (chiLucHop(day.chi, by.chi) || chiTamHop(day.chi, by.chi)) {
         score += 1;
         const kind = chiLucHop(day.chi, by.chi) ? "Lục hợp" : "Tam hợp";
-        tuoi.notes.push(`${kind} với tuổi`);
+        t.notes.push(`${kind} với tuổi`);
         reasons.push(`${kind} tuổi ${name(by)} +1`);
       }
-    }
+      return t;
+    });
+    const tuoi = tuoiList[0] || null;
 
     let rating;
     if (hardBad || score <= -2) rating = "xau";
@@ -396,6 +399,7 @@
       sao: { ten: tu[0], day: `${tu[0]} ${tu[1]}`, cat: tu[2] > 0 },
       ky,
       tuoi,
+      tuoiList,
       gioHoangDao: gioHoangDao(day.chi),
       xuatHanh: huongXuatHanh(day.can),
       purpose: purposeKey,

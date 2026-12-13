@@ -18,6 +18,11 @@
     return { lunarYear: lunar.year, gender: Number(el("gender")?.value || 1), name: el("name")?.value || "" };
   }
 
+  function namThuHai() {
+    const v = Number(el("ngayTotYear2")?.value);
+    return Number.isInteger(v) && v >= 1600 && v <= 2600 ? [v] : [];
+  }
+
   /* ---------- Ngày tốt ---------- */
   function dayHeader(a) {
     const s = a.solar;
@@ -27,7 +32,8 @@
   function dayDetail(a) {
     const gio = a.gioHoangDao.map((g) => `${g.ten} (${g.khung}h)`).join(", ");
     const ky = a.ky.length ? a.ky.join(", ") : "Không";
-    const tuoi = a.tuoi ? `${a.tuoi.canChi}: ${a.tuoi.notes.length ? a.tuoi.notes.join(", ") : "không xung, không hợp"}` : "Chưa đối chiếu";
+    const list = a.tuoiList?.length ? a.tuoiList : a.tuoi ? [a.tuoi] : [];
+    const tuoi = list.length ? list.map((t) => `${t.canChi}: ${t.notes.length ? t.notes.join(", ") : "không xung, không hợp"}`).join("; ") : "Chưa đối chiếu";
     return `
       <dl class="lich-facts">
         <dt>Can Chi</dt><dd>Ngày ${esc(a.canChi.ngay)}, tháng ${esc(a.canChi.thang)}, năm ${esc(a.canChi.nam)}</dd>
@@ -68,7 +74,7 @@
     const cells = [];
     for (let i = 0; i < dau; i++) cells.push('<div class="lt-cell lt-trong"></div>');
     for (let d = 1; d <= soNgay; d++) {
-      const a = L.analyzeDay(d, m, y, { purpose, birthLunarYear: b?.lunarYear });
+      const a = L.analyzeDay(d, m, y, { purpose, birthLunarYear: b?.lunarYear, birthLunarYears: namThuHai() });
       const am = a.lunar.day === 1 ? `${a.lunar.day}/${a.lunar.month}${a.lunar.leap ? "N" : ""}` : String(a.lunar.day);
       const homNay = d === now.getDate() && m === now.getMonth() + 1 && y === now.getFullYear();
       const chon = lichThang.chon === d;
@@ -79,7 +85,7 @@
     const thangAm = lunarDau.month === lunarCuoi.month ? `tháng ${lunarDau.month} âm` : `tháng ${lunarDau.month}–${lunarCuoi.month} âm`;
     let chiTiet = "";
     if (lichThang.chon) {
-      const a = L.analyzeDay(lichThang.chon, m, y, { purpose, birthLunarYear: b?.lunarYear });
+      const a = L.analyzeDay(lichThang.chon, m, y, { purpose, birthLunarYear: b?.lunarYear, birthLunarYears: namThuHai() });
       chiTiet = `<div class="lich-today-head"><h3>${dayHeader(a)}</h3><span class="lich-badge lich-${a.rating}">${esc(a.ratingText)}</span></div>${dayDetail(a)}`;
     }
     box.innerHTML = `
@@ -115,7 +121,7 @@
     const b = el("ngayTotUseAge").checked ? birthInfo() : null;
     let days;
     try {
-      days = L.scanRange(el("ngayTotFrom").value, el("ngayTotTo").value, { purpose, birthLunarYear: b?.lunarYear });
+      days = L.scanRange(el("ngayTotFrom").value, el("ngayTotTo").value, { purpose, birthLunarYear: b?.lunarYear, birthLunarYears: namThuHai() });
     } catch (err) {
       el("ngayTotSummary").textContent = err.message;
       el("ngayTotResults").innerHTML = "";
@@ -126,7 +132,10 @@
     if (onlyGood) shown.sort((x, y) => y.score - x.score || x.lunar.jd - y.lunar.jd);
     const good = days.filter((a) => a.rating === "tot").length;
     el("ngayTotSummary").textContent = `${L.MUC_DICH[purpose].ten}: ${days.length} ngày đã xét, ${good} ngày Tốt` +
-      (b ? `, đối chiếu tuổi ${L.canChiName(L.canChiYear(b.lunarYear))}.` : ".") +
+      (() => {
+        const ys = [b?.lunarYear, ...namThuHai()].filter(Number.isInteger);
+        return ys.length ? `, đối chiếu tuổi ${ys.map((y) => L.canChiName(L.canChiYear(y))).join(" và ")}.` : ".";
+      })() +
       (onlyGood ? " Xếp từ điểm cao xuống." : "");
     el("ngayTotResults").innerHTML = shown.length ? shown.map((a) => `
       <details class="card lich-day">
@@ -244,6 +253,7 @@
     el("ngayTotForm").addEventListener("submit", search);
     el("ngayTotUseAge").addEventListener("change", () => { renderToday(); renderMonth(); });
     el("ngayTotPurpose").addEventListener("change", renderMonth);
+    el("ngayTotYear2")?.addEventListener("change", renderMonth);
     el("lichThang")?.addEventListener("click", onMonthClick);
     el("huongForm").addEventListener("submit", renderHuong);
     el("huongFromBirth").addEventListener("click", fillFromBirth);

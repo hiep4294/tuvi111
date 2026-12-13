@@ -79,3 +79,14 @@ test("âm lịch: Tết riêng của Việt Nam (giờ GMT+7) và đổi qua l�
     assert.deepEqual(L.lunarToSolar(r.day, r.month, r.year, r.leap), [d, m, y]);
   }
 });
+
+test("ngày tốt đối chiếu hai tuổi: xung tuổi nào cũng là ngày xấu", () => {
+  const L = require("../lich-ngay-tot.js");
+  // 13/12/2026 là ngày Tân Dậu: xung tuổi Mão (1987 Đinh Mão), hợp tuổi Thìn (1988 Mậu Thìn, Lục hợp).
+  const mot = L.analyzeDay(13, 12, 2026, { birthLunarYear: 1988 });
+  const hai = L.analyzeDay(13, 12, 2026, { birthLunarYear: 1988, birthLunarYears: [1987] });
+  assert.notEqual(mot.rating, "xau");
+  assert.equal(hai.rating, "xau");
+  assert.deepEqual(hai.tuoiList.map((t) => t.canChi), ["Mậu Thìn", "Đinh Mão"]);
+  assert.equal(hai.tuoi.canChi, "Mậu Thìn");
+});
