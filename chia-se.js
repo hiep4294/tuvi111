@@ -118,5 +118,5 @@
     window.addEventListener("DOMContentLoaded", () => gan(document, window));
   }
 
-  return { KHOA, maHoa, giaiMa, ngayHopLe, gan };
+  return { KHOA, maHoa, giaiMa, ngayHopLe, gan, docForm, dienForm };
 });

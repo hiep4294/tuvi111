@@ -150,7 +150,7 @@
   .tab-panel { display: none !important; }
   .tab-panel.active { display: block !important; }
   #tab-chart:not(.active) { display: none !important; }
-  .tab-panel.active .lich-form, .lich-print, .lt-head button, .giapha-actions, .gp-actions, .update-notice, .chia-se-link { display: none !important; }
+  .tab-panel.active .lich-form, .lich-print, .lt-head button, .giapha-actions, .gp-actions, .update-notice, .chia-se-link, .so-la-so { display: none !important; }
   .card { box-shadow: none !important; break-inside: avoid; }
   .lt-cell, .lich-badge, .tsh-num { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
@@ -159,3 +159,6 @@
 .chia-se-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
 .chia-se-ten { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; flex-direction: row; }
 .chia-se-ten input { width: auto; }
+.so-la-so { margin-top: 10px; display: grid; gap: 6px; }
+.so-la-so select { width: 100%; }
+.so-la-so-nut { display: flex; flex-wrap: wrap; gap: 8px; }
