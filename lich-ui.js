@@ -1,0 +1,204 @@
+/* Giao diện tab "Ngày tốt" và "Hướng hợp". Không cần bộ máy lá số. */
+(function () {
+  "use strict";
+  const L = window.LichNgayTot;
+  if (!L) return;
+  const el = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad = (n) => String(n).padStart(2, "0");
+  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const notify = (msg) => (typeof window.toast === "function" ? window.toast(msg) : null);
+
+  function birthInfo() {
+    const v = el("birthDate")?.value;
+    if (!v) return null;
+    const [y, m, d] = v.split("-").map(Number);
+    if (![y, m, d].every(Number.isFinite)) return null;
+    const lunar = L.solarToLunar(d, m, y);
+    return { lunarYear: lunar.year, gender: Number(el("gender")?.value || 1), name: el("name")?.value || "" };
+  }
+
+  /* ---------- Ngày tốt ---------- */
+  function dayHeader(a) {
+    const s = a.solar;
+    return `${a.solar.weekday}, ${pad(s.day)}/${pad(s.month)}/${s.year} · Âm lịch ${esc(a.lunarText)}`;
+  }
+
+  function dayDetail(a) {
+    const gio = a.gioHoangDao.map((g) => `${g.ten} (${g.khung}h)`).join(", ");
+    const ky = a.ky.length ? a.ky.join(", ") : "Không";
+    const tuoi = a.tuoi ? `${a.tuoi.canChi}: ${a.tuoi.notes.length ? a.tuoi.notes.join(", ") : "không xung, không hợp"}` : "Chưa đối chiếu";
+    return `
+      <dl class="lich-facts">
+        <dt>Can Chi</dt><dd>Ngày ${esc(a.canChi.ngay)}, tháng ${esc(a.canChi.thang)}, năm ${esc(a.canChi.nam)}</dd>
+        <dt>Thần trực nhật</dt><dd>${esc(a.than)} ${a.hoangDao ? "Hoàng đạo" : "Hắc đạo"}</dd>
+        <dt>Trực</dt><dd>${esc(a.truc.ten)}: ${esc(a.truc.ghiChu)}</dd>
+        <dt>Sao</dt><dd>${esc(a.sao.day)} (${a.sao.cat ? "cát" : "hung"})</dd>
+        <dt>Tiết khí</dt><dd>${esc(a.tietKhi)}</dd>
+        <dt>Ngày kỵ</dt><dd>${esc(ky)}</dd>
+        <dt>Tuổi</dt><dd>${esc(tuoi)}</dd>
+        <dt>Giờ hoàng đạo</dt><dd>${esc(gio)}</dd>
+        <dt>Xuất hành</dt><dd>Hỷ thần hướng ${esc(a.xuatHanh.hyThan)}, Tài thần hướng ${esc(a.xuatHanh.taiThan)}</dd>
+        <dt>Điểm</dt><dd>${a.score} (${esc(a.reasons.join("; "))})</dd>
+      </dl>`;
+  }
+
+  function renderToday() {
+    const now = new Date();
+    const b = el("ngayTotUseAge")?.checked ? birthInfo() : null;
+    const a = L.analyzeDay(now.getDate(), now.getMonth() + 1, now.getFullYear(), { purpose: "chung", birthLunarYear: b?.lunarYear });
+    el("ngayTotToday").innerHTML = `
+      <div class="lich-today-head">
+        <div><span class="section-kicker">HÔM NAY</span><h2>${dayHeader(a)}</h2></div>
+        <span class="lich-badge lich-${a.rating}">${esc(a.ratingText)}</span>
+      </div>${dayDetail(a)}`;
+  }
+
+  function search(event) {
+    event?.preventDefault();
+    const purpose = el("ngayTotPurpose").value;
+    const b = el("ngayTotUseAge").checked ? birthInfo() : null;
+    let days;
+    try {
+      days = L.scanRange(el("ngayTotFrom").value, el("ngayTotTo").value, { purpose, birthLunarYear: b?.lunarYear });
+    } catch (err) {
+      el("ngayTotSummary").textContent = err.message;
+      el("ngayTotResults").innerHTML = "";
+      return;
+    }
+    const onlyGood = el("ngayTotOnlyGood").checked;
+    const shown = onlyGood ? days.filter((a) => a.rating === "tot" || a.rating === "kha") : days;
+    if (onlyGood) shown.sort((x, y) => y.score - x.score || x.lunar.jd - y.lunar.jd);
+    const good = days.filter((a) => a.rating === "tot").length;
+    el("ngayTotSummary").textContent = `${L.MUC_DICH[purpose].ten}: ${days.length} ngày đã xét, ${good} ngày Tốt` +
+      (b ? `, đối chiếu tuổi ${L.canChiName(L.canChiYear(b.lunarYear))}.` : ".") +
+      (onlyGood ? " Xếp từ điểm cao xuống." : "");
+    el("ngayTotResults").innerHTML = shown.length ? shown.map((a) => `
+      <details class="card lich-day">
+        <summary>
+          <span class="lich-badge lich-${a.rating}">${esc(a.ratingText)}</span>
+          <span class="lich-day-title">${dayHeader(a)}</span>
+          <span class="lich-day-tags">${esc(a.canChi.ngay)} · ${a.hoangDao ? "Hoàng đạo" : "Hắc đạo"} · Trực ${esc(a.truc.ten)} · Sao ${esc(a.sao.ten)}${a.ky.length ? " · " + esc(a.ky.join(", ")) : ""}</span>
+        </summary>
+        ${dayDetail(a)}
+      </details>`).join("") : `<div class="card lich-empty">Không có ngày phù hợp trong khoảng này. Thử nới rộng khoảng ngày hoặc bỏ chọn “Chỉ hiện ngày Tốt và Khá”.</div>`;
+  }
+
+  /* ---------- Hướng hợp ---------- */
+  const NEED_TEXT = {
+    nha: { title: "Hướng nhà, hướng cửa chính", tip: "Chọn mặt nhà hoặc cửa chính nhìn về một trong 4 hướng tốt, ưu tiên Sinh khí, sau đó Thiên y, Diên niên, Phục vị. Tránh nhất Tuyệt mệnh và Ngũ quỷ." },
+    mo: { title: "Hướng mộ", tip: "Tính theo năm sinh và giới tính của người mất. Mộ nhìn về hướng tốt của người mất, ưu tiên Sinh khí hoặc Diên niên; tránh Tuyệt mệnh, Ngũ quỷ." },
+    bantho: { title: "Hướng bàn thờ", tip: "Bàn thờ quay mặt về hướng tốt của gia chủ, thường chọn Diên niên, Thiên y hoặc Sinh khí; lưng tựa tường vững." },
+    banlamviec: { title: "Hướng bàn làm việc, bàn học", tip: "Người ngồi nhìn về Sinh khí để làm ăn, Phục vị để học tập, tập trung." },
+    giuong: { title: "Hướng đầu giường", tip: "Đầu giường quay về Thiên y (sức khỏe) hoặc Diên niên (vợ chồng hòa thuận)." },
+    bep: { title: "Hướng bếp", tip: "Theo nguyên tắc “tọa hung hướng cát”: đặt bếp ở phía hướng xấu của gia chủ, mặt bếp (người đứng nấu nhìn ra) quay về hướng tốt." },
+  };
+
+  function renderHuong(event) {
+    event?.preventDefault();
+    const need = el("huongNeed").value;
+    const box = el("huongResult");
+    if (need === "xuathanh") {
+      const v = el("huongDate").value || iso(new Date());
+      const [y, m, d] = v.split("-").map(Number);
+      const b = birthInfo();
+      const a = L.analyzeDay(d, m, y, { purpose: "xuat_hanh", birthLunarYear: el("ngayTotUseAge")?.checked ? b?.lunarYear : undefined });
+      box.innerHTML = `
+        <section class="card lich-block">
+          <h2>Hướng xuất hành ngày ${pad(d)}/${pad(m)}/${y}</h2>
+          <p>Âm lịch ${esc(a.lunarText)}, ngày ${esc(a.canChi.ngay)}.</p>
+          <div class="huong-grid">
+            <div class="huong-cell huong-tot"><strong>Hỷ thần</strong><span>${esc(a.xuatHanh.hyThan)}</span><small>Cầu may, việc vui</small></div>
+            <div class="huong-cell huong-tot"><strong>Tài thần</strong><span>${esc(a.xuatHanh.taiThan)}</span><small>Cầu tài, làm ăn</small></div>
+          </div>
+          <p>Ngày này đánh giá cho việc xuất hành: <span class="lich-badge lich-${a.rating}">${esc(a.ratingText)}</span> (${esc(a.reasons.join("; "))}).</p>
+          <p>Giờ hoàng đạo: ${esc(a.gioHoangDao.map((g) => `${g.ten} (${g.khung}h)`).join(", "))}.</p>
+        </section>`;
+      return;
+    }
+    const year = Number(el("huongYear").value);
+    if (!Number.isInteger(year) || year < 1600 || year > 2600) {
+      box.innerHTML = `<div class="card lich-empty">Nhập năm sinh âm lịch từ 1600 đến 2600.</div>`;
+      return;
+    }
+    const gender = Number(el("huongGender").value);
+    const c = L.cungMenh(year, gender);
+    const info = NEED_TEXT[need];
+    const row = (h) => `<div class="huong-cell ${h.tot ? "huong-tot" : "huong-xau"}"><strong>${esc(h.ten)}</strong><span>${esc(h.huong)}</span><small>${esc(h.y)}</small></div>`;
+    box.innerHTML = `
+      <section class="card lich-block">
+        <h2>${esc(info.title)}</h2>
+        <p>Năm ${year} (${esc(L.canChiName(L.canChiYear(year)))}), ${gender === 1 ? "nam" : "nữ"}: cung <strong>${esc(c.cung)}</strong> (${esc(c.hanh)}), thuộc <strong>${esc(c.nhom)}</strong>.</p>
+        <p>${esc(info.tip)}</p>
+        <h3>4 hướng tốt</h3>
+        <div class="huong-grid">${c.huongTot.map(row).join("")}</div>
+        <h3>4 hướng xấu</h3>
+        <div class="huong-grid">${c.huongXau.map(row).join("")}</div>
+      </section>`;
+  }
+
+  function fillFromBirth() {
+    const b = birthInfo();
+    if (!b) return notify("Chưa có ngày sinh ở ô bên trái.");
+    el("huongYear").value = b.lunarYear;
+    el("huongGender").value = String(b.gender);
+    renderHuong();
+  }
+
+  function refreshPersonSelect() {
+    const sel = el("huongPerson");
+    if (!sel) return;
+    const people = window.GiaPha?.list?.() || [];
+    const keep = sel.value;
+    sel.innerHTML = `<option value="">— Không chọn —</option>` + people
+      .filter((p) => p.lunarBirthYear)
+      .map((p) => `<option value="${esc(p.id)}">${esc(p.name)} (${p.lunarBirthYear}${p.deceased ? ", đã mất" : ""})</option>`).join("");
+    if ([...sel.options].some((o) => o.value === keep)) sel.value = keep;
+  }
+
+  function pickPerson() {
+    const p = (window.GiaPha?.list?.() || []).find((x) => x.id === el("huongPerson").value);
+    if (!p) return;
+    el("huongYear").value = p.lunarBirthYear;
+    el("huongGender").value = String(p.gender);
+    if (p.deceased) el("huongNeed").value = "mo";
+    renderHuong();
+  }
+
+  /* Cho gia phả gọi: xem hướng theo một người. */
+  window.LichUI = {
+    showHuongFor(person) {
+      el("huongYear").value = person.lunarBirthYear;
+      el("huongGender").value = String(person.gender);
+      el("huongNeed").value = person.deceased ? "mo" : "nha";
+      if (typeof window.activateTab === "function") window.activateTab("huong");
+      renderHuong();
+    },
+  };
+
+  function init() {
+    const sel = el("ngayTotPurpose");
+    sel.innerHTML = Object.entries(L.MUC_DICH).map(([k, v]) => `<option value="${k}">${esc(v.ten)}</option>`).join("");
+    const today = new Date();
+    const later = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
+    el("ngayTotFrom").value = iso(today);
+    el("ngayTotTo").value = iso(later);
+    el("huongDate").value = iso(today);
+    const b = birthInfo();
+    if (b) { el("huongYear").value = b.lunarYear; el("huongGender").value = String(b.gender); }
+    el("ngayTotForm").addEventListener("submit", search);
+    el("ngayTotUseAge").addEventListener("change", renderToday);
+    el("huongForm").addEventListener("submit", renderHuong);
+    el("huongFromBirth").addEventListener("click", fillFromBirth);
+    el("huongPerson").addEventListener("change", pickPerson);
+    el("birthDate")?.addEventListener("change", renderToday);
+    document.addEventListener("giapha:changed", refreshPersonSelect);
+    renderToday();
+    refreshPersonSelect();
+    search();
+    renderHuong();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

@@ -11,6 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css?v=1.25">
   <link rel="stylesheet" href="styles-autonomous.css?v=1.30">
+  <link rel="stylesheet" href="styles-lich.css?v=1.0.0">
 </head>
 <body>
   <header class="topbar">
@@ -92,6 +93,10 @@
         <button class="tab-button" data-tab="combined">Tổng hợp</button>
         <button class="tab-button" data-tab="prompt">AI local / Prompt</button>
         <button class="tab-button" data-tab="json">JSON</button>
+        <button class="tab-button" data-tab="ngaytot">Ngày tốt</button>
+        <button class="tab-button" data-tab="huong">Hướng hợp</button>
+        <button class="tab-button" data-tab="giapha">Gia phả &amp; ngày giỗ</button>
+        <button class="tab-button" data-tab="kinhdich">Kinh Dịch</button>
       </nav>
 
       <section id="tab-chart" class="tab-panel active">
@@ -287,6 +292,164 @@
         </section>
       </section>
 
+      <section id="tab-ngaytot" class="tab-panel">
+        <div id="ngayTotToday" class="card lich-today"></div>
+        <form id="ngayTotForm" class="card selector-bar lich-form">
+          <label>Việc cần làm
+            <select id="ngayTotPurpose"></select>
+          </label>
+          <label>Từ ngày
+            <input id="ngayTotFrom" type="date" required>
+          </label>
+          <label>Đến ngày
+            <input id="ngayTotTo" type="date" required>
+          </label>
+          <label class="lich-check"><input id="ngayTotUseAge" type="checkbox" checked> Đối chiếu tuổi theo ngày sinh bên trái</label>
+          <label class="lich-check"><input id="ngayTotOnlyGood" type="checkbox" checked> Chỉ hiện ngày Tốt và Khá</label>
+          <button class="primary-button" type="submit">Tìm ngày</button>
+        </form>
+        <p id="ngayTotSummary" class="lich-note"></p>
+        <div id="ngayTotResults" class="lich-list"></div>
+        <p class="lich-note">Cách tính: âm lịch theo thuật toán Hồ Ngọc Đức (giờ Việt Nam); Hoàng đạo/Hắc đạo theo tháng âm lịch; 12 Trực theo tháng tiết khí; Nhị thập bát tú; Tam nương, Nguyệt kỵ, Dương công kỵ nhật; xung, hình, hợp với tuổi. Điểm chỉ để so sánh các ngày với nhau.</p>
+      </section>
+
+      <section id="tab-huong" class="tab-panel">
+        <form id="huongForm" class="card selector-bar lich-form">
+          <label>Nhu cầu
+            <select id="huongNeed">
+              <option value="nha">Hướng nhà, hướng cửa chính (theo tuổi gia chủ)</option>
+              <option value="mo">Hướng mộ (theo tuổi người mất)</option>
+              <option value="bantho">Hướng bàn thờ (theo tuổi gia chủ)</option>
+              <option value="banlamviec">Hướng bàn làm việc, bàn học</option>
+              <option value="giuong">Hướng đầu giường</option>
+              <option value="bep">Hướng bếp</option>
+              <option value="xuathanh">Hướng xuất hành (theo ngày đi)</option>
+            </select>
+          </label>
+          <label>Năm sinh (âm lịch)
+            <input id="huongYear" type="number" min="1600" max="2600" required>
+          </label>
+          <label>Giới tính
+            <select id="huongGender">
+              <option value="1">Nam</option>
+              <option value="-1">Nữ</option>
+            </select>
+          </label>
+          <label>Ngày đi (cho xuất hành)
+            <input id="huongDate" type="date">
+          </label>
+          <label>Lấy theo người trong gia phả
+            <select id="huongPerson"><option value="">— Không chọn —</option></select>
+          </label>
+          <button id="huongFromBirth" type="button">Lấy từ thông tin sinh</button>
+          <button class="primary-button" type="submit">Xem hướng</button>
+        </form>
+        <div id="huongResult"></div>
+        <p class="lich-note">Hướng nhà, mộ, bàn thờ, bếp, giường, bàn làm việc tính theo Bát trạch (cung mệnh theo năm sinh âm lịch và giới tính). Hướng xuất hành theo Hỷ thần, Tài thần của Can ngày. Hướng mộ dùng tuổi người mất; khi xây mộ thực tế còn xét địa hình, long mạch.</p>
+      </section>
+
+      <section id="tab-giapha" class="tab-panel">
+        <div class="card selector-bar lich-form">
+          <button id="giaPhaAddButton" class="primary-button" type="button">Thêm thành viên</button>
+          <button id="giaPhaExportButton" type="button">Xuất JSON</button>
+          <label class="lich-file">Nhập JSON
+            <input id="giaPhaImportInput" type="file" accept="application/json,.json">
+          </label>
+          <button id="giaPhaIcsButton" type="button">Tải lịch giỗ (.ics)</button>
+          <button id="giaPhaClearButton" type="button">Xóa toàn bộ</button>
+        </div>
+        <form id="giaPhaForm" class="card giapha-form" hidden>
+          <input id="gpId" type="hidden">
+          <div class="giapha-grid">
+            <label>Họ tên
+              <input id="gpName" type="text" required maxlength="120">
+            </label>
+            <label>Giới tính
+              <select id="gpGender"><option value="1">Nam</option><option value="-1">Nữ</option></select>
+            </label>
+            <label>Đời thứ
+              <input id="gpGen" type="number" min="1" max="99" placeholder="Tự tính theo cha mẹ">
+            </label>
+            <label>Ngày sinh dương lịch
+              <input id="gpBirthDate" type="date" min="1600-01-01" max="2600-12-31">
+            </label>
+            <label>Hoặc năm sinh
+              <input id="gpBirthYear" type="number" min="1600" max="2600">
+            </label>
+            <label>Cha
+              <select id="gpFather"></select>
+            </label>
+            <label>Mẹ
+              <select id="gpMother"></select>
+            </label>
+            <label>Vợ / chồng
+              <select id="gpSpouse"></select>
+            </label>
+          </div>
+          <label class="lich-check"><input id="gpDeceased" type="checkbox"> Đã mất</label>
+          <fieldset id="gpDeathFields" class="giapha-death" disabled>
+            <legend>Ngày mất (để tính ngày giỗ)</legend>
+            <div class="giapha-grid">
+              <label>Ngày mất dương lịch
+                <input id="gpDeathSolar" type="date" min="1600-01-01" max="2600-12-31">
+              </label>
+              <label>Hoặc âm lịch: ngày
+                <input id="gpDeathLunarDay" type="number" min="1" max="30">
+              </label>
+              <label>Tháng
+                <input id="gpDeathLunarMonth" type="number" min="1" max="12">
+              </label>
+              <label>Năm âm lịch
+                <input id="gpDeathLunarYear" type="number" min="1600" max="2600">
+              </label>
+              <label class="lich-check"><input id="gpDeathLunarLeap" type="checkbox"> Tháng nhuận</label>
+            </div>
+            <small class="field-hint">Nhập ngày dương lịch thì app tự đổi ra âm lịch. Nếu chỉ nhớ ngày âm, để trống ô dương lịch.</small>
+          </fieldset>
+          <label>Ghi chú
+            <textarea id="gpNote" rows="2" maxlength="1000"></textarea>
+          </label>
+          <div class="giapha-actions">
+            <button class="primary-button" type="submit">Lưu thành viên</button>
+            <button id="gpCancel" class="secondary-button" type="button">Hủy</button>
+          </div>
+        </form>
+        <section class="card lich-block">
+          <h2>Ngày giỗ sắp tới</h2>
+          <div id="giaPhaGio"></div>
+        </section>
+        <section class="card lich-block">
+          <h2>Cây gia phả</h2>
+          <div id="giaPhaTree"></div>
+        </section>
+        <p class="lich-note">Dữ liệu gia phả chỉ lưu trong trình duyệt của máy này, không gửi đi đâu. Nên bấm “Xuất JSON” để sao lưu. Người mất trong tháng nhuận được cúng giỗ vào tháng thường cùng số; tháng thiếu không có ngày 30 thì cúng ngày 29.</p>
+      </section>
+
+      <section id="tab-kinhdich" class="tab-panel">
+        <div class="card selector-bar lich-form">
+          <button id="kdTimeButton" class="primary-button" type="button">Lập quẻ theo giờ hiện tại</button>
+          <button id="kdCoinButton" type="button">Gieo 3 đồng xu</button>
+          <form id="kdNumberForm" class="kd-number-form">
+            <label>Số thứ nhất
+              <input id="kdNumA" type="number" min="1" max="999999" required>
+            </label>
+            <label>Số thứ hai
+              <input id="kdNumB" type="number" min="1" max="999999" required>
+            </label>
+            <button type="submit">Lập quẻ theo số</button>
+          </form>
+        </div>
+        <div id="kdResult"></div>
+        <section class="card lich-block">
+          <h2>64 quẻ</h2>
+          <label>Tìm quẻ
+            <input id="kdSearch" type="search" placeholder="Số, tên quẻ hoặc từ khóa">
+          </label>
+          <div id="kdList" class="kd-list"></div>
+        </section>
+        <p class="lich-note">Lập quẻ theo Mai Hoa Dịch Số (năm chi, tháng, ngày âm lịch và giờ; hoặc hai số bạn nghĩ ra) và cách gieo 3 đồng xu (mặt ngửa 3, mặt sấp 2). Thứ tự quẻ theo Văn Vương. Lời giải là tóm tắt ngắn để tham khảo.</p>
+      </section>
+
       <section id="tab-json" class="tab-panel">
         <div class="card json-toolbar">
           <button id="copyJsonButton" type="button">Sao chép JSON</button>
@@ -313,6 +476,10 @@
   <script src="knowledge/schools.js?v=2.0.0" defer></script>
   <script src="hiep-tuvi-knowledge.js?v=2.0.1" defer></script>
   <script src="app.js?v=1.29" defer></script>
+  <script src="lich-ngay-tot.js?v=1.0.0" defer></script>
+  <script src="lich-ui.js?v=1.0.0" defer></script>
+  <script src="gia-pha.js?v=1.0.0" defer></script>
+  <script src="kinh-dich.js?v=1.0.0" defer></script>
   <script src="autonomous.js?v=1.30" defer></script>
   <script src="webgpu-failure-guard.js?v=1.25" defer></script>
   <script src="offline-summary.js?v=2.2.0" defer></script>
