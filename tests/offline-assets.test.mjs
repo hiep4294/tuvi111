@@ -20,3 +20,10 @@ test("mỗi tab có đúng một khung nội dung", () => {
   assert.equal(new Set(tabs).size, tabs.length);
   for (const t of tabs) assert.equal((html.match(new RegExp(`id="tab-${t}"`, "g")) || []).length, 1, t);
 });
+
+test("in, lưu PDF in tab đang mở chứ không luôn in lá số", () => {
+  const css = readFileSync(join(root, "styles-lich.css"), "utf8");
+  const print = css.slice(css.lastIndexOf("@media print"));
+  assert.match(print, /\.tab-panel\.active\s*\{\s*display:\s*block !important;/);
+  assert.match(print, /#tab-chart:not\(\.active\)\s*\{\s*display:\s*none !important;/);
+});

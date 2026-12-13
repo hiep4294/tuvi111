@@ -143,3 +143,14 @@
   .hk-grid { max-width: none; }
   .tsh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 260px; }
 }
+
+/* In, lưu PDF: in tab đang mở, bỏ ô nhập và nút. */
+.lich-print { margin-left: auto; }
+@media print {
+  .tab-panel { display: none !important; }
+  .tab-panel.active { display: block !important; }
+  #tab-chart:not(.active) { display: none !important; }
+  .tab-panel.active .lich-form, .lich-print, .lt-head button, .giapha-actions, .gp-actions, .update-notice { display: none !important; }
+  .card { box-shadow: none !important; break-inside: avoid; }
+  .lt-cell, .lich-badge, .tsh-num { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
