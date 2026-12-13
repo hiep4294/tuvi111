@@ -162,3 +162,4 @@
 .so-la-so { margin-top: 10px; display: grid; gap: 6px; }
 .so-la-so select { width: 100%; }
 .so-la-so-nut { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab-panel:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
