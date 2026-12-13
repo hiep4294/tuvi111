@@ -128,7 +128,10 @@
       return;
     }
     const onlyGood = el("ngayTotOnlyGood").checked;
-    const shown = onlyGood ? days.filter((a) => a.rating === "tot" || a.rating === "kha") : days;
+    const weekend = Boolean(el("ngayTotWeekend")?.checked);
+    // jd + 1 chia 7: 0 = Chủ nhật, 6 = Thứ bảy.
+    const laCuoiTuan = (a) => [0, 6].includes((L.jdFromDate(a.solar.day, a.solar.month, a.solar.year) + 1) % 7);
+    const shown = days.filter((a) => (!onlyGood || a.rating === "tot" || a.rating === "kha") && (!weekend || laCuoiTuan(a)));
     if (onlyGood) shown.sort((x, y) => y.score - x.score || x.lunar.jd - y.lunar.jd);
     const good = days.filter((a) => a.rating === "tot").length;
     el("ngayTotSummary").textContent = `${L.MUC_DICH[purpose].ten}: ${days.length} ngày đã xét, ${good} ngày Tốt` +
@@ -136,6 +139,7 @@
         const ys = [b?.lunarYear, ...namThuHai()].filter(Number.isInteger);
         return ys.length ? `, đối chiếu tuổi ${ys.map((y) => L.canChiName(L.canChiYear(y))).join(" và ")}.` : ".";
       })() +
+      (weekend ? ` Chỉ hiện thứ Bảy, Chủ nhật: ${shown.length} ngày.` : "") +
       (onlyGood ? " Xếp từ điểm cao xuống." : "");
     el("ngayTotResults").innerHTML = shown.length ? shown.map((a) => `
       <details class="card lich-day">
@@ -145,7 +149,7 @@
           <span class="lich-day-tags">${esc(a.canChi.ngay)} · ${a.hoangDao ? "Hoàng đạo" : "Hắc đạo"} · Trực ${esc(a.truc.ten)} · Sao ${esc(a.sao.ten)}${a.ky.length ? " · " + esc(a.ky.join(", ")) : ""}</span>
         </summary>
         ${dayDetail(a)}
-      </details>`).join("") : `<div class="card lich-empty">Không có ngày phù hợp trong khoảng này. Thử nới rộng khoảng ngày hoặc bỏ chọn “Chỉ hiện ngày Tốt và Khá”.</div>`;
+      </details>`).join("") : `<div class="card lich-empty">Không có ngày phù hợp trong khoảng này. Thử nới rộng khoảng ngày hoặc bỏ chọn “Chỉ hiện ngày Tốt và Khá”, “Chỉ thứ Bảy, Chủ nhật”.</div>`;
   }
 
   /* ---------- Hướng hợp ---------- */
