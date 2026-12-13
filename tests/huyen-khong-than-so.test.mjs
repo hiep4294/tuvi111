@@ -90,3 +90,16 @@ test("ngày tốt đối chiếu hai tuổi: xung tuổi nào cũng là ngày x�
   assert.deepEqual(hai.tuoiList.map((t) => t.canChi), ["Mậu Thìn", "Đinh Mão"]);
   assert.equal(hai.tuoi.canChi, "Mậu Thìn");
 });
+
+test("thế quái: khẩu quyết 24 sơn và thay sao nhập trung", () => {
+  assert.equal(Object.keys(H.THE_QUAI).length, 24);
+  assert.deepEqual(["Tý", "Khôn", "Càn", "Cấn", "Ngọ"].map((x) => H.THE_QUAI[x]), [1, 2, 6, 7, 9]);
+  // Vận 8 tọa Tý hướng Ngọ kiêm: sao 4 ở tọa thay bằng 6 (sơn Tốn), sao 3 ở hướng thay bằng 2 (sơn Mão), chiều bay giữ nguyên.
+  const t = H.tinhBan(186, 8, { theQuai: true });
+  assert.equal(luoi(t), "53 17 35 44 62 89 98 26 71");
+  assert.equal(t.cuc.ten, "Sao vượng không ở tọa, hướng");
+  // Vận 9 Dậu Mão: sao thay trùng sao gốc nên tinh bàn không đổi.
+  assert.equal(luoi(H.tinhBan(96, 9, { theQuai: true })), luoi(H.tinhBan(96, 9)));
+  // Không bật thế quái thì vẫn là hạ quái.
+  assert.equal(luoi(H.tinhBan(186, 8)), "34 88 16 25 43 61 79 97 52");
+});

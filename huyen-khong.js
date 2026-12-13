@@ -4,11 +4,11 @@
  * - Sơn tinh, hướng tinh: sao vận bàn ở cung tọa, cung hướng nhập trung; bay thuận nếu sơn cùng
  *   vị trí (địa, thiên, nhân nguyên) trong quẻ của sao đó là dương, nghịch nếu âm. Sao 5 mượn quẻ của vận.
  * - Niên tinh, nguyệt tinh: bay thuận; nguyệt tinh tính theo tiết khí (tháng Dần bắt đầu Lập xuân).
- * Không tính thế quái (kiêm hướng); hướng gần ranh giới sơn sẽ có cảnh báo.
+ * Thế quái (kiêm hướng) theo khẩu quyết phổ biến, dùng khi hướng cách ranh giới sơn dưới 3°.
  */
 (function (root) {
   "use strict";
-  const VERSION = "1.0.0";
+  const VERSION = "1.1.0";
   const L = root.LichNgayTot || (typeof require === "function" ? require("./lich-ngay-tot.js") : null);
 
   // 8 cung theo chiều kim đồng hồ, bắt đầu từ Nhâm (337,5°). so = số Lạc thư.
@@ -65,8 +65,14 @@
     return { do: d, cung, viTri: vt, ten: cung.son[vt], nguyen: NGUYEN[vt], canhRanh, xuatQuai: canhRanh < 3 && (vt === 0 ? trongSon < 3 : vt === 2 && trongSon > 12) };
   }
 
+  // Thế quái (kiêm hướng), khẩu quyết phổ biến: Tý Quý Giáp Thân Tham Lang (1); Khôn Nhâm Ất Mão Mùi Cự Môn (2);
+  // Tuất Càn Hợi Thìn Tốn Tỵ Vũ Khúc (6); Cấn Bính Tân Dậu Sửu Phá Quân (7); Dần Ngọ Canh Đinh Hữu Bật (9).
+  const THE_QUAI = {};
+  [[1, "Tý Quý Giáp Thân"], [2, "Khôn Nhâm Ất Mão Mùi"], [6, "Tuất Càn Hợi Thìn Tốn Tỵ"], [7, "Cấn Bính Tân Dậu Sửu"], [9, "Dần Ngọ Canh Đinh"]]
+    .forEach(([sao, ds]) => ds.split(" ").forEach((son) => { THE_QUAI[son] = sao; }));
+
   /** Lập tinh bàn cho nhà có độ hướng (0–360°, đo từ hướng mặt tiền) theo vận. */
-  function tinhBan(doHuong, van) {
+  function tinhBan(doHuong, van, opts = {}) {
     const huong = sonTheoDo(doHuong);
     const toa = sonTheoDo(doHuong + 180);
     const vanBan = bay(van, true);
@@ -76,19 +82,27 @@
     };
     const sTrung = vanBan[toa.cung.so], hTrung = vanBan[huong.cung.so];
     const sThuan = chieu(sTrung, toa.viTri), hThuan = chieu(hTrung, huong.viTri);
-    const sonBan = bay(sTrung, sThuan), huongBan = bay(hTrung, hThuan);
+    // Thế quái: sao nhập trung được thay bằng sao theo khẩu quyết của sơn cùng vị trí trong quẻ của sao gốc; chiều bay giữ theo sao gốc.
+    const thay = (soSao, viTri) => THE_QUAI[BY_SO[soSao === 5 ? van : soSao].son[viTri]];
+    const sNhap = opts.theQuai ? thay(sTrung, toa.viTri) : sTrung;
+    const hNhap = opts.theQuai ? thay(hTrung, huong.viTri) : hTrung;
+    const sonBan = bay(sNhap, sThuan), huongBan = bay(hNhap, hThuan);
     const sTai = (cung) => sonBan[cung], hTai = (cung) => huongBan[cung];
     const T = toa.cung.so, H = huong.cung.so;
     let cuc;
     if (sTai(T) === van && hTai(H) === van) cuc = { ten: "Vượng sơn vượng hướng", tot: true, y: "Sao vượng của sơn ở tọa, sao vượng của hướng ở hướng: tốt cả nhân đinh và tài lộc." };
     else if (sTai(H) === van && hTai(T) === van) cuc = { ten: "Thượng sơn hạ thủy", tot: false, y: "Sao vượng đảo vị trí: hao người, hao của. Cần phía hướng có núi, phía tọa có nước để hóa giải." };
     else if (sTai(H) === van && hTai(H) === van) cuc = { ten: "Song tinh đáo hướng", tot: null, y: "Hai sao vượng cùng ở hướng: tốt nếu phía hướng vừa có nước vừa có núi, nhà cao hoặc gò phía trước." };
-    else cuc = { ten: "Song tinh đáo tọa", tot: null, y: "Hai sao vượng cùng ở tọa: tốt nếu phía sau vừa có núi vừa có nước." };
+    else if (sTai(T) === van && hTai(T) === van) cuc = { ten: "Song tinh đáo tọa", tot: null, y: "Hai sao vượng cùng ở tọa: tốt nếu phía sau vừa có núi vừa có nước." };
+    else {
+      const o = (ban) => BY_SO[DUONG_BAY.find((c) => ban[c] === van)].huong;
+      cuc = { ten: "Sao vượng không ở tọa, hướng", tot: false, y: `Sơn tinh vượng ở ${o(sonBan)}, hướng tinh vượng ở ${o(huongBan)}. Nên đặt phòng ngủ, cửa hoặc chỗ sinh hoạt ở các cung đó.` };
+    }
     const ngam = [];
-    if (sTrung === 5) ngam.push(sThuan ? "Sơn tinh phục ngâm" : "Sơn tinh phản ngâm");
-    if (hTrung === 5) ngam.push(hThuan ? "Hướng tinh phục ngâm" : "Hướng tinh phản ngâm");
+    if (sNhap === 5) ngam.push(sThuan ? "Sơn tinh phục ngâm" : "Sơn tinh phản ngâm");
+    if (hNhap === 5) ngam.push(hThuan ? "Hướng tinh phục ngâm" : "Hướng tinh phản ngâm");
     const cungs = [...DUONG_BAY].map((so) => ({ so, ...BY_SO[so], van: vanBan[so], sonTinh: sonBan[so], huongTinh: huongBan[so] }));
-    return { van, huong, toa, vanBan, sonBan, huongBan, cuc, ngam, cungs, sThuan, hThuan };
+    return { van, huong, toa, vanBan, sonBan, huongBan, cuc, ngam, cungs, sThuan, hThuan, theQuai: Boolean(opts.theQuai) };
   }
 
   /** Vận khí của một sao trong vận: vượng, sinh, thoái, suy/tử. */
@@ -132,7 +146,7 @@
     };
   }
 
-  const api = { VERSION, CUNG, SAO, DUONG_BAY, bay, vanCuaNam, namCuaVan, sonTheoDo, tinhBan, khiSao, namThangTiet, nienTinh, nguyetTinh, saoNam: sao_nam, satNam };
+  const api = { VERSION, CUNG, SAO, THE_QUAI, DUONG_BAY, bay, vanCuaNam, namCuaVan, sonTheoDo, tinhBan, khiSao, namThangTiet, nienTinh, nguyetTinh, saoNam: sao_nam, satNam };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.HuyenKhong = api;
 })(typeof window !== "undefined" ? window : globalThis);

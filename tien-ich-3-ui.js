@@ -19,7 +19,9 @@
     if (!Number.isFinite(deg) || deg < 0 || deg >= 360) { notify("Độ hướng phải từ 0 đến dưới 360"); return; }
     if (!Number.isInteger(namXay) || namXay < 1864 || namXay > 2043) { notify("Năm xây, năm nhập trạch trong khoảng 1864–2043"); return; }
     const van = Number(el("hkVan").value) || H.vanCuaNam(namXay);
-    const t = H.tinhBan(deg, van);
+    const coTheQuai = H.sonTheoDo(deg).canhRanh < 3;
+    const dungTheQuai = coTheQuai && el("hkTheQuai")?.checked !== false;
+    const t = H.tinhBan(deg, van, { theQuai: dungTheQuai });
     const now = today();
     const nt = H.namThangTiet(now.d, now.m, now.y);
     const nien = H.nienTinh(nt.nam), nguyet = H.nguyetTinh(nt.nam, nt.thang);
@@ -37,7 +39,7 @@
       </div>`;
     };
     const canhBao = t.huong.canhRanh < 3
-      ? `<p class="lich-xau-note">Hướng chỉ cách ranh giới sơn ${t.huong.canhRanh.toFixed(1)}°${t.huong.xuatQuai ? " và nằm sát ranh giới hai quẻ" : ""}. Nên đo lại bằng la bàn ở vài điểm; nhà kiêm hướng cần dùng thế quái, ở đây chưa tính.</p>` : "";
+      ? `<p class="lich-xau-note">Hướng chỉ cách ranh giới sơn ${t.huong.canhRanh.toFixed(1)}°${t.huong.xuatQuai ? " và nằm sát ranh giới hai quẻ (xuất quái), nên đo lại thật kỹ" : ""}. Nhà kiêm hướng nên dùng thế quái: ${dungTheQuai ? "tinh bàn dưới đây đã tính theo thế quái" : "tinh bàn dưới đây đang tính theo hạ quái (không thay sao)"}. Nên đo lại bằng la bàn ở vài điểm.</p>` : "";
     const tot = [], xau = [];
     t.cungs.filter((c) => c.so !== 5).forEach((c) => {
       const h = H.khiSao(c.huongTinh, van), s = H.khiSao(c.sonTinh, van);
@@ -48,7 +50,7 @@
     });
     el("hkResult").innerHTML = `
       <section class="card lich-block">
-        <h2>Vận ${van} (${vv.tu}–${vv.den}): tọa ${esc(t.toa.ten)} hướng ${esc(t.huong.ten)}</h2>
+        <h2>Vận ${van} (${vv.tu}–${vv.den}): tọa ${esc(t.toa.ten)} hướng ${esc(t.huong.ten)}${t.theQuai ? " (thế quái)" : ""}</h2>
         <p>Hướng ${t.huong.do.toFixed(1)}° thuộc sơn ${esc(t.huong.ten)} (${esc(t.huong.nguyen)}, quẻ ${esc(t.huong.cung.quai)}). ${badge(t.cuc.tot, t.cuc.ten)} ${t.ngam.map((n) => badge(false, n)).join(" ")}</p>
         <p>${esc(t.cuc.y)}</p>
         ${canhBao}
