@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const H = require("../huyen-khong.js");
+const T = require("../than-so-hoc.js");
+
+// Ô theo thứ tự lưới Nam ở trên: ĐN, N, TN, Đ, giữa, T, ĐB, B, TB; mỗi ô là "sơn tinh hướng tinh".
+const luoi = (t) => [4, 9, 2, 3, 5, 7, 8, 1, 6].map((c) => `${t.sonBan[c]}${t.huongBan[c]}`).join(" ");
+
+test("vận và 24 sơn", () => {
+  assert.equal(H.vanCuaNam(2023), 8);
+  assert.equal(H.vanCuaNam(2024), 9);
+  assert.equal(H.vanCuaNam(1984), 7);
+  assert.equal(H.sonTheoDo(0).ten, "Tý");
+  assert.equal(H.sonTheoDo(344).ten, "Nhâm");
+  assert.equal(H.sonTheoDo(353).ten, "Tý");
+  assert.equal(H.sonTheoDo(225).ten, "Khôn");
+  assert.equal(H.sonTheoDo(270).ten, "Dậu");
+  assert.ok(H.sonTheoDo(52).canhRanh < 3);
+});
+
+test("tinh bàn các cục đã biết", () => {
+  // Vận 8 tọa Tý hướng Ngọ: song tinh đáo hướng (8 8 ở Nam).
+  const a = H.tinhBan(180, 8);
+  assert.equal(a.cuc.ten, "Song tinh đáo hướng");
+  assert.equal(luoi(a), "34 88 16 25 43 61 79 97 52");
+  // Vận 8 tọa Sửu hướng Mùi: vượng sơn vượng hướng.
+  assert.equal(H.tinhBan(210, 8).cuc.ten, "Vượng sơn vượng hướng");
+  // Vận 8: 6 cục vượng sơn vượng hướng và 6 cục thượng sơn hạ thủy theo bảng phổ biến.
+  const cuc = (deg) => H.tinhBan(deg, 8).cuc.ten;
+  for (const d of [30, 135, 150, 210, 315, 330]) assert.equal(cuc(d), "Vượng sơn vượng hướng", `hướng ${d}`);
+  for (const d of [45, 60, 120, 225, 240, 300]) assert.equal(cuc(d), "Thượng sơn hạ thủy", `hướng ${d}`);
+  // Vận 9 tọa Tý hướng Ngọ: song tinh đáo tọa.
+  assert.equal(H.tinhBan(180, 9).cuc.ten, "Song tinh đáo tọa");
+  // Vận bàn vận 9: 9 ở giữa, 1 ở Tây Bắc, 5 ở Bắc.
+  assert.deepEqual([a.vanBan[5], H.tinhBan(0, 9).vanBan[6], H.tinhBan(0, 9).vanBan[1]], [8, 1, 5]);
+});
+
+test("niên tinh, nguyệt tinh, sát năm", () => {
+  assert.deepEqual([2024, 2025, 2026, 2027].map(H.saoNam), [3, 2, 1, 9]);
+  const n = H.nienTinh(2026);
+  assert.equal(n[9], 5); // Ngũ Hoàng ở Nam năm 2026
+  assert.equal(n[6], 2); // Nhị Hắc ở Tây Bắc
+  assert.equal(H.nguyetTinh(2026, 1)[5], 8); // tháng Dần năm Ngọ: 8 nhập trung
+  assert.equal(H.nguyetTinh(2025, 1)[5], 2); // năm Tỵ (nhóm Dần Thân Tỵ Hợi): 2 nhập trung
+  assert.equal(H.nguyetTinh(2024, 1)[5], 5); // năm Thìn: 5 nhập trung
+  assert.deepEqual(H.namThangTiet(3, 2, 2026), { nam: 2025, thang: 12 });
+  assert.deepEqual(H.namThangTiet(5, 2, 2026), { nam: 2026, thang: 1 });
+  assert.equal(H.satNam(2026).tamSat, "Bắc");
+  assert.equal(H.satNam(2026).thaiTue, "Nam (Ngọ)");
+});
+
+test("thần số học: số chủ đạo, tên, biểu đồ, đỉnh cao", () => {
+  assert.equal(T.chuDao(12, 3, 1990), 7);
+  assert.equal(T.chuDao(29, 9, 1992), 5);
+  assert.equal(T.chuDao(1, 1, 1991), 22);
+  assert.equal(T.chuDao(2, 9, 1980), 11);
+  assert.deepEqual(T.soTen("Nguyễn Văn Hiệp"), { ten: "NGUYEN VAN HIEP", suMenh: 8, linhHon: 5, nhanCach: 3 });
+  assert.equal(T.boDau("Đoàn Thị Ngọc Ánh"), "DOAN THI NGOC ANH");
+  const b = T.bieuDo(12, 3, 1990);
+  assert.deepEqual(b.day.map((x) => x.day), ["Kế hoạch"]);
+  assert.deepEqual(b.trong.map((x) => x.trong), ["Uất giận"]);
+  assert.deepEqual(T.dinhCao(12, 3, 1990).map((p) => [p.tuoi, p.so]), [[29, 6], [38, 4], [47, 1], [56, 4]]);
+  assert.equal(T.namCaNhan(12, 3, 2026), 7);
+  assert.equal(T.thangCaNhan(12, 3, 2026, 1), 8);
+});

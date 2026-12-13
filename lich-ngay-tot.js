@@ -429,6 +429,7 @@
     jdFromDate, jdToDate, solarToLunar, lunarToSolar, lunarMonthLength,
     canChiDay, canChiMonth, canChiYear, canChiName: name,
     gioHoangDao, analyzeDay, scanRange, tietKhi,
+    kinhDoMatTroi: (jd) => sunLongitudeDeg(jd + 0.5 - TZ / 24),
     huongXuatHanh, cungMenh, BAT_TRACH,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

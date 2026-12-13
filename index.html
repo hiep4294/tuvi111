@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css?v=1.25">
   <link rel="stylesheet" href="styles-autonomous.css?v=1.30">
-  <link rel="stylesheet" href="styles-lich.css?v=1.0.0">
+  <link rel="stylesheet" href="styles-lich.css?v=1.1.0">
 </head>
 <body>
   <header class="topbar">
@@ -101,6 +101,8 @@
         <button class="tab-button" data-tab="kinhdich">Kinh Dịch</button>
         <button class="tab-button" data-tab="vanhan">Vận hạn năm</button>
         <button class="tab-button" data-tab="tuoihop">Tuổi hợp &amp; ngũ hành</button>
+        <button class="tab-button" data-tab="huyenkhong">Huyền không</button>
+        <button class="tab-button" data-tab="thanso">Thần số học</button>
       </nav>
 
       <section id="tab-chart" class="tab-panel active">
@@ -530,6 +532,45 @@
         <p class="lich-note">Tuổi hợp: so 5 yếu tố (mệnh nạp âm, thiên can, địa chi, cung phi Bát trạch, ngũ hành cung phi) cho vợ chồng, 3 yếu tố đầu cho làm ăn; mỗi yếu tố 0 đến 2 điểm rồi quy về thang 10. Năm cưới xét Kim lâu theo tuổi mụ cô dâu. Tuổi làm nhà tránh Kim lâu, Hoang ốc xấu, Tam tai; mượn tuổi lấy người không phạm và không xung năm. Màu và số theo hành sinh, hành khắc; số theo Hà đồ. Tên gợi ý theo nghĩa chữ Hán, các trường phái khác có thể tính theo số nét. Dụng thần lấy từ chỉ báo cân bằng sơ bộ của Bát tự, chưa phải phép định Dụng thần chuyên sâu.</p>
       </section>
 
+      <section id="tab-huyenkhong" class="tab-panel">
+        <form id="hkForm" class="card selector-bar lich-form">
+          <label>Độ hướng nhà (0–359°, đo mặt tiền nhìn ra)
+            <input id="hkDo" type="number" min="0" max="359.9" step="0.1" required placeholder="Ví dụ 180">
+          </label>
+          <label>Năm xây hoặc nhập trạch
+            <input id="hkNam" type="number" min="1864" max="2043" required>
+          </label>
+          <label>Vận
+            <select id="hkVan">
+              <option value="">Theo năm xây</option>
+              <option value="7">Vận 7 (1984–2003)</option>
+              <option value="8">Vận 8 (2004–2023)</option>
+              <option value="9">Vận 9 (2024–2043)</option>
+            </select>
+          </label>
+          <button class="primary-button" type="submit">Lập tinh bàn</button>
+        </form>
+        <div id="hkResult"></div>
+        <p class="lich-note">Huyền không phi tinh theo phép Tam nguyên cửu vận: vận bàn, sơn tinh, hướng tinh bay theo âm dương của 24 sơn; niên tinh, nguyệt tinh tính theo tiết khí (năm bắt đầu từ Lập xuân). Nhà sửa lớn (thay mái, thay cửa chính) thì tính lại theo vận lúc sửa. Chưa tính thế quái cho nhà kiêm hướng. Chỉ để tham khảo.</p>
+      </section>
+
+      <section id="tab-thanso" class="tab-panel">
+        <form id="tshForm" class="card selector-bar lich-form">
+          <label>Họ và tên khai sinh
+            <input id="tshTen" type="text" autocomplete="off" placeholder="Có thể bỏ trống">
+          </label>
+          <label>Ngày sinh dương lịch
+            <input id="tshNgay" type="date" required>
+          </label>
+          <label>Năm xem
+            <input id="tshNam" type="number" min="1900" max="2200" required>
+          </label>
+          <button class="primary-button" type="submit">Xem thần số học</button>
+        </form>
+        <div id="tshResult"></div>
+        <p class="lich-note">Thần số học Pythagoras theo cách tính phổ biến ở Việt Nam: số chủ đạo cộng mọi chữ số của ngày sinh dương lịch, giữ 11, 22, 33. Tên bỏ dấu, chữ Y tính là nguyên âm khi không đứng cạnh nguyên âm khác (một số sách luôn tính Y là nguyên âm). Chỉ để tham khảo.</p>
+      </section>
+
       <section id="tab-json" class="tab-panel">
         <div class="card json-toolbar">
           <button id="copyJsonButton" type="button">Sao chép JSON</button>
@@ -556,12 +597,15 @@
   <script src="knowledge/schools.js?v=2.0.0" defer></script>
   <script src="hiep-tuvi-knowledge.js?v=2.0.1" defer></script>
   <script src="app.js?v=1.29.2" defer></script>
-  <script src="lich-ngay-tot.js?v=1.0.0" defer></script>
+  <script src="lich-ngay-tot.js?v=1.0.1" defer></script>
   <script src="lich-ui.js?v=1.0.0" defer></script>
   <script src="gia-pha.js?v=1.0.0" defer></script>
   <script src="kinh-dich.js?v=1.0.0" defer></script>
   <script src="van-han.js?v=1.0.0" defer></script>
   <script src="van-han-ui.js?v=1.0.0" defer></script>
+  <script src="huyen-khong.js?v=1.0.0" defer></script>
+  <script src="than-so-hoc.js?v=1.0.0" defer></script>
+  <script src="tien-ich-3-ui.js?v=1.0.0" defer></script>
   <script src="autonomous.js?v=1.30" defer></script>
   <script src="webgpu-failure-guard.js?v=1.25" defer></script>
   <script src="offline-summary.js?v=2.2.0" defer></script>
