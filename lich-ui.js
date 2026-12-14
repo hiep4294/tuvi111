@@ -86,6 +86,26 @@
 
   /* ---------- Lịch tháng ---------- */
   const lichThang = { y: new Date().getFullYear(), m: new Date().getMonth() + 1, chon: null };
+  /* Ngày giỗ trong tháng dương lịch y/m, lấy từ tab Gia phả: { ngày: [tên] }. */
+  function gioTrongThang(y, m) {
+    const gp = window.GiaPha;
+    const out = {};
+    if (!gp || typeof gp.list !== "function" || typeof gp.gioInYear !== "function") return out;
+    const soNgay = new Date(y, m, 0).getDate();
+    const years = new Set([L.solarToLunar(1, m, y).year, L.solarToLunar(soNgay, m, y).year]);
+    try {
+      for (const p of gp.list()) {
+        if (!p.deceased || !p.deathLunar) continue;
+        for (const ly of years) {
+          if (p.deathLunar.year && ly <= p.deathLunar.year) continue;
+          const g = gp.gioInYear(p.deathLunar, ly);
+          if (g && g.y === y && g.m === m) (out[g.d] = out[g.d] || []).push(p.name);
+        }
+      }
+    } catch (_) { /* gia phả lỗi thì bỏ qua đánh dấu */ }
+    return out;
+  }
+
   function renderMonth() {
     const box = el("lichThang");
     if (!box) return;
@@ -95,6 +115,7 @@
     const soNgay = new Date(y, m, 0).getDate();
     const dau = (new Date(y, m - 1, 1).getDay() + 6) % 7; // Thứ hai là cột đầu
     const now = new Date();
+    const gio = gioTrongThang(y, m);
     const cells = [];
     for (let i = 0; i < dau; i++) cells.push('<div class="lt-cell lt-trong"></div>');
     for (let d = 1; d <= soNgay; d++) {
@@ -102,15 +123,17 @@
       const am = a.lunar.day === 1 ? `${a.lunar.day}/${a.lunar.month}${a.lunar.leap ? "N" : ""}` : String(a.lunar.day);
       const homNay = d === now.getDate() && m === now.getMonth() + 1 && y === now.getFullYear();
       const chon = lichThang.chon === d;
-      cells.push(`<button type="button" class="lt-cell lich-${a.rating}${homNay ? " lt-homnay" : ""}${chon ? " lt-chon" : ""}" data-ngay="${d}" aria-label="${d}/${m}/${y}, âm lịch ${esc(a.lunarText)}, ${esc(a.ratingText)}">
-        <span class="lt-duong">${d}</span><span class="lt-am${a.lunar.day === 1 ? " lt-mung1" : ""}">${am}</span>${a.hoangDao ? '<span class="lt-hd" title="Hoàng đạo">•</span>' : ""}</button>`);
+      const gioNgay = gio[d] ? `Giỗ ${gio[d].join(", ")}` : "";
+      cells.push(`<button type="button" class="lt-cell lich-${a.rating}${homNay ? " lt-homnay" : ""}${chon ? " lt-chon" : ""}" data-ngay="${d}" aria-label="${d}/${m}/${y}, âm lịch ${esc(a.lunarText)}, ${esc(a.ratingText)}${gioNgay ? ", " + esc(gioNgay) : ""}"${gioNgay ? ` title="${esc(gioNgay)}"` : ""}>
+        <span class="lt-duong">${d}</span><span class="lt-am${a.lunar.day === 1 ? " lt-mung1" : ""}">${am}</span>${a.hoangDao ? '<span class="lt-hd" title="Hoàng đạo">•</span>' : ""}${gioNgay ? '<span class="lt-gio">Giỗ</span>' : ""}</button>`);
     }
     const lunarDau = L.solarToLunar(1, m, y), lunarCuoi = L.solarToLunar(soNgay, m, y);
     const thangAm = lunarDau.month === lunarCuoi.month ? `tháng ${lunarDau.month} âm` : `tháng ${lunarDau.month}–${lunarCuoi.month} âm`;
     let chiTiet = "";
     if (lichThang.chon) {
       const a = L.analyzeDay(lichThang.chon, m, y, { purpose, birthLunarYear: b?.lunarYear, birthLunarYears: namThuHai() });
-      chiTiet = `<div class="lich-today-head"><h3>${dayHeader(a)}</h3><span class="lich-badge lich-${a.rating}">${esc(a.ratingText)}</span></div>${dayDetail(a)}`;
+      chiTiet = `<div class="lich-today-head"><h3>${dayHeader(a)}</h3><span class="lich-badge lich-${a.rating}">${esc(a.ratingText)}</span></div>` +
+        (gio[lichThang.chon] ? `<p class="lich-gio-nhac">Ngày giỗ: ${esc(gio[lichThang.chon].join(", "))}</p>` : "") + dayDetail(a);
     }
     box.innerHTML = `
       <div class="lt-head">
@@ -120,7 +143,7 @@
         <button type="button" data-lt="0">Hôm nay</button>
       </div>
       <div class="lt-grid">${["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((t) => `<div class="lt-thu">${t}</div>`).join("")}${cells.join("")}</div>
-      <p class="lich-note">Màu theo việc đang chọn ở ô "Việc cần làm": xanh lá Tốt, xanh dương Khá, be Bình thường, đỏ Xấu. Dấu chấm là ngày Hoàng đạo. Bấm một ngày để xem chi tiết.</p>
+      <p class="lich-note">Màu theo việc đang chọn ở ô "Việc cần làm": xanh lá Tốt, xanh dương Khá, be Bình thường, đỏ Xấu. Dấu chấm là ngày Hoàng đạo, chữ "Giỗ" là ngày giỗ trong gia phả. Bấm một ngày để xem chi tiết.</p>
       <div id="lichThangChiTiet">${chiTiet}</div>`;
   }
   function onMonthClick(e) {
@@ -304,7 +327,7 @@
     el("huongFromBirth").addEventListener("click", fillFromBirth);
     el("huongPerson").addEventListener("change", pickPerson);
     el("birthDate")?.addEventListener("change", () => { renderToday(); renderMonth(); });
-    document.addEventListener("giapha:changed", () => { refreshPersonSelect(); renderGioNhac(); });
+    document.addEventListener("giapha:changed", () => { refreshPersonSelect(); renderGioNhac(); renderMonth(); });
     renderToday();
     renderMonth();
     refreshPersonSelect();

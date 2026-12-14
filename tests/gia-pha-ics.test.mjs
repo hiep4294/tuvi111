@@ -67,4 +67,7 @@ test("nhắc giỗ 7 ngày: chỉ lấy ngày giỗ trong cửa sổ, thẻ Hôm
   assert.match(ui, /upcomingGio\(new Date\(\), 7\)/);
   assert.match(ui, /esc\(g\.person\.name\)/);
   assert.match(ui, /giapha:changed[^\n]*renderGioNhac/);
+  assert.match(ui, /function gioTrongThang/);
+  assert.match(ui, /esc\(gioNgay\)/);
+  assert.match(ui, /giapha:changed[^\n]*renderMonth\(\)/);
 });

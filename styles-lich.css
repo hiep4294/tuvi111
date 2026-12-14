@@ -129,6 +129,7 @@
 .lt-am { font-size: 11px; opacity: .8; }
 .lt-am.lt-mung1 { font-weight: 800; color: var(--bad); opacity: 1; }
 .lt-hd { position: absolute; top: 2px; right: 5px; font-size: 12px; line-height: 1; }
+.lt-gio { position: absolute; bottom: 2px; left: 4px; font-size: 10px; font-weight: 800; color: #b45309; line-height: 1; }
 
 /* Phần giải thích */
 .lich-giai-thich { padding: 10px 16px; margin: 12px 0; font-size: 14px; }
