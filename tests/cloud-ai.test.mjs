@@ -201,12 +201,15 @@ test("Worker health reports an unconfigured Worker without invoking analysis", a
   assert.equal(calls[0].method, "GET");
 });
 
-test("no bridge address is built in: an empty meta leaves the AI bridge unconfigured", async () => {
-  assert.doesNotMatch(source.replace(/127\.0\.0\.1/g, ""), /sslip\.io|\d{1,3}[-.]\d{1,3}[-.]\d{1,3}[-.]\d{1,3}/);
-  const { api, calls } = browser({ "tuvi-bridge-token": "long-access-token" }, {}, 200, undefined, "");
-  assert.equal(api.DEFAULT_BRIDGE_ENDPOINT, "");
-  assert.equal(api.isAvailable(), false);
-  assert.equal(await api.verifyToken("long-access-token"), "unconfigured");
-  assert.equal(calls.length, 0);
-  assert.equal(browser({}, {}, 200, undefined, "http://1.2.3.4/tuvi-bridge").api.DEFAULT_BRIDGE_ENDPOINT, "");
+test("an empty meta keeps the current VPS bridge so AI via the home computer works as before", async () => {
+  const legacy = "https://baohanh.103-161-17-148.sslip.io/tuvi-bridge";
+  const { api, calls } = browser({ "tuvi-bridge-token": "123456" }, {}, 200, undefined, "");
+  assert.equal(api.DEFAULT_BRIDGE_ENDPOINT, legacy);
+  assert.equal(api.isAvailable({ bridge: true }), true);
+  assert.equal(await api.verifyToken("123456"), "ok");
+  assert.equal(calls[0].url, legacy + "/analyze");
+  // Không có mã thì không coi là đã cấu hình.
+  assert.equal(browser({}, {}, 200, undefined, "").api.isAvailable(), false);
+  // Meta không hợp lệ (http thường) cũng quay về cầu nối hiện tại.
+  assert.equal(browser({}, {}, 200, undefined, "http://1.2.3.4/tuvi-bridge").api.DEFAULT_BRIDGE_ENDPOINT, legacy);
 });

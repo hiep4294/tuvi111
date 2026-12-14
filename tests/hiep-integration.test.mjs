@@ -32,22 +32,13 @@ const guard = readFileSync(join(root, "webgpu-failure-guard.js"), "utf8");
 assert.match(autonomous, /__HIEP_TUVI_CHART__/);
 assert.match(autonomous, /scheduleAutomaticReport/);
 assert.match(liteRouter, /root\.runGeminiAnalysis = runLite/);
-assert.match(liteRouter, /VERSION = "1.8.0"/);
+assert.match(liteRouter, /VERSION = "1.9.0"/);
 assert.match(liteRouter, /runCloudInterpretation\(chart, run, bridge\)/);
-assert.match(liteRouter, /buildBrowserSummaryPrompt/);
-assert.match(liteRouter, /buildCompactEvidenceText/);
 assert.doesNotMatch(liteRouter, /fullReportPlan/);
-assert.doesNotMatch(liteRouter, /buildFullReportSectionPrompt/);
-assert.match(liteRouter, /chrome-built-in/);
-assert.match(liteRouter, /webgpu-lite/);
-assert.match(liteRouter, /cpu-wasm-lite/);
-assert.match(liteRouter, /Qwen3-1\.7B-q4f16_1-MLC/);
-assert.match(liteRouter, /maxTokens:\s*700/);
-assert.match(liteRouter, /maxTokens:\s*280/);
-assert.doesNotMatch(liteRouter, /Qwen3-4B-q4f16_1-MLC/);
-assert.doesNotMatch(liteRouter, /Qwen3-8B-q4f16_1-MLC/);
+// Trang chính chỉ luận AI qua máy tính; không gọi model trên trình duyệt.
+for (const gone of [/chrome-built-in/, /webgpu-lite/, /cpu-wasm-lite/, /Qwen/]) assert.doesNotMatch(liteRouter, gone);
 
-// Hiep TuVi 0.6B is now the dedicated on-demand domain model.
+// Các file 0.6B vẫn còn cho trang thử nghiệm experiment-06b.html.
 assert.match(hiep06b, /onnx-community\/Qwen3-0\.6B-ONNX/);
 assert.match(hiep06b, /hiep-tuvi-06b-worker\.js\?v=0\.1\.0/);
 assert.match(hiep06bWorker, /@huggingface\/transformers@3\.8\.1/);
@@ -59,7 +50,7 @@ assert.match(hiep06bDomain, /FACT\/CALC đã khóa bởi tuvi111/);
 assert.match(hiep06bDomain, /180–320 từ/);
 assert.match(hiep06bDomain, /resourceGuard/);
 
-// Existing one-shot synthesis fallbacks remain manual only.
+// Các file model trình duyệt vẫn còn trong repo nhưng trang chính không tải.
 assert.match(browserAi, /Qwen3-1\.7B-q4f16_1-MLC/);
 assert.match(browserWorker, /@mlc-ai\/web-llm@0\.2\.84/);
 assert.match(browserWorker, /CreateMLCEngine/);

@@ -9,28 +9,13 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const source = readFileSync(join(root, "ai-lite-router.js"), "utf8");
 const autonomous = readFileSync(join(root, "autonomous.js"), "utf8");
 
-assert.match(source, /VERSION = "1.8.0"/);
-assert.match(source, /GPU_LITE_MODEL = "Qwen3-1\.7B-q4f16_1-MLC"/);
-assert.match(source, /buildBrowserSummaryPrompt/);
-assert.match(source, /buildCompactEvidenceText/);
-assert.match(source, /AI TỔNG HỢP BỔ SUNG/);
-assert.match(source, /Không viết lại 12 cung/);
-assert.match(source, /maxTokens:\s*700/);
-assert.match(source, /maxTokens:\s*280/);
-assert.match(source, /chrome-built-in/);
-assert.match(source, /webgpu-lite/);
-assert.match(source, /cpu-wasm-lite/);
-assert.match(source, /browser-cpu-ai\.js\?v=1\.1\.0/);
-assert.match(source, /browser-ai\.js\?v=1\.1\.1/);
-assert.match(source, /isMobileLike/);
-assert.match(source, /isLowMemoryDevice/);
-assert.match(source, /webGpuBlocked/);
-assert.match(source, /AI tăng cường chưa khả dụng/);
+assert.match(source, /VERSION = "1.9.0"/);
 assert.match(source, /root\.runGeminiAnalysis = runLite/);
+// Chỉ luận AI qua máy tính (cầu nối); không còn model miễn phí chạy trên trình duyệt.
+for (const gone of [/Qwen/, /webgpu-lite/, /cpu-wasm-lite/, /chrome-built-in/, /browser-ai\.js/, /browser-cpu-ai\.js/, /HiepNativeAI/, /0\.6B/]) {
+  assert.doesNotMatch(source, gone);
+}
 assert.doesNotMatch(source, /fullReportPlan/);
-assert.doesNotMatch(source, /buildFullReportSectionPrompt/);
-assert.doesNotMatch(source, /Qwen3-4B-q4f16_1-MLC/);
-assert.doesNotMatch(source, /Qwen3-8B-q4f16_1-MLC/);
 assert.doesNotMatch(source, /runCpuReport/);
 
 function element(tag) {
@@ -284,24 +269,28 @@ test("new charts start their own cloud analysis and ignore older results", async
   assert.equal(output.querySelector(".full-offline-reading"), newReport);
 });
 
-test("manual cloud failure records diagnostics and continues through Chrome to WebGPU", async () => {
-  const { window, calls } = router({ cloudFails: true });
-  assert.equal((await window.runGeminiAnalysis()).backend, "webgpu-lite");
-  assert.deepEqual(calls, ["cloud", "webgpu"]);
-  const [cloud, chrome] = window.HiepAiLiteRouter.diagnostics;
+test("manual cloud failure records diagnostics and keeps the local report without any browser model", async () => {
+  const { window, calls, output, local } = router({ cloudFails: true });
+  const result = await window.runGeminiAnalysis();
+  assert.equal(result.backend, "local-rules");
+  assert.deepEqual(calls, ["cloud"]);
+  const [cloud, ...rest] = window.HiepAiLiteRouter.diagnostics;
   assert.equal(cloud.backend, "cloud");
   assert.match(cloud.error, /503/);
-  assert.equal(chrome.backend, "chrome-built-in");
+  assert.deepEqual(rest, []);
+  assert.ok(output.querySelector(".full-offline-reading") === local);
 });
 
-test("offline synthesis shows offline status and retains the local backend sequence", async () => {
-  const { window, calls } = router({ online: false });
-  window.HiepBrowserAI.webGpuAvailable = () => false;
-  const result = await window.runGeminiAnalysis();
-  assert.deepEqual(calls, []);
-  assert.equal(result.backend, "local-rules");
-  assert.deepEqual(Array.from(result.diagnostics, entry => entry.backend), ["chrome-built-in", "webgpu-lite", "cpu-wasm-lite"]);
-  assert.match(window.status, /Offline · dùng AI cục bộ\/Local Rules/);
+test("without the computer bridge, manual analysis shows the local report and runs no model", async () => {
+  const offline = router({ online: false });
+  const result = await offline.window.runGeminiAnalysis();
+  assert.deepEqual(offline.calls, []);
+  assert.equal(result.reason, "local-ai-disabled");
+  assert.match(offline.window.status, /^Offline · đang hiển thị báo cáo cục bộ/);
+  const noToken = router({ configured: false });
+  await noToken.window.runGeminiAnalysis();
+  assert.deepEqual(noToken.calls, []);
+  assert.match(noToken.window.status, /AI chỉ chạy qua máy tính của bạn/);
 });
 
 test("sending to ChatGPT copies the original report even when it is inside closed details", async () => {

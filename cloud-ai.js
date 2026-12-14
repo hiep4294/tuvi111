@@ -5,6 +5,8 @@
   const PROVIDER = "tuvi-cloud-provider";
   const KEY = "tuvi-cloud-key";
   const TOKEN = "tuvi-bridge-token";
+  // Cầu nối hiện đang chạy (VPS chuyển tiếp tới máy tính ở nhà). Dùng khi thẻ meta để trống.
+  const LEGACY_BRIDGE_ENDPOINT = "https://baohanh.103-161-17-148.sslip.io/tuvi-bridge";
   const DEFAULT_TIMEOUT_MS = 90000;
   const MODELS = { anthropic: "claude-sonnet-5-5", openai: "gpt-5-mini" };
 
@@ -19,13 +21,13 @@
   }
 
   // Địa chỉ cầu nối mặc định đọc từ thẻ <meta name="tuvi-bridge-endpoint"> trong index.html.
-  // Nên trỏ tới Cloudflare Worker; Worker mới biết địa chỉ VPS (secret BRIDGE_URL), nên trang web không lộ IP máy chủ.
+  // Có thể trỏ tới Cloudflare Worker để trang web không lộ IP máy chủ; để trống thì dùng cầu nối VPS như cũ.
   function defaultBridgeEndpoint() {
     try {
       const value = root.document?.querySelector?.('meta[name="tuvi-bridge-endpoint"]')?.getAttribute?.("content") || "";
-      return workerBase(value.trim());
+      return workerBase(value.trim()) || LEGACY_BRIDGE_ENDPOINT;
     } catch (_) {
-      return "";
+      return LEGACY_BRIDGE_ENDPOINT;
     }
   }
   const DEFAULT_BRIDGE_ENDPOINT = defaultBridgeEndpoint();

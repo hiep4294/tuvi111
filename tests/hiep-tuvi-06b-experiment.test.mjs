@@ -37,12 +37,9 @@ assert.match(html, /connect-src[^;]*https:\/\/\*\.huggingface\.co/);
 assert.match(html, /connect-src[^;]*https:\/\/\*\.xethub\.hf\.co/);
 
 // v1.25 integrates the same bounded 0.6B controller directly in the main UI.
-assert.match(mainHtml, /id="hiep06bPanel"/);
-assert.match(mainHtml, /id="hiep06bPalaceSelect"/);
-assert.match(mainHtml, /id="hiep06bRunButton"/);
-assert.match(mainHtml, /hiep-tuvi-06b\.js\?v=0\.1\.0/);
-assert.match(mainHtml, /hiep-tuvi-06b-domain\.js\?v=0\.1\.1/);
-assert.doesNotMatch(mainHtml, /<script src="hiep-tuvi-06b-worker\.js/);
+// Trang chính đã bỏ luận AI 0.6B; chỉ còn trang thử nghiệm riêng.
+assert.doesNotMatch(mainHtml, /hiep06b/);
+assert.doesNotMatch(mainHtml, /<script src="hiep-tuvi-06b/);
 assert.match(mainHtml, /script-src[^;]*https:\/\/cdn\.jsdelivr\.net/);
 assert.match(mainHtml, /connect-src[^;]*https:\/\/huggingface\.co/);
 

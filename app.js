@@ -265,7 +265,7 @@ async function runGeminiAnalysis(options = {}) {
     return;
   }
   const model = DEFAULT_GEMINI_MODEL;
-  $("geminiModel").value = model;
+  if ($("geminiModel")) $("geminiModel").value = model;
   localStorage.setItem(GEMINI_ENDPOINT_KEY, endpoint);
   localStorage.setItem(GEMINI_MODEL_KEY, model);
 
