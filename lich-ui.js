@@ -61,6 +61,8 @@
     renderGioNhac();
   }
 
+  const mocGio = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}|${Math.floor(((d.getHours() + 1) % 24) / 2)}`;
+
   /* Giờ hiện tại: giờ Tý (23h) tính theo ngày hôm sau. */
   function gioBayGio(now) {
     if (typeof L.gioHienTai !== "function") return "";
@@ -330,6 +332,19 @@
     document.addEventListener("giapha:changed", () => { refreshPersonSelect(); renderGioNhac(); renderMonth(); });
     renderToday();
     renderMonth();
+    // Trang để mở lâu: sang giờ âm mới (2 tiếng) hoặc qua ngày thì vẽ lại thẻ Hôm nay, lịch tháng.
+    let moc = mocGio(new Date());
+    const capNhat = () => {
+      if (document.hidden) return;
+      const m = mocGio(new Date());
+      if (m === moc) return;
+      const doiNgay = m.split("|")[0] !== moc.split("|")[0];
+      moc = m;
+      renderToday();
+      if (doiNgay) renderMonth();
+    };
+    setInterval(capNhat, 60000);
+    document.addEventListener("visibilitychange", capNhat);
     refreshPersonSelect();
     search();
     renderHuong();
