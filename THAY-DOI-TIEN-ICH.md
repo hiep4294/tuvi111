@@ -21,8 +21,10 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - An sao Hỏa/Linh nhóm Tỵ Dậu Sửu và Khôi/Việt các can Đinh, Mậu, Canh, Nhâm (lá số có các sao này sẽ đổi vị trí; app hiện thông báo).
 - Hiện tháng nhuận âm lịch; kiểm tra năm sinh hợp lệ.
 
-## Bảo mật cầu nối AI (cần làm khi đưa lên)
-Web không còn chứa địa chỉ VPS. Worker cần các secret `ACCESS_TOKEN` (từ 24 ký tự), `BRIDGE_URL`, `BRIDGE_TOKEN` và biến `ALLOWED_ORIGIN`. Nên đổi mã cầu nối trên VPS trước. Chi tiết ở `worker/README.md`.
+## Luận AI qua máy tính
+- Chỉ còn luận AI qua máy tính ở nhà (cầu nối ChatGPT), chạy như bản cũ: không cần làm thêm gì sau khi merge.
+- Đã bỏ luận AI miễn phí trên trình duyệt (Hiep TuVi 0.6B / Qwen, WebGPU, CPU). Khi máy tính tắt hoặc chưa nhập mã, app hiện báo cáo cục bộ.
+- Tùy chọn, muốn ẩn IP VPS: dựng Cloudflare Worker (secret `ACCESS_TOKEN` từ 24 ký tự, `BRIDGE_URL`, `BRIDGE_TOKEN`, biến `ALLOWED_ORIGIN`), rồi điền địa chỉ Worker vào thẻ `<meta name="tuvi-bridge-endpoint">` trong index.html. Chi tiết ở `worker/README.md`.
 
 ## Kiểm thử
 `npm run test:syntax && npm test`. Âm lịch khớp bộ máy Python mọi ngày 1900–2100, can chi ngày khớp Bát tự, Huyền không khớp bảng cục vận 8, lá số cũ không đổi ngoài các sao đã sửa ở trên.
