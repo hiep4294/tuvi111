@@ -57,8 +57,17 @@
       <div class="lich-today-head">
         <div><span class="section-kicker">HÔM NAY</span><h2>${dayHeader(a)}</h2></div>
         <span class="lich-badge lich-${a.rating}">${esc(a.ratingText)}</span>
-      </div>${dayDetail(a)}<div id="ngayTotGio" class="lich-gio-nhac" hidden></div>`;
+      </div>${gioBayGio(now)}${dayDetail(a)}<div id="ngayTotGio" class="lich-gio-nhac" hidden></div>`;
     renderGioNhac();
+  }
+
+  /* Giờ hiện tại: giờ Tý (23h) tính theo ngày hôm sau. */
+  function gioBayGio(now) {
+    if (typeof L.gioHienTai !== "function") return "";
+    const h = now.getHours();
+    const jd = L.jdFromDate(now.getDate(), now.getMonth() + 1, now.getFullYear()) + (h === 23 ? 1 : 0);
+    const g = L.gioHienTai(L.canChiDay(jd).chi, h);
+    return `<p class="lich-gio-now lich-${g.tot ? "tot" : "xau"}">Bây giờ là giờ ${esc(g.ten)} (${esc(g.khung)}h), ${g.tot ? "giờ hoàng đạo" : "giờ hắc đạo"} (${esc(g.than)})</p>`;
   }
 
   /* Nhắc ngày giỗ sắp tới (7 ngày) lấy từ tab Gia phả. */

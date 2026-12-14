@@ -6,7 +6,7 @@
 (function (root) {
   "use strict";
 
-  const VERSION = "1.0.0";
+  const VERSION = "1.2.0";
   const TZ = 7;
   const PI = Math.PI;
   const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
@@ -428,11 +428,18 @@
     return out;
   }
 
+  // Giờ hiện tại thuộc chi nào (Tý 23–1) và có phải giờ hoàng đạo của ngày không.
+  function gioHienTai(dayChi, hour) {
+    const chi = Math.floor(((Number(hour) + 1) % 24) / 2);
+    const than = thanAt(dayChi, chi);
+    return { chi, ten: CHI[chi], khung: GIO_KHUNG[chi], than: than.ten, tot: Boolean(than.tot) };
+  }
+
   const api = {
     VERSION, CAN, CHI, TRUC, MUC_DICH,
     jdFromDate, jdToDate, solarToLunar, lunarToSolar, lunarMonthLength,
     canChiDay, canChiMonth, canChiYear, canChiName: name,
-    gioHoangDao, analyzeDay, scanRange, tietKhi,
+    gioHoangDao, gioHienTai, analyzeDay, scanRange, tietKhi,
     kinhDoMatTroi: (jd) => sunLongitudeDeg(jd + 0.5 - TZ / 24),
     huongXuatHanh, cungMenh, BAT_TRACH,
   };

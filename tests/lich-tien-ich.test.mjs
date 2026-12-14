@@ -69,3 +69,21 @@ assert.equal(mh.dong.length, 1);
 assert.ok(mh.theDung);
 
 console.log("PASS: lịch âm, ngày tốt, hướng hợp, Kinh Dịch");
+
+{ // giờ hiện tại: đúng chi theo khung giờ, khớp danh sách giờ hoàng đạo
+  // Ngày Tý: hoàng đạo ở Tý, Sửu, Mão, Ngọ, Thân, Dậu.
+  assert.deepEqual(L.gioHoangDao(0).map((g) => g.ten), ["Tý", "Sửu", "Mão", "Ngọ", "Thân", "Dậu"]);
+  assert.equal(L.gioHienTai(0, 23).ten, "Tý");
+  assert.equal(L.gioHienTai(0, 0).ten, "Tý");
+  assert.equal(L.gioHienTai(0, 1).ten, "Sửu");
+  assert.equal(L.gioHienTai(0, 12).tot, true);
+  assert.equal(L.gioHienTai(0, 9).ten, "Tỵ");
+  assert.equal(L.gioHienTai(0, 9).tot, false);
+  for (let chi = 0; chi < 12; chi++) {
+    const tot = new Set(L.gioHoangDao(chi).map((g) => g.chi));
+    for (let h = 0; h < 24; h++) {
+      const g = L.gioHienTai(chi, h);
+      assert.equal(g.tot, tot.has(g.chi), `ngày chi ${chi}, ${h}h`);
+    }
+  }
+}

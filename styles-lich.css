@@ -14,6 +14,7 @@
 .lich-today-head h2 { margin: 2px 0 6px; font-size: 18px; }
 .lich-gio-nhac { margin-top: 10px; padding: 8px 10px; border-left: 3px solid #b45309; background: rgba(180, 83, 9, .08); border-radius: 6px; }
 .lich-gio-nhac ul { margin: 4px 0 0; padding-left: 18px; }
+.lich-gio-now { margin: 0 0 8px; padding: 6px 10px; border-radius: 6px; font-weight: 600; }
 .lich-list { display: grid; gap: 8px; }
 .lich-day { padding: 10px 14px; }
 .lich-day summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; cursor: pointer; }
