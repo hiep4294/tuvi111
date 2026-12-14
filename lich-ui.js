@@ -148,6 +148,18 @@
       <p class="lich-note">Màu theo việc đang chọn ở ô "Việc cần làm": xanh lá Tốt, xanh dương Khá, be Bình thường, đỏ Xấu. Dấu chấm là ngày Hoàng đạo, chữ "Giỗ" là ngày giỗ trong gia phả. Bấm một ngày để xem chi tiết.</p>
       <div id="lichThangChiTiet">${chiTiet}</div>`;
   }
+  // Phím mũi tên trong lưới lịch: trái/phải 1 ngày, lên/xuống 1 tuần, Home/End đầu/cuối tháng.
+  function onMonthKey(e) {
+    const cell = e.target.closest?.(".lt-cell[data-ngay]");
+    if (!cell) return;
+    const all = [...el("lichThang").querySelectorAll(".lt-cell[data-ngay]")];
+    const i = all.indexOf(cell);
+    const j = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + 7, ArrowUp: i - 7, Home: 0, End: all.length - 1 }[e.key];
+    if (j === undefined) return;
+    e.preventDefault();
+    all[Math.max(0, Math.min(all.length - 1, j))].focus();
+  }
+
   function onMonthClick(e) {
     const nav = e.target.closest("[data-lt]");
     if (nav) {
@@ -161,7 +173,13 @@
       return;
     }
     const cell = e.target.closest("[data-ngay]");
-    if (cell) { lichThang.chon = Number(cell.dataset.ngay); renderMonth(); el("lichThangChiTiet")?.scrollIntoView?.({ block: "nearest", behavior: "smooth" }); }
+    if (cell) {
+      lichThang.chon = Number(cell.dataset.ngay);
+      renderMonth();
+      // Lưới được vẽ lại nên trả tiêu điểm về ô vừa chọn cho người dùng bàn phím.
+      el("lichThang").querySelector(`.lt-cell[data-ngay="${lichThang.chon}"]`)?.focus({ preventScroll: true });
+      el("lichThangChiTiet")?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+    }
   }
 
   function search(event) {
@@ -325,6 +343,7 @@
     el("ngayTotPurpose").addEventListener("change", renderMonth);
     el("ngayTotYear2")?.addEventListener("change", renderMonth);
     el("lichThang")?.addEventListener("click", onMonthClick);
+    el("lichThang")?.addEventListener("keydown", onMonthKey);
     el("huongForm").addEventListener("submit", renderHuong);
     el("huongFromBirth").addEventListener("click", fillFromBirth);
     el("huongPerson").addEventListener("change", pickPerson);

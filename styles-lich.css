@@ -125,6 +125,7 @@
 .lt-cell.lt-trong { background: transparent; cursor: default; }
 .lt-cell.lt-homnay { border-color: var(--accent); }
 .lt-cell.lt-chon { outline: 2px solid #5a4236; }
+.lt-cell:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 1px; }
 .lt-duong { font-size: 17px; font-weight: 800; line-height: 1.1; }
 .lt-am { font-size: 11px; opacity: .8; }
 .lt-am.lt-mung1 { font-weight: 800; color: var(--bad); opacity: 1; }
