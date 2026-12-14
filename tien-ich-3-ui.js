@@ -40,13 +40,17 @@
     };
     const canhBao = t.huong.canhRanh < 3
       ? `<p class="lich-xau-note">Hướng chỉ cách ranh giới sơn ${t.huong.canhRanh.toFixed(1)}°${t.huong.xuatQuai ? " và nằm sát ranh giới hai quẻ (xuất quái), nên đo lại thật kỹ" : ""}. Nhà kiêm hướng nên dùng thế quái: ${dungTheQuai ? "tinh bàn dưới đây đã tính theo thế quái" : "tinh bàn dưới đây đang tính theo hạ quái (không thay sao)"}. Nên đo lại bằng la bàn ở vài điểm.</p>` : "";
-    const tot = [], xau = [];
+    const tot = [], xau = [], hoa = [];
     t.cungs.filter((c) => c.so !== 5).forEach((c) => {
       const h = H.khiSao(c.huongTinh, van), s = H.khiSao(c.sonTinh, van);
       if (h.tot) tot.push(`${c.huong}: hướng tinh ${c.huongTinh} (${h.ten.toLowerCase()}) hợp đặt cửa, nơi làm việc, chỗ động`);
       if (s.tot) tot.push(`${c.huong}: sơn tinh ${c.sonTinh} (${s.ten.toLowerCase()}) hợp phòng ngủ, chỗ tĩnh`);
-      if (nien[c.so] === 5) xau.push(`${c.huong}: Ngũ Hoàng năm ${nt.nam}, tránh động thổ, sửa chữa lớn`);
-      if (nien[c.so] === 2) xau.push(`${c.huong}: Nhị Hắc năm ${nt.nam}, dễ ốm đau, nên giữ yên tĩnh`);
+      if (nien[c.so] === 5) xau.push(`${c.huong}: Ngũ Hoàng năm ${nt.nam}, tránh động thổ, sửa chữa lớn. Hóa giải: ${H.hoaGiai(5)}`);
+      if (nien[c.so] === 2) xau.push(`${c.huong}: Nhị Hắc năm ${nt.nam}, dễ ốm đau, nên giữ yên tĩnh. Hóa giải: ${H.hoaGiai(2)}`);
+      const hg = [];
+      if (H.hoaGiai(c.huongTinh, van)) hg.push(`hướng tinh ${c.huongTinh} ${H.SAO[c.huongTinh].ten}: ${H.hoaGiai(c.huongTinh, van)}`);
+      if (c.sonTinh !== c.huongTinh && H.hoaGiai(c.sonTinh, van)) hg.push(`sơn tinh ${c.sonTinh} ${H.SAO[c.sonTinh].ten}: ${H.hoaGiai(c.sonTinh, van)}`);
+      if (hg.length) hoa.push(`${c.huong}: ${hg.join("; ")}`);
     });
     el("hkResult").innerHTML = `
       <section class="card lich-block">
@@ -62,6 +66,7 @@
         <ul class="lich-list">${tot.map((x) => `<li>${esc(x)}</li>`).join("") || "<li>Không có cung nào được sao vượng, sinh.</li>"}</ul>
         <h3>Năm ${nt.nam} cần tránh</h3>
         <ul class="lich-list">${xau.map((x) => `<li>${esc(x)}</li>`).join("")}<li>Thái Tuế ở ${esc(sat.thaiTue)}, Tuế phá ở ${esc(sat.tuePha)}, Tam sát ở phương ${esc(sat.tamSat)}: tránh khởi công, động thổ ở các phương này.</li></ul>
+        ${hoa.length ? `<h3>Hóa giải sao xấu của tinh bàn (tham khảo)</h3><ul class="lich-list">${hoa.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p class="lich-note">Cách hóa giải theo quan niệm phổ biến, chỉ để tham khảo. Ưu tiên để yên, ít đi lại ở các phương này.</p>` : ""}
       </section>
       <section class="card lich-block">
         <h2>Ý nghĩa 9 sao trong vận ${van}</h2>

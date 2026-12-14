@@ -103,3 +103,15 @@ test("thế quái: khẩu quyết 24 sơn và thay sao nhập trung", () => {
   // Không bật thế quái thì vẫn là hạ quái.
   assert.equal(luoi(H.tinhBan(186, 8)), "34 88 16 25 43 61 79 97 52");
 });
+
+test("hóa giải chỉ cho sao 2,3,5,7 khi không đắc vận", () => {
+  const H = require("../huyen-khong.js");
+  for (const s of [1, 4, 6, 8, 9]) assert.equal(H.hoaGiai(s, 9), null);
+  assert.ok(H.hoaGiai(5, 9));
+  assert.equal(H.hoaGiai(2, 9), null); // Nhị Hắc là sinh khí ở vận 9
+  assert.ok(H.hoaGiai(2, 8));
+  assert.equal(H.hoaGiai(2, 2), null); // Nhị Hắc vượng ở vận 2
+  assert.equal(H.hoaGiai(7, 7), null);
+  assert.ok(H.hoaGiai(7, 9)); // Thất Xích suy ở vận 9
+  assert.ok(H.hoaGiai(5));
+});

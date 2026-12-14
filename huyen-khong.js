@@ -8,7 +8,7 @@
  */
 (function (root) {
   "use strict";
-  const VERSION = "1.1.0";
+  const VERSION = "1.2.0";
   const L = root.LichNgayTot || (typeof require === "function" ? require("./lich-ngay-tot.js") : null);
 
   // 8 cung theo chiều kim đồng hồ, bắt đầu từ Nhâm (337,5°). so = số Lạc thư.
@@ -114,6 +114,19 @@
     return { ten: sao === 5 || sao === 2 || sao === 3 || sao === 7 ? "Sát khí" : "Suy khí", tot: false };
   }
 
+  /** Cách hóa giải phổ biến (tham khảo) cho sao xấu khi không đắc vận. */
+  const HOA_GIAI = {
+    2: "treo hồ lô đồng hoặc đặt vật kim khí, tránh màu đỏ, vàng",
+    3: "dùng màu đỏ, đèn sáng (Hỏa tiết Mộc), tránh cây xanh, nước động",
+    5: "treo chuông gió đồng 6 ống hoặc vật kim khí, giữ yên tĩnh, không động thổ",
+    7: "đặt bình nước tĩnh, dùng màu xanh nước biển, tránh đồ kim khí sắc nhọn",
+  };
+  function hoaGiai(sao, van) {
+    if (!HOA_GIAI[sao]) return null;
+    if (van !== undefined && khiSao(sao, van).tot !== false) return null;
+    return HOA_GIAI[sao];
+  }
+
   /** Năm, tháng phong thủy (tính theo tiết khí) của một ngày dương lịch. */
   function namThangTiet(d, m, y) {
     if (!L) return { nam: y, thang: null };
@@ -146,7 +159,7 @@
     };
   }
 
-  const api = { VERSION, CUNG, SAO, THE_QUAI, DUONG_BAY, bay, vanCuaNam, namCuaVan, sonTheoDo, tinhBan, khiSao, namThangTiet, nienTinh, nguyetTinh, saoNam: sao_nam, satNam };
+  const api = { VERSION, CUNG, SAO, THE_QUAI, DUONG_BAY, bay, vanCuaNam, namCuaVan, sonTheoDo, tinhBan, khiSao, namThangTiet, nienTinh, nguyetTinh, saoNam: sao_nam, satNam, HOA_GIAI, hoaGiai };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.HuyenKhong = api;
 })(typeof window !== "undefined" ? window : globalThis);
