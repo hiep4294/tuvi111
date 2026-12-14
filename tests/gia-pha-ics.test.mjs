@@ -39,3 +39,32 @@ test("lịch giỗ .ics: đúng ngày, có nhắc trước, dòng không quá 75
   assert.equal((mo.match(/BEGIN:VEVENT/g) || []).length, (mo.match(/END:VEVENT/g) || []).length);
   assert.equal(w.GiaPha.taoIcs([{ ...nguoi[0], deceased: false }], 2027, "x").count, 0);
 });
+
+test("nhắc giỗ 7 ngày: chỉ lấy ngày giỗ trong cửa sổ, thẻ Hôm nay hiển thị và thoát HTML", () => {
+  const w = napGiaPha();
+  const L = w.LichNgayTot;
+  const from = new Date(2027, 2, 10);
+  const am = (d) => L.solarToLunar(d.getDate(), d.getMonth() + 1, d.getFullYear());
+  const a3 = am(new Date(2027, 2, 13)), a30 = am(new Date(2027, 3, 9));
+  const saved = JSON.stringify([
+    { id: "p1", name: "Gần", deceased: true, deathLunar: { day: a3.day, month: a3.month, year: 1990 } },
+    { id: "p2", name: "Xa", deceased: true, deathLunar: { day: a30.day, month: a30.month, year: 1990 } },
+  ]);
+  const w2 = (() => {
+    const window = { toast() {} };
+    const ctx = { window, globalThis: window, TextEncoder, localStorage: { getItem: () => saved, setItem() {} },
+      document: { readyState: "loading", addEventListener() {} } };
+    window.window = window;
+    vm.createContext(ctx);
+    vm.runInContext(readFileSync(new URL("../lich-ngay-tot.js", import.meta.url), "utf8"), ctx);
+    vm.runInContext(readFileSync(new URL("../gia-pha.js", import.meta.url), "utf8"), ctx);
+    return ctx.window;
+  })();
+  const list = w2.GiaPha.upcomingGio(from, 7);
+  assert.equal(JSON.stringify(list.map((g) => [g.person.name, g.inDays])), JSON.stringify([["Gần", 3]]));
+  assert.ok(w);
+  const ui = readFileSync(new URL("../lich-ui.js", import.meta.url), "utf8");
+  assert.match(ui, /upcomingGio\(new Date\(\), 7\)/);
+  assert.match(ui, /esc\(g\.person\.name\)/);
+  assert.match(ui, /giapha:changed[^\n]*renderGioNhac/);
+});

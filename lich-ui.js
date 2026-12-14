@@ -57,7 +57,22 @@
       <div class="lich-today-head">
         <div><span class="section-kicker">HÔM NAY</span><h2>${dayHeader(a)}</h2></div>
         <span class="lich-badge lich-${a.rating}">${esc(a.ratingText)}</span>
-      </div>${dayDetail(a)}`;
+      </div>${dayDetail(a)}<div id="ngayTotGio" class="lich-gio-nhac" hidden></div>`;
+    renderGioNhac();
+  }
+
+  /* Nhắc ngày giỗ sắp tới (7 ngày) lấy từ tab Gia phả. */
+  function renderGioNhac() {
+    const box = el("ngayTotGio");
+    const gp = window.GiaPha;
+    if (!box || !gp || typeof gp.upcomingGio !== "function") return;
+    let list = [];
+    try { list = gp.upcomingGio(new Date(), 7); } catch (_) { list = []; }
+    box.hidden = !list.length;
+    box.innerHTML = list.length ? `<strong>Sắp đến ngày giỗ</strong><ul>${list.map((g) => {
+      const when = g.inDays === 0 ? "hôm nay" : g.inDays === 1 ? "ngày mai" : `còn ${g.inDays} ngày`;
+      return `<li>${esc(g.person.name)}: ${pad(g.d)}/${pad(g.m)}/${g.y} (${esc(when)})</li>`;
+    }).join("")}</ul>` : "";
   }
 
   /* ---------- Lịch tháng ---------- */
@@ -263,7 +278,7 @@
     el("huongFromBirth").addEventListener("click", fillFromBirth);
     el("huongPerson").addEventListener("change", pickPerson);
     el("birthDate")?.addEventListener("change", () => { renderToday(); renderMonth(); });
-    document.addEventListener("giapha:changed", refreshPersonSelect);
+    document.addEventListener("giapha:changed", () => { refreshPersonSelect(); renderGioNhac(); });
     renderToday();
     renderMonth();
     refreshPersonSelect();
