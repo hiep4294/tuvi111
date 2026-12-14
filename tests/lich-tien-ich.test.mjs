@@ -87,3 +87,16 @@ console.log("PASS: lịch âm, ngày tốt, hướng hợp, Kinh Dịch");
     }
   }
 }
+
+{ // tệp .ics cho một ngày tốt: đúng ngày, CRLF, dòng ≤ 75 byte, có giờ hoàng đạo
+  const a = L.analyzeDay(31, 12, 2026, { purpose: "cuoi_hoi" });
+  const ics = L.icsNgay(a, "20261214T000000Z");
+  assert.ok(ics.endsWith("\r\n") && !/[^\r]\n/.test(ics));
+  assert.match(ics, /DTSTART;VALUE=DATE:20261231/);
+  assert.match(ics, /DTEND;VALUE=DATE:20270101/);
+  const unfolded = ics.replace(/\r\n /g, "");
+  assert.match(unfolded, /SUMMARY:Cưới hỏi/);
+  assert.match(unfolded, /Giờ hoàng đạo: /);
+  const enc = new TextEncoder();
+  for (const dong of ics.split("\r\n")) assert.ok(enc.encode(dong).length <= 75, dong);
+}

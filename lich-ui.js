@@ -173,7 +173,23 @@
           <span class="lich-day-tags">${esc(a.canChi.ngay)} · ${a.hoangDao ? "Hoàng đạo" : "Hắc đạo"} · Trực ${esc(a.truc.ten)} · Sao ${esc(a.sao.ten)}${a.ky.length ? " · " + esc(a.ky.join(", ")) : ""}</span>
         </summary>
         ${dayDetail(a)}
+        <button type="button" class="lich-ics" data-ics="${a.solar.year}-${pad(a.solar.month)}-${pad(a.solar.day)}">Thêm vào lịch điện thoại (.ics)</button>
       </details>`).join("") : `<div class="card lich-empty">Không có ngày phù hợp trong khoảng này. Thử nới rộng khoảng ngày hoặc bỏ chọn “Chỉ hiện ngày Tốt và Khá”, “Chỉ thứ Bảy, Chủ nhật”.</div>`;
+  }
+
+  function onResultClick(e) {
+    const btn = e.target.closest?.("[data-ics]");
+    if (!btn || typeof L.icsNgay !== "function") return;
+    const [y, m, d] = btn.dataset.ics.split("-").map(Number);
+    const b = el("ngayTotUseAge").checked ? birthInfo() : null;
+    const a = L.analyzeDay(d, m, y, { purpose: el("ngayTotPurpose").value, birthLunarYear: b?.lunarYear });
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    const url = URL.createObjectURL(new Blob([L.icsNgay(a, stamp)], { type: "text/calendar" }));
+    const link = document.createElement("a");
+    link.href = url; link.download = `ngay-tot-${btn.dataset.ics}.ics`;
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    notify("Đã tạo tệp lịch. Mở tệp để thêm ngày này vào lịch điện thoại.");
   }
 
   /* ---------- Hướng hợp ---------- */
@@ -279,6 +295,7 @@
     const b = birthInfo();
     if (b) { el("huongYear").value = b.lunarYear; el("huongGender").value = String(b.gender); }
     el("ngayTotForm").addEventListener("submit", search);
+    el("ngayTotResults")?.addEventListener("click", onResultClick);
     el("ngayTotUseAge").addEventListener("change", () => { renderToday(); renderMonth(); });
     el("ngayTotPurpose").addEventListener("change", renderMonth);
     el("ngayTotYear2")?.addEventListener("change", renderMonth);

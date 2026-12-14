@@ -6,7 +6,7 @@
 (function (root) {
   "use strict";
 
-  const VERSION = "1.2.0";
+  const VERSION = "1.3.0";
   const TZ = 7;
   const PI = Math.PI;
   const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
@@ -435,11 +435,37 @@
     return { chi, ten: CHI[chi], khung: GIO_KHUNG[chi], than: than.ten, tot: Boolean(than.tot) };
   }
 
+  // Tạo tệp lịch .ics (cả ngày) cho một ngày đã chọn, để thêm vào Google Calendar, iPhone.
+  function icsNgay(a, stamp) {
+    const p2 = (n) => String(n).padStart(2, "0");
+    const escIcs = (v) => String(v).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
+    const fold = (line) => {
+      const enc = new TextEncoder();
+      const out = []; let cur = "", size = 0;
+      for (const ch of line) { const n = enc.encode(ch).length; if (size + n > 75) { out.push(cur); cur = " "; size = 1; } cur += ch; size += n; }
+      out.push(cur);
+      return out.join("\r\n");
+    };
+    const s = a.solar;
+    const jd = jdFromDate(s.day, s.month, s.year);
+    const n = jdToDate(jd + 1);
+    const muc = (MUC_DICH[a.purpose] || MUC_DICH.chung).ten;
+    const gio = a.gioHoangDao.map((g) => `${g.ten} (${g.khung}h)`).join(", ");
+    const moTa = [`${a.ratingText}, ngày ${a.canChi.ngay}, âm lịch ${a.lunarText}.`, `${a.than} ${a.hoangDao ? "Hoàng đạo" : "Hắc đạo"}, trực ${a.truc.ten}, sao ${a.sao.day}.`,
+      `Giờ hoàng đạo: ${gio}.`, `Xuất hành: Hỷ thần ${a.xuatHanh.hyThan}, Tài thần ${a.xuatHanh.taiThan}.`].join("\n");
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//tuvi111//ngay-tot//VI", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+      `UID:ngaytot-${s.year}${p2(s.month)}${p2(s.day)}-${a.purpose || "chung"}@tuvi111`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${s.year}${p2(s.month)}${p2(s.day)}`, `DTEND;VALUE=DATE:${n[2]}${p2(n[1])}${p2(n[0])}`,
+      `SUMMARY:${escIcs(`${muc}: ngày ${a.ratingText.toLowerCase()} (${a.canChi.ngay})`)}`, `DESCRIPTION:${escIcs(moTa)}`,
+      "TRANSP:TRANSPARENT", "END:VEVENT", "END:VCALENDAR"];
+    return lines.map(fold).join("\r\n") + "\r\n";
+  }
+
   const api = {
     VERSION, CAN, CHI, TRUC, MUC_DICH,
     jdFromDate, jdToDate, solarToLunar, lunarToSolar, lunarMonthLength,
     canChiDay, canChiMonth, canChiYear, canChiName: name,
-    gioHoangDao, gioHienTai, analyzeDay, scanRange, tietKhi,
+    gioHoangDao, gioHienTai, icsNgay, analyzeDay, scanRange, tietKhi,
     kinhDoMatTroi: (jd) => sunLongitudeDeg(jd + 0.5 - TZ / 24),
     huongXuatHanh, cungMenh, BAT_TRACH,
   };
