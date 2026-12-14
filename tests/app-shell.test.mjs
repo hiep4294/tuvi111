@@ -40,9 +40,10 @@ assert.match(html, /cloud-ai\.js\?v=1\.5\.0" defer><\/script>\s*<script src="ana
 assert.match(app, /renderOfflineSummary\(state\.chart\)/);
 assert.match(worker, /vendor\/pyodide/);
 assert.match(serviceWorker, /tuvi-battu-web-v1.32-bridge/);
-assert.match(serviceWorker, /hiep-tuvi-06b\.js/);
-assert.match(serviceWorker, /hiep-tuvi-06b-worker\.js/);
-assert.match(serviceWorker, /hiep-tuvi-06b-domain\.js/);
+// Trang chính không còn dùng model trên trình duyệt nên không cache sẵn các file này.
+for (const f of ["hiep-tuvi-06b", "hiep-tuvi-06b-worker", "hiep-tuvi-06b-domain", "browser-native-ai", "browser-cpu-ai", "browser-cpu-ai-worker", "browser-ai", "browser-ai-worker"]) {
+  assert.ok(!serviceWorker.includes(`"./${f}.js"`), f);
+}
 assert.match(serviceWorker, /vendor\/pyodide\/pyodide\.asm\.wasm/);
 
 assert.match(router, /VERSION = "1.9.0"/);

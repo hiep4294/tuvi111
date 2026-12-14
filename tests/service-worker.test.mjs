@@ -56,10 +56,10 @@ assert.ok(success.stored.includes("./hiep-tuvi-knowledge.js"));
 assert.ok(success.stored.includes("./knowledge/stars.js"));
 assert.ok(success.stored.includes("./knowledge/minor-stars.js"));
 assert.ok(success.stored.includes("./knowledge/all-stars.js"));
-assert.ok(success.stored.includes("./browser-ai.js"));
-assert.ok(success.stored.includes("./browser-ai-worker.js"));
+assert.ok(!success.stored.includes("./browser-ai.js"));
+assert.ok(!success.stored.includes("./browser-ai-worker.js"));
 assert.ok(success.stored.includes("./webgpu-failure-guard.js"));
-assert.ok(success.stored.includes("./browser-native-ai.js"));
+assert.ok(!success.stored.includes("./browser-native-ai.js"));
 assert.ok(success.stored.includes("./ai-lite-router.js"));
 assert.ok(success.stored.includes("./cloud-ai.js"));
 assert.ok(success.stored.includes("./analysis-choice.js"));
@@ -80,15 +80,15 @@ for (const host of ["api.anthropic.com", "api.openai.com", "tuvi.example.workers
     respondWith() { assert.fail("Cloud request intercepted by service worker"); },
   });
 }
-assert.ok(success.stored.includes("./browser-cpu-ai.js"));
-assert.ok(success.stored.includes("./browser-cpu-ai-worker.js"));
-assert.ok(success.stored.includes("./hiep-tuvi-06b.js"));
-assert.ok(success.stored.includes("./hiep-tuvi-06b-worker.js"));
-assert.ok(success.stored.includes("./hiep-tuvi-06b-domain.js"));
+assert.ok(!success.stored.includes("./browser-cpu-ai.js"));
+assert.ok(!success.stored.includes("./browser-cpu-ai-worker.js"));
+assert.ok(!success.stored.includes("./hiep-tuvi-06b.js"));
+assert.ok(!success.stored.includes("./hiep-tuvi-06b-worker.js"));
+assert.ok(!success.stored.includes("./hiep-tuvi-06b-domain.js"));
 assert.ok(!success.stored.includes("./cpu-ai-fallback.js"), "v1.25 must not preload the old full CPU report router");
 assert.ok(success.stored.includes("./vendor/pyodide/pyodide.asm.wasm"));
 
-const failure = createHarness("./hiep-tuvi-06b-worker.js");
+const failure = createHarness("./cloud-ai.js");
 await assert.rejects(runInstall(failure), /Cannot cache/);
 
-console.log("PASS: service worker requires deterministic engine plus integrated on-demand Hiep TuVi 0.6B assets");
+console.log("PASS: service worker requires deterministic engine plus the computer-bridge AI scripts, without browser models");

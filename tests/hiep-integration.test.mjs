@@ -69,13 +69,11 @@ assert.match(cpuWorker, /device:\s*"wasm"/);
 assert.match(cpuWorker, /DTYPE = "q8"/);
 assert.doesNotMatch(cpuAi + cpuWorker, /Qwen2\.5-0\.5B-Instruct/);
 
-assert.match(serviceWorker, /\.\/hiep-tuvi-06b\.js/);
-assert.match(serviceWorker, /\.\/hiep-tuvi-06b-worker\.js/);
-assert.match(serviceWorker, /\.\/hiep-tuvi-06b-domain\.js/);
-assert.match(serviceWorker, /\.\/browser-native-ai\.js/);
+// Trang chính không còn dùng model trên trình duyệt nên không cache sẵn các file này.
+for (const f of ["hiep-tuvi-06b", "hiep-tuvi-06b-worker", "hiep-tuvi-06b-domain", "browser-native-ai", "browser-cpu-ai", "browser-cpu-ai-worker", "browser-ai", "browser-ai-worker"]) {
+  assert.ok(!serviceWorker.includes(`"./${f}.js"`), f);
+}
 assert.match(serviceWorker, /\.\/ai-lite-router\.js/);
-assert.match(serviceWorker, /\.\/browser-cpu-ai\.js/);
-assert.match(serviceWorker, /\.\/browser-cpu-ai-worker\.js/);
 assert.doesNotMatch(serviceWorker, /"\.\/cpu-ai-fallback\.js"/);
 assert.match(serviceWorker, /tuvi-battu-web-v1.32-bridge/);
 

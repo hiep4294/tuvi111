@@ -1,4 +1,4 @@
-const CACHE = "tuvi-battu-web-v1.32-bridge-lich12";
+const CACHE = "tuvi-battu-web-v1.32-bridge-lich13";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -31,17 +31,9 @@ const CORE_ASSETS = [
   "./knowledge/structures.js",
   "./knowledge/bazi.js",
   "./knowledge/schools.js",
-  "./browser-ai.js",
-  "./browser-ai-worker.js",
-  "./browser-native-ai.js",
   "./cloud-ai.js",
   "./analysis-choice.js",
   "./ai-lite-router.js",
-  "./browser-cpu-ai.js",
-  "./browser-cpu-ai-worker.js",
-  "./hiep-tuvi-06b.js",
-  "./hiep-tuvi-06b-worker.js",
-  "./hiep-tuvi-06b-domain.js",
   "./engine-worker.js",
   "./engine.zip",
   "./manifest.webmanifest",
