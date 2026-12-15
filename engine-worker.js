@@ -1,4 +1,4 @@
-/* Tu Vi + Bat Tu Web - self-hosted Pyodide worker v1.18 */
+/* Tu Vi + Bat Tu Web - self-hosted Pyodide worker v1.20 */
 const PYODIDE_VERSION = "0.27.7";
 const PYODIDE_BASE = new URL("./vendor/pyodide/", self.location.href).href;
 const PYODIDE_SCRIPT = new URL("pyodide.js", PYODIDE_BASE).href;
@@ -15,7 +15,28 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 30000) {
   }
 }
 
+async function fetchEngineArchive() {
+  const engineCandidates = [
+    new URL("./engine.zip", self.location.href),
+    new URL("./assets/engine.zip", self.location.href),
+  ];
+  const errors = [];
+  for (const url of engineCandidates) {
+    try {
+      const candidate = await fetchWithTimeout(url, { cache: "no-cache" }, 30000);
+      if (candidate.ok) return new Uint8Array(await candidate.arrayBuffer());
+      errors.push(`${url.pathname}: HTTP ${candidate.status}`);
+    } catch (error) {
+      errors.push(`${url.pathname}: ${String(error?.message || error)}`);
+    }
+  }
+  throw new Error(`Không tải được engine.zip. ${errors.join(" | ")}`);
+}
+
 async function boot() {
+  // Tải engine.zip song song với Pyodide để bớt một lượt chờ mạng khi khởi động.
+  const archivePromise = fetchEngineArchive();
+  archivePromise.catch(() => {});
   try {
     postMessage({ type: "status", message: `Đang tải bộ máy cục bộ ${PYODIDE_VERSION}...`, progress: 12 });
     importScripts(PYODIDE_SCRIPT);
@@ -23,24 +44,7 @@ async function boot() {
     pyodide = await loadPyodide({ indexURL: PYODIDE_BASE });
 
     postMessage({ type: "status", message: "Đang nạp quy tắc Tử Vi và Bát Tự...", progress: 62 });
-    const engineCandidates = [
-      new URL("./engine.zip", self.location.href),
-      new URL("./assets/engine.zip", self.location.href),
-    ];
-    let response = null;
-    const errors = [];
-    for (const url of engineCandidates) {
-      try {
-        const candidate = await fetchWithTimeout(url, { cache: "no-cache" }, 30000);
-        if (candidate.ok) { response = candidate; break; }
-        errors.push(`${url.pathname}: HTTP ${candidate.status}`);
-      } catch (error) {
-        errors.push(`${url.pathname}: ${String(error?.message || error)}`);
-      }
-    }
-    if (!response) throw new Error(`Không tải được engine.zip. ${errors.join(" | ")}`);
-
-    const archive = new Uint8Array(await response.arrayBuffer());
+    const archive = await archivePromise;
     pyodide.FS.writeFile("/tmp/engine.zip", archive);
     await pyodide.runPythonAsync(`
 import os, sys, zipfile
