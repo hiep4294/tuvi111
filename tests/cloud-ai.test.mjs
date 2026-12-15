@@ -7,11 +7,14 @@ const source = readFileSync(new URL("../cloud-ai.js", import.meta.url), "utf8");
 const endpoint = "https://tuvi.example.workers.dev";
 const endpointKey = "tuvi-gemini-worker-endpoint";
 
-function browser(values = {}, payload = {}, status = 200, timers = { setTimeout, clearTimeout }) {
+const bridgeMeta = "https://bridge.example.workers.dev/";
+
+function browser(values = {}, payload = {}, status = 200, timers = { setTimeout, clearTimeout }, meta = bridgeMeta) {
   const storage = new Map(Object.entries(values));
   const calls = [];
   const window = {
     navigator: { onLine: true },
+    document: { querySelector: selector => selector === 'meta[name="tuvi-bridge-endpoint"]' ? { getAttribute: () => meta } : null },
     localStorage: {
       getItem: key => storage.get(key) ?? null,
       setItem: (key, value) => storage.set(key, value),
@@ -110,7 +113,7 @@ test("HTTP failures, empty output and caller cancellation reject", async () => {
 });
 
 test("default bridge needs a token and sends it on both requests", async () => {
-  const base = "https://baohanh.103-161-17-148.sslip.io/tuvi-bridge";
+  const base = "https://bridge.example.workers.dev";
   const { api, calls, storage } = browser({}, { ok: true, service: "tuvi-bridge", text: "luận giải", provider: "chatgpt-desktop", model: "ChatGPT" });
   assert.equal(api.settings().endpoint, base);
   assert.equal(api.isAvailable(), false);
@@ -196,4 +199,17 @@ test("Worker health reports an unconfigured Worker without invoking analysis", a
   await assert.rejects(api.test(), /chưa cấu hình khóa/);
   assert.equal(calls[0].url, endpoint + "/health");
   assert.equal(calls[0].method, "GET");
+});
+
+test("an empty meta keeps the current VPS bridge so AI via the home computer works as before", async () => {
+  const legacy = "https://baohanh.103-161-17-148.sslip.io/tuvi-bridge";
+  const { api, calls } = browser({ "tuvi-bridge-token": "123456" }, {}, 200, undefined, "");
+  assert.equal(api.DEFAULT_BRIDGE_ENDPOINT, legacy);
+  assert.equal(api.isAvailable({ bridge: true }), true);
+  assert.equal(await api.verifyToken("123456"), "ok");
+  assert.equal(calls[0].url, legacy + "/analyze");
+  // Không có mã thì không coi là đã cấu hình.
+  assert.equal(browser({}, {}, 200, undefined, "").api.isAvailable(), false);
+  // Meta không hợp lệ (http thường) cũng quay về cầu nối hiện tại.
+  assert.equal(browser({}, {}, 200, undefined, "http://1.2.3.4/tuvi-bridge").api.DEFAULT_BRIDGE_ENDPOINT, legacy);
 });

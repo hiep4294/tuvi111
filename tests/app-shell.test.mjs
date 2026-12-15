@@ -16,41 +16,38 @@ const nativeAi = readFileSync(join(root, "browser-native-ai.js"), "utf8");
 const domain06b = readFileSync(join(root, "hiep-tuvi-06b-domain.js"), "utf8");
 const controller06b = readFileSync(join(root, "hiep-tuvi-06b.js"), "utf8");
 
-assert.match(html, /Web v1.32 Hiep TuVi 0\.6B/);
-assert.match(html, /WEB v1.32 · TUVI111 FACT\/CALC · LOCAL RULES FULL · HIEP-TUVI 0\.6B/);
-assert.match(html, /Hiep TuVi 0\.6B — luận sâu từng cung/);
-assert.match(html, /id="hiep06bPanel"/);
-assert.match(html, /id="hiep06bPalaceSelect"/);
-assert.match(html, /id="hiep06bRunButton"/);
-assert.match(html, /id="hiep06bUnloadButton"/);
+assert.match(html, /<title>Tử Vi \+ Bát Tự — Web v1\.33<\/title>/);
+assert.match(html, /AI QUA MÁY TÍNH/);
+// Đã bỏ luận AI miễn phí chạy trên trình duyệt (Qwen 0.6B, WebGPU Lite, CPU, Chrome built-in).
+for (const gone of [/hiep06b/, /0\.6B/, /Qwen/, /geminiModel/, /<script src="hiep-tuvi-06b/, /<script src="browser-cpu-ai\.js/, /<script src="browser-native-ai\.js/]) {
+  assert.doesNotMatch(html, gone);
+}
 assert.match(html, /hiep-tuvi-knowledge\.js\?v=2\.0\.1/);
-assert.match(html, /hiep-tuvi-06b\.js\?v=0\.1\.0/);
-assert.match(html, /hiep-tuvi-06b-domain\.js\?v=0\.1\.1/);
-assert.doesNotMatch(html, /<script src="hiep-tuvi-06b-worker\.js/);
-assert.match(html, /model chỉ tải khi bạn chủ động bấm chạy/i);
 assert.match(html, /Content-Security-Policy/);
 assert.match(html, /script-src[^;]*https:\/\/cdn\.jsdelivr\.net/);
 assert.match(html, /connect-src[^;]*https:\/\/huggingface\.co/);
 assert.match(html, /connect-src[^;]*https:\/\/\*\.huggingface\.co/);
 assert.match(html, /connect-src[^;]*https:\/\/\*\.xethub\.hf\.co/);
+// Cầu nối VPS hiện tại vẫn được phép kết nối (AI qua máy tính chạy như cũ khi meta để trống).
 for (const origin of ["https://*.workers.dev", "https://baohanh.103-161-17-148.sslip.io", "https://api.anthropic.com", "https://api.openai.com"]) {
   assert.ok(html.match(/connect-src[^;]*/)[0].includes(origin));
 }
 assert.doesNotMatch(html, /connect-src[^;]*chatgpt\.com/);
-assert.match(html, /autonomous\.js\?v=1\.30/);
-assert.match(html, /cloud-ai\.js\?v=1\.3\.0" defer><\/script>\s*<script src="analysis-choice\.js\?v=1\.30" defer><\/script>\s*<script src="ai-lite-router\.js\?v=1.8.0" defer/);
+assert.match(html, /autonomous\.js\?v=1\.31/);
+assert.match(html, /cloud-ai\.js\?v=1\.5\.0" defer><\/script>\s*<script src="analysis-choice\.js\?v=1\.31" defer><\/script>\s*<script src="ai-lite-router\.js\?v=1.9.0" defer/);
 
 // Deterministic engine remains the FACT/CALC authority and always renders Local Rules first.
 assert.match(app, /renderOfflineSummary\(state\.chart\)/);
 assert.match(worker, /vendor\/pyodide/);
 assert.match(serviceWorker, /tuvi-battu-web-v1.32-bridge/);
-assert.match(serviceWorker, /hiep-tuvi-06b\.js/);
-assert.match(serviceWorker, /hiep-tuvi-06b-worker\.js/);
-assert.match(serviceWorker, /hiep-tuvi-06b-domain\.js/);
+// Trang chính không còn dùng model trên trình duyệt nên không cache sẵn các file này.
+for (const f of ["hiep-tuvi-06b", "hiep-tuvi-06b-worker", "hiep-tuvi-06b-domain", "browser-native-ai", "browser-cpu-ai", "browser-cpu-ai-worker", "browser-ai", "browser-ai-worker"]) {
+  assert.ok(!serviceWorker.includes(`"./${f}.js"`), f);
+}
 assert.match(serviceWorker, /vendor\/pyodide\/pyodide\.asm\.wasm/);
 
-assert.match(router, /VERSION = "1.8.0"/);
-assert.match(router, /Qwen3-1\.7B-q4f16_1-MLC/);
+assert.match(router, /VERSION = "1.9.0"/);
+assert.doesNotMatch(router, /Qwen/);
 assert.match(router, /root\.runGeminiAnalysis = runLite/);
 
 // 0.6B is lazy: controller creates its worker only when ensureModel/generate is called.
@@ -66,4 +63,4 @@ assert.match(nativeAi, /Translator\.create/);
 assert.match(autonomousStyles, /\[hidden\]\s*\{\s*display:\s*none\s*!important/);
 assert.match(autonomousStyles, /overflow-x:\s*hidden/);
 
-console.log("PASS: v1.32 loads the analysis choice before the router and retains Hiep TuVi 0.6B on demand");
+console.log("PASS: v1.32 loads the analysis choice before the router and keeps AI only through the home-computer bridge");

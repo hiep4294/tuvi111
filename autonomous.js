@@ -411,9 +411,6 @@
   window.addEventListener("DOMContentLoaded", () => {
     loadHiepTuViAI();
     loadHiepTuViKnowledge();
-    loadBrowserAI().then((browserAi) => {
-      if (browserAi) populateLocalModels(browserAi);
-    });
 
     const button = document.getElementById("generateButton");
     if (button) {
@@ -442,7 +439,7 @@
       if (resultNote) resultNote.textContent = "tuvi111 khóa dữ liệu an sao/Bát Tự; AI dùng knowledge pack Hiep Tuvi để diễn giải và tự chạy ngay sau khi lập lá số.";
     }
 
-    window.addEventListener("offline", () => window.toast?.("Đang ngoại tuyến - tuvi111 vẫn hoạt động; AI dùng được nếu runtime/model đã cache"));
+    window.addEventListener("offline", () => window.toast?.("Đang ngoại tuyến - tuvi111 vẫn hoạt động; AI qua máy tính cần có mạng"));
     window.addEventListener("online", () => window.toast?.("Đã kết nối lại mạng"));
   });
 })();

@@ -1,0 +1,250 @@
+/* Giao diện tab "Vận hạn năm" và "Tuổi hợp & ngũ hành". */
+(function () {
+  "use strict";
+  const V = window.VanHan;
+  const L = window.LichNgayTot;
+  if (!V || !L) return;
+  const el = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const notify = (msg) => (typeof window.toast === "function" ? window.toast(msg) : null);
+  const thisLunarYear = () => { const d = new Date(); return L.solarToLunar(d.getDate(), d.getMonth() + 1, d.getFullYear()).year; };
+  const badge = (tot, text) => `<span class="lich-badge ${tot ? "lich-tot" : "lich-xau"}">${esc(text)}</span>`;
+  const validYear = (y) => Number.isInteger(y) && y >= 1600 && y <= 2700;
+
+  function birthFromForm() {
+    const v = el("birthDate")?.value;
+    if (!v) return null;
+    const [y, m, d] = v.split("-").map(Number);
+    if (![y, m, d].every(Number.isFinite)) return null;
+    return { lunarYear: L.solarToLunar(d, m, y).year, gender: Number(el("gender")?.value || 1) };
+  }
+
+  function currentChart() {
+    try {
+      // eslint-disable-next-line no-undef
+      return typeof state !== "undefined" && state && state.chart ? state.chart : null;
+    } catch (_) { return null; }
+  }
+
+  /* ---------- Vận hạn năm ---------- */
+  function chartPart(birthYear, gender, year, r) {
+    const c = currentChart();
+    const n = c?.normalized;
+    const g = c?.heaven?.gender === "Nữ" ? -1 : 1;
+    if (!c || !n || Number(n.chart_lunar_year) !== birthYear || g !== gender) {
+      return `<p class="lich-empty">Lập lá số cho người này ở tab "Tử Vi + Bát Tự" để xem thêm đại hạn, tiểu hạn và cung của từng tháng.</p>`;
+    }
+    const byBranch = new Map(c.palaces.map((p) => [Number(p.branch_id), p]));
+    const yearBranch = (((year + 8) % 12) + 12) % 12 + 1;
+    const chiNam = V.CHI[yearBranch - 1];
+    const daiHan = c.palaces.find((p) => r.tuoi >= Number(p.major_limit) && r.tuoi < Number(p.major_limit) + 10);
+    const tieuHan = c.palaces.find((p) => p.minor_limit === chiNam);
+    const thaiTue = byBranch.get(yearBranch);
+    const dq = V.dauQuan(yearBranch, Number(n.chart_lunar_month), Number(n.hour_branch));
+    const rows = dq.thang.map((t) => {
+      const p = byBranch.get(t.branch);
+      return `<tr><td>Tháng ${t.thang}</td><td>${esc(p?.branch_name)}</td><td>${esc(p?.palace_name)}</td></tr>`;
+    }).join("");
+    const annualNote = Number(c.annual?.year) === year ? "" : ` <small>(sao lưu niên trên lá số đang tính cho năm ${esc(c.annual?.year)}; đổi "Năm lưu niên" rồi lập lại lá số để khớp)</small>`;
+    return `
+      <dl class="lich-facts">
+        <dt>Đại hạn</dt><dd>${daiHan ? `Cung ${esc(daiHan.palace_name)} (${esc(daiHan.branch_name)}), từ ${esc(daiHan.major_limit)} đến ${Number(daiHan.major_limit) + 9} tuổi` : "Chưa vào đại hạn đầu"}</dd>
+        <dt>Tiểu hạn (tiểu vận)</dt><dd>${tieuHan ? `Cung ${esc(tieuHan.palace_name)} (${esc(tieuHan.branch_name)})` : "—"}</dd>
+        <dt>Lưu Thái Tuế</dt><dd>${thaiTue ? `Cung ${esc(thaiTue.palace_name)} (${esc(thaiTue.branch_name)})` : "—"}${annualNote}</dd>
+      </dl>
+      <h3>Lưu nguyệt năm ${year}</h3>
+      <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Tháng âm</th><th>Địa chi</th><th>Cung</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  function renderVanHan(birthYear, gender, year) {
+    const r = V.vanHanNam(birthYear, gender, year);
+    const ten = Array.from({ length: 10 }, (_, i) => V.vanHanNam(birthYear, gender, year + i));
+    const rows = ten.map((x) => `<tr>
+        <td>${x.year} ${esc(x.canChi)}</td><td>${x.tuoi}</td>
+        <td>${badge(x.sao.cat > 0, x.sao.ten)}</td><td>${esc(x.han.ten)}</td>
+        <td>${x.tamTai.pham ? badge(false, `Năm ${x.tamTai.namThu}`) : "—"}</td>
+        <td>${x.kimLau.pham ? badge(false, "Phạm") : "—"}</td>
+        <td>${badge(x.hoangOc.tot, x.hoangOc.ten)}</td></tr>`).join("");
+    el("vhResult").innerHTML = `
+      <section class="card lich-block">
+        <h2>Năm ${year} ${esc(r.canChi)}: ${gender === -1 ? "nữ" : "nam"} sinh năm ${birthYear} ${esc(V.canChiNam(birthYear))}, ${r.tuoi} tuổi mụ</h2>
+        <dl class="lich-facts">
+          <dt>Sao chiếu mệnh</dt><dd>${badge(r.sao.cat > 0, r.sao.ten)} ${esc(r.sao.y)}</dd>
+          <dt>Hạn</dt><dd><b>${esc(r.han.ten)}</b>: ${esc(r.han.y)}${r.han.tinCay ? "" : " <small>(bảng hạn thường chỉ tính từ 10 tuổi)</small>"}</dd>
+          <dt>Tam tai</dt><dd>${r.tamTai.pham ? `Phạm, năm thứ ${r.tamTai.namThu} (các năm ${esc(r.tamTai.cacNam.join(", "))})` : `Không (tuổi này gặp Tam tai vào các năm ${esc(r.tamTai.cacNam.join(", "))})`}</dd>
+          <dt>Kim lâu</dt><dd>${r.kimLau.pham ? esc(r.kimLau.ten) : "Không phạm"}</dd>
+          <dt>Hoang ốc</dt><dd>${esc(r.hoangOc.ten)} (${r.hoangOc.tot ? "tốt" : "xấu"})</dd>
+        </dl>
+        ${chartPart(birthYear, gender, year, r)}
+      </section>
+      <section class="card lich-block">
+        <h2>10 năm tới</h2>
+        <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Năm</th><th>Tuổi mụ</th><th>Sao</th><th>Hạn</th><th>Tam tai</th><th>Kim lâu</th><th>Hoang ốc</th></tr></thead><tbody>${rows}</tbody></table></div>
+      </section>`;
+  }
+
+  function fillVanHanFromBirth(silent) {
+    const b = birthFromForm();
+    if (!b) { if (!silent) notify("Chưa có ngày sinh ở khung bên trái"); return false; }
+    el("vhBirthYear").value = b.lunarYear;
+    el("vhGender").value = String(b.gender);
+    return true;
+  }
+
+  /* ---------- Tuổi hợp ---------- */
+  function renderTuoiHop() {
+    const loai = el("thLoai").value;
+    const p1 = { year: Number(el("thYear1").value), gender: Number(el("thGender1").value), label: "người 1" };
+    const p2 = { year: Number(el("thYear2").value), gender: Number(el("thGender2").value), label: "người 2" };
+    if (!validYear(p1.year) || !validYear(p2.year)) { notify("Năm sinh chưa hợp lệ"); return; }
+    if (loai === "vo_chong" && p1.gender === p2.gender) {
+      el("thResult").innerHTML = `<section class="card lich-block"><p class="lich-empty">Phép so cung phi vợ chồng cần một nam, một nữ. Chọn "Làm ăn, hợp tác" để so hai người cùng giới.</p></section>`;
+      return;
+    }
+    const r = V.xemTuoi(p1, p2, loai);
+    const rows = r.items.map((x) => `<tr><td>${esc(x.ten)}</td><td>${esc(x.chiTiet)}</td><td>${esc(x.ket)}</td><td>${x.diem}/2</td></tr>`).join("");
+    let cuoi = "";
+    if (loai === "vo_chong") {
+      const nu = p1.gender === -1 ? p1 : p2;
+      const list = V.namCuoi(nu.year, thisLunarYear(), 6);
+      cuoi = `<h3>Năm cưới cho cô dâu sinh năm ${nu.year}</h3>
+        <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Năm</th><th>Tuổi mụ</th><th>Kim lâu</th><th>Tam tai</th></tr></thead><tbody>${list.map((x) => `<tr><td>${x.year} ${esc(x.canChi)}</td><td>${x.tuoi}</td><td>${x.kimLau.pham ? badge(false, x.kimLau.ten) : badge(true, "Không phạm")}</td><td>${x.tamTai.pham ? `Năm thứ ${x.tamTai.namThu}` : "—"}</td></tr>`).join("")}</tbody></table></div>`;
+    }
+    el("thResult").innerHTML = `
+      <section class="card lich-block">
+        <h2>${esc(V.canChiNam(p1.year))} (${p1.year}) và ${esc(V.canChiNam(p2.year))} (${p2.year}): ${esc(r.ket)}, ${r.thang10}/10</h2>
+        <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Yếu tố</th><th>Hai tuổi</th><th>Kết quả</th><th>Điểm</th></tr></thead><tbody>${rows}</tbody></table></div>
+        ${cuoi}
+      </section>`;
+  }
+
+  function renderLamNha() {
+    const by = Number(el("lnBirthYear").value), year = Number(el("lnYear").value);
+    if (!validYear(by) || !validYear(year)) { notify("Năm chưa hợp lệ"); return; }
+    const r = V.xemLamNha(by, year);
+    const list = V.namLamNhaTot(by, year, 15);
+    const tot = list.filter((x) => x.tot).map((x) => `${x.year} (${x.tuoi} tuổi)`);
+    const muon = r.tot ? [] : V.muonTuoi(year);
+    el("lnResult").innerHTML = `
+      <section class="card lich-block">
+        <h2>Gia chủ sinh năm ${by} ${esc(V.canChiNam(by))}, năm ${year} ${esc(r.canChi)}: ${r.tot ? "làm được" : "không nên tự đứng tên"}</h2>
+        <dl class="lich-facts">
+          <dt>Tuổi mụ</dt><dd>${r.tuoi}</dd>
+          <dt>Kim lâu</dt><dd>${r.kimLau.pham ? esc(r.kimLau.ten) : "Không phạm"}</dd>
+          <dt>Hoang ốc</dt><dd>${esc(r.hoangOc.ten)} (${r.hoangOc.tot ? "tốt" : "xấu"})</dd>
+          <dt>Tam tai</dt><dd>${r.tamTai.pham ? `Phạm, năm thứ ${r.tamTai.namThu}` : "Không"}</dd>
+          ${r.xungNam ? `<dt>Thái Tuế</dt><dd>Tuổi xung với năm ${esc(r.canChi)}, nên cân nhắc thêm</dd>` : ""}
+          <dt>Năm đẹp trong 15 năm</dt><dd>${tot.length ? esc(tot.join(", ")) : "Không có năm nào không phạm"}</dd>
+        </dl>
+        ${muon.length ? `<h3>Mượn tuổi cho năm ${year}</h3><p>Người sinh các năm sau không phạm Kim lâu, Hoang ốc, Tam tai và không xung năm ${esc(r.canChi)}:</p>
+          <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Năm sinh</th><th>Tuổi mụ</th><th>Hoang ốc</th></tr></thead><tbody>${muon.map((m) => `<tr><td>${m.birthYear} ${esc(m.canChi)}</td><td>${m.tuoi}</td><td>${esc(m.hoangOc)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+      </section>`;
+  }
+
+  /* ---------- Ngũ hành ứng dụng ---------- */
+  function renderNguHanh() {
+    const nguon = el("nhNguon").value;
+    let hanh = null, tieuDe = "", them = "";
+    if (nguon === "dungthan") {
+      const c = currentChart();
+      const dm = c?.bazi?.day_master;
+      if (!dm || !Array.isArray(dm.balancing_elements_preliminary) || !dm.balancing_elements_preliminary.length) {
+        el("nhResult").innerHTML = `<section class="card lich-block"><p class="lich-empty">Hãy lập lá số trước ở tab "Tử Vi + Bát Tự" để lấy Dụng thần.</p></section>`;
+        return;
+      }
+      const ds = dm.balancing_elements_preliminary;
+      hanh = ds[0];
+      const pct = c.bazi.element_balance?.percentages || {};
+      tieuDe = `Dụng thần sơ bộ: ${ds.join(", ")} (nhật chủ ${dm.stem} ${dm.element}, ${dm.preliminary_strength})`;
+      them = `<p>Tỉ lệ ngũ hành trong tứ trụ: ${esc(V.HANH.map((h) => `${h} ${pct[h] ?? "?"}%`).join(", "))}.</p>`;
+      if (ds.length > 1) {
+        const r2 = V.mauSoHop(ds[1]);
+        them += `<p>Hành phụ ${esc(ds[1])}: màu ${esc(r2.mauBanMenh.join(", "))}; số ${esc(V.mauSoHop(ds[1]).soHop.slice(0, 2).join(", "))}.</p>`;
+      }
+    } else {
+      const by = Number(el("nhBirthYear").value);
+      if (!validYear(by)) { notify("Nhập năm sinh âm lịch"); return; }
+      const m = V.napAm(by);
+      hanh = m.hanh;
+      tieuDe = `Sinh năm ${by} ${V.canChiNam(by)}: mệnh ${m.ten} (hành ${m.hanh})`;
+    }
+    const ms = V.mauSoHop(hanh);
+    const ten = V.goiYTen(hanh);
+    const dsAll = nguon === "dungthan" ? (currentChart()?.bazi?.day_master?.balancing_elements_preliminary || []) : [hanh];
+    const tranhLaDungThan = dsAll.includes(ms.hanhKhac);
+    const tenList = (arr) => arr.map((t) => `<span class="lich-badge lich-binh" title="${esc(t.nghia)}">${esc(t.ten)} ${esc(t.han)}</span>`).join(" ");
+    const tenCheck = (el("nhTen").value || "").trim();
+    let check = "";
+    if (tenCheck) {
+      const parts = V.phanHanhTen(tenCheck);
+      check = `<h3>Tên "${esc(tenCheck)}"</h3><ul>${parts.map((p) => {
+        if (!p.hanh) return `<li>${esc(p.chu)}: chưa có trong bảng chữ, cần tra nghĩa chữ Hán cụ thể</li>`;
+        const q = V.quanHeHanh(p.hanh, hanh);
+        const nx = p.hanh === hanh ? "cùng hành, hợp" : q === "sinh" ? `sinh ${hanh}, rất hợp` : q === "khac" ? `khắc ${hanh}, nên tránh` : q === "duocSinh" ? `được ${hanh} sinh, làm hao hành chính` : `bị ${hanh} khắc, bình thường`;
+        return `<li>${esc(p.chu)} (${esc(p.han)}, ${esc(p.nghia)}): hành ${esc(p.hanh)}, ${esc(nx)}</li>`;
+      }).join("")}</ul><p class="lich-note">Họ thường không tính. Bảng chữ chỉ gồm những chữ có nghĩa gắn rõ với một hành.</p>`;
+    }
+    el("nhResult").innerHTML = `
+      <section class="card lich-block">
+        <h2>${esc(tieuDe)}</h2>
+        ${them}
+        <dl class="lich-facts">
+          <dt>Màu hợp</dt><dd>${esc(ms.mauBanMenh.join(", "))} (hành ${esc(hanh)}); ${esc(ms.mauTuongSinh.join(", "))} (hành ${esc(ms.hanhSinh)} sinh ${esc(hanh)})</dd>
+          <dt>Màu nên tránh</dt><dd>${tranhLaDungThan ? `Không cần tránh hẳn: hành ${esc(ms.hanhKhac)} khắc ${esc(hanh)} nhưng cũng là Dụng thần phụ, nên dùng vừa phải` : `${esc(ms.mauNenTranh.join(", "))} (hành ${esc(ms.hanhKhac)} khắc ${esc(hanh)})`}</dd>
+          <dt>Số hợp</dt><dd>${esc(ms.soHop.join(", "))}</dd>
+          <dt>Số nên tránh</dt><dd>${tranhLaDungThan ? "Không cần tránh hẳn" : esc(ms.soNenTranh.join(", "))}</dd>
+        </dl>
+        <h3>Tên gợi ý hành ${esc(hanh)}</h3><p>${tenList(ten.cungHanh)}</p>
+        <h3>Tên hành ${esc(ten.hanhSinh)} (sinh ${esc(hanh)})</h3><p>${tenList(ten.tenHanhSinh)}</p>
+        <p class="lich-note">${tranhLaDungThan ? "" : `Nên tránh tên mang hành ${esc(ten.hanhNenTranh)}. `}Rê chuột hoặc chạm giữ vào tên để xem nghĩa.</p>
+        ${check}
+      </section>`;
+  }
+
+  /* ---------- Khởi tạo ---------- */
+  // Ô người dùng đã tự sửa thì giữ nguyên; ô chưa sửa lấy theo thông tin sinh ở khung bên trái.
+  const edited = new Set();
+  const setIfFree = (id, value) => { if (!edited.has(id) && el(id)) el(id).value = String(value); };
+  function prefill() {
+    const b = birthFromForm();
+    const ly = thisLunarYear();
+    setIfFree("vhYear", Number(el("annualYear")?.value) || ly);
+    setIfFree("lnYear", ly);
+    if (b) {
+      setIfFree("vhBirthYear", b.lunarYear); setIfFree("vhGender", b.gender);
+      setIfFree("thYear1", b.lunarYear); setIfFree("thGender1", b.gender); setIfFree("thGender2", -b.gender);
+      setIfFree("lnBirthYear", b.lunarYear);
+      setIfFree("nhBirthYear", b.lunarYear);
+    }
+  }
+
+  function init() {
+    if (!el("vhForm")) return;
+    el("vhForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const by = Number(el("vhBirthYear").value), y = Number(el("vhYear").value);
+      if (!validYear(by) || !validYear(y)) { notify("Năm chưa hợp lệ"); return; }
+      if (y < by) { notify("Năm xem phải từ năm sinh trở đi"); return; }
+      renderVanHan(by, Number(el("vhGender").value), y);
+    });
+    el("vhFromBirth").addEventListener("click", () => {
+      ["vhBirthYear", "vhGender"].forEach((id) => edited.delete(id));
+      if (fillVanHanFromBirth(false)) el("vhForm").requestSubmit();
+    });
+    el("thForm").addEventListener("submit", (e) => { e.preventDefault(); renderTuoiHop(); });
+    el("lnForm").addEventListener("submit", (e) => { e.preventDefault(); renderLamNha(); });
+    el("nhForm").addEventListener("submit", (e) => { e.preventDefault(); renderNguHanh(); });
+    ["vhYear", "vhBirthYear", "vhGender", "thYear1", "thGender1", "thGender2", "lnYear", "lnBirthYear", "nhBirthYear"].forEach((id) => {
+      el(id)?.addEventListener("input", () => edited.add(id));
+      el(id)?.addEventListener("change", (e) => { if (e.isTrusted) edited.add(id); });
+    });
+    document.querySelectorAll('.tab-button[data-tab="vanhan"], .tab-button[data-tab="tuoihop"]').forEach((btn) => {
+      btn.addEventListener("click", prefill);
+    });
+    prefill();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  window.VanHanUI = { renderVanHan, renderTuoiHop, renderLamNha, renderNguHanh };
+})();

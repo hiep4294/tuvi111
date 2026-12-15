@@ -160,6 +160,12 @@ async function readJsonResponse(response) {
   catch (_) { return { error: text }; }
 }
 
+// Worker 1.2 bắt buộc mã truy cập; dùng chung ô "Mã cầu nối".
+function accessHeader() {
+  const token = ($("bridgeToken")?.value || localStorage.getItem("tuvi-bridge-token") || "").trim();
+  return token ? { "X-Tuvi-Token": token } : {};
+}
+
 async function testGeminiConnection(options = {}) {
   const silent = Boolean(options.silent);
   const endpoint = normalizeEndpoint($("geminiEndpoint").value || localStorage.getItem(GEMINI_ENDPOINT_KEY));
@@ -211,7 +217,7 @@ async function requestGeminiPart(endpoint, prompt, model, partIndex) {
     try {
       const response = await fetch(geminiAnalyzeUrl(endpoint), {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        headers: { "Content-Type": "application/json", "Accept": "application/json", ...accessHeader() },
         body: JSON.stringify({
           prompt,
           model,
@@ -259,7 +265,7 @@ async function runGeminiAnalysis(options = {}) {
     return;
   }
   const model = DEFAULT_GEMINI_MODEL;
-  $("geminiModel").value = model;
+  if ($("geminiModel")) $("geminiModel").value = model;
   localStorage.setItem(GEMINI_ENDPOINT_KEY, endpoint);
   localStorage.setItem(GEMINI_MODEL_KEY, model);
 
@@ -579,7 +585,7 @@ function renderCenter() {
     <dl class="center-grid">
       <dt>Họ tên</dt><dd>${html(h.name)}</dd>
       <dt>Dương lịch</dt><dd>${html(h.input_time)}</dd>
-      <dt>Âm lịch</dt><dd>${html(h.chart_lunar_date)}</dd>
+      <dt>Âm lịch</dt><dd>${html(h.lunar_date || h.chart_lunar_date)}${h.lunar_date && h.chart_lunar_date && h.lunar_date !== h.chart_lunar_date ? ` <small>(an sao theo ${html(h.chart_lunar_date)})</small>` : ""}${h.rolled_at_23 ? ` <small>(sau 23h, tính sang ngày hôm sau)</small>` : ""}</dd>
       <dt>Tứ trụ</dt><dd>${html(h.year_can_chi)} · ${html(h.month_can_chi)} · ${html(h.day_can_chi)} · ${html(h.hour_can_chi)}</dd>
       <dt>Âm dương</dt><dd>${html(h.am_duong_menh)}</dd>
       <dt>Thân cư</dt><dd>${html(h.than_cu || h.than_palace || "—")}</dd>
@@ -750,10 +756,14 @@ function downloadJson() {
   downloadText(`tuvi-battu-${state.chart.chart_id}.json`, JSON.stringify(state.chart,null,2), "application/json;charset=utf-8");
 }
 function saveProfile() {
-  const parsed = parseForm();
-  const profile = { ...parsed, date: $("birthDate").value, time: `${String(parsed.hour).padStart(2,"0")}:${String(parsed.minute).padStart(2,"0")}` };
-  localStorage.setItem("tuvi-web-profile", JSON.stringify(profile));
-  toast("Đã lưu hồ sơ trên trình duyệt");
+  try {
+    const parsed = parseForm();
+    const profile = { ...parsed, date: $("birthDate").value, time: `${String(parsed.hour).padStart(2,"0")}:${String(parsed.minute).padStart(2,"0")}` };
+    localStorage.setItem("tuvi-web-profile", JSON.stringify(profile));
+    toast("Đã lưu hồ sơ trên trình duyệt");
+  } catch (error) {
+    toast(`Chưa lưu được hồ sơ: ${error?.message || error}`);
+  }
 }
 function restoreProfile() {
   const raw = localStorage.getItem("tuvi-web-profile") || localStorage.getItem("tuvi-web-last-input");

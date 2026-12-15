@@ -1,88 +1,18 @@
 "use strict";
 
 (function installHiepAiLiteRouter(root) {
-  const VERSION = "1.8.0";
-  const GPU_LITE_MODEL = "Qwen3-1.7B-q4f16_1-MLC";
+  const VERSION = "1.9.0";
   const CHATGPT_LABEL = "ChatGPT (trò chuyện)";
   const CHATGPT_REPLY_PREFIX = "tuvi-chatgpt-reply:";
   const CHATGPT_RECENT_KEY = "tuvi-chatgpt-recent";
   const CHATGPT_REPLY_LIMIT = 20;
   let busyRun = null;
   let chatGptDraftChart = null;
-  let nativePreparePromise = null;
-  let translatorPreparePromise = null;
-  let nativeState = "idle";
-  let translatorState = "idle";
-  let nativeRetryChart = null;
   let latestDiagnostics = [];
-  const loadPromises = new Map();
 
   function setStatus(message, mode = "busy") {
-    const prefix = root.navigator?.onLine === false && !String(message).startsWith("Offline") ? "Offline · dùng AI cục bộ/Local Rules · " : "";
+    const prefix = root.navigator?.onLine === false && !String(message).startsWith("Offline") ? "Offline · dùng báo cáo cục bộ · " : "";
     root.setGeminiStatus?.(prefix + message, mode);
-  }
-
-  function withTimeout(promise, ms, message) {
-    let timer;
-    return Promise.race([
-      promise,
-      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(message)), ms); }),
-    ]).finally(() => clearTimeout(timer));
-  }
-
-  function loadScript(globalName, src) {
-    if (root[globalName]) return Promise.resolve(root[globalName]);
-    if (loadPromises.has(globalName)) return loadPromises.get(globalName);
-    const promise = new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = src;
-      script.async = false;
-      script.onload = () => resolve(root[globalName] || null);
-      script.onerror = () => reject(new Error(`Không tải được ${src}.`));
-      document.head.appendChild(script);
-    }).catch((error) => {
-      loadPromises.delete(globalName);
-      throw error;
-    });
-    loadPromises.set(globalName, promise);
-    return promise;
-  }
-
-  function subjectKindFromForm() {
-    const value = String(document.getElementById("birthDate")?.value || "");
-    const match = value.match(/^(\d{4})-/);
-    if (!match) return "unknown";
-    return new Date().getFullYear() - Number(match[1]) < 18 ? "child" : "adult";
-  }
-
-  function localSummary(chart) {
-    try { return root.OfflineReading?.buildOfflineReading?.(chart) || null; }
-    catch (_) { return null; }
-  }
-
-  function clip(value, maxChars) {
-    let text;
-    if (typeof value === "string") text = value;
-    else {
-      try { text = JSON.stringify(value); }
-      catch (_) { text = String(value ?? ""); }
-    }
-    return text.length > maxChars ? `${text.slice(0, maxChars)}...[rút gọn]` : text;
-  }
-
-  function buildSynthesisPrompt(chart, ai, knowledge, cpuLite = false) {
-    const subjectKind = subjectKindFromForm();
-    const offline = localSummary(chart);
-    if (cpuLite) {
-      const evidence = ai.buildCompactEvidenceText(chart, { includeBazi: true, includeAnnual: false });
-      return `HIEP TUVI AI LITE — FACT/CALC LOCKED BY TUVI111.\nChỉ tổng hợp; không an lại sao, không viết lại 12 cung, không bịa dữ kiện.\nViết 250–350 từ, đúng 5 mục: (1) Lõi Mệnh–Tài–Quan–Di–Thân, (2) điểm mạnh có điều kiện, (3) rủi ro/ma sát cần quản, (4) đối chiếu Bát Tự + một phản biện mạnh, (5) 3 hành động thực tế. Không dùng một sao = một kết luận.\n\nEVIDENCE:\n${clip(evidence, 5600)}`;
-    }
-
-    let prompt = ai.buildBrowserSummaryPrompt(chart, { subjectKind, localSummary: offline });
-    const pack = knowledge?.forJob?.(chart, { id: "synthesis", kind: "synthesis", label: "Đối chiếu + phản biện + tổng kết" });
-    if (pack) prompt += `\n\n### KNOWLEDGE PACK TỔNG HỢP\n${clip(pack, 3200)}`;
-    prompt += `\n\n### GIỚI HẠN AI LITE\nKhông viết lại 12 cung. Chỉ tạo phần **AI TỔNG HỢP BỔ SUNG** khoảng 500–800 từ: cơ chế lõi, Mệnh–Tài–Quan–Di–Thân, Bát Tự đối chiếu, 3 phản biện mạnh, 3–5 hành động, 3 góc nhìn dễ bỏ sót. Ưu tiên câu cụ thể kiểu “vì A + B + modifier C nên...” thay vì mô tả từ khóa.`;
-    return prompt;
   }
 
   function buildCloudInterpretationPrompt(localReportText, chart) {
@@ -359,131 +289,9 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
     note.className = "ai-lite-fallback-note";
     note.textContent = diagnostics.some(({ backend }) => backend === "cloud")
       ? cloudErrorNote
-      : "AI tăng cường chưa khả dụng trên thiết bị này. Báo cáo Hiep TuVi Local Rules đầy đủ bên dưới vẫn là kết quả chính; Hiep TuVi 0.6B có thể thử riêng từng cung nếu WebGPU phù hợp.";
+      : "AI tăng cường chưa khả dụng trên thiết bị này. Báo cáo Hiep TuVi Local Rules đầy đủ bên dưới vẫn là kết quả chính.";
     output.prepend(note);
     latestDiagnostics = diagnostics;
-  }
-
-  function onProgress(report) {
-    const text = String(report?.text || "Đang xử lý AI Lite...");
-    const progress = Number(report?.progress);
-    renderLoading(text, Number.isFinite(progress) ? progress : undefined);
-    setStatus(text, "busy");
-  }
-
-  function prewarmFromGesture(progress = onProgress) {
-    const native = root.HiepNativeAI;
-    if (!native) return;
-
-    if (!translatorPreparePromise && native.translatorSupported?.()) {
-      translatorState = "pending";
-      try {
-        translatorPreparePromise = native.prepareTranslatorsFromGesture({ onProgress: progress })
-          .then((value) => { translatorState = "ready"; return value; })
-          .catch((error) => {
-            translatorState = "failed";
-            latestDiagnostics.push({ backend: "chrome-translator", error: String(error?.message || error) });
-            throw error;
-          });
-        translatorPreparePromise.catch(() => {});
-      } catch (_) {
-        translatorState = "failed";
-      }
-    }
-
-    if (!nativePreparePromise && native.modelSupported?.()) {
-      nativeState = "pending";
-      try {
-        nativePreparePromise = native.prepareFromGesture({ onProgress: progress })
-          .then((value) => {
-            nativeState = "ready";
-            const retryChart = nativeRetryChart;
-            nativeRetryChart = null;
-            if (!retryChart) return value;
-            setTimeout(() => {
-              if (retryChart === root.__HIEP_TUVI_CHART__ && !busyRun) {
-                root.runGeminiAnalysis?.({ automatic: false, preferNative: true });
-              }
-            }, 50);
-            return value;
-          })
-          .catch((error) => {
-            nativeState = "failed";
-            latestDiagnostics.push({ backend: "chrome-built-in", error: String(error?.message || error) });
-            throw error;
-          });
-        nativePreparePromise.catch(() => {});
-      } catch (_) {
-        nativeState = "failed";
-      }
-    }
-  }
-
-  async function tryNative(chart, prompt, onProgress) {
-    const native = root.HiepNativeAI;
-    if (!native?.modelSupported?.()) throw new Error("Chrome LanguageModel không có trên trình duyệt.");
-    if (native.prepared?.()) nativeState = "ready";
-
-    if (nativeState === "pending") {
-      nativeRetryChart = chart;
-      throw Object.assign(new Error("NATIVE_DOWNLOADING"), { code: "NATIVE_DOWNLOADING" });
-    }
-    if (nativeState !== "ready" && !native.prepared?.()) throw new Error("Chrome Built-in AI chưa sẵn sàng.");
-
-    renderLoading("Đang dùng AI tích hợp trong Chrome...", undefined);
-    const result = await native.generateVietnamese(prompt, { chart, onProgress });
-    native.destroyModelSession?.();
-    nativeState = "idle";
-    nativePreparePromise = null;
-    return result;
-  }
-
-  async function tryWebGpu(prompt, onProgress) {
-    const guard = root.HiepWebGpuFailureGuard;
-    if (guard?.isMobileLike?.() || guard?.isLowMemoryDevice?.()) throw new Error("Bỏ qua WebGPU do thiết bị di động/RAM thấp.");
-    if (guard?.webGpuBlocked?.()) throw new Error("WebGPU đã lỗi shader trong phiên này.");
-    const browserAi = await loadScript("HiepBrowserAI", "browser-ai.js?v=1.1.1");
-    if (!browserAi?.webGpuAvailable?.()) throw new Error("WebGPU không khả dụng.");
-    onProgress({ text: "AI WebGPU Lite đang tổng hợp một lượt..." });
-    try {
-      return await browserAi.generate(prompt, {
-        model: GPU_LITE_MODEL,
-        maxTokens: 700,
-        temperature: 0.18,
-        onProgress,
-      });
-    } catch (error) {
-      if (guard?.isShaderFailure?.(String(error?.message || error))) guard.markGpuBlocked?.();
-      throw error;
-    } finally {
-      try { await browserAi.unload?.(); } catch (_) {}
-    }
-  }
-
-  function cpuSafe() {
-    try {
-      if (root.HiepWebGpuFailureGuard?.isMobileLike?.()) return false;
-      const memory = Number(navigator.deviceMemory || 0);
-      return !(memory > 0 && memory < 4);
-    } catch (_) {
-      return true;
-    }
-  }
-
-  async function tryCpu(chart, cpuPrompt, onProgress) {
-    if (!cpuSafe()) throw new Error("Thiết bị không đủ biên RAM cho CPU Lite.");
-    const native = root.HiepNativeAI;
-    if (!native?.translatorsPrepared?.()) throw new Error("Chrome Translator chưa sẵn sàng; không chạy model CPU tiếng Anh để tránh trả sai ngôn ngữ.");
-    const cpu = await loadScript("HiepCpuAI", "browser-cpu-ai.js?v=1.1.0");
-    if (!cpu?.available?.()) throw new Error("WebAssembly/Web Worker không khả dụng.");
-    const terms = native.collectProtectedTerms?.(chart) || [];
-    onProgress({ text: "Đang dịch gói nén cho AI CPU Lite..." });
-    const translatedPrompt = await native.translateProtected(cpuPrompt, "vi", "en", terms);
-    onProgress({ text: "AI CPU Lite 135M đang tổng hợp ngắn..." });
-    const result = await cpu.generate(translatedPrompt.text, { maxTokens: 280, onProgress });
-    const translatedResult = await native.translateProtected(result.text, "en", "vi", terms);
-    try { await cpu.unload?.(); } catch (_) {}
-    return { ...result, text: translatedResult.text, backend: "cpu-wasm-lite" };
   }
 
   async function runLite(options = {}) {
@@ -504,7 +312,7 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
       return { skipped: true, reason: "user-chose-local" };
     }
     const bridge = automatic && choice === "ai";
-    const useCloud = (automatic || !options.preferNative) && root.HiepCloudAI?.isAvailable({ bridge });
+    const useCloud = root.HiepCloudAI?.isAvailable({ bridge });
     const savedReply = savedChatGptReply(chart);
     if (automatic) {
       if (chatGptDraftChart && chatGptDraftChart !== chart) setChatGptPasteChart();
@@ -532,11 +340,8 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
       skipped: true,
       reason: chart !== root.__HIEP_TUVI_CHART__ ? "chart-changed" : "chatgpt-replaced",
     });
-    const progress = (report) => {
-      if (!isStale()) onProgress(report);
-    };
     setBusy(run);
-    if (!options.preferNative) latestDiagnostics = [];
+    latestDiagnostics = [];
     try {
       if (useCloud) {
         try {
@@ -548,59 +353,17 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
           const note = offline ? "Máy ChatGPT đang tắt · hiển thị báo cáo cục bộ" : cloudErrorNote;
           restoreLocalReport(chart, note);
           setStatus(note, "ready");
-          if (automatic || offline) return { ok: false, backend: "local-rules", diagnostics: latestDiagnostics };
         }
-      } else {
-        restoreLocalReport(chart);
-        prewarmFromGesture(progress);
+        return { ok: false, backend: "local-rules", diagnostics: latestDiagnostics };
       }
 
-      const [ai, knowledge] = await Promise.all([
-        loadScript("HiepTuViAI", "hiep-tuvi-ai.js?v=2.0.0"),
-        loadScript("HiepTuViKnowledge", "hiep-tuvi-knowledge.js?v=2.0.1"),
-      ]);
-      if (isStale()) return stale();
-      if (!ai?.buildBrowserSummaryPrompt || !ai?.buildCompactEvidenceText) throw new Error("Hiep TuVi synthesis layer chưa sẵn sàng.");
-      const prompt = buildSynthesisPrompt(chart, ai, knowledge, false);
-      const cpuPrompt = buildSynthesisPrompt(chart, ai, knowledge, true);
-
-      const backends = [
-        ["chrome-built-in", async () => {
-          if (useCloud && !root.HiepNativeAI?.prepared?.()) {
-            prewarmFromGesture(progress);
-            await nativePreparePromise;
-          }
-          if (isStale()) return;
-          return tryNative(chart, prompt, progress);
-        }],
-        ["webgpu-lite", () => tryWebGpu(prompt, progress)],
-        ["cpu-wasm-lite", () => tryCpu(chart, cpuPrompt, progress)],
-      ];
-
-      for (const [name, execute] of backends) {
-        try {
-          const result = await execute();
-          if (isStale()) return stale();
-          if (!result?.text) throw new Error(`${name} không trả về nội dung.`);
-          const backend = result.backend || name;
-          renderSuccess(result.text, backend, result.model || "");
-          setStatus(`Đã tổng hợp · ${backend}${result.model ? ` · ${result.model}` : ""}`, "ready");
-          root.toast?.("AI đã tổng hợp bổ sung; báo cáo 12 cung gốc vẫn được giữ nguyên.");
-          return { ok: true, backend, model: result.model || "" };
-        } catch (error) {
-          if (isStale()) return stale();
-          if (error?.code === "NATIVE_DOWNLOADING") {
-            renderLoading("Chrome Built-in AI đang tải; Local Rules vẫn sẵn sàng. Khi tải xong hãy bấm AI tổng hợp lại.");
-            setStatus("Chrome Built-in AI đang tải · chưa chạy model khác", "busy");
-            return { skipped: true, reason: "native-downloading" };
-          }
-          latestDiagnostics.push({ backend: name, error: String(error?.message || error) });
-        }
-      }
-
-      renderNoAi(latestDiagnostics);
-      setStatus("AI tăng cường không khả dụng · Local Rules đầy đủ đang hoạt động", "ready");
-      return { ok: false, backend: "local-rules", diagnostics: latestDiagnostics };
+      // Chỉ luận AI qua máy tính ở nhà (cầu nối ChatGPT); không chạy model miễn phí trên trình duyệt.
+      const note = root.navigator?.onLine === false
+        ? "Offline · đang hiển thị báo cáo cục bộ"
+        : "AI chỉ chạy qua máy tính của bạn: chọn AI phân tích và nhập mã khi lập lá số · đang hiển thị báo cáo cục bộ";
+      restoreLocalReport(chart, note);
+      setStatus(note, "ready");
+      return { skipped: true, reason: "local-ai-disabled" };
     } catch (error) {
       if (isStale()) return stale();
       latestDiagnostics.push({ backend: "router", error: String(error?.message || error) });
@@ -631,37 +394,12 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
       }
       return;
     }
-    setStatus("Đang kiểm tra AI cục bộ theo yêu cầu...", "busy");
-    const diagnostics = [];
-    try {
-      const browserAi = await loadScript("HiepBrowserAI", "browser-ai.js?v=1.1.1");
-      const info = await browserAi.inspectGpu?.();
-      if (info?.ok && !root.HiepWebGpuFailureGuard?.webGpuBlocked?.()) {
-        setStatus("WebGPU có thể thử · ưu tiên Hiep TuVi 0.6B theo từng cung", "ready");
-        return;
-      }
-      if (cpuSafe()) {
-        setStatus("WebGPU không sẵn sàng · Local Rules vẫn hoạt động", "ready");
-        return;
-      }
-      setStatus("Không có backend AI phù hợp · dùng Local Rules", "ready");
-    } catch (error) {
-      diagnostics.push(String(error?.message || error));
-      setStatus("AI model chưa sẵn sàng · dùng Local Rules", "ready");
-      alert("AI model chưa sẵn sàng. Báo cáo Local Rules vẫn hoạt động đầy đủ.\n\n" + diagnostics.slice(0, 3).join("\n"));
-    } finally {
-      latestDiagnostics = diagnostics.map((error) => ({ backend: "test", error }));
-    }
+    setStatus("Chưa có mã AI hoặc đang offline · AI chỉ chạy qua máy tính của bạn", "ready");
   };
 
   root.HiepAiLiteRouter = Object.freeze({
     VERSION,
-    GPU_LITE_MODEL,
     runLite,
-    prewarmFromGesture,
-    cpuSafe,
     get diagnostics() { return [...latestDiagnostics]; },
-    get nativeState() { return nativeState; },
-    get translatorState() { return translatorState; },
   });
 })(window);

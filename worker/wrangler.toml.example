@@ -7,10 +7,15 @@ ANTHROPIC_MODEL = "claude-sonnet-5-5"
 OPENAI_MODEL = "gpt-5-mini"
 DEFAULT_MODEL = "gemini-3.8-flash"
 ALLOWED_MODELS = "gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash"
-# Đổi thành origin GitHub Pages/domain thực tế để hạn chế lạm dụng Worker.
-# Ví dụ: https://hiep4294.github.io
-ALLOWED_ORIGIN = ""
+# BẮT BUỘC: origin của web, nhiều origin cách nhau bằng dấu phẩy.
+# Để trống thì Worker từ chối mọi yêu cầu.
+ALLOWED_ORIGIN = "https://hiep4294.github.io"
 
+# Secret bắt buộc: mã truy cập >= 24 ký tự (openssl rand -hex 32)
+# wrangler secret put ACCESS_TOKEN
+# Cầu nối ChatGPT trên VPS (tùy chọn)
+# wrangler secret put BRIDGE_URL
+# wrangler secret put BRIDGE_TOKEN
 # Lưu từng khóa cần dùng bằng Wrangler
 # wrangler secret put ANTHROPIC_API_KEY
 # wrangler secret put OPENAI_API_KEY

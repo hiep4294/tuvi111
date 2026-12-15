@@ -4,20 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#6b2f24">
-  <meta name="description" content="Lập lá số Tử Vi, Bát Tự, Local Rules đầy đủ và Hiep TuVi 0.6B chuyên ngành chạy cục bộ theo yêu cầu.">
+  <meta name="description" content="Lập lá số Tử Vi, Bát Tự, Local Rules đầy đủ, luận AI qua máy tính của bạn.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co https://*.workers.dev https://baohanh.103-161-17-148.sslip.io https://api.anthropic.com https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <title>Tử Vi + Bát Tự — Web v1.32 Hiep TuVi 0.6B</title>
+  <!-- Để trống: dùng cầu nối VPS hiện tại. Muốn ẩn IP máy chủ thì điền địa chỉ Cloudflare Worker, ví dụ https://hiep-tuvi-ai.ten-ban.workers.dev. -->
+  <meta name="tuvi-bridge-endpoint" content="">
+  <title>Tử Vi + Bát Tự — Web v1.33</title>
   <link rel="icon" href="data:,">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css?v=1.25">
   <link rel="stylesheet" href="styles-autonomous.css?v=1.30">
+  <link rel="stylesheet" href="styles-lich.css?v=1.12.0">
 </head>
 <body>
   <header class="topbar">
     <div>
-      <div class="eyebrow">WEB v1.32 · TUVI111 FACT/CALC · LOCAL RULES FULL · HIEP-TUVI 0.6B</div>
+      <div class="eyebrow">WEB v1.33 · TUVI111 FACT/CALC · LOCAL RULES FULL · AI QUA MÁY TÍNH</div>
       <h1>Tử Vi + Bát Tự</h1>
-      <p>Tuvi111 khóa FACT/CALC và tạo đủ 12 cung bằng Local Rules. Hiep TuVi 0.6B được tích hợp ngay trong phần mềm để luận sâu từng cung; model chỉ tải khi bạn chủ động bấm chạy.</p>
+      <p>Tuvi111 khóa FACT/CALC và tạo đủ 12 cung bằng Local Rules. Khi máy tính ở nhà đang bật, chọn “AI phân tích” để ChatGPT luận giải.</p>
     </div>
     <div class="engine-state" id="engineState" aria-live="polite">
       <span class="state-dot"></span>
@@ -82,7 +85,7 @@
         <div class="progress-track"><div id="progressBar"></div></div>
         <small id="progressText">Đang tải bộ máy lần đầu...</small>
       </div>
-      <p class="privacy-note">Local Rules luôn có trước. Hiep TuVi 0.6B không tự tải model khi mở trang; chỉ tải lần đầu khi bạn bấm “AI 0.6B luận cung này”, sau đó trình duyệt có thể dùng cache.</p>
+      <p class="privacy-note">Local Rules luôn có trước. Trang không tải model AI nào về máy; AI chỉ chạy qua máy tính của bạn khi bạn chọn “AI phân tích”.</p>
     </aside>
 
     <section class="workspace">
@@ -92,6 +95,14 @@
         <button class="tab-button" data-tab="combined">Tổng hợp</button>
         <button class="tab-button" data-tab="prompt">AI local / Prompt</button>
         <button class="tab-button" data-tab="json">JSON</button>
+        <button class="tab-button" data-tab="ngaytot">Ngày tốt</button>
+        <button class="tab-button" data-tab="huong">Hướng hợp</button>
+        <button class="tab-button" data-tab="giapha">Gia phả &amp; ngày giỗ</button>
+        <button class="tab-button" data-tab="kinhdich">Kinh Dịch</button>
+        <button class="tab-button" data-tab="vanhan">Vận hạn năm</button>
+        <button class="tab-button" data-tab="tuoihop">Tuổi hợp &amp; ngũ hành</button>
+        <button class="tab-button" data-tab="huyenkhong">Huyền không</button>
+        <button class="tab-button" data-tab="thanso">Thần số học</button>
       </nav>
 
       <section id="tab-chart" class="tab-panel active">
@@ -100,6 +111,7 @@
           <p>Chờ bộ máy sẵn sàng, sau đó nhập ngày giờ sinh và chọn “Lập lá số”.</p>
         </div>
         <div id="chartContent" hidden>
+          <p class="update-notice card" role="note">Bản cập nhật 12/2026 đã sửa vị trí Hỏa tinh, Linh tinh (tuổi Tỵ, Dậu, Sửu) và Thiên Khôi, Thiên Việt (can Đinh, Mậu, Canh, Nhâm), nên lá số của các tuổi này có thể khác bản cũ.</p>
           <div class="chart-toolbar card">
             <div>
               <strong id="chartTitle">Lá số</strong>
@@ -144,42 +156,6 @@
               </div>
               <div id="geminiOutput" class="gemini-output" aria-live="polite">
                 <p class="muted">Lập lá số để xem báo cáo Local Rules đủ 12 cung.</p>
-              </div>
-            </section>
-
-            <section id="hiep06bPanel" class="gemini-result-panel inline-gemini-result">
-              <div class="gemini-heading">
-                <div>
-                  <span class="section-kicker">AI CHUYÊN NGÀNH · QWEN3 0.6B · LAZY LOAD</span>
-                  <h2>Hiep TuVi 0.6B — luận sâu từng cung</h2>
-                </div>
-                <span id="hiep06bStatus" class="tag">0.6B chưa tải</span>
-              </div>
-              <div class="gemini-settings">
-                <label>Cung AI cần luận
-                  <select id="hiep06bPalaceSelect">
-                    <option>Mệnh</option>
-                    <option>Phụ Mẫu</option>
-                    <option>Phúc Đức</option>
-                    <option>Điền Trạch</option>
-                    <option>Quan Lộc</option>
-                    <option>Nô Bộc</option>
-                    <option>Thiên Di</option>
-                    <option>Tật Ách</option>
-                    <option>Tài Bạch</option>
-                    <option>Tử Tức</option>
-                    <option>Phu Thê</option>
-                    <option>Huynh Đệ</option>
-                  </select>
-                </label>
-                <span class="muted">Model chỉ diễn giải FACT/CALC + Knowledge Base của cung được chọn; không tự an lại sao. Lần đầu có thể tải khoảng 0,5–0,6 GB.</span>
-              </div>
-              <div class="gemini-actions">
-                <button id="hiep06bRunButton" class="primary-button" type="button">AI 0.6B luận cung này</button>
-                <button id="hiep06bUnloadButton" type="button">Giải phóng model</button>
-              </div>
-              <div id="hiep06bOutput" class="gemini-output" aria-live="polite">
-                <p class="muted">Chọn một cung rồi bấm chạy. Nếu WebGPU/driver không tương thích, Local Rules vẫn giữ nguyên và phần mềm không mất dữ liệu.</p>
               </div>
             </section>
 
@@ -237,7 +213,7 @@
           <div class="gemini-heading">
             <div>
               <span class="section-kicker">AI TỔNG HỢP BỔ SUNG</span>
-              <h2>AI Cloud khi online · AI cục bộ khi offline</h2>
+              <h2>AI qua máy tính của bạn (ChatGPT)</h2>
             </div>
             <span id="geminiStatus" class="tag">Chưa kiểm tra kết nối</span>
           </div>
@@ -250,10 +226,10 @@
               </select>
             </label>
             <label>URL Worker
-              <input id="geminiEndpoint" type="url" inputmode="url" value="" placeholder="https://baohanh.103-161-17-148.sslip.io/tuvi-bridge">
+              <input id="geminiEndpoint" type="url" inputmode="url" value="" placeholder="https://hiep-tuvi-ai.ten-ban.workers.dev">
             </label>
-            <label>Mã cầu nối ChatGPT
-              <input id="bridgeToken" type="password" autocomplete="off">
+            <label>Mã truy cập AI
+              <input id="bridgeToken" type="password" autocomplete="off" spellcheck="false">
             </label>
             <label hidden>Nhà cung cấp
               <select id="cloudProvider">
@@ -264,11 +240,6 @@
             <label hidden>Khóa API
               <input id="cloudKey" type="password" autocomplete="off" spellcheck="false">
               <span class="muted">Khóa chỉ lưu trong trình duyệt này. Không dùng trên máy chung.</span>
-            </label>
-            <label hidden>Model WebGPU Lite
-              <select id="geminiModel" aria-label="Mô hình AI WebGPU Lite">
-                <option value="Qwen3-1.7B-q4f16_1-MLC" selected>Qwen3 1.7B — chỉ tổng hợp một lượt</option>
-              </select>
             </label>
             <button id="saveGeminiSettingsButton" type="button">Lưu</button>
             <button id="testGeminiButton" type="button">Kiểm tra kết nối</button>
@@ -287,6 +258,329 @@
         </section>
       </section>
 
+      <section id="tab-ngaytot" class="tab-panel">
+        <div id="ngayTotToday" class="card lich-today"></div>
+        <section id="lichThang" class="card lich-block" aria-label="Lịch tháng"></section>
+        <form id="ngayTotForm" class="card selector-bar lich-form">
+          <label>Việc cần làm
+            <select id="ngayTotPurpose"></select>
+          </label>
+          <label>Từ ngày
+            <input id="ngayTotFrom" type="date" required>
+          </label>
+          <label>Đến ngày
+            <input id="ngayTotTo" type="date" required>
+          </label>
+          <label class="lich-check"><input id="ngayTotUseAge" type="checkbox" checked> Đối chiếu tuổi theo ngày sinh bên trái</label>
+          <label>Năm sinh âm lịch người thứ hai (cưới hỏi, hợp tác)
+            <input id="ngayTotYear2" type="number" min="1600" max="2600" placeholder="Có thể bỏ trống">
+          </label>
+          <label class="lich-check"><input id="ngayTotOnlyGood" type="checkbox" checked> Chỉ hiện ngày Tốt và Khá</label>
+          <label class="lich-check"><input id="ngayTotWeekend" type="checkbox"> Chỉ thứ Bảy, Chủ nhật</label>
+          <button class="primary-button" type="submit">Tìm ngày</button>
+        </form>
+        <p id="ngayTotSummary" class="lich-note"></p>
+        <div id="ngayTotResults" class="lich-list"></div>
+        <p class="lich-note">Cách tính: âm lịch theo thuật toán Hồ Ngọc Đức (giờ Việt Nam); Hoàng đạo/Hắc đạo theo tháng âm lịch; 12 Trực theo tháng tiết khí; Nhị thập bát tú; Tam nương, Nguyệt kỵ, Dương công kỵ nhật; xung, hình, hợp với tuổi. Điểm chỉ để so sánh các ngày với nhau.</p>
+        <details class="card lich-giai-thich">
+          <summary>Các thuật ngữ nghĩa là gì?</summary>
+          <ul>
+            <li><b>Hoàng đạo, Hắc đạo:</b> mỗi ngày có một vị thần trực. 6 thần tốt (Thanh Long, Minh Đường, Kim Quỹ, Kim Đường, Ngọc Đường, Tư Mệnh) là ngày Hoàng đạo, 6 thần còn lại là Hắc đạo.</li>
+            <li><b>12 Trực:</b> Kiến, Trừ, Mãn, Bình, Định, Chấp, Phá, Nguy, Thành, Thu, Khai, Bế. Mỗi trực hợp một số việc, ví dụ Thành, Khai hợp khai trương; Phá chỉ hợp phá dỡ.</li>
+            <li><b>Nhị thập bát tú:</b> 28 sao luân phiên theo ngày, có sao cát, có sao hung.</li>
+            <li><b>Tam nương, Nguyệt kỵ, Dương công kỵ nhật:</b> các ngày dân gian kiêng khởi sự lớn. Tam nương: mùng 3, 7, 13, 18, 22, 27; Nguyệt kỵ: mùng 5, 14, 23.</li>
+            <li><b>Xung tuổi:</b> ngày có chi xung với chi năm sinh (ví dụ Tý gặp Ngọ) nên tránh việc quan trọng của người đó.</li>
+            <li><b>Giờ hoàng đạo:</b> 6 giờ tốt trong ngày để bắt đầu việc. Mỗi giờ âm lịch dài 2 tiếng.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="tab-huong" class="tab-panel">
+        <form id="huongForm" class="card selector-bar lich-form">
+          <label>Nhu cầu
+            <select id="huongNeed">
+              <option value="nha">Hướng nhà, hướng cửa chính (theo tuổi gia chủ)</option>
+              <option value="mo">Hướng mộ (theo tuổi người mất)</option>
+              <option value="bantho">Hướng bàn thờ (theo tuổi gia chủ)</option>
+              <option value="banlamviec">Hướng bàn làm việc, bàn học</option>
+              <option value="giuong">Hướng đầu giường</option>
+              <option value="bep">Hướng bếp</option>
+              <option value="xuathanh">Hướng xuất hành (theo ngày đi)</option>
+            </select>
+          </label>
+          <label>Năm sinh (âm lịch)
+            <input id="huongYear" type="number" min="1600" max="2600" required>
+          </label>
+          <label>Giới tính
+            <select id="huongGender">
+              <option value="1">Nam</option>
+              <option value="-1">Nữ</option>
+            </select>
+          </label>
+          <label>Ngày đi (cho xuất hành)
+            <input id="huongDate" type="date">
+          </label>
+          <label>Lấy theo người trong gia phả
+            <select id="huongPerson"><option value="">— Không chọn —</option></select>
+          </label>
+          <button id="huongFromBirth" type="button">Lấy từ thông tin sinh</button>
+          <button class="primary-button" type="submit">Xem hướng</button>
+        </form>
+        <div id="huongResult"></div>
+        <p class="lich-note">Hướng nhà, mộ, bàn thờ, bếp, giường, bàn làm việc tính theo Bát trạch (cung mệnh theo năm sinh âm lịch và giới tính). Hướng xuất hành theo Hỷ thần, Tài thần của Can ngày. Hướng mộ dùng tuổi người mất; khi xây mộ thực tế còn xét địa hình, long mạch.</p>
+      </section>
+
+      <section id="tab-giapha" class="tab-panel">
+        <div class="card selector-bar lich-form">
+          <button id="giaPhaAddButton" class="primary-button" type="button">Thêm thành viên</button>
+          <button id="giaPhaExportButton" type="button">Xuất JSON</button>
+          <label class="lich-file">Nhập JSON
+            <input id="giaPhaImportInput" type="file" accept="application/json,.json">
+          </label>
+          <button id="giaPhaIcsButton" type="button">Tải lịch giỗ (.ics)</button>
+          <button id="giaPhaClearButton" type="button">Xóa toàn bộ</button>
+        </div>
+        <form id="giaPhaForm" class="card giapha-form" hidden>
+          <input id="gpId" type="hidden">
+          <div class="giapha-grid">
+            <label>Họ tên
+              <input id="gpName" type="text" required maxlength="120">
+            </label>
+            <label>Giới tính
+              <select id="gpGender"><option value="1">Nam</option><option value="-1">Nữ</option></select>
+            </label>
+            <label>Đời thứ
+              <input id="gpGen" type="number" min="1" max="99" placeholder="Tự tính theo cha mẹ">
+            </label>
+            <label>Ngày sinh dương lịch
+              <input id="gpBirthDate" type="date" min="1600-01-01" max="2600-12-31">
+            </label>
+            <label>Hoặc năm sinh
+              <input id="gpBirthYear" type="number" min="1600" max="2600">
+            </label>
+            <label>Cha
+              <select id="gpFather"></select>
+            </label>
+            <label>Mẹ
+              <select id="gpMother"></select>
+            </label>
+            <label>Vợ / chồng
+              <select id="gpSpouse"></select>
+            </label>
+          </div>
+          <label class="lich-check"><input id="gpDeceased" type="checkbox"> Đã mất</label>
+          <fieldset id="gpDeathFields" class="giapha-death" disabled>
+            <legend>Ngày mất (để tính ngày giỗ)</legend>
+            <div class="giapha-grid">
+              <label>Ngày mất dương lịch
+                <input id="gpDeathSolar" type="date" min="1600-01-01" max="2600-12-31">
+              </label>
+              <label>Hoặc âm lịch: ngày
+                <input id="gpDeathLunarDay" type="number" min="1" max="30">
+              </label>
+              <label>Tháng
+                <input id="gpDeathLunarMonth" type="number" min="1" max="12">
+              </label>
+              <label>Năm âm lịch
+                <input id="gpDeathLunarYear" type="number" min="1600" max="2600">
+              </label>
+              <label class="lich-check"><input id="gpDeathLunarLeap" type="checkbox"> Tháng nhuận</label>
+            </div>
+            <small class="field-hint">Nhập ngày dương lịch thì app tự đổi ra âm lịch. Nếu chỉ nhớ ngày âm, để trống ô dương lịch.</small>
+          </fieldset>
+          <label>Ghi chú
+            <textarea id="gpNote" rows="2" maxlength="1000"></textarea>
+          </label>
+          <div class="giapha-actions">
+            <button class="primary-button" type="submit">Lưu thành viên</button>
+            <button id="gpCancel" class="secondary-button" type="button">Hủy</button>
+          </div>
+        </form>
+        <section class="card lich-block">
+          <h2>Ngày giỗ sắp tới</h2>
+          <div id="giaPhaGio"></div>
+        </section>
+        <section class="card lich-block">
+          <h2>Cây gia phả</h2>
+          <div id="giaPhaTree"></div>
+        </section>
+        <p class="lich-note">Dữ liệu gia phả chỉ lưu trong trình duyệt của máy này, không gửi đi đâu. Nên bấm “Xuất JSON” để sao lưu. Người mất trong tháng nhuận được cúng giỗ vào tháng thường cùng số; tháng thiếu không có ngày 30 thì cúng ngày 29.</p>
+      </section>
+
+      <section id="tab-kinhdich" class="tab-panel">
+        <div class="card selector-bar lich-form">
+          <button id="kdTimeButton" class="primary-button" type="button">Lập quẻ theo giờ hiện tại</button>
+          <button id="kdCoinButton" type="button">Gieo 3 đồng xu</button>
+          <form id="kdNumberForm" class="kd-number-form">
+            <label>Số thứ nhất
+              <input id="kdNumA" type="number" min="1" max="999999" required>
+            </label>
+            <label>Số thứ hai
+              <input id="kdNumB" type="number" min="1" max="999999" required>
+            </label>
+            <button type="submit">Lập quẻ theo số</button>
+          </form>
+        </div>
+        <div id="kdResult"></div>
+        <section class="card lich-block">
+          <h2>64 quẻ</h2>
+          <label>Tìm quẻ
+            <input id="kdSearch" type="search" placeholder="Số, tên quẻ hoặc từ khóa">
+          </label>
+          <div id="kdList" class="kd-list"></div>
+        </section>
+        <p class="lich-note">Lập quẻ theo Mai Hoa Dịch Số (năm chi, tháng, ngày âm lịch và giờ; hoặc hai số bạn nghĩ ra) và cách gieo 3 đồng xu (mặt ngửa 3, mặt sấp 2). Thứ tự quẻ theo Văn Vương. Lời giải là tóm tắt ngắn để tham khảo.</p>
+      </section>
+
+      <section id="tab-vanhan" class="tab-panel">
+        <form id="vhForm" class="card selector-bar lich-form">
+          <label>Năm sinh (âm lịch)
+            <input id="vhBirthYear" type="number" min="1600" max="2600" required>
+          </label>
+          <label>Giới tính
+            <select id="vhGender">
+              <option value="1">Nam</option>
+              <option value="-1">Nữ</option>
+            </select>
+          </label>
+          <label>Năm xem
+            <input id="vhYear" type="number" min="1600" max="2700" required>
+          </label>
+          <button id="vhFromBirth" type="button">Lấy từ thông tin sinh</button>
+          <button class="primary-button" type="submit">Xem vận hạn</button>
+        </form>
+        <div id="vhResult"></div>
+        <p class="lich-note">Sao Cửu diệu và hạn tính theo tuổi mụ và giới tính, theo bảng phổ thông ở Việt Nam. Kim lâu: tuổi mụ chia 9 dư 1, 3, 6, 8. Hoang ốc: 6 cung, 10 tuổi khởi ở Nhất Cát. Tam tai theo nhóm tam hợp của tuổi. Đại hạn, tiểu hạn, lưu Thái Tuế và lưu nguyệt lấy từ lá số đã lập; lưu nguyệt dùng Đẩu quân theo phép Nam phái phổ biến. Chỉ để tham khảo.</p>
+        <details class="card lich-giai-thich">
+          <summary>Sao, hạn, Tam tai, Kim lâu, Hoang ốc nghĩa là gì?</summary>
+          <ul>
+            <li><b>Tuổi mụ:</b> năm xem trừ năm sinh âm lịch rồi cộng 1. Người sinh trước Tết thì năm sinh âm lịch là năm trước.</li>
+            <li><b>Sao chiếu mệnh:</b> 9 sao luân phiên mỗi năm. Tốt: Thái Dương, Thái Âm, Mộc Đức, Thủy Diệu. Hơi xấu: Thổ Tú, Vân Hớn, Thái Bạch. Xấu: La Hầu, Kế Đô.</li>
+            <li><b>Hạn:</b> 8 hạn luân phiên. Nặng: Huỳnh Tuyền, Toán Tận, Diêm Vương. Vừa: Thiên La, Địa Võng. Nhẹ: Tam Kheo, Ngũ Mộ, Thiên Tinh.</li>
+            <li><b>Tam tai:</b> 3 năm liền theo nhóm tuổi tam hợp. Dân gian kiêng khởi sự lớn, mua bán lớn trong 3 năm này.</li>
+            <li><b>Kim lâu:</b> chỉ xét khi cưới (tuổi cô dâu) và làm nhà (tuổi chủ nhà). Có 4 loại: thân (hại bản thân), thê (hại vợ), tử (hại con), lục súc (hại vật nuôi, làm ăn).</li>
+            <li><b>Hoang ốc:</b> chỉ xét khi làm nhà. Tam Địa Sát, Ngũ Thọ Tử, Lục Hoang Ốc là xấu; Nhất Cát, Nhì Nghi, Tứ Tấn Tài là tốt.</li>
+            <li><b>Mượn tuổi:</b> năm chủ nhà phạm Kim lâu, Hoang ốc hoặc Tam tai thì thường nhờ người hợp tuổi đứng ra động thổ, mục "Năm làm nhà" ở tab Tuổi hợp gợi ý tuổi mượn.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="tab-tuoihop" class="tab-panel">
+        <form id="thForm" class="card selector-bar lich-form">
+          <label>Xem cho
+            <select id="thLoai">
+              <option value="vo_chong">Vợ chồng</option>
+              <option value="lam_an">Làm ăn, hợp tác</option>
+            </select>
+          </label>
+          <label>Người 1: năm sinh âm lịch
+            <input id="thYear1" type="number" min="1600" max="2600" required>
+          </label>
+          <label>Người 1: giới tính
+            <select id="thGender1"><option value="1">Nam</option><option value="-1">Nữ</option></select>
+          </label>
+          <label>Người 2: năm sinh âm lịch
+            <input id="thYear2" type="number" min="1600" max="2600" required>
+          </label>
+          <label>Người 2: giới tính
+            <select id="thGender2"><option value="-1">Nữ</option><option value="1">Nam</option></select>
+          </label>
+          <button class="primary-button" type="submit">Xem tuổi hợp</button>
+        </form>
+        <div id="thResult"></div>
+
+        <form id="lnForm" class="card selector-bar lich-form">
+          <label>Năm sinh gia chủ (âm lịch)
+            <input id="lnBirthYear" type="number" min="1600" max="2600" required>
+          </label>
+          <label>Năm định làm nhà, động thổ
+            <input id="lnYear" type="number" min="1600" max="2700" required>
+          </label>
+          <button class="primary-button" type="submit">Xem tuổi làm nhà</button>
+        </form>
+        <div id="lnResult"></div>
+
+        <form id="nhForm" class="card selector-bar lich-form">
+          <label>Lấy hành theo
+            <select id="nhNguon">
+              <option value="menh">Mệnh năm sinh (nạp âm)</option>
+              <option value="dungthan">Dụng thần Bát tự (cần lập lá số)</option>
+            </select>
+          </label>
+          <label>Năm sinh (âm lịch)
+            <input id="nhBirthYear" type="number" min="1600" max="2600">
+          </label>
+          <label>Kiểm tra tên (không bắt buộc)
+            <input id="nhTen" type="text" maxlength="60" placeholder="Ví dụ: Nguyễn Minh Lâm">
+          </label>
+          <button class="primary-button" type="submit">Xem màu, số, tên hợp</button>
+        </form>
+        <div id="nhResult"></div>
+        <p class="lich-note">Tuổi hợp: so 5 yếu tố (mệnh nạp âm, thiên can, địa chi, cung phi Bát trạch, ngũ hành cung phi) cho vợ chồng, 3 yếu tố đầu cho làm ăn; mỗi yếu tố 0 đến 2 điểm rồi quy về thang 10. Năm cưới xét Kim lâu theo tuổi mụ cô dâu. Tuổi làm nhà tránh Kim lâu, Hoang ốc xấu, Tam tai; mượn tuổi lấy người không phạm và không xung năm. Màu và số theo hành sinh, hành khắc; số theo Hà đồ. Tên gợi ý theo nghĩa chữ Hán, các trường phái khác có thể tính theo số nét. Dụng thần lấy từ chỉ báo cân bằng sơ bộ của Bát tự, chưa phải phép định Dụng thần chuyên sâu.</p>
+      </section>
+
+      <section id="tab-huyenkhong" class="tab-panel">
+        <form id="hkForm" class="card selector-bar lich-form">
+          <label>Độ hướng nhà (0–359°, đo mặt tiền nhìn ra)
+            <input id="hkDo" type="number" min="0" max="359.9" step="0.1" required placeholder="Ví dụ 180">
+          </label>
+          <label>Năm xây hoặc nhập trạch
+            <input id="hkNam" type="number" min="1864" max="2043" required>
+          </label>
+          <label>Vận
+            <select id="hkVan">
+              <option value="">Theo năm xây</option>
+              <option value="7">Vận 7 (1984–2003)</option>
+              <option value="8">Vận 8 (2004–2023)</option>
+              <option value="9">Vận 9 (2024–2043)</option>
+            </select>
+          </label>
+          <label class="lich-check"><input id="hkTheQuai" type="checkbox" checked> Dùng thế quái khi hướng sát ranh giới sơn (dưới 3°)</label>
+          <button class="primary-button" type="submit">Lập tinh bàn</button>
+        </form>
+        <div id="hkResult"></div>
+        <p class="lich-note">Huyền không phi tinh theo phép Tam nguyên cửu vận: vận bàn, sơn tinh, hướng tinh bay theo âm dương của 24 sơn; niên tinh, nguyệt tinh tính theo tiết khí (năm bắt đầu từ Lập xuân). Nhà sửa lớn (thay mái, thay cửa chính) thì tính lại theo vận lúc sửa. Nhà kiêm hướng (cách ranh giới sơn dưới 3°) dùng thế quái theo khẩu quyết phổ biến; các phái có thể khác nhau. Chỉ để tham khảo.</p>
+        <details class="card lich-giai-thich" open>
+          <summary>Cách đo hướng nhà bằng điện thoại</summary>
+          <ol>
+            <li>Đứng ở cửa chính, quay lưng vào nhà, mặt nhìn thẳng ra ngoài. Hướng nhà là hướng mặt bạn đang nhìn.</li>
+            <li>Mở app la bàn, đặt điện thoại nằm phẳng, cách cửa sắt, xe máy, tủ lạnh, cột bê tông ít nhất 1–2 m.</li>
+            <li>Đo 3 lần ở 3 chỗ khác nhau (cửa, giữa nhà, sân), lấy số ở giữa. Nếu 3 lần lệch nhau quá 5°, có vật nhiễm từ gần đó.</li>
+            <li>Nhập số độ (ví dụ 180 là Nam, 90 là Đông). Nhà hướng cách ranh giới sơn dưới 3° là nhà kiêm hướng, app tính theo thế quái; nên đo lại bằng la bàn chuyên dụng cho chắc.</li>
+          </ol>
+          <p><b>Cách đọc tinh bàn:</b> hướng tinh (số phải trên) chủ tiền bạc, hợp đặt cửa, phòng khách, nơi làm việc ở cung có sao vượng hoặc sinh khí. Sơn tinh (số trái trên) chủ sức khỏe, con người, hợp đặt phòng ngủ ở cung có sao vượng hoặc sinh khí. Cung gặp Ngũ Hoàng hoặc Nhị Hắc của năm nên giữ yên, tránh khoan đục, sửa chữa.</p>
+        </details>
+      </section>
+
+      <section id="tab-thanso" class="tab-panel">
+        <form id="tshForm" class="card selector-bar lich-form">
+          <label>Họ và tên khai sinh
+            <input id="tshTen" type="text" autocomplete="off" placeholder="Có thể bỏ trống">
+          </label>
+          <label>Ngày sinh dương lịch
+            <input id="tshNgay" type="date" required>
+          </label>
+          <label>Năm xem
+            <input id="tshNam" type="number" min="1900" max="2200" required>
+          </label>
+          <button class="primary-button" type="submit">Xem thần số học</button>
+        </form>
+        <div id="tshResult"></div>
+        <p class="lich-note">Thần số học Pythagoras theo cách tính phổ biến ở Việt Nam: số chủ đạo cộng mọi chữ số của ngày sinh dương lịch, giữ 11, 22, 33. Tên bỏ dấu, chữ Y tính là nguyên âm khi không đứng cạnh nguyên âm khác (một số sách luôn tính Y là nguyên âm). Chỉ để tham khảo.</p>
+        <details class="card lich-giai-thich">
+          <summary>Các con số nghĩa là gì?</summary>
+          <ul>
+            <li><b>Số chủ đạo:</b> con số chính, nói về tính cách và bài học lớn của đời người.</li>
+            <li><b>Số ngày sinh:</b> năng khiếu tự nhiên. <b>Số thái độ:</b> cách bạn phản ứng lần đầu với người, việc mới.</li>
+            <li><b>Số sứ mệnh, linh hồn, nhân cách:</b> tính từ họ tên khai sinh; lần lượt là mục tiêu cả đời, mong muốn bên trong và ấn tượng bên ngoài.</li>
+            <li><b>Biểu đồ ngày sinh:</b> các chữ số trong ngày sinh xếp vào lưới 3×3. Một hàng hoặc cột đủ 3 số là mũi tên đầy (điểm mạnh), trống cả 3 là mũi tên trống (điểm cần rèn).</li>
+            <li><b>4 đỉnh cao:</b> 4 giai đoạn 9 năm, mỗi giai đoạn có một chủ đề (số) và một thử thách. Thử thách 0 nghĩa là được tự chọn bài học.</li>
+            <li><b>Năm cá nhân:</b> chu kỳ 9 năm, từ năm 1 (khởi đầu) đến năm 9 (kết thúc).</li>
+          </ul>
+          <p>Thần số học là hệ thống tham khảo, chưa được khoa học kiểm chứng.</p>
+        </details>
+      </section>
+
       <section id="tab-json" class="tab-panel">
         <div class="card json-toolbar">
           <button id="copyJsonButton" type="button">Sao chép JSON</button>
@@ -299,7 +593,7 @@
 
   <footer>
     <p>Tử Vi và Bát Tự chỉ dùng tham khảo xu hướng; không thay thế tư vấn y tế, tài chính, pháp lý hoặc nghề nghiệp.</p>
-    <p>Web v1.32 · Tuvi111 deterministic · Local Rules Full · Hiep TuVi 0.6B on-demand.</p>
+    <p>Web v1.33 · Tuvi111 deterministic · Local Rules Full · AI qua máy tính.</p>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -312,16 +606,24 @@
   <script src="knowledge/bazi.js?v=2.0.0" defer></script>
   <script src="knowledge/schools.js?v=2.0.0" defer></script>
   <script src="hiep-tuvi-knowledge.js?v=2.0.1" defer></script>
-  <script src="app.js?v=1.29" defer></script>
-  <script src="autonomous.js?v=1.30" defer></script>
+  <script src="app.js?v=1.29.2" defer></script>
+  <script src="lich-ngay-tot.js?v=1.3.0" defer></script>
+  <script src="lich-ui.js?v=1.9.0" defer></script>
+  <script src="gia-pha.js?v=1.1.0" defer></script>
+  <script src="kinh-dich.js?v=1.0.0" defer></script>
+  <script src="van-han.js?v=1.0.0" defer></script>
+  <script src="van-han-ui.js?v=1.0.0" defer></script>
+  <script src="huyen-khong.js?v=1.2.0" defer></script>
+  <script src="than-so-hoc.js?v=1.0.0" defer></script>
+  <script src="tien-ich-3-ui.js?v=1.3.0" defer></script>
+  <script src="chia-se.js?v=1.0.1" defer></script>
+  <script src="so-la-so.js?v=1.0.0" defer></script>
+  <script src="tab-a11y.js?v=1.0.0" defer></script>
+  <script src="autonomous.js?v=1.31" defer></script>
   <script src="webgpu-failure-guard.js?v=1.25" defer></script>
   <script src="offline-summary.js?v=2.2.0" defer></script>
-  <script src="browser-native-ai.js?v=1.0.1" defer></script>
-  <script src="browser-cpu-ai.js?v=1.1.0" defer></script>
-  <script src="cloud-ai.js?v=1.3.0" defer></script>
-  <script src="analysis-choice.js?v=1.30" defer></script>
-  <script src="ai-lite-router.js?v=1.8.0" defer></script>
-  <script src="hiep-tuvi-06b.js?v=0.1.0" defer></script>
-  <script src="hiep-tuvi-06b-domain.js?v=0.1.1" defer></script>
+  <script src="cloud-ai.js?v=1.5.0" defer></script>
+  <script src="analysis-choice.js?v=1.31" defer></script>
+  <script src="ai-lite-router.js?v=1.9.0" defer></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
       <button class="secondary-button" type="button" id="analysisChoiceLocal">Lá số cục bộ</button>
       <form id="analysisChoiceAi">
         <label for="analysisChoiceToken">Mã AI (ChatGPT)</label>
-        <input id="analysisChoiceToken" type="password" inputmode="numeric" autocomplete="off" aria-describedby="analysisChoiceStatus">
+        <input id="analysisChoiceToken" type="password" autocomplete="off" spellcheck="false" aria-describedby="analysisChoiceStatus">
         <button class="primary-button" type="submit">AI phân tích (ChatGPT)</button>
       </form>
       <p id="analysisChoiceStatus" class="analysis-choice-status" role="status"></p>
@@ -78,7 +78,9 @@
       buttons.forEach((button) => { button.disabled = false; });
 
       if (result !== "ok") {
-        status.textContent = result === "wrong" ? "Mã không đúng" : "Máy ChatGPT đang tắt — hãy chọn Lá số cục bộ";
+        status.textContent = result === "wrong" ? "Mã không đúng"
+          : result === "unconfigured" ? "Chưa cài địa chỉ cầu nối AI — hãy chọn Lá số cục bộ"
+          : "Máy ChatGPT đang tắt — hãy chọn Lá số cục bộ";
         (result === "wrong" ? tokenInput : localButton).focus();
         return;
       }
