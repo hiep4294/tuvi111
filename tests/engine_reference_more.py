@@ -1,5 +1,6 @@
 """Đối chiếu thêm sao phụ: Thái tuế, Không Kiếp, Khốc Hư, Long Phượng, Hồng Hỷ, Đào hoa,
-Cô Quả, Hình Riêu Y, Thai Tọa, Quang Quý, Tài Thọ, Đẩu quân, vòng Tràng sinh, Tuần, Triệt.
+Cô Quả, Hình Riêu Y, Thai Tọa, Quang Quý, Tài Thọ, Đẩu quân, vòng Tràng sinh, Tuần, Triệt,
+vòng Bác sỹ, vòng Thái tuế, Tiểu hạn.
 Dùng: python3 engine_reference_more.py <thư mục engine.zip đã giải nén> [số lá số]
 """
 import json, sys, random, datetime
@@ -37,6 +38,12 @@ def ref(lm, ld, ycan, ychi, hb, g):
     s["Tràng sinh"] = start
     names = ["Tràng sinh","Mộc dục","Quan đới","Lâm quan","Đế vượng","Suy","Bệnh","Tử","Mộ","Tuyệt","Thai","Dưỡng"]
     for i, n in enumerate(names): s[n] = M(start + (i if thuan else -i))
+    loc = [3,4,6,7,6,7,9,10,12,1][ycan]
+    for i, n in enumerate(["Bác sỹ","Lực sĩ","Thanh long","Tiểu hao","Tướng quân","Tấu thư","Phi liêm","Hỷ thần","Bệnh phù","Đại hao","Phục binh","Quan phù"]):
+        s["BS:" + n] = M(loc + (i if thuan else -i))
+    for i, n in enumerate(["Thái tuế","Thiếu dương","Tang môn","Thiếu âm","Quan phù","Tử phù","Tuế phá","Long đức","Bạch hổ","Phúc đức","Điếu khách","Trực phù"]):
+        s["TT:" + n] = M(Y + i)
+    s["_tieuhan_start"] = {3:5,7:5,11:5, 9:11,1:11,5:11, 6:8,10:8,2:8, 12:2,4:2,8:2}[Y]
     yi = sexa(ycan, ychi); dstart = yi - yi % 10
     tuan = {M((dstart+10) % 12 + 1), M((dstart+11) % 12 + 1)}
     triet = {0:{9,10},5:{9,10},1:{7,8},6:{7,8},2:{5,6},7:{5,6},3:{3,4},8:{3,4},4:{1,2},9:{1,2}}[ycan]
@@ -54,7 +61,21 @@ for _ in range(N):
     for p in c['palaces']:
         for x in p['stars']:
             got.setdefault(x['saoTen'], p['branch_id'])
+    # vòng Bác sỹ và vòng Thái tuế có tên trùng (Quan phù, Phúc đức): lấy mọi cung chứa tên đó
+    allpos = {}
+    for p in c['palaces']:
+        for x in p['stars']:
+            allpos.setdefault(x['saoTen'], set()).add(p['branch_id'])
     n += 1
+    CHI = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"]
+    st = s.pop("_tieuhan_start")
+    for p in c['palaces']:
+        step = (p['branch_id'] - st) if g == 1 else (st - p['branch_id'])
+        exp = CHI[((ly + 8) % 12 + step) % 12]
+        if p['minor_limit'] != exp: bad.setdefault('Tiểu hạn', []).append((str(d), g, p['branch_id'], p['minor_limit'], exp)); break
+    for k in [k for k in s if k[:3] in ("BS:", "TT:")]:
+        v = s.pop(k)
+        if v not in allpos.get(k[3:], set()): bad.setdefault(k, []).append((str(d), h, g, sorted(allpos.get(k[3:], set())), v))
     for k, v in s.items():
         if got.get(k) != v: bad.setdefault(k, []).append((str(d), h, g, (lm, ld, ly, hb), got.get(k), v))
     gt = {p['branch_id'] for p in c['palaces'] if p['has_tuan']}; gr = {p['branch_id'] for p in c['palaces'] if p['has_triet']}

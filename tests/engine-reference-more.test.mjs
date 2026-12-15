@@ -15,7 +15,7 @@ try {
   const r = JSON.parse(out.trim().split("\n").pop());
   assert.equal(r.checked, 300);
   assert.deepEqual(r.mismatch, {}, JSON.stringify(r.examples));
-  console.log("PASS: 300 lá số khớp sao phụ, Tràng sinh, Tuần, Triệt");
+  console.log("PASS: 300 lá số khớp sao phụ, Tràng sinh, Bác sỹ, Thái tuế, Tiểu hạn, Tuần, Triệt");
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
