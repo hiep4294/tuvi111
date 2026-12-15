@@ -100,3 +100,18 @@ console.log("PASS: lịch âm, ngày tốt, hướng hợp, Kinh Dịch");
   const enc = new TextEncoder();
   for (const dong of ics.split("\r\n")) assert.ok(enc.encode(dong).length <= 75, dong);
 }
+
+// Đổi ngày âm, dương: đổi đi đổi lại phải khớp, tháng nhuận sai trả null
+{
+  for (const [d, m, y] of [[1, 1, 2026], [17, 2, 2026], [31, 12, 2026], [29, 2, 2024], [15, 8, 1990]]) {
+    const am = L.solarToLunar(d, m, y);
+    const back = L.lunarToSolar(am.day, am.month, am.year, am.leap);
+    assert.equal(JSON.stringify(back), JSON.stringify([d, m, y]));
+  }
+  assert.equal(JSON.stringify(L.lunarToSolar(1, 1, 2026, false)), JSON.stringify([17, 2, 2026]));
+  assert.equal(L.lunarToSolar(1, 3, 2026, true), null);
+  assert.equal(L.lunarMonthLength(3, 2026, true), 0);
+  const ui = require("node:fs").readFileSync(new URL("../lich-ui.js", import.meta.url), "utf8");
+  assert.match(ui, /doiAmForm/);
+  assert.match(ui, /chỉ có \$\{len\} ngày/);
+}
