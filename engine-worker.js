@@ -31,7 +31,7 @@ async function boot() {
     const errors = [];
     for (const url of engineCandidates) {
       try {
-        const candidate = await fetchWithTimeout(url, { cache: "no-store" }, 30000);
+        const candidate = await fetchWithTimeout(url, { cache: "no-cache" }, 30000);
         if (candidate.ok) { response = candidate; break; }
         errors.push(`${url.pathname}: HTTP ${candidate.status}`);
       } catch (error) {

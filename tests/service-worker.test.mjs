@@ -10,6 +10,7 @@ const source = readFileSync(join(root, "service-worker.js"), "utf8");
 function createHarness(failingAsset = "") {
   const handlers = new Map();
   const stored = [];
+  const opened = [];
   const context = {
     URL,
     console,
@@ -22,7 +23,7 @@ function createHarness(failingAsset = "") {
       addEventListener(type, handler) { handlers.set(type, handler); },
     },
     caches: {
-      async open() { return { async put(asset) { stored.push(String(asset)); } }; },
+      async open(name) { opened.push(name); return { async put(asset) { stored.push(String(asset)); }, async match() { return undefined; } }; },
       async keys() { return []; },
       async delete() { return true; },
       async match() { return undefined; },
@@ -37,7 +38,7 @@ function createHarness(failingAsset = "") {
     },
   };
   vm.runInNewContext(source, context, { filename: "service-worker.js" });
-  return { handlers, stored, context };
+  return { handlers, stored, opened, context };
 }
 
 async function runInstall(harness) {
@@ -68,8 +69,7 @@ const cachedChoice = new Response("cached choice script");
 success.context.fetch = async () => { throw new TypeError("Offline"); };
 success.context.caches.match = async (request, options) => {
   assert.equal(request, choiceRequest);
-  assert.equal(options.ignoreSearch, true);
-  return cachedChoice;
+  return options?.ignoreSearch ? cachedChoice : undefined;
 };
 let choiceResponse;
 success.handlers.get("fetch")({ request: choiceRequest, respondWith(promise) { choiceResponse = promise; } });
@@ -87,6 +87,29 @@ assert.ok(!success.stored.includes("./hiep-tuvi-06b-worker.js"));
 assert.ok(!success.stored.includes("./hiep-tuvi-06b-domain.js"));
 assert.ok(!success.stored.includes("./cpu-ai-fallback.js"), "v1.25 must not preload the old full CPU report router");
 assert.ok(success.stored.includes("./vendor/pyodide/pyodide.asm.wasm"));
+
+// Pyodide nằm trong cache riêng, không bị xoá khi đổi phiên bản app
+assert.ok(success.opened.some((n) => /^tuvi-vendor-pyodide-/.test(n)));
+{
+  const deleted = [];
+  const h = createHarness();
+  h.context.caches.keys = async () => ["tuvi-cu", "tuvi-vendor-pyodide-0.27.7", ...h.opened];
+  h.context.caches.delete = async (k) => { deleted.push(k); return true; };
+  let t; h.handlers.get("activate")({ waitUntil(p) { t = p; } }); await t;
+  assert.deepEqual(deleted, ["tuvi-cu"]);
+}
+// File có ?v= đã có trong cache thì trả ngay, không gọi mạng
+{
+  const h = createHarness();
+  const req = new Request("https://example.test/app.js?v=9.9.9");
+  const cached = new Response("cached app");
+  let netCalls = 0;
+  h.context.fetch = async () => { netCalls++; return new Response("net"); };
+  h.context.caches.match = async (r, o) => (o ? undefined : cached);
+  let res; h.handlers.get("fetch")({ request: req, respondWith(p) { res = p; } });
+  assert.equal(await res, cached);
+  assert.equal(netCalls, 0);
+}
 
 const failure = createHarness("./cloud-ai.js");
 await assert.rejects(runInstall(failure), /Cannot cache/);
