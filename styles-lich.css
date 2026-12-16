@@ -170,3 +170,8 @@
 .so-la-so select { width: 100%; }
 .so-la-so-nut { display: flex; flex-wrap: wrap; gap: 8px; }
 .tab-panel:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Giải xăm */
+.xam-tho { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.xam-tho p { margin: 0; line-height: 1.7; }
+.xam-tho p[lang="zh-Hant"] { font-size: 1.15em; letter-spacing: 0.05em; }

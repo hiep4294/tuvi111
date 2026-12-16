@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+const require = createRequire(import.meta.url);
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const GX = require("../giai-xam.js");
+const bo = require("../xam-quan-am.js");
+
+test("bộ Quan Âm đủ 100 thẻ, mỗi thẻ 4 câu thơ, 4 câu âm và lời giải", () => {
+  assert.equal(bo.the.length, 100);
+  const hang = {};
+  for (let n = 1; n <= 100; n++) {
+    const t = GX.docThe(bo, n);
+    assert.equal(t.so, n, `thẻ ${n} sai số`);
+    assert.ok(["Thượng", "Trung", "Hạ"].includes(t.hang), `thẻ ${n} hạng ${t.hang}`);
+    assert.equal(t.tho.length, 4, `thẻ ${n} thơ`);
+    assert.equal(t.am.length, 4, `thẻ ${n} âm`);
+    for (const c of t.tho) assert.ok(/^[㐀-鿿豈-﫿]{7}$/.test(c), `thẻ ${n} câu "${c}" không phải 7 chữ Hán`);
+    for (const c of t.am) assert.equal(c.trim().split(/\s+/).length, 7, `thẻ ${n} âm "${c}" không đủ 7 tiếng`);
+    assert.ok(t.tich && t.y.length > 10 && t.khuyen.length > 10, `thẻ ${n} thiếu lời giải`);
+    hang[t.hang] = (hang[t.hang] || 0) + 1;
+  }
+  assert.deepEqual(hang, { "Thượng": 31, "Trung": 49, "Hạ": 20 });
+});
+
+test("thẻ ngoài khoảng trả null, thẻ 1 đúng văn bản", () => {
+  assert.equal(GX.docThe(bo, 0), null);
+  assert.equal(GX.docThe(bo, 101), null);
+  assert.equal(GX.docThe(bo, 2.5), null);
+  const t = GX.docThe(bo, 1);
+  assert.equal(t.tho[0], "開天開地作良縁");
+  assert.equal(t.am[0], "Khai thiên khai địa tác lương duyên");
+});
+
+test("rút ngẫu nhiên luôn trong 1..soThe và đều", () => {
+  let x = 0;
+  const seq = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+  const dem = new Array(101).fill(0);
+  for (let i = 0; i < 20000; i++) dem[GX.rutNgauNhien(100, seq)]++;
+  assert.equal(dem[0], 0);
+  for (let n = 1; n <= 100; n++) assert.ok(dem[n] > 100, `số ${n} quá ít`);
+  for (let i = 0; i < 2000; i++) { const s = GX.rutNgauNhien(100); assert.ok(s >= 1 && s <= 100); }
+});
+
+test("HTML thoát ký tự đặc biệt, trang có tab và script", () => {
+  const h = GX.htmlThe({ ten: "<b>", thuongDung: "x", nguon: "y" }, { so: 1, hang: "Trung", tich: "<i>", tho: ["a"], am: ["b"], y: "<script>", khuyen: "k", nhanHang: "" });
+  assert.ok(!/<script>|<b>|<i>/.test(h));
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.match(html, /data-tab="xinxam"/);
+  assert.match(html, /id="xxForm"/);
+  assert.match(html, /giai-xam\.js\?v=/);
+  assert.equal(GX.timBo("quan-am").soThe, 100);
+});

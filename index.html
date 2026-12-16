@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css?v=1.25">
   <link rel="stylesheet" href="styles-autonomous.css?v=1.30">
-  <link rel="stylesheet" href="styles-lich.css?v=1.13.0">
+  <link rel="stylesheet" href="styles-lich.css?v=1.14.0">
 </head>
 <body>
   <header class="topbar">
@@ -99,6 +99,7 @@
         <button class="tab-button" data-tab="huong">Hướng hợp</button>
         <button class="tab-button" data-tab="giapha">Gia phả &amp; ngày giỗ</button>
         <button class="tab-button" data-tab="kinhdich">Kinh Dịch</button>
+        <button class="tab-button" data-tab="xinxam">Giải xăm</button>
         <button class="tab-button" data-tab="vanhan">Vận hạn năm</button>
         <button class="tab-button" data-tab="tuoihop">Tuổi hợp &amp; ngũ hành</button>
         <button class="tab-button" data-tab="huyenkhong">Huyền không</button>
@@ -448,6 +449,25 @@
         <p class="lich-note">Lập quẻ theo Mai Hoa Dịch Số (năm chi, tháng, ngày âm lịch và giờ; hoặc hai số bạn nghĩ ra) và cách gieo 3 đồng xu (mặt ngửa 3, mặt sấp 2). Thứ tự quẻ theo Văn Vương. Lời giải là tóm tắt ngắn để tham khảo.</p>
       </section>
 
+      <section id="tab-xinxam" class="tab-panel">
+        <div class="card selector-bar lich-form">
+          <form id="xxForm" class="kd-number-form">
+            <label>Bộ xăm
+              <select id="xxBo">
+                <option value="quan-am">Quan Âm (100 thẻ)</option>
+              </select>
+            </label>
+            <label>Số thẻ
+              <input id="xxSo" type="number" inputmode="numeric" min="1" max="100" required>
+            </label>
+            <button type="submit" class="primary-button">Xem lời giải</button>
+            <button id="xxRut" type="button">Rút ngẫu nhiên</button>
+          </form>
+        </div>
+        <div id="xxResult" aria-live="polite"></div>
+        <p class="lich-note">Nhập số thẻ bạn xin được ở đền, chùa để xem thơ, âm Hán Việt và lời giải ngắn. Thơ là văn bản cổ truyền; ý thơ và lời khuyên do ứng dụng viết, chỉ để tham khảo. Không có xăm thuốc.</p>
+      </section>
+
       <section id="tab-vanhan" class="tab-panel">
         <form id="vhForm" class="card selector-bar lich-form">
           <label>Năm sinh (âm lịch)
@@ -651,6 +671,7 @@
   <script src="lich-ui.js?v=1.11.0" defer></script>
   <script src="gia-pha.js?v=1.2.0" defer></script>
   <script src="kinh-dich.js?v=1.0.0" defer></script>
+  <script src="giai-xam.js?v=1.0.0" defer></script>
   <script src="van-han.js?v=1.0.0" defer></script>
   <script src="van-han-ui.js?v=1.0.0" defer></script>
   <script src="hop-hon.js?v=1.0.0" defer></script>
