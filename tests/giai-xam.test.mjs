@@ -26,6 +26,27 @@ test("bộ Quan Âm đủ 100 thẻ, mỗi thẻ 4 câu thơ, 4 câu âm và l�
   assert.deepEqual(hang, { "Thượng": 31, "Trung": 49, "Hạ": 20 });
 });
 
+test("bộ Quan Thánh đủ 100 thẻ, hạng sáu bậc, có lời khuyên theo nhóm", () => {
+  const qt = require("../xam-quan-thanh.js");
+  assert.equal(qt.the.length, 100);
+  const dem = {};
+  for (let n = 1; n <= 100; n++) {
+    const t = GX.docThe(qt, n);
+    assert.equal(t.so, n);
+    assert.equal(t.tho.length, 4);
+    for (const c of t.tho) assert.ok(/^[\u3400-\u9fff]{7}$/.test(c), `thẻ ${n} "${c}"`);
+    for (const c of t.am) assert.equal(c.trim().split(/\s+/).length, 7, `thẻ ${n} âm "${c}"`);
+    assert.ok(t.nhanHang, `thẻ ${n} thiếu lời theo hạng (${t.hang})`);
+    assert.ok(t.y.length > 10 && t.khuyen.length > 10);
+    dem[t.hang] = (dem[t.hang] || 0) + 1;
+  }
+  assert.equal(GX.docThe(qt, 1).tho[0], "巍巍獨步向雲間");
+  assert.equal(dem["Thượng thượng"], 9);
+  assert.equal(dem["Hạ hạ"], 19);
+  assert.equal(GX.timBo("quan-thanh").soThe, 100);
+  assert.ok(!GX.htmlThe(qt, GX.docThe(qt, 1)).includes(" ·  "), "không để trống tích");
+});
+
 test("thẻ ngoài khoảng trả null, thẻ 1 đúng văn bản", () => {
   assert.equal(GX.docThe(bo, 0), null);
   assert.equal(GX.docThe(bo, 101), null);
