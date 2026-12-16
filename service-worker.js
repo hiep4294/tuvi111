@@ -1,4 +1,4 @@
-const CACHE = "tuvi-battu-web-v1.32-bridge-lich35-tet";
+const CACHE = "tuvi-battu-web-v1.32-bridge-lich36-thantai";
 const CORE_ASSETS = [
   "./",
   "./index.html",

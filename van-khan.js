@@ -154,6 +154,17 @@
         ...KET],
     },
     {
+      ma: "via-than-tai", ten: "Vía Thần Tài (mùng 10 tháng Giêng)",
+      goiY: (i) => (i.lunar.month === 1 && i.lunar.day === 10 ? "" : "Ngày vía Thần Tài là mùng 10 tháng Giêng; ngày thường có thể cúng Thần Tài vào mùng Một, ngày Rằm."),
+      soan: (i) => [...MO,
+        "Con kính lạy Ngài Thần Tài, Ngài Thổ địa cai quản nơi này.",
+        "Con kính lạy Ngài Bản cảnh Thành hoàng, Ngài Bản gia Táo quân cùng chư vị Tôn thần.",
+        `Hôm nay là ${ngayAm(i)}${i.lunar.month === 1 && i.lunar.day === 10 ? ", ngày vía Thần Tài" : ""}.`, tinChu(i),
+        "Con thành tâm sắm lễ hương hoa, trà quả, phẩm vật, kính dâng lên các Ngài.",
+        "Cúi xin các Ngài phù hộ cho việc làm ăn được thuận lợi, buôn bán hanh thông, tiền vào dồi dào, gia đình mạnh khỏe, bình an.",
+        ...KET],
+    },
+    {
       ma: "giao-thua-ngoai", ten: "Giao thừa ngoài trời",
       goiY: goiYGiaoThua,
       soan: (i) => {
