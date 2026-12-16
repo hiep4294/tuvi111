@@ -381,6 +381,8 @@ function initWorker() {
       setEngineState("ready", msg.message);
       $("generateButton").disabled = false;
       setTimeout(() => $("progressWrap").style.display = "none", 700);
+      // Người dùng quay lại: tự vẽ lại lá số lần trước ngay khi bộ máy sẵn sàng, khỏi bấm thêm.
+      if (!state.chart && localStorage.getItem("tuvi-web-last-input")) generate(null, { auto: true });
     } else if (msg.type === "fatal") {
       setEngineState("error", "Không tải được bộ máy");
       setProgress("Lỗi: " + msg.error + " — hãy nhấn Ctrl+F5 hoặc xóa dữ liệu trang rồi tải lại.", 100);
@@ -494,9 +496,11 @@ function parseForm() {
   };
 }
 
-async function generate(event) {
+async function generate(event, { auto = false } = {}) {
   event?.preventDefault();
   if (!state.workerReady) return;
+  if (auto && state.generating) return;
+  state.generating = true;
   const button = $("generateButton");
   button.disabled = true;
   button.textContent = "Đang lập lá số...";
@@ -514,10 +518,12 @@ async function generate(event) {
     renderAll();
     renderOfflineSummary(state.chart);
     localStorage.setItem("tuvi-web-last-input", JSON.stringify(parseForm()));
-    toast("Đã lập lá số trên thiết bị");
+    toast(auto ? "Đã mở lại lá số lần trước" : "Đã lập lá số trên thiết bị");
   } catch (error) {
-    alert("Không thể lập lá số:\n" + error.message);
+    // Tự mở lại mà lỗi thì im lặng: người dùng vẫn bấm "Lập lá số" như thường.
+    if (!auto) alert("Không thể lập lá số:\n" + error.message);
   } finally {
+    state.generating = false;
     button.disabled = false;
     button.textContent = "Lập lá số";
   }
