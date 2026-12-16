@@ -175,3 +175,6 @@
 .xam-tho { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 .xam-tho p { margin: 0; line-height: 1.7; }
 .xam-tho p[lang="zh-Hant"] { font-size: 1.15em; letter-spacing: 0.05em; }
+
+.xam-lichsu { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.35rem; }
+.xam-lichsu button { text-align: left; }

@@ -106,6 +106,25 @@
     try { if (kho && timBo(ma)) kho.setItem(KHOA_BO, ma); } catch (_) { /* chế độ riêng tư: bỏ qua */ }
   }
 
+  /** Lịch sử thẻ đã xem: lưu trên máy này, tối đa 20 thẻ, mới nhất trước. */
+  const KHOA_LS = "tuvi.giaixam.lichsu";
+  const MAX_LS = 20;
+  function docLichSu(kho) {
+    try {
+      const ds = JSON.parse((kho && kho.getItem(KHOA_LS)) || "[]");
+      if (!Array.isArray(ds)) return [];
+      return ds.filter((x) => x && timBo(x.ma) && Number.isInteger(x.so) && x.so >= 1 && x.so <= timBo(x.ma).soThe && Number.isFinite(x.t)).slice(0, MAX_LS);
+    } catch (_) { return []; }
+  }
+  function themLichSu(kho, ma, so, t = Date.now()) {
+    const ds = [{ ma, so, t }, ...docLichSu(kho).filter((x) => !(x.ma === ma && x.so === so))].slice(0, MAX_LS);
+    try { if (kho) kho.setItem(KHOA_LS, JSON.stringify(ds)); } catch (_) { /* bỏ qua */ }
+    return ds;
+  }
+  function xoaLichSu(kho) { try { if (kho) kho.removeItem(KHOA_LS); } catch (_) { /* bỏ qua */ } }
+  const tenNgan = (ma) => (timBo(ma)?.ten || ma).replace(/\s*\(.*\)$/, "");
+  const gioNgan = (t) => { const d = new Date(t); const p = (n) => String(n).padStart(2, "0"); return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
   /** Đường link tới một thẻ: phần # không gửi lên máy chủ. */
   function maLink(ma, so) { return `#xam=${ma}-${so}`; }
   function giaiMaLink(hash) {
@@ -130,12 +149,33 @@
     const capNhatMax = () => { const b = timBo(chon.value); if (b) oSo.max = String(b.soThe); };
     capNhatMax();
     chon.addEventListener("change", () => { capNhatMax(); luuBoDaChon(kho, chon.value); });
+    const oLichSu = document.getElementById("xxLichSu");
+    const veLichSu = () => {
+      if (!oLichSu) return;
+      const ds = docLichSu(kho);
+      oLichSu.innerHTML = ds.length ? `<details class="lich-block"><summary>Thẻ đã xem gần đây (${ds.length}), lưu trên máy này</summary>
+        <ul class="xam-lichsu">${ds.map((x) => `<li><button type="button" data-ma="${esc(x.ma)}" data-so="${x.so}">${esc(tenNgan(x.ma))} · thẻ ${x.so}</button> <small>${esc(gioNgan(x.t))}</small></li>`).join("")}</ul>
+        <p><button type="button" class="xam-xoa-ls">Xóa lịch sử</button></p></details>` : "";
+    };
+    if (oLichSu) oLichSu.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.classList.contains("xam-xoa-ls")) { xoaLichSu(kho); veLichSu(); return; }
+      if (!b.dataset.ma) return;
+      chon.value = b.dataset.ma;
+      capNhatMax();
+      oSo.value = b.dataset.so;
+      hien(Number(b.dataset.so));
+    });
+    veLichSu();
     const hien = (so) => {
       const info = timBo(chon.value);
       ketQua.textContent = "Đang tải bộ xăm…";
       taiBo(info.ma).then((bo) => {
         const t = docThe(bo, so);
         if (!t) { ketQua.innerHTML = `<p class="lich-note">Số thẻ phải từ 1 đến ${bo.soThe}.</p>`; return; }
+        themLichSu(kho, bo.ma, t.so);
+        veLichSu();
         ketQua.innerHTML = htmlThe(bo, t) + `<p><button type="button" class="xam-chep">Sao chép lời giải</button> <button type="button" class="xam-link">Sao chép đường link</button> <span class="lich-note xam-chep-tb" aria-live="polite"></span></p>`;
         const nut = ketQua.querySelector(".xam-chep");
         const tb = ketQua.querySelector(".xam-chep-tb");
@@ -179,5 +219,5 @@
     else ganGiaoDien();
   }
 
-  return { DANH_SACH, HANG, timBo, taiBo, docThe, rutNgauNhien, htmlThe, vanBanThe, docBoDaChon, luuBoDaChon, maLink, giaiMaLink, ganGiaoDien };
+  return { DANH_SACH, HANG, timBo, taiBo, docThe, rutNgauNhien, htmlThe, vanBanThe, docBoDaChon, luuBoDaChon, docLichSu, themLichSu, xoaLichSu, maLink, giaiMaLink, ganGiaoDien };
 });
