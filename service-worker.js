@@ -1,4 +1,4 @@
-const CACHE = "tuvi-battu-web-v1.32-bridge-lich20-perf";
+const CACHE = "tuvi-battu-web-v1.32-bridge-lich20-stdlib";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -45,8 +45,8 @@ const VENDOR_ASSETS = [
   "./vendor/pyodide/pyodide.js",
   "./vendor/pyodide/pyodide.asm.js",
   "./vendor/pyodide/pyodide.asm.wasm",
-  "./vendor/pyodide/python_stdlib.zip",
-  "./vendor/pyodide/pyodide-lock.json",
+  "./vendor/pyodide/python_stdlib_tuvi.zip",
+  "./vendor/pyodide/pyodide-lock-tuvi.json",
 ];
 
 let hiepAiEndpoint = "";
@@ -143,9 +143,18 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((key) => key !== CACHE && key !== VENDOR_CACHE).map((key) => caches.delete(key))))
+      .then(() => pruneVendorCache())
       .then(() => self.clients.claim())
   );
 });
+
+// Xoá khỏi cache Pyodide các file không còn dùng (ví dụ bản thư viện chuẩn đầy đủ cũ).
+async function pruneVendorCache() {
+  const keep = new Set(VENDOR_ASSETS.map((asset) => new URL(asset, self.location.href).pathname));
+  const cache = await caches.open(VENDOR_CACHE);
+  const requests = await cache.keys();
+  await Promise.all(requests.filter((request) => !keep.has(new URL(request.url).pathname)).map((request) => cache.delete(request)));
+}
 
 async function putInCache(request, response) {
   if (!response.ok) return;
