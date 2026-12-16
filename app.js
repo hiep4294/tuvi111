@@ -368,7 +368,7 @@ function rejectPendingRequests(error) {
 }
 
 function initWorker() {
-  const worker = new Worker("engine-worker.js?v=1.22");
+  const worker = new Worker("engine-worker.js?v=1.23");
   state.worker = worker;
   worker.onmessage = (event) => {
     const msg = event.data || {};
@@ -405,10 +405,10 @@ function callWorker(action, payload = {}) {
   return new Promise((resolve, reject) => {
     if (!state.workerReady && action !== "health") return reject(new Error("Bộ máy chưa sẵn sàng"));
     const id = state.nextId++;
-    const timeoutMs = action === "generate" ? 120000 : 30000;
+    const timeoutMs = action.startsWith("generate") ? 120000 : 30000;
     const timer = setTimeout(() => {
       if (!state.pending.delete(id)) return;
-      reject(new Error(action === "generate"
+      reject(new Error(action.startsWith("generate")
         ? "Bộ máy tính quá 120 giây. Hãy tải lại trang và thử lại."
         : "Bộ máy không phản hồi sau 30 giây."));
     }, timeoutMs);
@@ -419,6 +419,12 @@ function callWorker(action, payload = {}) {
     state.worker.postMessage({ id, action, payload });
   });
 }
+
+// Hợp hôn: lập lá số người kia mà không thay lá số đang mở (kể cả lá số dùng cho luận AI).
+window.TuviHopHonHost = {
+  chart: () => state.chart,
+  lap: (input) => callWorker("generate_extra", input).then((r) => r.chart),
+};
 
 function populateTime24Selects(defaultHour = 17, defaultMinute = 18) {
   const hourNode = $("birthHour");
