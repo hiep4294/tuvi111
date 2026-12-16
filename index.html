@@ -43,7 +43,7 @@
             </select>
           </label>
           <label>Năm lưu niên
-            <input id="annualYear" name="annualYear" type="number" min="1600" max="2600" value="2026" required>
+            <input id="annualYear" name="annualYear" type="number" inputmode="numeric" min="1600" max="2600" value="2026" required>
           </label>
         </div>
         <label>Ngày sinh dương lịch
@@ -268,9 +268,9 @@
             <button type="submit">Ra âm lịch</button>
           </form>
           <form id="doiAmForm" class="selector-bar lich-form">
-            <label>Ngày âm<input id="doiAmNgay" type="number" min="1" max="30" required></label>
-            <label>Tháng âm<input id="doiAmThang" type="number" min="1" max="12" required></label>
-            <label>Năm âm<input id="doiAmNam" type="number" min="1600" max="2600" required></label>
+            <label>Ngày âm<input id="doiAmNgay" type="number" inputmode="numeric" min="1" max="30" required></label>
+            <label>Tháng âm<input id="doiAmThang" type="number" inputmode="numeric" min="1" max="12" required></label>
+            <label>Năm âm<input id="doiAmNam" type="number" inputmode="numeric" min="1600" max="2600" required></label>
             <label class="lich-check"><input id="doiAmNhuan" type="checkbox"> Tháng nhuận</label>
             <button type="submit">Ra dương lịch</button>
           </form>
@@ -288,7 +288,7 @@
           </label>
           <label class="lich-check"><input id="ngayTotUseAge" type="checkbox" checked> Đối chiếu tuổi theo ngày sinh bên trái</label>
           <label>Năm sinh âm lịch người thứ hai (cưới hỏi, hợp tác)
-            <input id="ngayTotYear2" type="number" min="1600" max="2600" placeholder="Có thể bỏ trống">
+            <input id="ngayTotYear2" type="number" inputmode="numeric" min="1600" max="2600" placeholder="Có thể bỏ trống">
           </label>
           <label class="lich-check"><input id="ngayTotOnlyGood" type="checkbox" checked> Chỉ hiện ngày Tốt và Khá</label>
           <label class="lich-check"><input id="ngayTotWeekend" type="checkbox"> Chỉ thứ Bảy, Chủ nhật</label>
@@ -324,7 +324,7 @@
             </select>
           </label>
           <label>Năm sinh (âm lịch)
-            <input id="huongYear" type="number" min="1600" max="2600" required>
+            <input id="huongYear" type="number" inputmode="numeric" min="1600" max="2600" required>
           </label>
           <label>Giới tính
             <select id="huongGender">
@@ -365,13 +365,13 @@
               <select id="gpGender"><option value="1">Nam</option><option value="-1">Nữ</option></select>
             </label>
             <label>Đời thứ
-              <input id="gpGen" type="number" min="1" max="99" placeholder="Tự tính theo cha mẹ">
+              <input id="gpGen" type="number" inputmode="numeric" min="1" max="99" placeholder="Tự tính theo cha mẹ">
             </label>
             <label>Ngày sinh dương lịch
               <input id="gpBirthDate" type="date" min="1600-01-01" max="2600-12-31">
             </label>
             <label>Hoặc năm sinh
-              <input id="gpBirthYear" type="number" min="1600" max="2600">
+              <input id="gpBirthYear" type="number" inputmode="numeric" min="1600" max="2600">
             </label>
             <label>Cha
               <select id="gpFather"></select>
@@ -391,13 +391,13 @@
                 <input id="gpDeathSolar" type="date" min="1600-01-01" max="2600-12-31">
               </label>
               <label>Hoặc âm lịch: ngày
-                <input id="gpDeathLunarDay" type="number" min="1" max="30">
+                <input id="gpDeathLunarDay" type="number" inputmode="numeric" min="1" max="30">
               </label>
               <label>Tháng
-                <input id="gpDeathLunarMonth" type="number" min="1" max="12">
+                <input id="gpDeathLunarMonth" type="number" inputmode="numeric" min="1" max="12">
               </label>
               <label>Năm âm lịch
-                <input id="gpDeathLunarYear" type="number" min="1600" max="2600">
+                <input id="gpDeathLunarYear" type="number" inputmode="numeric" min="1600" max="2600">
               </label>
               <label class="lich-check"><input id="gpDeathLunarLeap" type="checkbox"> Tháng nhuận</label>
             </div>
@@ -428,10 +428,10 @@
           <button id="kdCoinButton" type="button">Gieo 3 đồng xu</button>
           <form id="kdNumberForm" class="kd-number-form">
             <label>Số thứ nhất
-              <input id="kdNumA" type="number" min="1" max="999999" required>
+              <input id="kdNumA" type="number" inputmode="numeric" min="1" max="999999" required>
             </label>
             <label>Số thứ hai
-              <input id="kdNumB" type="number" min="1" max="999999" required>
+              <input id="kdNumB" type="number" inputmode="numeric" min="1" max="999999" required>
             </label>
             <button type="submit">Lập quẻ theo số</button>
           </form>
@@ -450,7 +450,7 @@
       <section id="tab-vanhan" class="tab-panel">
         <form id="vhForm" class="card selector-bar lich-form">
           <label>Năm sinh (âm lịch)
-            <input id="vhBirthYear" type="number" min="1600" max="2600" required>
+            <input id="vhBirthYear" type="number" inputmode="numeric" min="1600" max="2600" required>
           </label>
           <label>Giới tính
             <select id="vhGender">
@@ -459,7 +459,7 @@
             </select>
           </label>
           <label>Năm xem
-            <input id="vhYear" type="number" min="1600" max="2700" required>
+            <input id="vhYear" type="number" inputmode="numeric" min="1600" max="2700" required>
           </label>
           <button id="vhFromBirth" type="button">Lấy từ thông tin sinh</button>
           <button class="primary-button" type="submit">Xem vận hạn</button>
@@ -489,13 +489,13 @@
             </select>
           </label>
           <label>Người 1: năm sinh âm lịch
-            <input id="thYear1" type="number" min="1600" max="2600" required>
+            <input id="thYear1" type="number" inputmode="numeric" min="1600" max="2600" required>
           </label>
           <label>Người 1: giới tính
             <select id="thGender1"><option value="1">Nam</option><option value="-1">Nữ</option></select>
           </label>
           <label>Người 2: năm sinh âm lịch
-            <input id="thYear2" type="number" min="1600" max="2600" required>
+            <input id="thYear2" type="number" inputmode="numeric" min="1600" max="2600" required>
           </label>
           <label>Người 2: giới tính
             <select id="thGender2"><option value="-1">Nữ</option><option value="1">Nam</option></select>
@@ -506,10 +506,10 @@
 
         <form id="lnForm" class="card selector-bar lich-form">
           <label>Năm sinh gia chủ (âm lịch)
-            <input id="lnBirthYear" type="number" min="1600" max="2600" required>
+            <input id="lnBirthYear" type="number" inputmode="numeric" min="1600" max="2600" required>
           </label>
           <label>Năm định làm nhà, động thổ
-            <input id="lnYear" type="number" min="1600" max="2700" required>
+            <input id="lnYear" type="number" inputmode="numeric" min="1600" max="2700" required>
           </label>
           <button class="primary-button" type="submit">Xem tuổi làm nhà</button>
         </form>
@@ -523,7 +523,7 @@
             </select>
           </label>
           <label>Năm sinh (âm lịch)
-            <input id="nhBirthYear" type="number" min="1600" max="2600">
+            <input id="nhBirthYear" type="number" inputmode="numeric" min="1600" max="2600">
           </label>
           <label>Kiểm tra tên (không bắt buộc)
             <input id="nhTen" type="text" maxlength="60" placeholder="Ví dụ: Nguyễn Minh Lâm">
@@ -537,10 +537,10 @@
       <section id="tab-huyenkhong" class="tab-panel">
         <form id="hkForm" class="card selector-bar lich-form">
           <label>Độ hướng nhà (0–359°, đo mặt tiền nhìn ra)
-            <input id="hkDo" type="number" min="0" max="359.9" step="0.1" required placeholder="Ví dụ 180">
+            <input id="hkDo" type="number" inputmode="decimal" min="0" max="359.9" step="0.1" required placeholder="Ví dụ 180">
           </label>
           <label>Năm xây hoặc nhập trạch
-            <input id="hkNam" type="number" min="1864" max="2043" required>
+            <input id="hkNam" type="number" inputmode="numeric" min="1864" max="2043" required>
           </label>
           <label>Vận
             <select id="hkVan">
@@ -576,7 +576,7 @@
             <input id="tshNgay" type="date" required>
           </label>
           <label>Năm xem
-            <input id="tshNam" type="number" min="1900" max="2200" required>
+            <input id="tshNam" type="number" inputmode="numeric" min="1900" max="2200" required>
           </label>
           <button class="primary-button" type="submit">Xem thần số học</button>
         </form>
