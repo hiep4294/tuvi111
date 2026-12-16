@@ -9,6 +9,7 @@
 
   const DANH_SACH = [
     { ma: "quan-am", ten: "Quan Âm (100 thẻ)", soThe: 100, src: "xam-quan-am.js?v=1.0.0", file: "./xam-quan-am.js" },
+    { ma: "quan-thanh", ten: "Quan Thánh Đế Quân (100 thẻ)", soThe: 100, src: "xam-quan-thanh.js?v=1.0.0", file: "./xam-quan-thanh.js" },
   ];
 
   const HANG = {
@@ -52,7 +53,7 @@
     const dong = bo.the[so - 1];
     if (!dong) return null;
     const [s, hang, tich, tho, am, y, khuyen] = dong.split("|");
-    return { so: Number(s), hang, tich, tho: tho.split(" / "), am: am.split(" / "), y, khuyen, nhanHang: HANG[hang] || "" };
+    return { so: Number(s), hang, tich, tho: tho.split(" / "), am: am.split(" / "), y, khuyen, nhanHang: HANG[hang.split(" ")[0]] || "" };
   }
 
   /** Số ngẫu nhiên đều từ 1 đến soThe, dùng crypto khi có. */
@@ -72,7 +73,7 @@
 
   function htmlThe(bo, t) {
     return `<section class="card lich-block xam-the">
-  <h2>Thẻ số ${t.so} · ${esc(t.hang)} · ${esc(t.tich)}</h2>
+  <h2>Thẻ số ${t.so} · ${esc(t.hang)}${t.tich ? ` · ${esc(t.tich)}` : ""}</h2>
   <div class="xam-tho">
     <p lang="zh-Hant">${t.tho.map(esc).join("<br>")}</p>
     <p><em>${t.am.map(esc).join("<br>")}</em></p>
