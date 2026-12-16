@@ -86,3 +86,26 @@ test("làm nhà, mượn tuổi, màu số tên", () => {
   const ten = V.phanHanhTen("Nguyễn Minh Lâm");
   assert.deepEqual(ten.map((t) => t.hanh), [null, "Hỏa", "Mộc"]);
 });
+
+test("phạm Thái Tuế năm 2026 Bính Ngọ theo chi tuổi", () => {
+  const V2 = require("../van-han.js");
+  assert.deepEqual(V2.thaiTue(1990, 2026).loai, ["Trực Thái Tuế (năm tuổi)", "Hình Thái Tuế"]);
+  assert.deepEqual(V2.thaiTue(1984, 2026).loai, ["Xung Thái Tuế"]);
+  assert.deepEqual(V2.thaiTue(1987, 2026).loai, ["Phá Thái Tuế"]);
+  assert.deepEqual(V2.thaiTue(1985, 2026).loai, ["Hại Thái Tuế"]);
+  assert.equal(V2.thaiTue(1988, 2026).pham, false);
+  assert.equal(V2.vanHanNam(1984, 1, 2026).thaiTue.pham, true);
+});
+
+test("cúng sao giải hạn: đủ 9 sao, ngày trong tháng âm, kèm theo sao chiếu mệnh", () => {
+  const V2 = require("../van-han.js");
+  assert.equal(Object.keys(V2.CUNG_SAO).length, 9);
+  for (const ten of Object.keys(V2.CUU_DIEU)) {
+    const c = V2.CUNG_SAO[ten];
+    assert.ok(c && c.ngay >= 1 && c.ngay <= 30 && c.den > 0 && c.vi.includes("Tinh Quân"), ten);
+  }
+  const s = V2.saoCuuDieu(37, 1);
+  assert.equal(s.ten, "La Hầu");
+  assert.equal(s.cung.ngay, 8);
+  assert.equal(s.cung.den, 9);
+});

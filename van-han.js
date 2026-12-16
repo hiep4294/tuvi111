@@ -124,10 +124,23 @@
   const CUU_DIEU_NAM = ["La Hầu", "Thổ Tú", "Thủy Diệu", "Thái Bạch", "Thái Dương", "Vân Hớn", "Kế Đô", "Thái Âm", "Mộc Đức"];
   const CUU_DIEU_NU = ["Kế Đô", "Vân Hớn", "Mộc Đức", "Thái Âm", "Thổ Tú", "La Hầu", "Thái Dương", "Thái Bạch", "Thủy Diệu"];
 
+  // Cúng sao giải hạn: bảng phổ thông ở Việt Nam (ngày âm lịch hằng tháng, số đèn, hướng, màu bài vị). Mỗi nơi có thể khác.
+  const CUNG_SAO = {
+    "La Hầu": { ngay: 8, den: 9, huong: "Bắc", mau: "vàng", vi: "Thiên Cung Thần Thủ La Hầu Tinh Quân" },
+    "Thổ Tú": { ngay: 19, den: 5, huong: "Tây", mau: "vàng", vi: "Trung Ương Mậu Kỷ Thổ Đức Tinh Quân" },
+    "Thủy Diệu": { ngay: 21, den: 7, huong: "Bắc", mau: "đen", vi: "Bắc Phương Nhâm Quý Thủy Đức Tinh Quân" },
+    "Thái Bạch": { ngay: 15, den: 8, huong: "Tây", mau: "trắng", vi: "Tây Phương Canh Tân Kim Đức Thái Bạch Tinh Quân" },
+    "Thái Dương": { ngay: 27, den: 12, huong: "Đông", mau: "vàng", vi: "Nhật Cung Thái Dương Thiên Tử Tinh Quân" },
+    "Vân Hớn": { ngay: 29, den: 15, huong: "Nam", mau: "đỏ", vi: "Nam Phương Bính Đinh Hỏa Đức Tinh Quân" },
+    "Kế Đô": { ngay: 18, den: 21, huong: "Tây", mau: "vàng", vi: "Thiên Vĩ Cung Phân Kế Đô Tinh Quân" },
+    "Thái Âm": { ngay: 26, den: 7, huong: "Tây", mau: "vàng", vi: "Nguyệt Cung Thái Âm Hoàng Hậu Tinh Quân" },
+    "Mộc Đức": { ngay: 25, den: 20, huong: "Đông", mau: "xanh", vi: "Đông Phương Giáp Ất Mộc Đức Tinh Quân" },
+  };
+
   function saoCuuDieu(tuoi, gender) {
     const list = gender === -1 ? CUU_DIEU_NU : CUU_DIEU_NAM;
     const ten = list[mod(tuoi - 1, 9)];
-    return { ten, ...CUU_DIEU[ten] };
+    return { ten, ...CUU_DIEU[ten], cung: CUNG_SAO[ten] };
   }
 
   const BAT_HAN = ["Huỳnh Tuyền", "Tam Kheo", "Ngũ Mộ", "Thiên Tinh", "Toán Tận", "Thiên La", "Địa Võng", "Diêm Vương"];
@@ -172,6 +185,19 @@
     return { ...HOANG_OC[idx], pham: !HOANG_OC[idx].tot };
   }
 
+  // Phạm Thái Tuế: chi tuổi so với chi năm (trực, xung, hình, hại, phá).
+  const PHA = [[0, 9], [6, 3], [8, 5], [2, 11], [4, 1], [10, 7]];
+  function thaiTue(birthLunarYear, year) {
+    const a = chiIdx(birthLunarYear), b = chiIdx(year);
+    const loai = [];
+    if (a === b) loai.push("Trực Thái Tuế (năm tuổi)");
+    if (mod(a - b, 12) === 6) loai.push("Xung Thái Tuế");
+    if ((a !== b && pairIn(HINH, a, b)) || (a === b && TU_HINH.includes(a))) loai.push("Hình Thái Tuế");
+    if (pairIn(LUC_HAI, a, b)) loai.push("Hại Thái Tuế");
+    if (pairIn(PHA, a, b)) loai.push("Phá Thái Tuế");
+    return { pham: loai.length > 0, loai, chiNam: CHI[b], chiTuoi: CHI[a] };
+  }
+
   function vanHanNam(birthLunarYear, gender, year) {
     const tuoi = tuoiMu(birthLunarYear, year);
     return {
@@ -181,6 +207,7 @@
       tamTai: tamTai(birthLunarYear, year),
       kimLau: kimLau(tuoi),
       hoangOc: hoangOc(tuoi),
+      thaiTue: thaiTue(birthLunarYear, year),
     };
   }
 
@@ -289,7 +316,7 @@
   const api = {
     VERSION, HANH, CAN, CHI, NAP_AM, CUU_DIEU, BAT_HAN,
     tuoiMu, canChiNam, napAm, quanHeHanh, hanhSinh, hanhDuocSinh, hanhKhac, hanhBiKhac,
-    saoCuuDieu, batHan, tamTai, kimLau, hoangOc, vanHanNam, dauQuan,
+    saoCuuDieu, CUNG_SAO, thaiTue, batHan, tamTai, kimLau, hoangOc, vanHanNam, dauQuan,
     soCan, soChi, soHanh, xemTuoi, namCuoi, xemLamNha, namLamNhaTot, muonTuoi,
     mauSoHop, goiYTen, phanHanhTen,
   };
