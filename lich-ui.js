@@ -46,7 +46,26 @@
         <dt>Giờ hoàng đạo</dt><dd>${esc(gio)}</dd>
         <dt>Xuất hành</dt><dd>Hỷ thần hướng ${esc(a.xuatHanh.hyThan)}, Tài thần hướng ${esc(a.xuatHanh.taiThan)}</dd>
         <dt>Điểm</dt><dd>${a.score} (${esc(a.reasons.join("; "))})</dd>
+        ${phatGiaoDong(a.solar)}
       </dl>`;
+  }
+
+  /* Phật giáo: ngày chay, ngày vía của ngày đang xem (phat-giao.js). */
+  function phatGiaoDong(s) {
+    const P = window.PhatGiao;
+    if (!P) return "";
+    const t = P.thongTinNgay(s.day, s.month, s.year);
+    const parts = [...t.via.map((v) => v.ten), t.chay.length ? `ngày chay ${t.chay.map((c) => c.ten).join(", ")}` : ""].filter(Boolean);
+    return parts.length ? `<dt>Phật giáo</dt><dd>${esc(parts.join("; "))}</dd>` : "";
+  }
+
+  function viaSapToiHtml(now) {
+    const P = window.PhatGiao;
+    if (!P) return "";
+    const list = P.viaSapToi({ d: now.getDate(), m: now.getMonth() + 1, y: now.getFullYear() }, 60).slice(0, 3);
+    if (!list.length) return "";
+    return `<p class="lich-note lich-via"><b>Ngày vía sắp tới:</b> ${list.map((v) =>
+      `${esc(v.ten)} ${pad(v.d)}/${pad(v.m)} (${v.am.day}/${v.am.month} âm${v.conNgay ? `, còn ${v.conNgay} ngày` : ", hôm nay"})`).join("; ")}.</p>`;
   }
 
   function renderToday() {
@@ -57,7 +76,7 @@
       <div class="lich-today-head">
         <div><span class="section-kicker">HÔM NAY</span><h2>${dayHeader(a)}</h2></div>
         <span class="lich-badge lich-${a.rating}">${esc(a.ratingText)}</span>
-      </div>${gioBayGio(now)}${dayDetail(a)}<div id="ngayTotGio" class="lich-gio-nhac" hidden></div>`;
+      </div>${gioBayGio(now)}${dayDetail(a)}${viaSapToiHtml(now)}<div id="ngayTotGio" class="lich-gio-nhac" hidden></div>`;
     renderGioNhac();
   }
 

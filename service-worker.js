@@ -1,4 +1,4 @@
-const CACHE = "tuvi-battu-web-v1.32-bridge-lich20-pyc";
+const CACHE = "tuvi-battu-web-v1.32-bridge-lich20-phat";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   "./app.js",
   "./lich-ngay-tot.js",
   "./lich-ui.js",
+  "./phat-giao.js",
   "./gia-pha.js",
   "./kinh-dich.js",
   "./van-han.js",
