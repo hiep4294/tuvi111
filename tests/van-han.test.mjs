@@ -117,3 +117,12 @@ test("tam nguyên cửu vận", () => {
   assert.equal(V.tamNguyen(2044).van, 1);
   assert.equal(V.tamNguyen(2044).nguyen, "Thượng nguyên");
 });
+
+test("lưu nhật đếm thuận từ cung lưu nguyệt", () => {
+  const dq = V.dauQuan(7, 3, 5); // năm Ngọ, sinh tháng 3, giờ Thìn
+  const a = V.luuNhat(3, 5, { year: 2026, month: 4, day: 1 });
+  assert.equal(a.thangBranch, dq.thang[3].branch);
+  assert.equal(a.branch, a.thangBranch);
+  assert.equal(V.luuNhat(3, 5, { year: 2026, month: 4, day: 13 }).branch, a.branch);
+  assert.equal(V.luuNhat(3, 5, { year: 2026, month: 4, day: 2 }).branch, (a.branch % 12) + 1);
+});

@@ -228,6 +228,14 @@
     return { start, thang: Array.from({ length: 12 }, (_, i) => ({ thang: i + 1, branch: m12(start + i) })) };
   }
 
+  /** Lưu nhật (phép phổ biến): lấy cung lưu nguyệt của tháng âm làm mồng 1, đếm thuận đến ngày xem.
+   *  Tháng nhuận dùng như tháng chính cùng số. lunar = { day, month, year } âm lịch. */
+  function luuNhat(birthLunarMonth, hourBranch, lunar) {
+    const yearBranch = mod(lunar.year + 8, 12) + 1;
+    const thang = dauQuan(yearBranch, birthLunarMonth, hourBranch).thang[lunar.month - 1].branch;
+    return { thangBranch: thang, branch: mod(thang + lunar.day - 2, 12) + 1 };
+  }
+
   /* ---------- Tuổi hợp ---------- */
   const CAN_HOP = [[0, 5], [1, 6], [2, 7], [3, 8], [4, 9]];
   const CAN_XUNG = [[0, 6], [1, 7], [2, 8], [3, 9]];
@@ -326,7 +334,7 @@
   const api = {
     VERSION, HANH, CAN, CHI, NAP_AM, CUU_DIEU, BAT_HAN,
     tuoiMu, canChiNam, napAm, quanHeHanh, hanhSinh, hanhDuocSinh, hanhKhac, hanhBiKhac,
-    saoCuuDieu, CUNG_SAO, thaiTue, tamNguyen, batHan, tamTai, kimLau, hoangOc, vanHanNam, dauQuan,
+    saoCuuDieu, CUNG_SAO, thaiTue, tamNguyen, batHan, tamTai, kimLau, hoangOc, vanHanNam, dauQuan, luuNhat,
     soCan, soChi, soHanh, xemTuoi, namCuoi, xemLamNha, namLamNhaTot, muonTuoi,
     mauSoHop, goiYTen, phanHanhTen,
   };
