@@ -72,6 +72,62 @@
         "Một năm qua nếu trong nhà có điều gì sơ suất, cúi xin Ngài lượng thứ, tâu lên những điều tốt đẹp, xin cho năm mới cả nhà mạnh khỏe, bình an, mọi việc hanh thông.",
         ...KET],
     },
+    {
+      ma: "gio", ten: "Ngày giỗ",
+      goiY: (i) => {
+        const n = i.nguoiMat?.ngayAm;
+        return n && (n.day !== i.lunar.day || n.month !== i.lunar.month) ? `Ngày chọn không trùng ngày giỗ ${n.day}/${n.month} âm lịch.` : "";
+      },
+      soan: (i) => {
+        const n = i.nguoiMat || {};
+        const nguoi = [(n.quanHe || "").trim(), (n.ten || "").trim() || TRONG].filter(Boolean).join(" ");
+        const lan = n.lan === 1 ? "giỗ đầu" : n.lan === 2 ? "giỗ hết" : "ngày giỗ";
+        return [...MO, ...THAN_LINH, giaTien(i),
+          `Hôm nay là ${ngayAm(i)}, là ${lan} của ${nguoi}.`, tinChu(i),
+          "Nhớ ơn sinh thành, dưỡng dục, con cháu thành tâm sắm sửa hương hoa, lễ vật, cỗ bàn, kính dâng trước linh vị.",
+          `Kính mời hương linh ${nguoi} về hưởng lễ, chứng giám lòng thành của con cháu. Kính mời các cụ gia tiên nội ngoại cùng về hưởng lễ.`,
+          "Cúi xin phù hộ cho con cháu mạnh khỏe, hòa thuận, làm ăn yên ổn.",
+          ...KET];
+      },
+    },
+    {
+      ma: "sao-giai-han", ten: "Cúng sao giải hạn",
+      goiY: (i) => (i.sao && i.sao.ngay !== i.lunar.day ? `Sao ${i.sao.ten} thường cúng ngày ${i.sao.ngay} âm lịch hằng tháng, buổi tối.` : ""),
+      soan: (i) => {
+        const s = i.sao;
+        const tt = i.thaiTue?.pham ? i.thaiTue : null;
+        return [...MO,
+          "Con kính lạy Đức Hữu Thiên Chí Tôn Kim Khuyết Ngọc Hoàng Thượng đế.",
+          "Con kính lạy Đức Trung Thiên Tinh chủ Bắc Cực Tử Vi Tràng Sinh Đại đế.",
+          `Con kính lạy Ngài ${s ? s.vi : `${TRONG} Tinh quân`}.`,
+          ...(tt ? [`Con kính lạy Đương niên Thái Tuế năm ${i.canChiNam} chí đức Tôn thần.`] : []),
+          `Hôm nay là ${ngayAm(i)}.`,
+          `Tín chủ con là ${ten(i)}, sinh năm ${s ? s.canChiSinh : TRONG}, năm nay ${s ? s.tuoi : TRONG} tuổi, ngụ tại ${noi(i)}.`,
+          `Năm nay tín chủ gặp sao ${s ? s.ten : TRONG} chiếu mệnh${tt ? `, lại phạm ${tt.loai.join(", ")}` : ""}.`,
+          `Con thành tâm sắm lễ, thắp ${s ? s.den : TRONG} ngọn đèn, quay về hướng ${s ? s.huong : TRONG}, kính dâng lên các Ngài.`,
+          "Cúi xin các Ngài giải trừ vận hạn, ban phúc lành, cho con cùng gia đình được mạnh khỏe, bình an, mọi việc hanh thông.",
+          ...KET];
+      },
+    },
+    {
+      ma: "ram-gieng", ten: "Rằm tháng Giêng (Thượng nguyên)",
+      goiY: (i) => (i.lunar.month === 1 && i.lunar.day === 15 ? "" : "Lễ Thượng nguyên làm vào ngày Rằm tháng Giêng."),
+      soan: (i) => [...MO, ...THAN_LINH, giaTien(i),
+        `Hôm nay là ${ngayAm(i)}, nhằm tiết Thượng nguyên đầu năm.`, tinChu(i),
+        "Con thành tâm sắm lễ hương hoa, trà quả, phẩm vật, dâng lên trước án.",
+        "Kính mời chư vị Tôn thần và các cụ gia tiên về chứng giám, phù hộ cho cả nhà một năm mạnh khỏe, bình an, làm ăn phát đạt, mọi điều như ý.",
+        ...KET],
+    },
+    {
+      ma: "vu-lan", ten: "Vu Lan, Rằm tháng Bảy (gia tiên)",
+      goiY: (i) => (i.lunar.month === 7 && i.lunar.day <= 15 ? "" : "Lễ Vu Lan thường làm từ mùng Một đến Rằm tháng Bảy."),
+      soan: (i) => [...MO, ...THAN_LINH, giaTien(i),
+        `Hôm nay là ${ngayAm(i)}, nhằm tiết Trung nguyên, mùa Vu Lan báo hiếu.`, tinChu(i),
+        "Nhớ công ơn sinh thành, dưỡng dục của ông bà cha mẹ, con cháu thành tâm sắm lễ, hương hoa, trà quả, kính dâng trước án.",
+        "Kính mời các cụ gia tiên về hưởng lễ, chứng giám lòng thành, phù hộ cho con cháu mạnh khỏe, sống hiền lành, hiếu thuận.",
+        "Con xin hồi hướng công đức cho hương linh những người đã khuất được siêu thoát.",
+        ...KET],
+    },
   ];
 
   function timBai(ma) { return BAI.find((b) => b.ma === ma) || null; }
@@ -97,6 +153,23 @@
   }
   function xoaNguoi(kho) { try { if (kho) kho.removeItem(KHOA); } catch (_) { /* bỏ qua */ } }
 
+  /** Người đã mất trong gia phả (chỉ đọc). */
+  const KHOA_GP = "tuvi111.giaPha.v1";
+  function nguoiMatGiaPha(kho) {
+    try {
+      const ds = JSON.parse((kho && kho.getItem(KHOA_GP)) || "[]");
+      if (!Array.isArray(ds)) return [];
+      const so = (v, a, b) => (Number.isInteger(Number(v)) && Number(v) >= a && Number(v) <= b ? Number(v) : null);
+      return ds.filter((p) => p && p.deceased && String(p.name || "").trim()).map((p) => {
+        const dl = p.deathLunar || {};
+        const day = so(dl.day, 1, 30), month = so(dl.month, 1, 12);
+        return { id: String(p.id || ""), ten: String(p.name).trim().slice(0, 120), ngayAm: day && month ? { day, month, year: so(dl.year, 1600, 2600) } : null };
+      });
+    } catch (_) { return []; }
+  }
+  /** Giỗ đầu là năm thứ nhất sau năm mất, giỗ hết năm thứ hai. */
+  const lanGio = (namMat, namNay) => (namMat ? namNay - namMat : null);
+
   /* ---------- Giao diện ---------- */
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function ganGiaoDien() {
@@ -114,15 +187,31 @@
       const d = new Date(); const p = (n) => String(n).padStart(2, "0");
       $("vkNgay").value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
     }
+    const dsMat = nguoiMatGiaPha(kho);
+    $("vkNguoiMat").innerHTML = `<option value="">Tự nhập tên</option>` + dsMat.map((p) => `<option value="${esc(p.id)}">${esc(p.ten)}${p.ngayAm ? ` (giỗ ${p.ngayAm.day}/${p.ngayAm.month} âm)` : ""}</option>`).join("");
     let hienTai = null;
     const ve = () => {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($("vkNgay").value);
       if (!m || !L) { $("vkVanBan").innerHTML = ""; return; }
+      document.querySelectorAll("#vkForm [data-bai]").forEach((x) => { x.hidden = !x.dataset.bai.split(" ").includes(chon.value); });
       const lunar = L.solarToLunar(Number(m[3]), Number(m[2]), Number(m[1]));
       const info = { hoTen: $("vkTen").value, diaChi: $("vkDiaChi").value, viec: $("vkViec")?.value || "", lunar, canChiNam: L.canChiName(L.canChiYear(lunar.year)) };
+      if (chon.value === "gio") {
+        const p = dsMat.find((x) => x.id === $("vkNguoiMat").value);
+        info.nguoiMat = { ten: p ? p.ten : $("vkTenMat").value, quanHe: $("vkQuanHe").value, ngayAm: p ? p.ngayAm : null, lan: p && p.ngayAm ? lanGio(p.ngayAm.year, lunar.year) : null };
+        $("vkTenMatWrap").hidden = Boolean(p);
+      }
+      const V = root.VanHan;
+      const namSinh = Number($("vkNamSinh").value);
+      if (chon.value === "sao-giai-han" && V && Number.isInteger(namSinh) && namSinh >= 1900 && namSinh <= lunar.year) {
+        const gt = Number($("vkGioiTinh").value) === -1 ? -1 : 1;
+        const tuoi = V.tuoiMu(namSinh, lunar.year);
+        const sao = V.saoCuuDieu(tuoi, gt);
+        info.sao = { ten: sao.ten, ...sao.cung, tuoi, canChiSinh: L.canChiName(L.canChiYear(namSinh)) };
+        info.thaiTue = V.thaiTue(namSinh, lunar.year);
+      }
       const bai = soan(chon.value, info);
       hienTai = bai;
-      $("vkViecWrap").hidden = chon.value !== "gia-tien";
       $("vkVanBan").innerHTML = `<h2>${esc(bai.tieuDe)}</h2>${bai.dong.map((d) => `<p>${esc(d)}</p>`).join("")}`;
       $("vkGoiY").textContent = bai.goiY || "";
       if ($("vkNho").checked) luuNguoi(kho, info);
@@ -147,5 +236,5 @@
     else ganGiaoDien();
   }
 
-  return { BAI, timBai, soan, vanBan, tenNgay, docNguoi, luuNguoi, xoaNguoi, ganGiaoDien };
+  return { BAI, timBai, soan, vanBan, tenNgay, nguoiMatGiaPha, lanGio, docNguoi, luuNguoi, xoaNguoi, ganGiaoDien };
 });

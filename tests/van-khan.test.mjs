@@ -37,3 +37,37 @@ test("văn khấn: nhớ tên, địa chỉ trên máy và xóa được", () =>
   VK.xoaNguoi(kho);
   assert.equal(VK.docNguoi(kho), null);
 });
+
+test("văn khấn giỗ: lần giỗ, người mất từ gia phả, nhắc khi lệch ngày", () => {
+  const m = new Map([["tuvi111.giaPha.v1", JSON.stringify([
+    { id: "a", name: "Đoàn Văn C", deceased: true, deathLunar: { day: 9, month: 3, year: 2025 } },
+    { id: "b", name: "Còn sống", deceased: false },
+    { id: "c", name: "  ", deceased: true },
+  ])]]);
+  const kho = { getItem: (k) => (m.has(k) ? m.get(k) : null) };
+  const ds = VK.nguoiMatGiaPha(kho);
+  assert.deepEqual(ds, [{ id: "a", ten: "Đoàn Văn C", ngayAm: { day: 9, month: 3, year: 2025 } }]);
+  assert.equal(VK.lanGio(2025, 2026), 1);
+  const r = VK.soan("gio", info({ nguoiMat: { ten: "Đoàn Văn C", quanHe: "ông nội", ngayAm: ds[0].ngayAm, lan: 1 }, lunar: { day: 9, month: 3, year: 2026 } }));
+  assert.match(VK.vanBan(r), /là giỗ đầu của ông nội Đoàn Văn C\./);
+  assert.equal(r.goiY, "");
+  assert.match(VK.soan("gio", info({ nguoiMat: { ten: "X", ngayAm: { day: 9, month: 3 }, lan: 5 } })).goiY, /9\/3/);
+  assert.match(VK.vanBan(VK.soan("gio", info({ nguoiMat: { ten: "X", lan: 2 } }))), /là giỗ hết của X\./);
+  m.set("tuvi111.giaPha.v1", "{hỏng");
+  assert.deepEqual(VK.nguoiMatGiaPha(kho), []);
+});
+
+test("văn khấn cúng sao: điền tên vị sao, số đèn, hướng, Thái Tuế", () => {
+  const V = require("../van-han.js");
+  const sao = V.saoCuuDieu(V.tuoiMu(1984, 2026), 1);
+  const r = VK.soan("sao-giai-han", info({ sao: { ten: sao.ten, ...sao.cung, tuoi: 43, canChiSinh: "Giáp Tý" }, thaiTue: V.thaiTue(1984, 2026) }));
+  const chu = VK.vanBan(r);
+  assert.match(chu, new RegExp(sao.cung.vi));
+  assert.match(chu, new RegExp(`thắp ${sao.cung.den} ngọn đèn, quay về hướng ${sao.cung.huong}`));
+  assert.match(chu, /Đương niên Thái Tuế năm Bính Ngọ/);
+  assert.match(chu, /lại phạm Xung Thái Tuế/);
+  assert.ok(!/undefined/.test(chu));
+  const trong = VK.vanBan(VK.soan("sao-giai-han", info()));
+  assert.ok(!/Thái Tuế/.test(trong));
+  assert.match(trong, /gặp sao …+ chiếu mệnh\./);
+});

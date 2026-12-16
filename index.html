@@ -488,7 +488,22 @@
             <label>Địa chỉ
               <input id="vkDiaChi" type="text" maxlength="300" autocomplete="street-address">
             </label>
-            <label id="vkViecWrap" hidden>Việc cần thưa (không bắt buộc)
+            <label data-bai="gio" hidden>Người đã mất (từ gia phả)
+              <select id="vkNguoiMat"></select>
+            </label>
+            <label id="vkTenMatWrap" data-bai="gio" hidden>Họ tên người đã mất
+              <input id="vkTenMat" type="text" maxlength="120">
+            </label>
+            <label data-bai="gio" hidden>Quan hệ (ví dụ: ông nội, mẹ)
+              <input id="vkQuanHe" type="text" maxlength="60">
+            </label>
+            <label data-bai="sao-giai-han" hidden>Năm sinh (âm lịch)
+              <input id="vkNamSinh" type="number" inputmode="numeric" min="1900" max="2100">
+            </label>
+            <label data-bai="sao-giai-han" hidden>Giới tính
+              <select id="vkGioiTinh"><option value="1">Nam</option><option value="-1">Nữ</option></select>
+            </label>
+            <label id="vkViecWrap" data-bai="gia-tien" hidden>Việc cần thưa (không bắt buộc)
               <input id="vkViec" type="text" maxlength="200" placeholder="ví dụ: con sắp đi xa làm ăn">
             </label>
             <label><input id="vkNho" type="checkbox"> Nhớ tên, địa chỉ trên máy này</label>
@@ -704,7 +719,7 @@
   <script src="gia-pha.js?v=1.2.0" defer></script>
   <script src="kinh-dich.js?v=1.1.0" defer></script>
   <script src="giai-xam.js?v=1.5.0" defer></script>
-  <script src="van-khan.js?v=1.0.0" defer></script>
+  <script src="van-khan.js?v=1.1.0" defer></script>
   <script src="van-han.js?v=1.3.0" defer></script>
   <script src="van-han-ui.js?v=1.3.0" defer></script>
   <script src="hop-hon.js?v=1.0.0" defer></script>
