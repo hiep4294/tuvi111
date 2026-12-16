@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css?v=1.25">
   <link rel="stylesheet" href="styles-autonomous.css?v=1.30">
-  <link rel="stylesheet" href="styles-lich.css?v=1.15.0">
+  <link rel="stylesheet" href="styles-lich.css?v=1.16.0">
 </head>
 <body>
   <header class="topbar">
@@ -100,6 +100,7 @@
         <button class="tab-button" data-tab="giapha">Gia phả &amp; ngày giỗ</button>
         <button class="tab-button" data-tab="kinhdich">Kinh Dịch</button>
         <button class="tab-button" data-tab="xinxam">Giải xăm</button>
+        <button class="tab-button" data-tab="vankhan">Văn khấn</button>
         <button class="tab-button" data-tab="vanhan">Vận hạn năm</button>
         <button class="tab-button" data-tab="tuoihop">Tuổi hợp &amp; ngũ hành</button>
         <button class="tab-button" data-tab="huyenkhong">Huyền không</button>
@@ -472,6 +473,33 @@
         <p class="lich-note">Nhập số thẻ bạn xin được ở đền, chùa để xem thơ, âm Hán Việt và lời giải ngắn. Thơ là văn bản cổ truyền; ý thơ và lời khuyên do ứng dụng viết, chỉ để tham khảo. Không có xăm thuốc.</p>
       </section>
 
+      <section id="tab-vankhan" class="tab-panel">
+        <div class="card selector-bar lich-form vk-no-print">
+          <form id="vkForm" class="kd-number-form">
+            <label>Bài khấn
+              <select id="vkLoai"></select>
+            </label>
+            <label>Ngày cúng (dương lịch)
+              <input id="vkNgay" type="date">
+            </label>
+            <label>Họ tên người khấn
+              <input id="vkTen" type="text" maxlength="120" autocomplete="name">
+            </label>
+            <label>Địa chỉ
+              <input id="vkDiaChi" type="text" maxlength="300" autocomplete="street-address">
+            </label>
+            <label id="vkViecWrap" hidden>Việc cần thưa (không bắt buộc)
+              <input id="vkViec" type="text" maxlength="200" placeholder="ví dụ: con sắp đi xa làm ăn">
+            </label>
+            <label><input id="vkNho" type="checkbox"> Nhớ tên, địa chỉ trên máy này</label>
+          </form>
+          <p class="lich-xau-note" id="vkGoiY" aria-live="polite"></p>
+          <p><button id="vkChep" type="button">Sao chép bài khấn</button> <button id="vkIn" type="button">In</button> <span id="vkThongBao" class="lich-note" aria-live="polite"></span></p>
+        </div>
+        <article id="vkVanBan" class="card lich-block vk-van-ban"></article>
+        <p class="lich-note vk-no-print">Bài khấn do ứng dụng soạn theo lối khấn truyền thống phổ biến; mỗi vùng, mỗi nhà có thể khác. Chỗ để trống (……) là chỗ tự điền. Đọc với lòng thành là chính.</p>
+      </section>
+
       <section id="tab-vanhan" class="tab-panel">
         <form id="vhForm" class="card selector-bar lich-form">
           <label>Năm sinh (âm lịch)
@@ -676,6 +704,7 @@
   <script src="gia-pha.js?v=1.2.0" defer></script>
   <script src="kinh-dich.js?v=1.1.0" defer></script>
   <script src="giai-xam.js?v=1.5.0" defer></script>
+  <script src="van-khan.js?v=1.0.0" defer></script>
   <script src="van-han.js?v=1.3.0" defer></script>
   <script src="van-han-ui.js?v=1.3.0" defer></script>
   <script src="hop-hon.js?v=1.0.0" defer></script>

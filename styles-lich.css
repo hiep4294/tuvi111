@@ -157,6 +157,8 @@
   .tab-panel { display: none !important; }
   .tab-panel.active { display: block !important; }
   #tab-chart:not(.active) { display: none !important; }
+  #tab-vankhan .vk-no-print { display: none !important; }
+  #tab-vankhan .vk-van-ban { border: 0; box-shadow: none; font-size: 14pt; }
   .tab-panel.active .lich-form, .lich-print, .lt-head button, .giapha-actions, .gp-actions, .update-notice, .chia-se-link, .so-la-so { display: none !important; }
   .card { box-shadow: none !important; break-inside: avoid; }
   .lt-cell, .lich-badge, .tsh-num { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -178,3 +180,6 @@
 
 .xam-lichsu { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.35rem; }
 .xam-lichsu button { text-align: left; }
+
+.vk-van-ban p { margin: 0.4rem 0; line-height: 1.6; }
+.vk-van-ban h2 { text-align: center; }
