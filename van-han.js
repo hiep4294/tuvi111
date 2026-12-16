@@ -198,6 +198,15 @@
     return { pham: loai.length > 0, loai, chiNam: CHI[b], chiTuoi: CHI[a] };
   }
 
+  const VAN_SAO = ["", "Nhất Bạch (Thủy, quẻ Khảm)", "Nhị Hắc (Thổ, quẻ Khôn)", "Tam Bích (Mộc, quẻ Chấn)", "Tứ Lục (Mộc, quẻ Tốn)", "Ngũ Hoàng (Thổ, trung cung)", "Lục Bạch (Kim, quẻ Càn)", "Thất Xích (Kim, quẻ Đoài)", "Bát Bạch (Thổ, quẻ Cấn)", "Cửu Tử (Hỏa, quẻ Ly)"];
+  /** Tam nguyên cửu vận: chu kỳ 180 năm, mỗi vận 20 năm, mốc 1864 (tính theo năm âm lịch). */
+  function tamNguyen(year) {
+    const k = (((year - 1864) % 180) + 180) % 180;
+    const van = Math.floor(k / 20) + 1;
+    const tu = year - (k % 20);
+    return { nguyen: ["Thượng", "Trung", "Hạ"][Math.floor((van - 1) / 3)] + " nguyên", van, tu, den: tu + 19, sao: VAN_SAO[van] };
+  }
+
   function vanHanNam(birthLunarYear, gender, year) {
     const tuoi = tuoiMu(birthLunarYear, year);
     return {
@@ -208,6 +217,7 @@
       kimLau: kimLau(tuoi),
       hoangOc: hoangOc(tuoi),
       thaiTue: thaiTue(birthLunarYear, year),
+      tamNguyen: tamNguyen(year),
     };
   }
 
@@ -316,7 +326,7 @@
   const api = {
     VERSION, HANH, CAN, CHI, NAP_AM, CUU_DIEU, BAT_HAN,
     tuoiMu, canChiNam, napAm, quanHeHanh, hanhSinh, hanhDuocSinh, hanhKhac, hanhBiKhac,
-    saoCuuDieu, CUNG_SAO, thaiTue, batHan, tamTai, kimLau, hoangOc, vanHanNam, dauQuan,
+    saoCuuDieu, CUNG_SAO, thaiTue, tamNguyen, batHan, tamTai, kimLau, hoangOc, vanHanNam, dauQuan,
     soCan, soChi, soHanh, xemTuoi, namCuoi, xemLamNha, namLamNhaTot, muonTuoi,
     mauSoHop, goiYTen, phanHanhTen,
   };
