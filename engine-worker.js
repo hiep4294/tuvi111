@@ -1,4 +1,4 @@
-/* Tu Vi + Bat Tu Web - self-hosted Pyodide worker v1.22 */
+/* Tu Vi + Bat Tu Web - self-hosted Pyodide worker v1.23 */
 const PYODIDE_VERSION = "0.27.7";
 const PYODIDE_BASE = new URL("./vendor/pyodide/", self.location.href).href;
 const PYODIDE_SCRIPT = new URL("pyodide.js", PYODIDE_BASE).href;
@@ -89,6 +89,12 @@ self.onmessage = async (event) => {
     if (action === "generate") {
       pyodide.globals.set("_web_payload", JSON.stringify(payload));
       raw = await pyodide.runPythonAsync("web_api.generate_chart_json(_web_payload)");
+    } else if (action === "generate_extra") {
+      // Lá số phụ (hợp hôn): giữ nguyên lá số hiện tại mà các prompt luận đang dùng.
+      pyodide.globals.set("_web_payload", JSON.stringify(payload));
+      raw = await pyodide.runPythonAsync(
+        "_web_saved = web_api._current_chart\ntry:\n    _web_raw = web_api.generate_chart_json(_web_payload)\nfinally:\n    web_api._current_chart = _web_saved\n_web_raw"
+      );
     } else if (action === "prompt") {
       pyodide.globals.set("_web_kind", String(payload.kind));
       pyodide.globals.set("_web_index", Number(payload.index || 0));
