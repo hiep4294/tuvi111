@@ -86,6 +86,26 @@
 </section>`;
   }
 
+  /** Lời giải dạng chữ thường, để sao chép hoặc gửi cho người khác. */
+  function vanBanThe(bo, t) {
+    return [
+      `${bo.ten}: ${[`Thẻ số ${t.so}`, t.hang, t.tich].filter(Boolean).join(" · ")}`,
+      ...t.tho,
+      ...t.am,
+      `Ý thơ: ${t.y}`,
+      `Lời khuyên: ${t.khuyen}`,
+      t.nhanHang
+    ].filter(Boolean).join("\n");
+  }
+
+  const KHOA_BO = "tuvi.giaixam.bo";
+  function docBoDaChon(kho) {
+    try { const ma = kho && kho.getItem(KHOA_BO); return timBo(ma) ? ma : null; } catch (_) { return null; }
+  }
+  function luuBoDaChon(kho, ma) {
+    try { if (kho && timBo(ma)) kho.setItem(KHOA_BO, ma); } catch (_) { /* chế độ riêng tư: bỏ qua */ }
+  }
+
   function ganGiaoDien() {
     const form = document.getElementById("xxForm");
     if (!form || form.dataset.bound) return;
@@ -93,15 +113,28 @@
     const chon = document.getElementById("xxBo");
     const oSo = document.getElementById("xxSo");
     const ketQua = document.getElementById("xxResult");
+    const kho = typeof localStorage !== "undefined" ? localStorage : null;
+    const daChon = docBoDaChon(kho);
+    if (daChon) chon.value = daChon;
     const capNhatMax = () => { const b = timBo(chon.value); if (b) oSo.max = String(b.soThe); };
     capNhatMax();
-    chon.addEventListener("change", capNhatMax);
+    chon.addEventListener("change", () => { capNhatMax(); luuBoDaChon(kho, chon.value); });
     const hien = (so) => {
       const info = timBo(chon.value);
       ketQua.textContent = "Đang tải bộ xăm…";
       taiBo(info.ma).then((bo) => {
         const t = docThe(bo, so);
-        ketQua.innerHTML = t ? htmlThe(bo, t) : `<p class="lich-note">Số thẻ phải từ 1 đến ${bo.soThe}.</p>`;
+        if (!t) { ketQua.innerHTML = `<p class="lich-note">Số thẻ phải từ 1 đến ${bo.soThe}.</p>`; return; }
+        ketQua.innerHTML = htmlThe(bo, t) + `<p><button type="button" class="xam-chep">Sao chép lời giải</button> <span class="lich-note xam-chep-tb" aria-live="polite"></span></p>`;
+        const nut = ketQua.querySelector(".xam-chep");
+        const tb = ketQua.querySelector(".xam-chep-tb");
+        nut.addEventListener("click", () => {
+          const chu = vanBanThe(bo, t);
+          const xong = () => { tb.textContent = "Đã sao chép."; };
+          const loi = () => { tb.textContent = "Máy không cho sao chép tự động; hãy chọn chữ rồi sao chép."; };
+          if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(chu).then(xong, loi);
+          else loi();
+        });
       }).catch((e) => { ketQua.textContent = e.message; });
     };
     form.addEventListener("submit", (e) => { e.preventDefault(); hien(Number(oSo.value)); });
@@ -119,5 +152,5 @@
     else ganGiaoDien();
   }
 
-  return { DANH_SACH, HANG, timBo, taiBo, docThe, rutNgauNhien, htmlThe, ganGiaoDien };
+  return { DANH_SACH, HANG, timBo, taiBo, docThe, rutNgauNhien, htmlThe, vanBanThe, docBoDaChon, luuBoDaChon, ganGiaoDien };
 });

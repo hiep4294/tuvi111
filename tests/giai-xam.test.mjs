@@ -100,3 +100,23 @@ test("HTML thoát ký tự đặc biệt, trang có tab và script", () => {
   assert.match(html, /giai-xam\.js\?v=/);
   assert.equal(GX.timBo("quan-am").soThe, 100);
 });
+
+test("sao chép lời giải và nhớ bộ xăm đã chọn", () => {
+  const t = GX.docThe(bo, 1);
+  const chu = GX.vanBanThe(bo, t);
+  assert.ok(chu.startsWith(bo.ten + ": Thẻ số 1"));
+  assert.ok(chu.includes(t.tho[0]) && chu.includes(t.am[0]) && chu.includes("Lời khuyên: " + t.khuyen));
+  assert.ok(!chu.includes("<"), "không có thẻ HTML");
+  const kho = new Map();
+  const giaLap = { getItem: (k) => kho.get(k) ?? null, setItem: (k, v) => kho.set(k, v) };
+  assert.equal(GX.docBoDaChon(giaLap), null);
+  GX.luuBoDaChon(giaLap, "thien-hau");
+  assert.equal(GX.docBoDaChon(giaLap), "thien-hau");
+  GX.luuBoDaChon(giaLap, "khong-co");
+  assert.equal(GX.docBoDaChon(giaLap), "thien-hau", "không lưu mã lạ");
+  kho.set("tuvi.giaixam.bo", "<script>");
+  assert.equal(GX.docBoDaChon(giaLap), null, "bỏ qua giá trị lạ trong bộ nhớ");
+  const hong = { getItem: () => { throw new Error("x"); }, setItem: () => { throw new Error("x"); } };
+  assert.equal(GX.docBoDaChon(hong), null);
+  GX.luuBoDaChon(hong, "quan-am");
+});
