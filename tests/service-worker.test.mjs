@@ -17,13 +17,13 @@ function createHarness(failingAsset = "") {
     Promise,
     Response,
     self: {
-      location: { origin: "https://example.test" },
+      location: { origin: "https://example.test", href: "https://example.test/tuvi111/service-worker.js" },
       skipWaiting() {},
       clients: { claim: async () => {} },
       addEventListener(type, handler) { handlers.set(type, handler); },
     },
     caches: {
-      async open(name) { opened.push(name); return { async put(asset) { stored.push(String(asset)); }, async match() { return undefined; } }; },
+      async open(name) { opened.push(name); return { async put(asset) { stored.push(String(asset)); }, async match() { return undefined; }, async keys() { return []; }, async delete() { return true; } }; },
       async keys() { return []; },
       async delete() { return true; },
       async match() { return undefined; },
@@ -97,6 +97,18 @@ assert.ok(success.opened.some((n) => /^tuvi-vendor-pyodide-/.test(n)));
   h.context.caches.delete = async (k) => { deleted.push(k); return true; };
   let t; h.handlers.get("activate")({ waitUntil(p) { t = p; } }); await t;
   assert.deepEqual(deleted, ["tuvi-cu"]);
+}
+// Bản thư viện chuẩn đầy đủ cũ bị xoá khỏi cache Pyodide, bản lược giữ lại
+assert.ok(success.stored.includes("./vendor/pyodide/python_stdlib_tuvi.zip"));
+assert.ok(!success.stored.includes("./vendor/pyodide/python_stdlib.zip"));
+{
+  const removed = [];
+  const h = createHarness();
+  const base = "https://example.test/tuvi111/vendor/pyodide/";
+  const entries = ["python_stdlib.zip", "pyodide-lock.json", "python_stdlib_tuvi.zip", "pyodide.asm.wasm"].map((f) => new Request(base + f));
+  h.context.caches.open = async () => ({ async keys() { return entries; }, async delete(r) { removed.push(new URL(r.url).pathname.split("/").pop()); return true; } });
+  let t; h.handlers.get("activate")({ waitUntil(p) { t = p; } }); await t;
+  assert.deepEqual(removed.sort(), ["pyodide-lock.json", "python_stdlib.zip"]);
 }
 // File có ?v= đã có trong cache thì trả ngay, không gọi mạng
 {
