@@ -7,6 +7,7 @@
 .lich-form .primary-button { border-color: var(--accent); background: var(--accent); color: #fff; }
 .lich-file input { padding: 7px; }
 .lich-note { margin: 10px 2px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+#doiNgayKetQua { color: var(--text, inherit); font-size: 14px; min-height: 1.5em; }
 .lich-today, .lich-block { padding: 14px 16px; margin-bottom: 12px; }
 .lich-block h2 { margin: 0 0 10px; font-size: 18px; }
 .lich-block h3 { margin: 14px 0 8px; font-size: 15px; }

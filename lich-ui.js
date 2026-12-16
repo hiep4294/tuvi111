@@ -235,6 +235,31 @@
     notify("Đã tạo tệp lịch. Mở tệp để thêm ngày này vào lịch điện thoại.");
   }
 
+  /* ---------- Đổi ngày âm, dương ---------- */
+  function moTaNgay(d, m, y) {
+    const a = L.analyzeDay(d, m, y, {});
+    return `${a.solar.weekday}, ${pad(d)}/${pad(m)}/${y} dương lịch, tức ${a.lunarText} âm lịch. Ngày ${a.canChi.ngay}, tháng ${a.canChi.thang}, ${a.than} ${a.hoangDao ? "Hoàng đạo" : "Hắc đạo"}, ${a.ratingText.toLowerCase()} cho việc chung.`;
+  }
+  function doiDuong(e) {
+    e?.preventDefault();
+    const [y, m, d] = String(el("doiDuongNgay").value).split("-").map(Number);
+    const out = el("doiNgayKetQua");
+    if (![y, m, d].every(Number.isInteger) || y < 1600 || y > 2600) { out.textContent = "Chọn ngày dương lịch từ năm 1600 đến 2600."; return; }
+    out.textContent = moTaNgay(d, m, y);
+  }
+  function doiAm(e) {
+    e?.preventDefault();
+    const d = Number(el("doiAmNgay").value), m = Number(el("doiAmThang").value), y = Number(el("doiAmNam").value);
+    const nhuan = Boolean(el("doiAmNhuan").checked);
+    const out = el("doiNgayKetQua");
+    if (![d, m, y].every(Number.isInteger) || d < 1 || d > 30 || m < 1 || m > 12 || y < 1600 || y > 2600) { out.textContent = "Nhập ngày 1–30, tháng 1–12, năm 1600–2600."; return; }
+    const s = L.lunarToSolar(d, m, y, nhuan);
+    const len = L.lunarMonthLength(m, y, nhuan);
+    if (!s || !len) { out.textContent = nhuan ? `Năm ${y} âm lịch không có tháng ${m} nhuận.` : "Không đổi được ngày này."; return; }
+    if (d > len) { out.textContent = `Tháng ${m}${nhuan ? " nhuận" : ""} năm ${y} âm lịch chỉ có ${len} ngày.`; return; }
+    out.textContent = moTaNgay(s[0], s[1], s[2]);
+  }
+
   /* ---------- Hướng hợp ---------- */
   const NEED_TEXT = {
     nha: { title: "Hướng nhà, hướng cửa chính", tip: "Chọn mặt nhà hoặc cửa chính nhìn về một trong 4 hướng tốt, ưu tiên Sinh khí, sau đó Thiên y, Diên niên, Phục vị. Tránh nhất Tuyệt mệnh và Ngũ quỷ." },
@@ -338,6 +363,9 @@
     const b = birthInfo();
     if (b) { el("huongYear").value = b.lunarYear; el("huongGender").value = String(b.gender); }
     el("ngayTotForm").addEventListener("submit", search);
+    el("doiDuongForm")?.addEventListener("submit", doiDuong);
+    el("doiAmForm")?.addEventListener("submit", doiAm);
+    if (el("doiDuongNgay")) el("doiDuongNgay").value = iso(today);
     el("ngayTotResults")?.addEventListener("click", onResultClick);
     el("ngayTotUseAge").addEventListener("change", () => { renderToday(); renderMonth(); });
     el("ngayTotPurpose").addEventListener("change", renderMonth);
