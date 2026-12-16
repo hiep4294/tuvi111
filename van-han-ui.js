@@ -45,6 +45,14 @@
       const p = byBranch.get(t.branch);
       return `<tr><td>Tháng ${t.thang}</td><td>${esc(p?.branch_name)}</td><td>${esc(p?.palace_name)}</td></tr>`;
     }).join("");
+    const now = new Date();
+    const ngay = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      const lu = L.solarToLunar(d.getDate(), d.getMonth() + 1, d.getFullYear());
+      const ln = V.luuNhat(Number(n.chart_lunar_month), Number(n.hour_branch), lu);
+      const p = byBranch.get(ln.branch);
+      return `<tr><td>${i === 0 ? "Hôm nay " : ""}${d.getDate()}/${d.getMonth() + 1}</td><td>${lu.day}/${lu.month}${lu.leap ? " nhuận" : ""}</td><td>${esc(p?.branch_name)}</td><td>${esc(p?.palace_name)}</td></tr>`;
+    }).join("");
     const annualNote = Number(c.annual?.year) === year ? "" : ` <small>(sao lưu niên trên lá số đang tính cho năm ${esc(c.annual?.year)}; đổi "Năm lưu niên" rồi lập lại lá số để khớp)</small>`;
     return `
       <dl class="lich-facts">
@@ -53,7 +61,10 @@
         <dt>Lưu Thái Tuế</dt><dd>${thaiTue ? `Cung ${esc(thaiTue.palace_name)} (${esc(thaiTue.branch_name)})` : "—"}${annualNote}</dd>
       </dl>
       <h3>Lưu nguyệt năm ${year}</h3>
-      <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Tháng âm</th><th>Địa chi</th><th>Cung</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Tháng âm</th><th>Địa chi</th><th>Cung</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <h3>Lưu nhật 7 ngày tới</h3>
+      <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Dương lịch</th><th>Âm lịch</th><th>Địa chi</th><th>Cung</th></tr></thead><tbody>${ngay}</tbody></table></div>
+      <p class="lich-note">Lưu nhật lấy cung lưu nguyệt của tháng làm mồng 1 rồi đếm thuận; tháng nhuận tính như tháng chính. Các phái có thể khác nhau.</p>`;
   }
 
   function renderVanHan(birthYear, gender, year) {
