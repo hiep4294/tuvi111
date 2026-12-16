@@ -120,3 +120,12 @@ test("sao chép lời giải và nhớ bộ xăm đã chọn", () => {
   assert.equal(GX.docBoDaChon(hong), null);
   GX.luuBoDaChon(hong, "quan-am");
 });
+
+test("đường link tới thẻ xăm: mã hóa và chỉ nhận giá trị hợp lệ", () => {
+  assert.equal(GX.maLink("quan-thanh", 7), "#xam=quan-thanh-7");
+  assert.deepEqual(GX.giaiMaLink("#xam=quan-thanh-7"), { ma: "quan-thanh", so: 7 });
+  assert.deepEqual(GX.giaiMaLink(GX.maLink("thien-hau", 60)), { ma: "thien-hau", so: 60 });
+  for (const h of ["#xam=thien-hau-61", "#xam=quan-am-0", "#xam=khong-co-1", "#xam=quan-am-1x", "#la-so=abc", "", null, "#xam=quan-am-1&x=<b>"]) {
+    assert.equal(GX.giaiMaLink(h), null, String(h));
+  }
+});
