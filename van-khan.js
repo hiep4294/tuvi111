@@ -128,6 +128,39 @@
         "Con xin hồi hướng công đức cho hương linh những người đã khuất được siêu thoát.",
         ...KET],
     },
+    ...[
+      ["nhap-trach", "Nhập trạch (về nhà mới)"],
+      ["khai-truong", "Khai trương cửa hàng"],
+      ["dong-tho", "Động thổ, khởi công"],
+    ].map(([ma, tenBai]) => ({
+      ma, ten: tenBai,
+      goiY: (i) => (i.danhGiaNgay ? `Theo tab Ngày tốt, ngày này được xếp loại: ${i.danhGiaNgay}.` : ""),
+      soan: (i) => {
+        const noiMoi = (i.noiMoi || "").trim() || TRONG;
+        const dau = [...MO, "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.", `Con kính lạy Ngài Đương niên Thái Tuế năm ${i.canChiNam} chí đức Tôn thần.`];
+        if (ma === "nhap-trach") return [...dau,
+          "Con kính lạy Ngài Bản cảnh Thành hoàng, Ngài Bản xứ Thổ địa, Ngài Bản gia Táo quân, Ngũ phương Long mạch, Tài thần cùng chư vị Tôn thần cai quản nơi này.",
+          "Con kính lạy các vị Tiền chủ, Hậu chủ từng ngụ tại nơi này.",
+          `Hôm nay là ${ngayAm(i)}.`, tinChu(i),
+          `Nay con dọn về ở tại ${noiMoi}. Con thành tâm sắm lễ hương hoa, phẩm vật, kính cáo cùng các Ngài, xin cho gia đình được nhập trạch, cư ngụ lâu dài nơi đây.`,
+          "Cúi xin các Ngài che chở cho cả nhà mạnh khỏe, bình an, ra vào thuận lợi, làm ăn phát đạt.",
+          "Con cũng kính mời các cụ gia tiên nội ngoại về nơi ở mới, phù hộ cho con cháu.",
+          ...KET];
+        if (ma === "khai-truong") return [...dau,
+          "Con kính lạy Ngài Bản cảnh Thành hoàng, Ngài Bản xứ Thổ địa, Ngài Thần Tài cùng chư vị Tôn thần cai quản nơi này.",
+          `Hôm nay là ${ngayAm(i)}.`, tinChu(i),
+          `Hôm nay con khai trương ${(i.tenCoSo || "").trim() || TRONG} tại ${noiMoi}.`,
+          "Con thành tâm sắm lễ hương hoa, phẩm vật, kính mời các Ngài về chứng giám, phù hộ cho việc buôn bán được thuận lợi, khách hàng tin cậy, tiền vào dồi dào, mọi việc hanh thông.",
+          ...KET];
+        return [...dau,
+          "Con kính lạy Ngài Bản cảnh Thành hoàng, Ngài Bản xứ Thổ địa, Ngũ phương Long mạch Tôn thần, Thổ địa Phúc đức Chính thần cai quản khu đất này.",
+          "Con kính lạy các vị Tiền chủ, Hậu chủ và các hương linh còn vương nơi đây.",
+          `Hôm nay là ${ngayAm(i)}.`, tinChu(i),
+          `Nay con chọn được ngày lành, khởi công ${(i.congViec || "").trim() || "xây dựng"} tại ${noiMoi}.`,
+          "Con thành tâm sắm lễ hương hoa, phẩm vật, kính cáo cùng các Ngài, xin cho việc khởi công được thuận lợi, thợ thầy an toàn, công trình vững bền, sớm hoàn thành.",
+          ...KET];
+      },
+    })),
   ];
 
   function timBai(ma) { return BAI.find((b) => b.ma === ma) || null; }
@@ -200,6 +233,10 @@
         const p = dsMat.find((x) => x.id === $("vkNguoiMat").value);
         info.nguoiMat = { ten: p ? p.ten : $("vkTenMat").value, quanHe: $("vkQuanHe").value, ngayAm: p ? p.ngayAm : null, lan: p && p.ngayAm ? lanGio(p.ngayAm.year, lunar.year) : null };
         $("vkTenMatWrap").hidden = Boolean(p);
+      }
+      if (["nhap-trach", "khai-truong", "dong-tho"].includes(chon.value)) {
+        info.noiMoi = $("vkNoiMoi").value; info.tenCoSo = $("vkTenCoSo").value; info.congViec = $("vkCongViec").value;
+        try { info.danhGiaNgay = L.analyzeDay(Number(m[3]), Number(m[2]), Number(m[1])).ratingText; } catch (_) { /* bỏ qua */ }
       }
       const V = root.VanHan;
       const namSinh = Number($("vkNamSinh").value);
