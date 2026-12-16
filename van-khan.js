@@ -136,6 +136,24 @@
         ...KET],
     },
     {
+      ma: "tat-nien", ten: "Tất niên (cuối năm)",
+      goiY: (i) => (i.lunar.month === 12 && i.lunar.day >= 23 ? "" : "Lễ tất niên thường làm vào một ngày từ 23 đến 30 tháng Chạp."),
+      soan: (i) => [...MO, ...THAN_LINH, giaTien(i),
+        `Hôm nay là ${ngayAm(i)}, năm cũ sắp qua.`, tinChu(i),
+        "Con thành tâm sắm sửa hương hoa, phẩm vật, cỗ bàn, làm lễ tất niên, tạ ơn chư vị Tôn thần và các cụ gia tiên đã che chở cho cả nhà trong năm qua.",
+        "Kính mời các cụ gia tiên về ăn Tết cùng con cháu, phù hộ cho cả nhà năm mới mạnh khỏe, bình an, mọi việc hanh thông.",
+        ...KET],
+    },
+    {
+      ma: "mung1-tet", ten: "Sáng mùng Một Tết (gia tiên)",
+      goiY: (i) => (i.lunar.month === 1 && i.lunar.day <= 3 ? "" : "Lễ cúng gia tiên ngày Tết làm sáng mùng Một (và các ngày mùng Hai, mùng Ba)."),
+      soan: (i) => [...MO, ...THAN_LINH, giaTien(i),
+        `Hôm nay là ${ngayAm(i)}, ngày đầu Xuân năm mới.`, tinChu(i),
+        "Con cháu thành tâm sắm lễ hương hoa, trà quả, bánh trái, kính dâng trước án mừng năm mới.",
+        "Kính mời các cụ gia tiên về vui Xuân cùng con cháu, phù hộ cho cả nhà một năm mạnh khỏe, bình an, làm ăn phát đạt, gia đạo hòa thuận.",
+        ...KET],
+    },
+    {
       ma: "giao-thua-ngoai", ten: "Giao thừa ngoài trời",
       goiY: goiYGiaoThua,
       soan: (i) => {
