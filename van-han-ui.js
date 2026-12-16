@@ -72,6 +72,7 @@
         <dl class="lich-facts">
           <dt>Sao chiếu mệnh</dt><dd>${badge(r.sao.cat > 0, r.sao.ten)} ${esc(r.sao.y)}</dd>
           <dt>Cúng sao giải hạn</dt><dd>${r.sao.cung ? `Ngày ${r.sao.cung.ngay} âm lịch hằng tháng, buổi tối; ${r.sao.cung.den} ngọn đèn hoặc nến, khấn quay về hướng ${esc(r.sao.cung.huong)}; bài vị màu ${esc(r.sao.cung.mau)} ghi "${esc(r.sao.cung.vi)}". <small>(Theo bảng phổ thông; mỗi nơi có thể khác. Cúng là tùy tâm, sao tốt cũng có thể cúng để cầu an.)</small>` : "—"}</dd>
+          <dt>Tam nguyên</dt><dd>${esc(r.tamNguyen.nguyen)}, vận ${r.tamNguyen.van} (${r.tamNguyen.tu}–${r.tamNguyen.den}), sao ${esc(r.tamNguyen.sao)} đương vận</dd>
           <dt>Thái Tuế</dt><dd>${r.thaiTue.pham ? badge(false, r.thaiTue.loai.join(", ")) + ` <small>(tuổi ${esc(r.thaiTue.chiTuoi)}, năm ${esc(r.thaiTue.chiNam)}; nên thận trọng việc lớn, nhiều người đi lễ cầu an đầu năm)</small>` : "Không phạm"}</dd>
           <dt>Hạn</dt><dd><b>${esc(r.han.ten)}</b>: ${esc(r.han.y)}${r.han.tinCay ? "" : " <small>(bảng hạn thường chỉ tính từ 10 tuổi)</small>"}</dd>
           <dt>Tam tai</dt><dd>${r.tamTai.pham ? `Phạm, năm thứ ${r.tamTai.namThu} (các năm ${esc(r.tamTai.cacNam.join(", "))})` : `Không (tuổi này gặp Tam tai vào các năm ${esc(r.tamTai.cacNam.join(", "))})`}</dd>

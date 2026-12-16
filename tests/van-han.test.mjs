@@ -109,3 +109,11 @@ test("cúng sao giải hạn: đủ 9 sao, ngày trong tháng âm, kèm theo sao
   assert.equal(s.cung.ngay, 8);
   assert.equal(s.cung.den, 9);
 });
+
+test("tam nguyên cửu vận", () => {
+  assert.deepEqual(V.tamNguyen(2026), { nguyen: "Hạ nguyên", van: 9, tu: 2024, den: 2043, sao: "Cửu Tử (Hỏa, quẻ Ly)" });
+  assert.equal(V.tamNguyen(2023).van, 8);
+  assert.equal(V.tamNguyen(1864).nguyen, "Thượng nguyên");
+  assert.equal(V.tamNguyen(2044).van, 1);
+  assert.equal(V.tamNguyen(2044).nguyen, "Thượng nguyên");
+});
