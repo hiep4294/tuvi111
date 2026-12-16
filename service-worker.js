@@ -1,4 +1,4 @@
-const CACHE = "tuvi-battu-web-v1.32-bridge-lich20-stdlib";
+const CACHE = "tuvi-battu-web-v1.32-bridge-lich20-pyc";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -45,7 +45,7 @@ const VENDOR_ASSETS = [
   "./vendor/pyodide/pyodide.js",
   "./vendor/pyodide/pyodide.asm.js",
   "./vendor/pyodide/pyodide.asm.wasm",
-  "./vendor/pyodide/python_stdlib_tuvi.zip",
+  "./vendor/pyodide/python_stdlib_tuvi_pyc.zip",
   "./vendor/pyodide/pyodide-lock-tuvi.json",
 ];
 

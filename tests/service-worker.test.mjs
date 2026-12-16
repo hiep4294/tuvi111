@@ -99,16 +99,17 @@ assert.ok(success.opened.some((n) => /^tuvi-vendor-pyodide-/.test(n)));
   assert.deepEqual(deleted, ["tuvi-cu"]);
 }
 // Bản thư viện chuẩn đầy đủ cũ bị xoá khỏi cache Pyodide, bản lược giữ lại
-assert.ok(success.stored.includes("./vendor/pyodide/python_stdlib_tuvi.zip"));
+assert.ok(success.stored.includes("./vendor/pyodide/python_stdlib_tuvi_pyc.zip"));
+assert.ok(!success.stored.includes("./vendor/pyodide/python_stdlib_tuvi.zip"));
 assert.ok(!success.stored.includes("./vendor/pyodide/python_stdlib.zip"));
 {
   const removed = [];
   const h = createHarness();
   const base = "https://example.test/tuvi111/vendor/pyodide/";
-  const entries = ["python_stdlib.zip", "pyodide-lock.json", "python_stdlib_tuvi.zip", "pyodide.asm.wasm"].map((f) => new Request(base + f));
+  const entries = ["python_stdlib.zip", "pyodide-lock.json", "python_stdlib_tuvi.zip", "python_stdlib_tuvi_pyc.zip", "pyodide.asm.wasm"].map((f) => new Request(base + f));
   h.context.caches.open = async () => ({ async keys() { return entries; }, async delete(r) { removed.push(new URL(r.url).pathname.split("/").pop()); return true; } });
   let t; h.handlers.get("activate")({ waitUntil(p) { t = p; } }); await t;
-  assert.deepEqual(removed.sort(), ["pyodide-lock.json", "python_stdlib.zip"]);
+  assert.deepEqual(removed.sort(), ["pyodide-lock.json", "python_stdlib.zip", "python_stdlib_tuvi.zip"]);
 }
 // File có ?v= đã có trong cache thì trả ngay, không gọi mạng
 {
