@@ -47,6 +47,31 @@ test("bộ Quan Thánh đủ 100 thẻ, hạng sáu bậc, có lời khuyên the
   assert.ok(!GX.htmlThe(qt, GX.docThe(qt, 1)).includes(" ·  "), "không để trống tích");
 });
 
+test("bộ Thiên Hậu đủ 60 thẻ Giáp Tý, không ghi hạng", () => {
+  const th = require("../xam-thien-hau.js");
+  assert.equal(th.the.length, 60);
+  const quẻ = new Set();
+  for (let n = 1; n <= 60; n++) {
+    const t = GX.docThe(th, n);
+    assert.equal(t.so, n);
+    assert.equal(t.hang, "");
+    assert.equal(t.nhanHang, "");
+    assert.match(t.tich, /^Quẻ \S+ \S+ \([\u4e00-\u9fff]{2}\)$/, `thẻ ${n} tích ${t.tich}`);
+    quẻ.add(t.tich);
+    assert.equal(t.tho.length, 4);
+    for (const c of t.tho) assert.ok(/^[\u3400-\u9fff]{7}$/.test(c), `thẻ ${n} "${c}"`);
+    for (const c of t.am) assert.equal(c.trim().split(/\s+/).length, 7, `thẻ ${n} âm "${c}"`);
+    assert.ok(t.y.length > 10 && t.khuyen.length > 10);
+  }
+  assert.equal(quẻ.size, 60, "60 quẻ can chi khác nhau");
+  assert.equal(GX.docThe(th, 1).tich, "Quẻ Giáp Tý (甲子)");
+  assert.equal(GX.docThe(th, 60).tich, "Quẻ Quý Hợi (癸亥)");
+  assert.equal(GX.docThe(th, 61), null);
+  assert.equal(GX.timBo("thien-hau").soThe, 60);
+  const h = GX.htmlThe(th, GX.docThe(th, 1));
+  assert.ok(h.includes("<h2>Thẻ số 1 · Quẻ Giáp Tý (甲子)</h2>"), "tiêu đề bỏ hạng trống");
+});
+
 test("thẻ ngoài khoảng trả null, thẻ 1 đúng văn bản", () => {
   assert.equal(GX.docThe(bo, 0), null);
   assert.equal(GX.docThe(bo, 101), null);

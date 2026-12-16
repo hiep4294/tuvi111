@@ -1,4 +1,4 @@
-const CACHE = "tuvi-battu-web-v1.32-bridge-lich23-quanthanh";
+const CACHE = "tuvi-battu-web-v1.32-bridge-lich24-thienhau";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   "./giai-xam.js",
   "./xam-quan-am.js",
   "./xam-quan-thanh.js",
+  "./xam-thien-hau.js",
   "./van-han.js",
   "./van-han-ui.js",
   "./hop-hon.js",
@@ -188,7 +189,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const isDocument = event.request.mode === "navigate";
-  const isVersionedCore = /\/(index\.html|app\.js|autonomous\.js|webgpu-failure-guard\.js|offline-summary\.js|hiep-tuvi-ai\.js|hiep-tuvi-knowledge\.js|browser-ai\.js|browser-ai-worker\.js|browser-native-ai\.js|cloud-ai\.js|analysis-choice\.js|ai-lite-router\.js|browser-cpu-ai\.js|browser-cpu-ai-worker\.js|hiep-tuvi-06b\.js|hiep-tuvi-06b-worker\.js|hiep-tuvi-06b-domain\.js|styles\.css|styles-autonomous\.css|styles-lich\.css|lich-ngay-tot\.js|lich-ui\.js|gia-pha\.js|kinh-dich\.js|giai-xam\.js|xam-quan-am\.js|xam-quan-thanh\.js|van-han\.js|van-han-ui\.js|hop-hon\.js|phat-giao\.js|huyen-khong\.js|than-so-hoc\.js|tien-ich-3-ui\.js|chia-se\.js|so-la-so\.js|tab-a11y\.js|engine-worker\.js|service-worker\.js|engine\.zip)$/.test(url.pathname)
+  const isVersionedCore = /\/(index\.html|app\.js|autonomous\.js|webgpu-failure-guard\.js|offline-summary\.js|hiep-tuvi-ai\.js|hiep-tuvi-knowledge\.js|browser-ai\.js|browser-ai-worker\.js|browser-native-ai\.js|cloud-ai\.js|analysis-choice\.js|ai-lite-router\.js|browser-cpu-ai\.js|browser-cpu-ai-worker\.js|hiep-tuvi-06b\.js|hiep-tuvi-06b-worker\.js|hiep-tuvi-06b-domain\.js|styles\.css|styles-autonomous\.css|styles-lich\.css|lich-ngay-tot\.js|lich-ui\.js|gia-pha\.js|kinh-dich\.js|giai-xam\.js|xam-quan-am\.js|xam-quan-thanh\.js|xam-thien-hau\.js|van-han\.js|van-han-ui\.js|hop-hon\.js|phat-giao\.js|huyen-khong\.js|than-so-hoc\.js|tien-ich-3-ui\.js|chia-se\.js|so-la-so\.js|tab-a11y\.js|engine-worker\.js|service-worker\.js|engine\.zip)$/.test(url.pathname)
     || /\/knowledge\/(stars|minor-stars|all-stars|palaces|combinations|structures|bazi|schools)\.js$/.test(url.pathname);
   // File có ?v=... là bản cố định: lấy từ cache ngay, chỉ tải mạng khi chưa có.
   // Đổi phiên bản thì URL đổi nên không bao giờ dùng nhầm bản cũ.
