@@ -95,6 +95,41 @@
     return out.sort((a, b) => a.jd - b.jd);
   }
 
+  /* ---------- Tuần thất, 49 ngày, 100 ngày (phat-giao.js) ---------- */
+  function deathSolar(p) {
+    if (!p.deceased) return null;
+    if (p.deathSolar) { const [y, m, d] = p.deathSolar.split("-").map(Number); return { d, m, y }; }
+    const dl = p.deathLunar;
+    if (!dl || !dl.year) return null;
+    const s = L.lunarToSolar(dl.day, dl.month, dl.year, dl.leap);
+    return s && s[2] ? { d: s[0], m: s[1], y: s[2] } : null;
+  }
+  const homNay = () => { const n = new Date(); return { d: n.getDate(), m: n.getMonth() + 1, y: n.getFullYear() }; };
+  const thatDong = (p, x) => `${esc(x.ten)}: ${THU[x.thu]}, ${pad(x.d)}/${pad(x.m)}/${x.y} · ${x.am.day}/${x.am.month}${x.am.leap ? " nhuận" : ""} âm lịch` +
+    (x.conNgay === 0 ? " · hôm nay" : x.conNgay > 0 ? ` · còn ${x.conNgay} ngày` : " · đã qua");
+
+  function renderThat(p) {
+    const box = el("giaPhaThat");
+    const death = p && deathSolar(p);
+    if (!box || !window.PhatGiao || !death) return;
+    const list = window.PhatGiao.tuanThat(death, homNay());
+    box.hidden = false;
+    box.innerHTML = `<h3>Tuần thất của ${esc(p.name)}</h3>
+      <ul class="gp-gio">${list.map((x) => `<li>${thatDong(p, x)}</li>`).join("")}</ul>
+      <p class="lich-note">Tính cả ngày mất là ngày thứ nhất, theo lệ phổ biến. Có nơi tính khác một ngày, nên hỏi thêm nhà chùa.</p>`;
+  }
+
+  function thatSapToi() {
+    if (!window.PhatGiao) return [];
+    const out = [];
+    for (const p of people) {
+      const death = deathSolar(p);
+      if (!death) continue;
+      for (const x of window.PhatGiao.tuanThat(death, homNay())) if (x.conNgay >= 0 && x.conNgay <= 30) out.push({ p, x });
+    }
+    return out.sort((a, b) => a.x.jd - b.x.jd);
+  }
+
   /* ---------- Hiển thị ---------- */
   function deathText(p) {
     if (!p.deceased) return "";
@@ -121,6 +156,7 @@
         <button type="button" data-gp="edit" data-id="${esc(p.id)}">Sửa</button>
         <button type="button" data-gp="child" data-id="${esc(p.id)}">Thêm con</button>
         ${p.birthDate ? `<button type="button" data-gp="chart" data-id="${esc(p.id)}">Lá số</button>` : ""}
+        ${deathSolar(p) && window.PhatGiao ? `<button type="button" data-gp="that" data-id="${esc(p.id)}">Tuần thất</button>` : ""}
         ${ly ? `<button type="button" data-gp="huong" data-id="${esc(p.id)}">Hướng</button>` : ""}
         <button type="button" data-gp="delete" data-id="${esc(p.id)}">Xóa</button>
       </span>
@@ -171,6 +207,9 @@
         <small>${esc([lanGio(g.lan), when].filter(Boolean).join(" · "))}${g.person.deathLunar.leap ? " · mất tháng nhuận, cúng tháng thường" : ""}</small>
       </li>`;
     }).join("")}</ul>` : `<p class="lich-note">Chưa có ngày giỗ nào trong 12 tháng tới. Thêm người đã mất kèm ngày mất để app tính ngày giỗ.</p>`;
+    const that = thatSapToi();
+    if (that.length) html = `<p class="lich-note"><b>Tuần thất trong 30 ngày tới:</b></p><ul class="gp-gio">${that.map(({ p, x }) =>
+      `<li><strong>${esc(p.name)}</strong><span>${thatDong(p, x)}</span></li>`).join("")}</ul>` + html;
     if (missing.length) html += `<p class="lich-note">Chưa có ngày mất của: ${esc(missing.map((p) => p.name).join(", "))}.</p>`;
     el("giaPhaGio").innerHTML = html;
   }
@@ -284,6 +323,7 @@
     if (act === "edit") openForm(p);
     else if (act === "delete") removePerson(p.id);
     else if (act === "chart") toChart(p);
+    else if (act === "that") renderThat(p);
     else if (act === "huong") window.LichUI?.showHuongFor(view(p));
     else if (act === "child") {
       const father = p.gender === 1 ? p : byId(p.spouseId);
