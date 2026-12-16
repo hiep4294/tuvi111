@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css?v=1.25">
   <link rel="stylesheet" href="styles-autonomous.css?v=1.30">
-  <link rel="stylesheet" href="styles-lich.css?v=1.12.0">
+  <link rel="stylesheet" href="styles-lich.css?v=1.13.0">
 </head>
 <body>
   <header class="topbar">
@@ -261,6 +261,21 @@
       <section id="tab-ngaytot" class="tab-panel">
         <div id="ngayTotToday" class="card lich-today"></div>
         <section id="lichThang" class="card lich-block" aria-label="Lịch tháng"></section>
+        <section class="card lich-block" aria-labelledby="doiNgayTitle">
+          <h2 id="doiNgayTitle">Đổi ngày âm, dương</h2>
+          <form id="doiDuongForm" class="selector-bar lich-form">
+            <label>Ngày dương lịch<input id="doiDuongNgay" type="date" required></label>
+            <button type="submit">Ra âm lịch</button>
+          </form>
+          <form id="doiAmForm" class="selector-bar lich-form">
+            <label>Ngày âm<input id="doiAmNgay" type="number" min="1" max="30" required></label>
+            <label>Tháng âm<input id="doiAmThang" type="number" min="1" max="12" required></label>
+            <label>Năm âm<input id="doiAmNam" type="number" min="1600" max="2600" required></label>
+            <label class="lich-check"><input id="doiAmNhuan" type="checkbox"> Tháng nhuận</label>
+            <button type="submit">Ra dương lịch</button>
+          </form>
+          <p id="doiNgayKetQua" class="lich-note" role="status"></p>
+        </section>
         <form id="ngayTotForm" class="card selector-bar lich-form">
           <label>Việc cần làm
             <select id="ngayTotPurpose"></select>
@@ -608,7 +623,7 @@
   <script src="hiep-tuvi-knowledge.js?v=2.0.1" defer></script>
   <script src="app.js?v=1.29.4" defer></script>
   <script src="lich-ngay-tot.js?v=1.3.0" defer></script>
-  <script src="lich-ui.js?v=1.9.0" defer></script>
+  <script src="lich-ui.js?v=1.10.0" defer></script>
   <script src="gia-pha.js?v=1.1.0" defer></script>
   <script src="kinh-dich.js?v=1.0.0" defer></script>
   <script src="van-han.js?v=1.0.0" defer></script>
