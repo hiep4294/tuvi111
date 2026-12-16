@@ -71,3 +71,13 @@ test("văn khấn cúng sao: điền tên vị sao, số đèn, hướng, Thái 
   assert.ok(!/Thái Tuế/.test(trong));
   assert.match(trong, /gặp sao …+ chiếu mệnh\./);
 });
+
+test("văn khấn nhập trạch, khai trương, động thổ: điền nơi làm lễ và nhắc ngày", () => {
+  const i = info({ noiMoi: "Số 9 đường Y", tenCoSo: "Tiệm Hoa Mai", congViec: "xây nhà", danhGiaNgay: "Khá" });
+  assert.match(VK.vanBan(VK.soan("nhap-trach", i)), /Nay con dọn về ở tại Số 9 đường Y\./);
+  assert.match(VK.vanBan(VK.soan("khai-truong", i)), /khai trương Tiệm Hoa Mai tại Số 9 đường Y\./);
+  assert.match(VK.vanBan(VK.soan("dong-tho", i)), /khởi công xây nhà tại Số 9 đường Y\./);
+  assert.equal(VK.soan("dong-tho", i).goiY, "Theo tab Ngày tốt, ngày này được xếp loại: Khá.");
+  assert.match(VK.vanBan(VK.soan("dong-tho", info())), /khởi công xây dựng tại …+\./);
+  assert.equal(VK.BAI.length, 11);
+});
