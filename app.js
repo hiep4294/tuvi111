@@ -368,7 +368,7 @@ function rejectPendingRequests(error) {
 }
 
 function initWorker() {
-  const worker = new Worker("engine-worker.js?v=1.18");
+  const worker = new Worker("engine-worker.js?v=1.20");
   state.worker = worker;
   worker.onmessage = (event) => {
     const msg = event.data || {};

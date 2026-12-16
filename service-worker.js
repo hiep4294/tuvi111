@@ -1,4 +1,4 @@
-const CACHE = "tuvi-battu-web-v1.32-bridge-lich20";
+const CACHE = "tuvi-battu-web-v1.32-bridge-lich20-perf";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -37,6 +37,11 @@ const CORE_ASSETS = [
   "./engine-worker.js",
   "./engine.zip",
   "./manifest.webmanifest",
+];
+// Pyodide (~13 MB) nằm trong cache riêng theo phiên bản Pyodide, nên mỗi lần
+// cập nhật app không phải tải lại 13 MB này.
+const VENDOR_CACHE = "tuvi-vendor-pyodide-0.27.7";
+const VENDOR_ASSETS = [
   "./vendor/pyodide/pyodide.js",
   "./vendor/pyodide/pyodide.asm.js",
   "./vendor/pyodide/pyodide.asm.wasm",
@@ -116,25 +121,38 @@ self.addEventListener("message", (event) => {
   }
 });
 
+async function precache(cacheName, assets, skipExisting) {
+  const cache = await caches.open(cacheName);
+  await Promise.all(assets.map(async (asset) => {
+    if (skipExisting && await cache.match(asset)) return;
+    const response = await fetch(asset, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Cannot cache ${asset}: HTTP ${response.status}`);
+    await cache.put(asset, response);
+  }));
+}
+
 self.addEventListener("install", (event) => {
   self.skipWaiting();
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
-    for (const asset of CORE_ASSETS) {
-      const response = await fetch(asset, { cache: "no-store" });
-      if (!response.ok) throw new Error(`Cannot cache ${asset}: HTTP ${response.status}`);
-      await cache.put(asset, response);
-    }
-  })());
+  event.waitUntil(Promise.all([
+    precache(CACHE, CORE_ASSETS, false),
+    precache(VENDOR_CACHE, VENDOR_ASSETS, true),
+  ]));
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE && key !== VENDOR_CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
+
+async function putInCache(request, response) {
+  if (!response.ok) return;
+  const cacheName = new URL(request.url).pathname.includes("/vendor/pyodide/") ? VENDOR_CACHE : CACHE;
+  const cache = await caches.open(cacheName);
+  await cache.put(request, response);
+}
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
@@ -158,13 +176,24 @@ self.addEventListener("fetch", (event) => {
   const isDocument = event.request.mode === "navigate";
   const isVersionedCore = /\/(index\.html|app\.js|autonomous\.js|webgpu-failure-guard\.js|offline-summary\.js|hiep-tuvi-ai\.js|hiep-tuvi-knowledge\.js|browser-ai\.js|browser-ai-worker\.js|browser-native-ai\.js|cloud-ai\.js|analysis-choice\.js|ai-lite-router\.js|browser-cpu-ai\.js|browser-cpu-ai-worker\.js|hiep-tuvi-06b\.js|hiep-tuvi-06b-worker\.js|hiep-tuvi-06b-domain\.js|styles\.css|styles-autonomous\.css|styles-lich\.css|lich-ngay-tot\.js|lich-ui\.js|gia-pha\.js|kinh-dich\.js|van-han\.js|van-han-ui\.js|huyen-khong\.js|than-so-hoc\.js|tien-ich-3-ui\.js|chia-se\.js|so-la-so\.js|tab-a11y\.js|engine-worker\.js|service-worker\.js|engine\.zip)$/.test(url.pathname)
     || /\/knowledge\/(stars|minor-stars|all-stars|palaces|combinations|structures|bazi|schools)\.js$/.test(url.pathname);
+  // File có ?v=... là bản cố định: lấy từ cache ngay, chỉ tải mạng khi chưa có.
+  // Đổi phiên bản thì URL đổi nên không bao giờ dùng nhầm bản cũ.
+  if (isVersionedCore && !isDocument && url.searchParams.has("v")) {
+    event.respondWith(caches.match(event.request).then((hit) => hit || fetch(event.request).then(async (response) => {
+      await putInCache(event.request, response.clone());
+      return response;
+    }).catch(async () => {
+      const fallback = await caches.match(event.request, { ignoreSearch: true });
+      if (fallback) return fallback;
+      throw new Error(`Offline core asset missing: ${url.pathname}`);
+    })));
+    return;
+  }
   if (isDocument || isVersionedCore) {
-    event.respondWith(fetch(event.request, { cache: "no-store" })
+    // Trang chính và file không có ?v: hỏi máy chủ, nếu chưa đổi thì chỉ nhận 304.
+    event.respondWith(fetch(event.request, { cache: "no-cache" })
       .then(async (response) => {
-        if (response.ok) {
-          const cache = await caches.open(CACHE);
-          await cache.put(event.request, response.clone());
-        }
+        await putInCache(event.request, response.clone());
         return response;
       })
       .catch(async () => {
@@ -177,10 +206,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(caches.match(event.request).then((hit) => hit || fetch(event.request).then(async (response) => {
-    if (response.ok) {
-      const cache = await caches.open(CACHE);
-      await cache.put(event.request, response.clone());
-    }
+    await putInCache(event.request, response.clone());
     return response;
   })));
 });
