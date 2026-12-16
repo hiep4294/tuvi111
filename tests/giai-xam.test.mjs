@@ -129,3 +129,21 @@ test("đường link tới thẻ xăm: mã hóa và chỉ nhận giá trị hợ
     assert.equal(GX.giaiMaLink(h), null, String(h));
   }
 });
+
+test("lịch sử thẻ xăm: mới nhất trước, bỏ trùng, tối đa 20, bỏ dữ liệu hỏng", () => {
+  const m = new Map();
+  const kho = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
+  const G = require("../giai-xam.js");
+  G.themLichSu(kho, "quan-am", 5, 1);
+  G.themLichSu(kho, "thien-hau", 60, 2);
+  G.themLichSu(kho, "quan-am", 5, 3);
+  assert.deepEqual(G.docLichSu(kho).map((x) => `${x.ma}-${x.so}`), ["quan-am-5", "thien-hau-60"]);
+  for (let i = 1; i <= 30; i++) G.themLichSu(kho, "quan-thanh", i, 10 + i);
+  assert.equal(G.docLichSu(kho).length, 20);
+  m.set("tuvi.giaixam.lichsu", JSON.stringify([{ ma: "thien-hau", so: 61, t: 1 }, { ma: "x", so: 1, t: 1 }, { ma: "quan-am", so: 1, t: 1 }]));
+  assert.deepEqual(G.docLichSu(kho).map((x) => x.so), [1]);
+  m.set("tuvi.giaixam.lichsu", "{hỏng");
+  assert.deepEqual(G.docLichSu(kho), []);
+  G.xoaLichSu(kho);
+  assert.deepEqual(G.docLichSu(kho), []);
+});

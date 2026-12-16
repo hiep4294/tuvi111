@@ -157,7 +157,31 @@
     return build(lines, moving, { cach: "Gieo 3 đồng xu", tosses: t });
   }
 
-  const api = { VERSION, QUAI, QUE, hexagram, fromTrigrams, build, maiHoaThoiGian, maiHoaTheoSo, gieoDongXu, quaiByLines };
+  /** Lịch sử quẻ đã lập: lưu trên máy này, tối đa 20 quẻ, mới nhất trước. */
+  const KHOA_LS = "tuvi.kinhdich.lichsu";
+  const MAX_LS = 20;
+  function hopLe(x) {
+    return x && typeof x.cach === "string" && /^[01]{6}$/.test(x.lines) && Array.isArray(x.dong)
+      && x.dong.every((d) => Number.isInteger(d) && d >= 1 && d <= 6) && Number.isFinite(x.t)
+      && (Array.isArray(x.tosses) ? x.tosses.length === 6 && x.tosses.every((v) => [6, 7, 8, 9].includes(v)) : x.soLieu && typeof x.soLieu === "object");
+  }
+  function docLichSu(kho) {
+    try { const ds = JSON.parse((kho && kho.getItem(KHOA_LS)) || "[]"); return Array.isArray(ds) ? ds.filter(hopLe).slice(0, MAX_LS) : []; }
+    catch (_) { return []; }
+  }
+  function themLichSu(kho, r, t = Date.now()) {
+    const muc = { t, cach: r.cach, lines: r.chu.lines.join(""), dong: r.dong };
+    if (r.tosses) muc.tosses = r.tosses; else muc.soLieu = r.soLieu;
+    const ds = [muc, ...docLichSu(kho)].slice(0, MAX_LS);
+    try { if (kho) kho.setItem(KHOA_LS, JSON.stringify(ds)); } catch (_) { /* bỏ qua */ }
+    return ds;
+  }
+  function moLaiLichSu(x) {
+    return build(x.lines.split("").map(Number), x.dong, x.tosses ? { cach: x.cach, tosses: x.tosses } : { cach: x.cach, soLieu: x.soLieu });
+  }
+  function xoaLichSu(kho) { try { if (kho) kho.removeItem(KHOA_LS); } catch (_) { /* bỏ qua */ } }
+
+  const api = { VERSION, QUAI, QUE, hexagram, fromTrigrams, build, maiHoaThoiGian, maiHoaTheoSo, gieoDongXu, quaiByLines, docLichSu, themLichSu, moLaiLichSu, xoaLichSu };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.KinhDich = api;
 
@@ -185,6 +209,18 @@
       <p>${esc(h.loiGiai)}</p>
     </div>`;
   }
+
+  const kho = (() => { try { return root.localStorage || null; } catch (_) { return null; } })();
+  const gioNgan = (t) => { const d = new Date(t); const p = (n) => String(n).padStart(2, "0"); return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  function renderHistory() {
+    const o = el("kdHistory");
+    if (!o) return;
+    const ds = docLichSu(kho);
+    o.innerHTML = ds.length ? `<details class="card lich-block"><summary>Quẻ đã lập gần đây (${ds.length}), lưu trên máy này</summary>
+      <ul class="xam-lichsu">${ds.map((x, i) => { const h = hexagram(x.lines.split("").map(Number)); return `<li><button type="button" data-i="${i}">Quẻ ${h.so}: ${esc(h.tenDay)}${x.dong.length ? ` · động ${x.dong.join(", ")}` : ""}</button> <small>${esc(gioNgan(x.t))} · ${esc(x.cach)}</small></li>`; }).join("")}</ul>
+      <p><button type="button" class="kd-xoa-ls">Xóa lịch sử</button></p></details>` : "";
+  }
+  function lapQue(r) { themLichSu(kho, r); renderResult(r); renderHistory(); }
 
   function renderResult(r) {
     const info = r.tosses ? `Kết quả gieo từ hào 1 lên: ${r.tosses.join(", ")} (6 và 9 là hào động).`
@@ -226,15 +262,24 @@
     if (!el("tab-kinhdich")) return;
     el("kdTimeButton").addEventListener("click", () => {
       const p = nowParts();
-      renderResult(maiHoaThoiGian(p.yearChi, p.lunar.month, p.lunar.day, p.hourChi));
+      lapQue(maiHoaThoiGian(p.yearChi, p.lunar.month, p.lunar.day, p.hourChi));
     });
     el("kdNumberForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const a = Number(el("kdNumA").value), b = Number(el("kdNumB").value);
       if (!(Number.isInteger(a) && Number.isInteger(b) && a > 0 && b > 0)) return;
-      renderResult(maiHoaTheoSo(a, b, nowParts().hourChi));
+      lapQue(maiHoaTheoSo(a, b, nowParts().hourChi));
     });
-    el("kdCoinButton").addEventListener("click", () => renderResult(gieoDongXu()));
+    el("kdCoinButton").addEventListener("click", () => lapQue(gieoDongXu()));
+    const o = el("kdHistory");
+    if (o) o.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.classList.contains("kd-xoa-ls")) { xoaLichSu(kho); renderHistory(); return; }
+      const x = docLichSu(kho)[Number(b.dataset.i)];
+      if (x) { renderResult(moLaiLichSu(x)); el("kdResult").scrollIntoView?.({ block: "start" }); }
+    });
+    renderHistory();
     el("kdSearch").addEventListener("input", renderList);
     renderList();
   }
