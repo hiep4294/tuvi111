@@ -79,5 +79,14 @@ test("văn khấn nhập trạch, khai trương, động thổ: điền nơi là
   assert.match(VK.vanBan(VK.soan("dong-tho", i)), /khởi công xây nhà tại Số 9 đường Y\./);
   assert.equal(VK.soan("dong-tho", i).goiY, "Theo tab Ngày tốt, ngày này được xếp loại: Khá.");
   assert.match(VK.vanBan(VK.soan("dong-tho", info())), /khởi công xây dựng tại …+\./);
-  assert.equal(VK.BAI.length, 11);
+  assert.equal(VK.BAI.length, 13);
+});
+
+test("văn khấn Giao thừa: tên năm cũ, năm mới đúng", () => {
+  assert.deepEqual(VK.haiNam({ year: 2026, month: 12, day: 30 }), { cu: "Bính Ngọ", moi: "Đinh Mùi" });
+  assert.deepEqual(VK.haiNam({ year: 2027, month: 1, day: 1 }), { cu: "Bính Ngọ", moi: "Đinh Mùi" });
+  const r = VK.soan("giao-thua-ngoai", info({ lunar: { year: 2026, month: 12, day: 30 } }));
+  assert.match(VK.vanBan(r), /Thái Tuế năm Đinh Mùi chí đức Tôn thần, cùng Ngài Cựu niên Hành khiển năm Bính Ngọ\./);
+  assert.equal(r.goiY, "");
+  assert.ok(VK.soan("giao-thua-trong", info()).goiY);
 });
