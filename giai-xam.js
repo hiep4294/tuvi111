@@ -106,6 +106,17 @@
     try { if (kho && timBo(ma)) kho.setItem(KHOA_BO, ma); } catch (_) { /* chế độ riêng tư: bỏ qua */ }
   }
 
+  /** Đường link tới một thẻ: phần # không gửi lên máy chủ. */
+  function maLink(ma, so) { return `#xam=${ma}-${so}`; }
+  function giaiMaLink(hash) {
+    const m = /^#xam=([a-z-]+)-(\d{1,3})$/.exec(String(hash || ""));
+    if (!m) return null;
+    const info = timBo(m[1]);
+    const so = Number(m[2]);
+    if (!info || so < 1 || so > info.soThe) return null;
+    return { ma: info.ma, so };
+  }
+
   function ganGiaoDien() {
     const form = document.getElementById("xxForm");
     if (!form || form.dataset.bound) return;
@@ -125,16 +136,18 @@
       taiBo(info.ma).then((bo) => {
         const t = docThe(bo, so);
         if (!t) { ketQua.innerHTML = `<p class="lich-note">Số thẻ phải từ 1 đến ${bo.soThe}.</p>`; return; }
-        ketQua.innerHTML = htmlThe(bo, t) + `<p><button type="button" class="xam-chep">Sao chép lời giải</button> <span class="lich-note xam-chep-tb" aria-live="polite"></span></p>`;
+        ketQua.innerHTML = htmlThe(bo, t) + `<p><button type="button" class="xam-chep">Sao chép lời giải</button> <button type="button" class="xam-link">Sao chép đường link</button> <span class="lich-note xam-chep-tb" aria-live="polite"></span></p>`;
         const nut = ketQua.querySelector(".xam-chep");
         const tb = ketQua.querySelector(".xam-chep-tb");
-        nut.addEventListener("click", () => {
-          const chu = vanBanThe(bo, t);
+        const chep = (chu, loiThay) => {
           const xong = () => { tb.textContent = "Đã sao chép."; };
-          const loi = () => { tb.textContent = "Máy không cho sao chép tự động; hãy chọn chữ rồi sao chép."; };
+          const loi = () => { tb.textContent = loiThay; };
           if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(chu).then(xong, loi);
           else loi();
-        });
+        };
+        nut.addEventListener("click", () => chep(vanBanThe(bo, t), "Máy không cho sao chép tự động; hãy chọn chữ rồi sao chép."));
+        const link = location.origin + location.pathname + maLink(bo.ma, t.so);
+        ketQua.querySelector(".xam-link").addEventListener("click", () => chep(link, "Máy không cho sao chép tự động. Đường link: " + link));
       }).catch((e) => { ketQua.textContent = e.message; });
     };
     form.addEventListener("submit", (e) => { e.preventDefault(); hien(Number(oSo.value)); });
@@ -145,6 +158,20 @@
       oSo.value = String(so);
       hien(so);
     });
+    const moTuLink = () => {
+      const l = giaiMaLink(location.hash);
+      if (!l) return;
+      chon.value = l.ma;
+      capNhatMax();
+      oSo.value = String(l.so);
+      const nutTab = document.querySelector('.tab-button[data-tab="xinxam"]');
+      if (nutTab) nutTab.click();
+      hien(l.so);
+    };
+    // Chờ trang tải xong để app.js đã gắn sự kiện chuyển tab.
+    if (document.readyState === "complete") moTuLink();
+    else addEventListener("load", moTuLink, { once: true });
+    addEventListener("hashchange", moTuLink);
   }
 
   if (typeof document !== "undefined") {
@@ -152,5 +179,5 @@
     else ganGiaoDien();
   }
 
-  return { DANH_SACH, HANG, timBo, taiBo, docThe, rutNgauNhien, htmlThe, vanBanThe, docBoDaChon, luuBoDaChon, ganGiaoDien };
+  return { DANH_SACH, HANG, timBo, taiBo, docThe, rutNgauNhien, htmlThe, vanBanThe, docBoDaChon, luuBoDaChon, maLink, giaiMaLink, ganGiaoDien };
 });
