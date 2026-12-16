@@ -1,4 +1,4 @@
-/* Tu Vi + Bat Tu Web - self-hosted Pyodide worker v1.21 */
+/* Tu Vi + Bat Tu Web - self-hosted Pyodide worker v1.22 */
 const PYODIDE_VERSION = "0.27.7";
 const PYODIDE_BASE = new URL("./vendor/pyodide/", self.location.href).href;
 const PYODIDE_SCRIPT = new URL("pyodide.js", PYODIDE_BASE).href;
@@ -41,11 +41,12 @@ async function boot() {
     postMessage({ type: "status", message: `Đang tải bộ máy cục bộ ${PYODIDE_VERSION}...`, progress: 12 });
     importScripts(PYODIDE_SCRIPT);
     if (typeof loadPyodide !== "function") throw new Error("vendor/pyodide/pyodide.js không hợp lệ");
-    // Thư viện chuẩn Python đã lược bỏ phần engine không dùng (tools/trim-stdlib.py) và
-    // lockfile rỗng vì engine không cần gói Pyodide nào: bớt khoảng 0,8 MB tải lần đầu.
+    // Thư viện chuẩn Python đã lược bỏ phần engine không dùng (tools/trim-stdlib.py), các mô-đun
+    // engine dùng được biên dịch sẵn .pyc (tools/precompile-stdlib.mjs) nên khởi động nhanh khoảng 1 giây,
+    // và lockfile rỗng vì engine không cần gói Pyodide nào.
     pyodide = await loadPyodide({
       indexURL: PYODIDE_BASE,
-      stdLibURL: new URL("python_stdlib_tuvi.zip", PYODIDE_BASE).href,
+      stdLibURL: new URL("python_stdlib_tuvi_pyc.zip", PYODIDE_BASE).href,
       lockFileURL: new URL("pyodide-lock-tuvi.json", PYODIDE_BASE).href,
     });
 
