@@ -11,6 +11,8 @@
     { ma: "quan-am", ten: "Quan Âm (100 thẻ)", soThe: 100, src: "xam-quan-am.js?v=1.0.0", file: "./xam-quan-am.js" },
     { ma: "quan-thanh", ten: "Quan Thánh Đế Quân (100 thẻ)", soThe: 100, src: "xam-quan-thanh.js?v=1.0.0", file: "./xam-quan-thanh.js" },
     { ma: "thien-hau", ten: "Thiên Hậu (60 thẻ Giáp Tý)", soThe: 60, src: "xam-thien-hau.js?v=1.0.0", file: "./xam-thien-hau.js" },
+    { ma: "huynh-dai-tien", ten: "Huỳnh Đại Tiên (100 thẻ)", soThe: 100, src: "xam-huynh-dai-tien.js?v=1.0.0", file: "./xam-huynh-dai-tien.js" },
+    { ma: "lu-to", ten: "Lữ Tổ (60 thẻ Giáp Tý)", soThe: 60, src: "xam-lu-to.js?v=1.0.0", file: "./xam-lu-to.js" },
   ];
 
   const HANG = {
