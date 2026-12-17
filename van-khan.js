@@ -201,6 +201,33 @@
       },
     },
     {
+      ma: "han-thuc", ten: "Tết Hàn thực (mùng 3 tháng Ba)",
+      goiY: (i) => (i.lunar.month === 3 && i.lunar.day === 3 ? "" : "Tết Hàn thực là mùng 3 tháng Ba âm lịch; lễ thường có bánh trôi, bánh chay."),
+      soan: (i) => [...MO, ...THAN_LINH, giaTien(i),
+        `Hôm nay là ${ngayAm(i)}${i.lunar.month === 3 && i.lunar.day === 3 ? ", Tết Hàn thực" : ""}.`, tinChu(i),
+        "Con thành tâm sắm lễ bánh trôi, bánh chay, hương hoa, trà quả, kính dâng chư vị Tôn thần và các cụ gia tiên.",
+        "Cúi xin các cụ về hưởng lễ, phù hộ cho con cháu mạnh khỏe, trong nhà êm ấm, mọi việc hanh thông.",
+        ...KET],
+    },
+    {
+      ma: "doan-ngo", ten: "Tết Đoan Ngọ (mùng 5 tháng Năm)",
+      goiY: (i) => (i.lunar.month === 5 && i.lunar.day === 5 ? "" : "Tết Đoan Ngọ là mùng 5 tháng Năm âm lịch; nhiều nơi cúng vào giờ Ngọ."),
+      soan: (i) => [...MO, ...THAN_LINH, giaTien(i),
+        `Hôm nay là ${ngayAm(i)}${i.lunar.month === 5 && i.lunar.day === 5 ? ", Tết Đoan Ngọ" : ""}.`, tinChu(i),
+        "Con thành tâm sắm lễ rượu nếp, hoa quả, bánh tro, hương hoa, kính dâng chư vị Tôn thần và các cụ gia tiên.",
+        "Cúi xin chư vị phù hộ cho cả nhà mạnh khỏe, tránh được bệnh tật, mùa màng tươi tốt, mọi việc bình an.",
+        ...KET],
+    },
+    {
+      ma: "trung-thu", ten: "Rằm tháng Tám (Trung thu)",
+      goiY: (i) => (i.lunar.month === 8 && i.lunar.day === 15 ? "" : "Tết Trung thu là Rằm tháng Tám âm lịch; lễ thường có bánh nướng, bánh dẻo, hoa quả."),
+      soan: (i) => [...MO, ...THAN_LINH, giaTien(i),
+        `Hôm nay là ${ngayAm(i)}${i.lunar.month === 8 && i.lunar.day === 15 ? ", Tết Trung thu" : ""}.`, tinChu(i),
+        "Con thành tâm sắm lễ bánh trái, hoa quả, hương hoa, trà nước, kính dâng chư vị Tôn thần và các cụ gia tiên.",
+        "Cúi xin chư vị phù hộ cho con cháu mạnh khỏe, ngoan ngoãn, học hành tấn tới, gia đình sum vầy, an khang.",
+        ...KET],
+    },
+    {
       ma: "gio-to", ten: "Giỗ Tổ dòng họ (tại nhà thờ họ)",
       soan: (i) => {
         const h = dongHo(i);
