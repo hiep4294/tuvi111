@@ -79,7 +79,7 @@ test("văn khấn nhập trạch, khai trương, động thổ: điền nơi là
   assert.match(VK.vanBan(VK.soan("dong-tho", i)), /khởi công xây nhà tại Số 9 đường Y\./);
   assert.equal(VK.soan("dong-tho", i).goiY, "Theo tab Ngày tốt, ngày này được xếp loại: Khá.");
   assert.match(VK.vanBan(VK.soan("dong-tho", info())), /khởi công xây dựng tại …+\./);
-  assert.equal(VK.BAI.length, 16);
+  assert.equal(VK.BAI.length, 19);
 });
 
 test("văn khấn Giao thừa: tên năm cũ, năm mới đúng", () => {
@@ -103,4 +103,23 @@ test("văn khấn vía Thần Tài: ghi đúng dịp mùng 10 tháng Giêng", ()
   assert.equal(r.goiY, "");
   assert.match(VK.vanBan(r), /ngày mùng Mười tháng Giêng năm Đinh Mùi \(âm lịch\), ngày vía Thần Tài\./);
   assert.ok(VK.soan("via-than-tai", info()).goiY);
+});
+
+test("văn khấn dòng họ: giỗ Tổ, tảo mộ Thanh minh, báo cáo Tổ tiên", () => {
+  const VK2 = require("../van-khan.js");
+  const lunar = { day: 10, month: 3, year: 2026, leap: false };
+  const g = VK2.soan("gio-to", { hoTen: "Đoàn Văn A", diaChi: "Hà Nội", lunar, canChiNam: "Bính Ngọ", dongHo: "Đoàn", thuyTo: "Đoàn Quý Công", nhaTho: "thôn Đông" });
+  const gt = g.dong.join("\n");
+  assert.match(gt, /cụ Thủy tổ Đoàn Quý Công dòng họ Đoàn/);
+  assert.match(gt, /nhà thờ họ ở thôn Đông/);
+  assert.match(gt, /ngày giỗ Tổ của dòng họ Đoàn/);
+  const t = VK2.soan("thanh-minh", { hoTen: "Lê B", diaChi: "", lunar, canChiNam: "Bính Ngọ", nguoiMat: { ten: "Lê C", quanHe: "ông nội" } });
+  assert.match(t.dong.join("\n"), /phần mộ của ông nội Lê C/);
+  assert.match(t.dong.join("\n"), /dòng họ Lê/, "bỏ trống dòng họ thì lấy họ người khấn");
+  assert.ok(t.goiY.includes("Thanh minh"));
+  const b = VK2.soan("bao-to", { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ", viecBao: "sinh" });
+  assert.match(b.dong.join("\n"), /mới có thêm cháu/);
+  const k = VK2.soan("bao-to", { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ", viecBao: "con trai đi nghĩa vụ" });
+  assert.match(k.dong.join("\n"), /kính cáo cùng Tổ tiên: con trai đi nghĩa vụ\./);
+  for (const x of [g, t, b, k]) assert.ok(!/undefined/.test(VK2.vanBan(x)));
 });

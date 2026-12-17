@@ -490,13 +490,35 @@
             <label>Địa chỉ
               <input id="vkDiaChi" type="text" maxlength="300" autocomplete="street-address">
             </label>
-            <label data-bai="gio" hidden>Người đã mất (từ gia phả)
+            <label data-bai="gio-to thanh-minh bao-to" hidden>Dòng họ (ví dụ: Nguyễn, Đoàn)
+              <input id="vkDongHo" type="text" maxlength="40" autocomplete="off" placeholder="Bỏ trống thì lấy họ của người khấn">
+            </label>
+            <label data-bai="gio-to" hidden>Tên cụ Thủy tổ (không bắt buộc)
+              <input id="vkThuyTo" type="text" maxlength="80" autocomplete="off">
+            </label>
+            <label data-bai="gio-to" hidden>Nhà thờ họ ở đâu
+              <input id="vkNhaTho" type="text" maxlength="120" autocomplete="off">
+            </label>
+            <label data-bai="bao-to" hidden>Việc báo cáo Tổ tiên
+              <select id="vkViecBao">
+                <option value="cuoi">Cưới hỏi</option>
+                <option value="sinh">Sinh con, đầy tháng</option>
+                <option value="do-dat">Thi cử đỗ đạt</option>
+                <option value="di-xa">Đi xa học hành, làm ăn</option>
+                <option value="nha-moi">Làm xong nhà mới</option>
+                <option value="khac">Việc khác</option>
+              </select>
+            </label>
+            <label data-bai="bao-to" hidden>Việc khác (nếu chọn Việc khác)
+              <input id="vkViecKhac" type="text" maxlength="120" autocomplete="off">
+            </label>
+            <label data-bai="gio thanh-minh" hidden>Người đã mất (từ gia phả)
               <select id="vkNguoiMat"></select>
             </label>
-            <label id="vkTenMatWrap" data-bai="gio" hidden>Họ tên người đã mất
+            <label id="vkTenMatWrap" data-bai="gio thanh-minh" hidden>Họ tên người đã mất
               <input id="vkTenMat" type="text" maxlength="120">
             </label>
-            <label data-bai="gio" hidden>Quan hệ (ví dụ: ông nội, mẹ)
+            <label data-bai="gio thanh-minh" hidden>Quan hệ (ví dụ: ông nội, mẹ)
               <input id="vkQuanHe" type="text" maxlength="60">
             </label>
             <label data-bai="sao-giai-han" hidden>Năm sinh (âm lịch)
@@ -730,7 +752,7 @@
   <script src="gia-pha.js?v=1.2.0" defer></script>
   <script src="kinh-dich.js?v=1.1.0" defer></script>
   <script src="giai-xam.js?v=1.6.0" defer></script>
-  <script src="van-khan.js?v=1.5.0" defer></script>
+  <script src="van-khan.js?v=1.6.0" defer></script>
   <script src="van-han.js?v=1.3.0" defer></script>
   <script src="van-han-ui.js?v=1.3.0" defer></script>
   <script src="hop-hon.js?v=1.0.0" defer></script>
