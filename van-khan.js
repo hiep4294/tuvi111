@@ -414,6 +414,12 @@
     if (!lunar || !Array.isArray(ds)) return [];
     return ds.filter((p) => p && p.ngayAm && p.ngayAm.day === lunar.day && p.ngayAm.month === lunar.month);
   }
+  // Đường link mở thẳng một bài: #vankhan=<mã bài>.
+  function maLink(ma) { return `#vankhan=${ma}`; }
+  function giaiMaLink(hash) {
+    const m = /^#vankhan=([a-z0-9-]{1,40})$/.exec(String(hash || ""));
+    return m && timBai(m[1]) ? m[1] : null;
+  }
   const NHOM = [
     ["Ngày thường, mùng Một, ngày Rằm", ["mung1-ram", "gia-tien", "tho-cong", "sao-giai-han"]],
     ["Tết và lễ trong năm", ["tien-tao", "tat-nien", "giao-thua-ngoai", "giao-thua-trong", "mung1-tet", "via-than-tai", "ram-gieng", "han-thuc", "doan-ngo", "vu-lan", "co-hon", "trung-thu"]],
@@ -504,12 +510,30 @@
       else loi();
     });
     $("vkIn").addEventListener("click", () => { if (typeof root.print === "function") root.print(); });
+    const nutLink = $("vkLink");
+    if (nutLink) nutLink.addEventListener("click", () => {
+      const link = location.origin + location.pathname + maLink(chon.value);
+      const loi = () => { tb.textContent = `Đường link: ${link}`; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => { tb.textContent = "Đã sao chép đường link tới bài này."; }, loi);
+      else loi();
+    });
+    const moTuLink = () => {
+      const ma = giaiMaLink(location.hash);
+      if (!ma) return;
+      chon.value = ma;
+      const nutTab = document.querySelector('.tab-button[data-tab="vankhan"]');
+      if (nutTab) nutTab.click();
+      ve();
+    };
     ve();
+    if (document.readyState === "complete") moTuLink();
+    else addEventListener("load", moTuLink, { once: true });
+    addEventListener("hashchange", moTuLink);
   }
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ganGiaoDien);
     else ganGiaoDien();
   }
 
-  return { BAI, NHOM, nhomBai, baiTheoNgay, gioTrongNgay, haiNam, timBai, soan, vanBan, tenNgay, nguoiMatGiaPha, lanGio, docNguoi, luuNguoi, xoaNguoi, ganGiaoDien };
+  return { BAI, NHOM, nhomBai, maLink, giaiMaLink, baiTheoNgay, gioTrongNgay, haiNam, timBai, soan, vanBan, tenNgay, nguoiMatGiaPha, lanGio, docNguoi, luuNguoi, xoaNguoi, ganGiaoDien };
 });

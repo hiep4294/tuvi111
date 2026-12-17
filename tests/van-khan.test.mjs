@@ -208,3 +208,13 @@ test("văn khấn: nhắc ngày giỗ trong gia phả trùng ngày đang chọn"
   assert.deepEqual(VK11.gioTrongNgay(ds, { day: 13, month: 3, year: 2027, leap: false }), []);
   assert.deepEqual(VK11.gioTrongNgay(null, { day: 12, month: 3 }), []);
 });
+
+test("văn khấn: đường link mở thẳng một bài", () => {
+  const VK12 = require("../van-khan.js");
+  assert.equal(VK12.maLink("trung-thu"), "#vankhan=trung-thu");
+  assert.equal(VK12.giaiMaLink("#vankhan=trung-thu"), "trung-thu");
+  assert.equal(VK12.giaiMaLink("#vankhan=khong-co"), null);
+  assert.equal(VK12.giaiMaLink("#vankhan=<script>"), null);
+  assert.equal(VK12.giaiMaLink("#xam=quan-am-5"), null);
+  for (const b of VK12.BAI) assert.equal(VK12.giaiMaLink(VK12.maLink(b.ma)), b.ma);
+});
