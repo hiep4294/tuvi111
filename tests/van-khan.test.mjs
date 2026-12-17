@@ -133,3 +133,12 @@ test("văn khấn 49 ngày và 100 ngày ghi đúng tên lễ và người mất
   assert.match(b.dong.join("\n"), /lễ Tốt khốc \(một trăm ngày\)/);
   assert.ok(!/undefined/.test(VK3.vanBan(b)));
 });
+
+test("gợi ý ngày lễ 49 ngày theo ngày mất, báo khi ngày chọn trùng", () => {
+  const VK4 = require("../van-khan.js");
+  const lunar = { day: 20, month: 2, year: 2026, leap: false };
+  const base = { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ", tuan: "49", nguoiMat: { ten: "A" }, ngayLe: { d: 6, m: 4, y: 2026 } };
+  assert.match(VK4.soan("chung-that", { ...base, ngayChon: { d: 6, m: 4, y: 2026 } }).goiY, /6\/4\/2026 dương lịch, đúng ngày đang chọn/);
+  assert.match(VK4.soan("chung-that", { ...base, ngayChon: { d: 5, m: 4, y: 2026 } }).goiY, /chưa trùng/);
+  assert.equal(VK4.soan("chung-that", { ...base, ngayLe: null }).goiY, "");
+});

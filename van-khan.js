@@ -235,6 +235,13 @@
     },
     {
       ma: "chung-that", ten: "Cúng 49 ngày, 100 ngày (người mới mất)",
+      goiY: (i) => {
+        const l = i.ngayLe;
+        if (!l) return "";
+        const ten = i.tuan === "100" ? "100 ngày" : "49 ngày";
+        const trung = i.ngayChon && l.d === i.ngayChon.d && l.m === i.ngayChon.m && l.y === i.ngayChon.y;
+        return `Theo ngày mất trong gia phả (tính cả ngày mất là ngày thứ nhất), lễ ${ten} rơi vào ngày ${l.d}/${l.m}/${l.y} dương lịch${trung ? ", đúng ngày đang chọn." : "; ngày đang chọn chưa trùng."}`;
+      },
       soan: (i) => {
         const n = i.nguoiMat || {};
         const nguoi = [(n.quanHe || "").trim(), (n.ten || "").trim() || TRONG].filter(Boolean).join(" ");
@@ -366,6 +373,14 @@
         const p = dsMat.find((x) => x.id === $("vkNguoiMat").value);
         info.nguoiMat = { ten: p ? p.ten : $("vkTenMat").value, quanHe: $("vkQuanHe").value, ngayAm: p ? p.ngayAm : null, lan: p && p.ngayAm ? lanGio(p.ngayAm.year, lunar.year) : null };
         $("vkTenMatWrap").hidden = Boolean(p);
+        if (chon.value === "chung-that" && p && p.ngayAm && p.ngayAm.year && typeof L.lunarToSolar === "function") {
+          try {
+            const [d0, m0, y0] = L.lunarToSolar(p.ngayAm.day, p.ngayAm.month, p.ngayAm.year, p.ngayAm.leap ? 1 : 0);
+            const [d, mm, y] = L.jdToDate(L.jdFromDate(d0, m0, y0) + (info.tuan === "100" ? 99 : 48));
+            info.ngayLe = { d, m: mm, y };
+            info.ngayChon = { d: Number(m[3]), m: Number(m[2]), y: Number(m[1]) };
+          } catch (_) { /* bỏ qua */ }
+        }
       }
       if (["nhap-trach", "khai-truong", "dong-tho"].includes(chon.value)) {
         info.noiMoi = $("vkNoiMoi").value; info.tenCoSo = $("vkTenCoSo").value; info.congViec = $("vkCongViec").value;
