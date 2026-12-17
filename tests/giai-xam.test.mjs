@@ -187,3 +187,8 @@ test("bộ Lữ Tổ đủ 60 thẻ, can chi theo vòng Giáp Tý, không ghi h�
   }
   assert.equal(GX.timBo("lu-to").soThe, 60);
 });
+
+test("ô chọn bộ xăm trong trang có đủ mọi bộ trong danh sách", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  for (const b of GX.DANH_SACH) assert.ok(html.includes(`<option value="${b.ma}">`), `thiếu ${b.ma}`);
+});
