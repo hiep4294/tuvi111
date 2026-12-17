@@ -399,6 +399,14 @@
 
   /* ---------- Giao diện ---------- */
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Bài văn khấn hợp với ngày âm lịch (chỉ các ngày lễ cố định).
+  const LE_CO_DINH = { "1/1": ["mung1-tet"], "10/1": ["via-than-tai"], "15/1": ["ram-gieng"], "3/3": ["han-thuc"], "5/5": ["doan-ngo"], "15/7": ["vu-lan", "co-hon"], "15/8": ["trung-thu"], "23/12": ["tien-tao"] };
+  function baiTheoNgay(lunar) {
+    if (!lunar) return [];
+    const ds = LE_CO_DINH[`${lunar.day}/${lunar.month}`] || [];
+    if (ds.length) return ds.slice();
+    return lunar.day === 1 || lunar.day === 15 ? ["mung1-ram"] : [];
+  }
   const NHOM = [
     ["Ngày thường, mùng Một, ngày Rằm", ["mung1-ram", "gia-tien", "tho-cong", "sao-giai-han"]],
     ["Tết và lễ trong năm", ["tien-tao", "tat-nien", "giao-thua-ngoai", "giao-thua-trong", "mung1-tet", "via-than-tai", "ram-gieng", "han-thuc", "doan-ngo", "vu-lan", "co-hon", "trung-thu"]],
@@ -469,7 +477,8 @@
       const bai = soan(chon.value, info);
       hienTai = bai;
       $("vkVanBan").innerHTML = `<h2>${esc(bai.tieuDe)}</h2>${bai.dong.map((d) => `<p>${esc(d)}</p>`).join("")}`;
-      $("vkGoiY").textContent = bai.goiY || "";
+      const leNgay = baiTheoNgay(lunar).filter((ma) => ma !== chon.value).map((ma) => timBai(ma)).filter(Boolean);
+      $("vkGoiY").textContent = [bai.goiY, leNgay.length ? `Ngày này có lễ: ${leNgay.map((b) => b.ten).join("; ")}.` : ""].filter(Boolean).join(" ");
       if ($("vkNho").checked) luuNguoi(kho, info);
     };
     form.addEventListener("input", ve);
@@ -492,5 +501,5 @@
     else ganGiaoDien();
   }
 
-  return { BAI, NHOM, nhomBai, haiNam, timBai, soan, vanBan, tenNgay, nguoiMatGiaPha, lanGio, docNguoi, luuNguoi, xoaNguoi, ganGiaoDien };
+  return { BAI, NHOM, nhomBai, baiTheoNgay, haiNam, timBai, soan, vanBan, tenNgay, nguoiMatGiaPha, lanGio, docNguoi, luuNguoi, xoaNguoi, ganGiaoDien };
 });

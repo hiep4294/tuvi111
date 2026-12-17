@@ -174,3 +174,15 @@ test("văn khấn: mỗi bài nằm đúng một nhóm, không có nhóm Khác",
   assert.equal(new Set(tat).size, VK8.BAI.length);
   assert.ok(!g.some((x) => x.ten === "Khác"));
 });
+
+test("văn khấn: gợi ý bài theo ngày lễ âm lịch", () => {
+  const VK9 = require("../van-khan.js");
+  const L = (day, month) => ({ day, month, year: 2027, leap: false });
+  assert.deepEqual(VK9.baiTheoNgay(L(15, 8)), ["trung-thu"]);
+  assert.deepEqual(VK9.baiTheoNgay(L(15, 7)), ["vu-lan", "co-hon"]);
+  assert.deepEqual(VK9.baiTheoNgay(L(23, 12)), ["tien-tao"]);
+  assert.deepEqual(VK9.baiTheoNgay(L(1, 4)), ["mung1-ram"]);
+  assert.deepEqual(VK9.baiTheoNgay(L(9, 4)), []);
+  for (const ds of Object.values({ a: VK9.baiTheoNgay(L(1, 1)), b: VK9.baiTheoNgay(L(10, 1)), c: VK9.baiTheoNgay(L(3, 3)), d: VK9.baiTheoNgay(L(5, 5)) }))
+    for (const ma of ds) assert.ok(VK9.timBai(ma), ma);
+});
