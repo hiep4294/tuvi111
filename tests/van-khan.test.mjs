@@ -79,7 +79,7 @@ test("văn khấn nhập trạch, khai trương, động thổ: điền nơi là
   assert.match(VK.vanBan(VK.soan("dong-tho", i)), /khởi công xây nhà tại Số 9 đường Y\./);
   assert.equal(VK.soan("dong-tho", i).goiY, "Theo tab Ngày tốt, ngày này được xếp loại: Khá.");
   assert.match(VK.vanBan(VK.soan("dong-tho", info())), /khởi công xây dựng tại …+\./);
-  assert.equal(VK.BAI.length, 20);
+  assert.equal(VK.BAI.length, 22);
 });
 
 test("văn khấn Giao thừa: tên năm cũ, năm mới đúng", () => {
@@ -141,4 +141,16 @@ test("gợi ý ngày lễ 49 ngày theo ngày mất, báo khi ngày chọn trùn
   assert.match(VK4.soan("chung-that", { ...base, ngayChon: { d: 6, m: 4, y: 2026 } }).goiY, /6\/4\/2026 dương lịch, đúng ngày đang chọn/);
   assert.match(VK4.soan("chung-that", { ...base, ngayChon: { d: 5, m: 4, y: 2026 } }).goiY, /chưa trùng/);
   assert.equal(VK4.soan("chung-that", { ...base, ngayLe: null }).goiY, "");
+});
+
+test("văn khấn cúng Mụ (đầy tháng, thôi nôi) và cúng chúng sinh", () => {
+  const VK5 = require("../van-khan.js");
+  const lunar = { day: 2, month: 7, year: 2026, leap: false };
+  const a = VK5.soan("cung-mu", { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ", tenBe: "Đoàn Gia An", leBe: "thoi-noi" });
+  assert.match(a.dong.join("\n"), /lễ thôi nôi tròn một năm của cháu Đoàn Gia An/);
+  assert.match(VK5.soan("cung-mu", { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ" }).dong.join("\n"), /lễ đầy tháng của cháu ……/);
+  const b = VK5.soan("co-hon", { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ" });
+  assert.match(b.dong.join("\n"), /cô hồn/);
+  assert.ok(b.goiY.includes("Rằm tháng Bảy"));
+  for (const x of [a, b]) assert.ok(!/undefined/.test(VK5.vanBan(x)));
 });

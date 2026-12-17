@@ -255,6 +255,35 @@
       },
     },
     {
+      ma: "cung-mu", ten: "Cúng đầy tháng, thôi nôi (cúng Mụ)",
+      soan: (i) => {
+        const be = (i.tenBe || "").trim() || TRONG;
+        const le = i.leBe === "thoi-noi" ? "lễ thôi nôi tròn một năm" : "lễ đầy tháng";
+        return [...MO,
+          "Con kính lạy chín phương Trời, mười phương Chư Phật, chư Phật mười phương.",
+          "Con kính lạy Đức Ông, mười hai Bà Mụ cùng chư vị Tiên bà đã nặn hình, giữ vóc cho cháu.",
+          "Con kính lạy Ngài Bản gia Thổ công, Táo quân cùng chư vị Tôn thần.",
+          "Con kính lạy các cụ Tổ tiên nội ngoại.",
+          `Hôm nay là ${ngayAm(i)}.`, tinChu(i),
+          `Nhân ${le} của cháu ${be}, con thành tâm sắm lễ hương hoa, xôi chè, phẩm vật, kính dâng trước án.`,
+          "Kính mong Đức Ông, các Bà Mụ cùng Tổ tiên chứng giám, phù hộ cho cháu hay ăn chóng lớn, mạnh khỏe, ngoan ngoãn, ngủ yên giấc, cả nhà bình an.",
+          ...KET];
+      },
+    },
+    {
+      ma: "co-hon", ten: "Cúng chúng sinh (cô hồn)",
+      goiY: () => "Lễ này cúng ngoài trời hoặc trước cửa, thường vào Rằm tháng Bảy; nhiều nhà buôn bán cúng thêm mùng 2 và 16 âm lịch hằng tháng.",
+      soan: (i) => [
+        "Nam mô A Di Đà Phật! (3 lần)",
+        "Nam mô Đại Bi Quán Thế Âm Bồ Tát.",
+        "Con kính lạy Đức Địa Tạng Vương Bồ Tát, chư vị Tôn thần cai quản nơi này.",
+        `Hôm nay là ${ngayAm(i)}.`, tinChu(i),
+        "Con thành tâm sắm sửa cháo lá đề, gạo muối, bánh trái, hương hoa, phẩm vật, đặt trước cửa nhà.",
+        "Kính mời các vị cô hồn, các hương linh không nơi nương tựa quanh vùng này về đây thụ hưởng, chia nhau cho đều, no đủ rồi an lòng, sớm được siêu thoát.",
+        "Cầu cho gia đình con được bình an, ra vào thuận lợi, làm ăn yên ổn.",
+        "Nam mô A Di Đà Phật! (3 lần)"],
+    },
+    {
       ma: "bao-to", ten: "Báo cáo Tổ tiên (cưới hỏi, sinh con, đỗ đạt, đi xa...)",
       soan: (i) => {
         const viec = VIEC_BAO[i.viecBao] || (i.viecBao || "").trim() || TRONG;
@@ -367,7 +396,7 @@
       document.querySelectorAll("#vkForm [data-bai]").forEach((x) => { x.hidden = !x.dataset.bai.split(" ").includes(chon.value); });
       const lunar = L.solarToLunar(Number(m[3]), Number(m[2]), Number(m[1]));
       const info = { hoTen: $("vkTen").value, diaChi: $("vkDiaChi").value, viec: $("vkViec")?.value || "", lunar, canChiNam: L.canChiName(L.canChiYear(lunar.year)),
-        dongHo: $("vkDongHo")?.value || "", thuyTo: $("vkThuyTo")?.value || "", nhaTho: $("vkNhaTho")?.value || "", viecBao: $("vkViecBao")?.value || "", tuan: $("vkTuan")?.value || "49" };
+        dongHo: $("vkDongHo")?.value || "", thuyTo: $("vkThuyTo")?.value || "", nhaTho: $("vkNhaTho")?.value || "", viecBao: $("vkViecBao")?.value || "", tuan: $("vkTuan")?.value || "49", tenBe: $("vkTenBe")?.value || "", leBe: $("vkLeBe")?.value || "" };
       if (chon.value === "bao-to" && info.viecBao === "khac") info.viecBao = $("vkViecKhac")?.value || "";
       if (["gio", "thanh-minh", "chung-that"].includes(chon.value)) {
         const p = dsMat.find((x) => x.id === $("vkNguoiMat").value);
