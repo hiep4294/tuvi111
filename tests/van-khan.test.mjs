@@ -79,7 +79,7 @@ test("văn khấn nhập trạch, khai trương, động thổ: điền nơi là
   assert.match(VK.vanBan(VK.soan("dong-tho", i)), /khởi công xây nhà tại Số 9 đường Y\./);
   assert.equal(VK.soan("dong-tho", i).goiY, "Theo tab Ngày tốt, ngày này được xếp loại: Khá.");
   assert.match(VK.vanBan(VK.soan("dong-tho", info())), /khởi công xây dựng tại …+\./);
-  assert.equal(VK.BAI.length, 19);
+  assert.equal(VK.BAI.length, 25);
 });
 
 test("văn khấn Giao thừa: tên năm cũ, năm mới đúng", () => {
@@ -122,4 +122,99 @@ test("văn khấn dòng họ: giỗ Tổ, tảo mộ Thanh minh, báo cáo Tổ 
   const k = VK2.soan("bao-to", { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ", viecBao: "con trai đi nghĩa vụ" });
   assert.match(k.dong.join("\n"), /kính cáo cùng Tổ tiên: con trai đi nghĩa vụ\./);
   for (const x of [g, t, b, k]) assert.ok(!/undefined/.test(VK2.vanBan(x)));
+});
+
+test("văn khấn 49 ngày và 100 ngày ghi đúng tên lễ và người mất", () => {
+  const VK3 = require("../van-khan.js");
+  const lunar = { day: 20, month: 5, year: 2026, leap: false };
+  const a = VK3.soan("chung-that", { hoTen: "Trần D", diaChi: "", lunar, canChiNam: "Bính Ngọ", tuan: "49", nguoiMat: { ten: "Trần E", quanHe: "bà nội" } });
+  assert.match(a.dong.join("\n"), /lễ Chung thất \(bốn mươi chín ngày\) của bà nội Trần E\./);
+  const b = VK3.soan("chung-that", { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ", tuan: "100", nguoiMat: {} });
+  assert.match(b.dong.join("\n"), /lễ Tốt khốc \(một trăm ngày\)/);
+  assert.ok(!/undefined/.test(VK3.vanBan(b)));
+});
+
+test("gợi ý ngày lễ 49 ngày theo ngày mất, báo khi ngày chọn trùng", () => {
+  const VK4 = require("../van-khan.js");
+  const lunar = { day: 20, month: 2, year: 2026, leap: false };
+  const base = { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ", tuan: "49", nguoiMat: { ten: "A" }, ngayLe: { d: 6, m: 4, y: 2026 } };
+  assert.match(VK4.soan("chung-that", { ...base, ngayChon: { d: 6, m: 4, y: 2026 } }).goiY, /6\/4\/2026 dương lịch, đúng ngày đang chọn/);
+  assert.match(VK4.soan("chung-that", { ...base, ngayChon: { d: 5, m: 4, y: 2026 } }).goiY, /chưa trùng/);
+  assert.equal(VK4.soan("chung-that", { ...base, ngayLe: null }).goiY, "");
+});
+
+test("văn khấn cúng Mụ (đầy tháng, thôi nôi) và cúng chúng sinh", () => {
+  const VK5 = require("../van-khan.js");
+  const lunar = { day: 2, month: 7, year: 2026, leap: false };
+  const a = VK5.soan("cung-mu", { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ", tenBe: "Đoàn Gia An", leBe: "thoi-noi" });
+  assert.match(a.dong.join("\n"), /lễ thôi nôi tròn một năm của cháu Đoàn Gia An/);
+  assert.match(VK5.soan("cung-mu", { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ" }).dong.join("\n"), /lễ đầy tháng của cháu ……/);
+  const b = VK5.soan("co-hon", { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ" });
+  assert.match(b.dong.join("\n"), /cô hồn/);
+  assert.ok(b.goiY.includes("Rằm tháng Bảy"));
+  for (const x of [a, b]) assert.ok(!/undefined/.test(VK5.vanBan(x)));
+});
+
+test("văn khấn Tết Hàn thực, Đoan Ngọ, Trung thu: gợi ý ngày, đúng ngày thì ghi tên tết", () => {
+  const VK7 = require("../van-khan.js");
+  for (const [ma, m, d, ten] of [["han-thuc", 3, 3, "Tết Hàn thực"], ["doan-ngo", 5, 5, "Tết Đoan Ngọ"], ["trung-thu", 8, 15, "Tết Trung thu"]]) {
+    const dung = VK7.soan(ma, { hoTen: "", diaChi: "", lunar: { day: d, month: m, year: 2027, leap: false }, canChiNam: "Đinh Mùi" });
+    assert.ok(VK7.vanBan(dung).includes(ten)); assert.ok(!dung.goiY);
+    const lech = VK7.soan(ma, { hoTen: "", diaChi: "", lunar: { day: 1, month: 1, year: 2027, leap: false }, canChiNam: "Đinh Mùi" });
+    assert.ok(!VK7.vanBan(lech).includes(ten)); assert.ok(lech.goiY.length > 10);
+    assert.ok(!/undefined/.test(VK7.vanBan(dung)));
+  }
+});
+
+test("văn khấn: mỗi bài nằm đúng một nhóm, không có nhóm Khác", () => {
+  const VK8 = require("../van-khan.js");
+  const g = VK8.nhomBai();
+  const tat = g.flatMap((x) => x.bai.map((b) => b.ma));
+  assert.equal(tat.length, VK8.BAI.length);
+  assert.equal(new Set(tat).size, VK8.BAI.length);
+  assert.ok(!g.some((x) => x.ten === "Khác"));
+});
+
+test("văn khấn: gợi ý bài theo ngày lễ âm lịch", () => {
+  const VK9 = require("../van-khan.js");
+  const L = (day, month) => ({ day, month, year: 2027, leap: false });
+  assert.deepEqual(VK9.baiTheoNgay(L(15, 8)), ["trung-thu"]);
+  assert.deepEqual(VK9.baiTheoNgay(L(15, 7)), ["vu-lan", "co-hon"]);
+  assert.deepEqual(VK9.baiTheoNgay(L(23, 12)), ["tien-tao"]);
+  assert.deepEqual(VK9.baiTheoNgay(L(1, 4)), ["mung1-ram"]);
+  assert.deepEqual(VK9.baiTheoNgay(L(9, 4)), []);
+  for (const ds of Object.values({ a: VK9.baiTheoNgay(L(1, 1)), b: VK9.baiTheoNgay(L(10, 1)), c: VK9.baiTheoNgay(L(3, 3)), d: VK9.baiTheoNgay(L(5, 5)) }))
+    for (const ma of ds) assert.ok(VK9.timBai(ma), ma);
+});
+
+test("văn khấn: ngày cuối năm âm (29 hoặc 30) nhắc tất niên, giao thừa", () => {
+  const VK10 = require("../van-khan.js");
+  const LN = require("../lich-ngay-tot.js");
+  for (const nam of [2026, 2027, 2028]) {
+    const [d, m, y] = LN.lunarToSolar(1, 1, nam + 1, 0);
+    const jd = LN.jdFromDate(d, m, y) - 1;
+    const [d0, m0, y0] = LN.jdToDate(jd);
+    const am = LN.solarToLunar(d0, m0, y0);
+    assert.equal(am.month, 12);
+    assert.deepEqual(VK10.baiTheoNgay(am, LN.solarToLunar(d, m, y)), ["tat-nien", "giao-thua-ngoai", "giao-thua-trong"]);
+  }
+  assert.deepEqual(VK10.baiTheoNgay({ day: 28, month: 12, year: 2026, leap: false }, { day: 29, month: 12, year: 2026, leap: false }), []);
+});
+
+test("văn khấn: nhắc ngày giỗ trong gia phả trùng ngày đang chọn", () => {
+  const VK11 = require("../van-khan.js");
+  const ds = [{ id: "a", ten: "Ông nội", ngayAm: { day: 12, month: 3, year: 1990 } }, { id: "b", ten: "Bà nội", ngayAm: null }, { id: "c", ten: "Cụ", ngayAm: { day: 12, month: 4, year: 1970 } }];
+  assert.deepEqual(VK11.gioTrongNgay(ds, { day: 12, month: 3, year: 2027, leap: false }).map((p) => p.ten), ["Ông nội"]);
+  assert.deepEqual(VK11.gioTrongNgay(ds, { day: 13, month: 3, year: 2027, leap: false }), []);
+  assert.deepEqual(VK11.gioTrongNgay(null, { day: 12, month: 3 }), []);
+});
+
+test("văn khấn: đường link mở thẳng một bài", () => {
+  const VK12 = require("../van-khan.js");
+  assert.equal(VK12.maLink("trung-thu"), "#vankhan=trung-thu");
+  assert.equal(VK12.giaiMaLink("#vankhan=trung-thu"), "trung-thu");
+  assert.equal(VK12.giaiMaLink("#vankhan=khong-co"), null);
+  assert.equal(VK12.giaiMaLink("#vankhan=<script>"), null);
+  assert.equal(VK12.giaiMaLink("#xam=quan-am-5"), null);
+  for (const b of VK12.BAI) assert.equal(VK12.giaiMaLink(VK12.maLink(b.ma)), b.ma);
 });
