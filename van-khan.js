@@ -234,6 +234,20 @@
       },
     },
     {
+      ma: "chung-that", ten: "Cúng 49 ngày, 100 ngày (người mới mất)",
+      soan: (i) => {
+        const n = i.nguoiMat || {};
+        const nguoi = [(n.quanHe || "").trim(), (n.ten || "").trim() || TRONG].filter(Boolean).join(" ");
+        const le = i.tuan === "100" ? "lễ Tốt khốc (một trăm ngày)" : "lễ Chung thất (bốn mươi chín ngày)";
+        return [...MO, ...THAN_LINH, giaTien(i),
+          `Hôm nay là ${ngayAm(i)}, là ${le} của ${nguoi}.`, tinChu(i),
+          "Thương nhớ người đã khuất, con cháu thành tâm sắm sửa hương hoa, lễ vật, kính dâng trước linh vị.",
+          `Kính mời hương linh ${nguoi} về hưởng lễ, chứng giám lòng thành của con cháu. Nguyện cho hương linh được siêu thoát, an nhiên nơi cõi lành.`,
+          "Kính mời các cụ gia tiên nội ngoại cùng về hưởng lễ, dẫn dắt hương linh, phù hộ cho con cháu mạnh khỏe, bình an.",
+          ...KET];
+      },
+    },
+    {
       ma: "bao-to", ten: "Báo cáo Tổ tiên (cưới hỏi, sinh con, đỗ đạt, đi xa...)",
       soan: (i) => {
         const viec = VIEC_BAO[i.viecBao] || (i.viecBao || "").trim() || TRONG;
@@ -346,9 +360,9 @@
       document.querySelectorAll("#vkForm [data-bai]").forEach((x) => { x.hidden = !x.dataset.bai.split(" ").includes(chon.value); });
       const lunar = L.solarToLunar(Number(m[3]), Number(m[2]), Number(m[1]));
       const info = { hoTen: $("vkTen").value, diaChi: $("vkDiaChi").value, viec: $("vkViec")?.value || "", lunar, canChiNam: L.canChiName(L.canChiYear(lunar.year)),
-        dongHo: $("vkDongHo")?.value || "", thuyTo: $("vkThuyTo")?.value || "", nhaTho: $("vkNhaTho")?.value || "", viecBao: $("vkViecBao")?.value || "" };
+        dongHo: $("vkDongHo")?.value || "", thuyTo: $("vkThuyTo")?.value || "", nhaTho: $("vkNhaTho")?.value || "", viecBao: $("vkViecBao")?.value || "", tuan: $("vkTuan")?.value || "49" };
       if (chon.value === "bao-to" && info.viecBao === "khac") info.viecBao = $("vkViecKhac")?.value || "";
-      if (chon.value === "gio" || chon.value === "thanh-minh") {
+      if (["gio", "thanh-minh", "chung-that"].includes(chon.value)) {
         const p = dsMat.find((x) => x.id === $("vkNguoiMat").value);
         info.nguoiMat = { ten: p ? p.ten : $("vkTenMat").value, quanHe: $("vkQuanHe").value, ngayAm: p ? p.ngayAm : null, lan: p && p.ngayAm ? lanGio(p.ngayAm.year, lunar.year) : null };
         $("vkTenMatWrap").hidden = Boolean(p);

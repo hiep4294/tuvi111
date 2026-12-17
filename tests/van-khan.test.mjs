@@ -79,7 +79,7 @@ test("văn khấn nhập trạch, khai trương, động thổ: điền nơi là
   assert.match(VK.vanBan(VK.soan("dong-tho", i)), /khởi công xây nhà tại Số 9 đường Y\./);
   assert.equal(VK.soan("dong-tho", i).goiY, "Theo tab Ngày tốt, ngày này được xếp loại: Khá.");
   assert.match(VK.vanBan(VK.soan("dong-tho", info())), /khởi công xây dựng tại …+\./);
-  assert.equal(VK.BAI.length, 19);
+  assert.equal(VK.BAI.length, 20);
 });
 
 test("văn khấn Giao thừa: tên năm cũ, năm mới đúng", () => {
@@ -122,4 +122,14 @@ test("văn khấn dòng họ: giỗ Tổ, tảo mộ Thanh minh, báo cáo Tổ 
   const k = VK2.soan("bao-to", { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ", viecBao: "con trai đi nghĩa vụ" });
   assert.match(k.dong.join("\n"), /kính cáo cùng Tổ tiên: con trai đi nghĩa vụ\./);
   for (const x of [g, t, b, k]) assert.ok(!/undefined/.test(VK2.vanBan(x)));
+});
+
+test("văn khấn 49 ngày và 100 ngày ghi đúng tên lễ và người mất", () => {
+  const VK3 = require("../van-khan.js");
+  const lunar = { day: 20, month: 5, year: 2026, leap: false };
+  const a = VK3.soan("chung-that", { hoTen: "Trần D", diaChi: "", lunar, canChiNam: "Bính Ngọ", tuan: "49", nguoiMat: { ten: "Trần E", quanHe: "bà nội" } });
+  assert.match(a.dong.join("\n"), /lễ Chung thất \(bốn mươi chín ngày\) của bà nội Trần E\./);
+  const b = VK3.soan("chung-that", { hoTen: "", diaChi: "", lunar, canChiNam: "Bính Ngọ", tuan: "100", nguoiMat: {} });
+  assert.match(b.dong.join("\n"), /lễ Tốt khốc \(một trăm ngày\)/);
+  assert.ok(!/undefined/.test(VK3.vanBan(b)));
 });

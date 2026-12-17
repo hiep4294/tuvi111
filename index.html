@@ -512,13 +512,19 @@
             <label data-bai="bao-to" hidden>Việc khác (nếu chọn Việc khác)
               <input id="vkViecKhac" type="text" maxlength="120" autocomplete="off">
             </label>
-            <label data-bai="gio thanh-minh" hidden>Người đã mất (từ gia phả)
+            <label data-bai="chung-that" hidden>Lễ
+              <select id="vkTuan">
+                <option value="49">49 ngày (Chung thất)</option>
+                <option value="100">100 ngày (Tốt khốc)</option>
+              </select>
+            </label>
+            <label data-bai="gio thanh-minh chung-that" hidden>Người đã mất (từ gia phả)
               <select id="vkNguoiMat"></select>
             </label>
-            <label id="vkTenMatWrap" data-bai="gio thanh-minh" hidden>Họ tên người đã mất
+            <label id="vkTenMatWrap" data-bai="gio thanh-minh chung-that" hidden>Họ tên người đã mất
               <input id="vkTenMat" type="text" maxlength="120">
             </label>
-            <label data-bai="gio thanh-minh" hidden>Quan hệ (ví dụ: ông nội, mẹ)
+            <label data-bai="gio thanh-minh chung-that" hidden>Quan hệ (ví dụ: ông nội, mẹ)
               <input id="vkQuanHe" type="text" maxlength="60">
             </label>
             <label data-bai="sao-giai-han" hidden>Năm sinh (âm lịch)
@@ -752,7 +758,7 @@
   <script src="gia-pha.js?v=1.2.0" defer></script>
   <script src="kinh-dich.js?v=1.1.0" defer></script>
   <script src="giai-xam.js?v=1.6.0" defer></script>
-  <script src="van-khan.js?v=1.6.0" defer></script>
+  <script src="van-khan.js?v=1.7.0" defer></script>
   <script src="van-han.js?v=1.3.0" defer></script>
   <script src="van-han-ui.js?v=1.3.0" defer></script>
   <script src="hop-hon.js?v=1.0.0" defer></script>
