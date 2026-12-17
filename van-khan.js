@@ -28,6 +28,14 @@
     "Con kính lạy Ngài Bản cảnh Thành hoàng, Ngài Bản xứ Thổ địa, Ngài Bản gia Táo quân cùng chư vị Tôn thần cai quản trong xứ này.",
   ];
   const giaTien = (i) => `Con kính lạy các cụ Tổ khảo, Tổ tỷ, chư vị Hương linh gia tiên nội ngoại${ho(i)}.`;
+  const dongHo = (i) => (i.dongHo || "").trim() || ho(i).trim().replace(/^họ /, "") || TRONG;
+  const VIEC_BAO = {
+    "cuoi": "nhà con có việc cưới hỏi cho con cháu, xin phép Tổ tiên cho con cháu được thành gia thất",
+    "sinh": "nhà con mới có thêm cháu, xin báo cùng Tổ tiên để các cụ biết và che chở cho cháu",
+    "do-dat": "con cháu trong nhà vừa thi cử đỗ đạt, xin báo cùng Tổ tiên để các cụ vui lòng",
+    "di-xa": "con cháu trong nhà sắp đi xa học hành, làm ăn, xin các cụ phù hộ đi đến nơi, về đến chốn",
+    "nha-moi": "nhà con vừa làm xong nhà mới, xin báo cùng Tổ tiên và kính mời các cụ về nơi ở mới",
+  };
   const tinChu = (i) => `Tín chủ con là ${ten(i)}, ngụ tại ${noi(i)}.`;
 
   const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
@@ -192,6 +200,51 @@
           ...KET];
       },
     },
+    {
+      ma: "gio-to", ten: "Giỗ Tổ dòng họ (tại nhà thờ họ)",
+      soan: (i) => {
+        const h = dongHo(i);
+        const to = (i.thuyTo || "").trim();
+        return [...MO,
+          "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
+          "Con kính lạy Ngài Bản cảnh Thành hoàng, Ngài Bản xứ Thổ địa, Ngài Bản gia Táo quân cùng chư vị Tôn thần cai quản nơi này.",
+          `Con kính lạy ${to ? `cụ Thủy tổ ${to}` : "cụ Thủy tổ"} dòng họ ${h}, cùng các cụ Cao tổ, Tằng tổ, Hiển tổ, liệt vị Tiên linh nội ngoại của dòng họ ${h}.`,
+          `Hôm nay là ${ngayAm(i)}, là ngày giỗ Tổ của dòng họ ${h}.`,
+          `Con là ${ten(i)}, thay mặt con cháu trong họ, tại nhà thờ họ ở ${(i.nhaTho || "").trim() || noi(i)}.`,
+          "Nhớ công đức Tổ tiên gây dựng cơ nghiệp, con cháu các chi, các phái cùng về đây, thành tâm sắm sửa hương hoa, lễ vật, kính dâng trước án.",
+          "Kính mời các cụ Tổ tiên về hưởng lễ, chứng giám lòng thành của con cháu.",
+          "Cúi xin các cụ phù hộ cho con cháu trong họ mạnh khỏe, hòa thuận, đoàn kết, học hành tiến tới, làm ăn yên ổn, giữ gìn nề nếp gia phong.",
+          ...KET];
+      },
+    },
+    {
+      ma: "thanh-minh", ten: "Tảo mộ Thanh minh (tại mộ)",
+      goiY: () => "Tảo mộ thường làm trong tiết Thanh minh (từ khoảng ngày 4 hoặc 5 tháng 4 dương lịch); thăm mộ xong rồi mới cúng ở nhà.",
+      soan: (i) => {
+        const n = i.nguoiMat || {};
+        const nguoi = [(n.quanHe || "").trim(), (n.ten || "").trim()].filter(Boolean).join(" ");
+        return [...MO,
+          "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
+          "Con kính lạy Ngài Sơn thần, Thổ địa cùng chư vị Tôn thần cai quản khu mộ này.",
+          `Hôm nay là ${ngayAm(i)}, gặp tiết Thanh minh.`, tinChu(i),
+          `Con cháu dòng họ ${dongHo(i)} đến thăm phần mộ của ${nguoi || TRONG}, sửa sang, đắp lại, nhổ cỏ, quét dọn cho sạch sẽ.`,
+          "Con thành tâm sắm lễ hương hoa, phẩm vật, kính lễ chư vị Tôn thần, xin cho phần mộ được yên ổn, mát mẻ.",
+          `Kính mời hương linh ${nguoi || "người đã khuất"} về hưởng lễ, chứng giám lòng thành, phù hộ cho con cháu mạnh khỏe, bình an.`,
+          ...KET];
+      },
+    },
+    {
+      ma: "bao-to", ten: "Báo cáo Tổ tiên (cưới hỏi, sinh con, đỗ đạt, đi xa...)",
+      soan: (i) => {
+        const viec = VIEC_BAO[i.viecBao] || (i.viecBao || "").trim() || TRONG;
+        return [...MO, ...THAN_LINH,
+          `Con kính lạy các cụ Tổ khảo, Tổ tỷ, chư vị Hương linh gia tiên nội ngoại dòng họ ${dongHo(i)}.`,
+          `Hôm nay là ${ngayAm(i)}.`, tinChu(i),
+          `Con thành tâm sắm lễ hương hoa, phẩm vật, kính cáo cùng Tổ tiên: ${viec}.`,
+          "Kính mời các cụ về hưởng lễ, chứng giám, phù hộ cho việc này được thuận lợi, mọi người trong nhà mạnh khỏe, bình an.",
+          ...KET];
+      },
+    },
     ...[
       ["nhap-trach", "Nhập trạch (về nhà mới)"],
       ["khai-truong", "Khai trương cửa hàng"],
@@ -292,8 +345,10 @@
       if (!m || !L) { $("vkVanBan").innerHTML = ""; return; }
       document.querySelectorAll("#vkForm [data-bai]").forEach((x) => { x.hidden = !x.dataset.bai.split(" ").includes(chon.value); });
       const lunar = L.solarToLunar(Number(m[3]), Number(m[2]), Number(m[1]));
-      const info = { hoTen: $("vkTen").value, diaChi: $("vkDiaChi").value, viec: $("vkViec")?.value || "", lunar, canChiNam: L.canChiName(L.canChiYear(lunar.year)) };
-      if (chon.value === "gio") {
+      const info = { hoTen: $("vkTen").value, diaChi: $("vkDiaChi").value, viec: $("vkViec")?.value || "", lunar, canChiNam: L.canChiName(L.canChiYear(lunar.year)),
+        dongHo: $("vkDongHo")?.value || "", thuyTo: $("vkThuyTo")?.value || "", nhaTho: $("vkNhaTho")?.value || "", viecBao: $("vkViecBao")?.value || "" };
+      if (chon.value === "bao-to" && info.viecBao === "khac") info.viecBao = $("vkViecKhac")?.value || "";
+      if (chon.value === "gio" || chon.value === "thanh-minh") {
         const p = dsMat.find((x) => x.id === $("vkNguoiMat").value);
         info.nguoiMat = { ten: p ? p.ten : $("vkTenMat").value, quanHe: $("vkQuanHe").value, ngayAm: p ? p.ngayAm : null, lan: p && p.ngayAm ? lanGio(p.ngayAm.year, lunar.year) : null };
         $("vkTenMatWrap").hidden = Boolean(p);
