@@ -165,3 +165,12 @@ test("văn khấn Tết Hàn thực, Đoan Ngọ, Trung thu: gợi ý ngày, đ�
     assert.ok(!/undefined/.test(VK7.vanBan(dung)));
   }
 });
+
+test("văn khấn: mỗi bài nằm đúng một nhóm, không có nhóm Khác", () => {
+  const VK8 = require("../van-khan.js");
+  const g = VK8.nhomBai();
+  const tat = g.flatMap((x) => x.bai.map((b) => b.ma));
+  assert.equal(tat.length, VK8.BAI.length);
+  assert.equal(new Set(tat).size, VK8.BAI.length);
+  assert.ok(!g.some((x) => x.ten === "Khác"));
+});

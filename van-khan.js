@@ -399,6 +399,21 @@
 
   /* ---------- Giao diện ---------- */
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const NHOM = [
+    ["Ngày thường, mùng Một, ngày Rằm", ["mung1-ram", "gia-tien", "tho-cong", "sao-giai-han"]],
+    ["Tết và lễ trong năm", ["tien-tao", "tat-nien", "giao-thua-ngoai", "giao-thua-trong", "mung1-tet", "via-than-tai", "ram-gieng", "han-thuc", "doan-ngo", "vu-lan", "co-hon", "trung-thu"]],
+    ["Người đã mất, dòng họ", ["gio", "chung-that", "thanh-minh", "gio-to", "bao-to"]],
+    ["Việc trong nhà", ["cung-mu", "nhap-trach", "dong-tho", "khai-truong"]],
+  ];
+  function nhomBai() {
+    const theoMa = new Map(BAI.map((b) => [b.ma, b]));
+    const daXep = new Set();
+    const ra = NHOM.map(([ten, ds]) => ({ ten, bai: ds.filter((ma) => theoMa.has(ma)).map((ma) => { daXep.add(ma); return theoMa.get(ma); }) })).filter((g) => g.bai.length);
+    const con = BAI.filter((b) => !daXep.has(b.ma));
+    if (con.length) ra.push({ ten: "Khác", bai: con });
+    return ra;
+  }
+
   function ganGiaoDien() {
     const $ = (id) => document.getElementById(id);
     const form = $("vkForm");
@@ -407,7 +422,7 @@
     const L = root.LichNgayTot;
     const kho = (() => { try { return root.localStorage || null; } catch (_) { return null; } })();
     const chon = $("vkLoai");
-    chon.innerHTML = BAI.map((b) => `<option value="${b.ma}">${esc(b.ten)}</option>`).join("");
+    chon.innerHTML = nhomBai().map((g) => `<optgroup label="${esc(g.ten)}">` + g.bai.map((b) => `<option value="${b.ma}">${esc(b.ten)}</option>`).join("") + "</optgroup>").join("");
     const daLuu = docNguoi(kho);
     if (daLuu) { $("vkTen").value = daLuu.hoTen; $("vkDiaChi").value = daLuu.diaChi; $("vkNho").checked = true; }
     if (!$("vkNgay").value) {
@@ -477,5 +492,5 @@
     else ganGiaoDien();
   }
 
-  return { BAI, haiNam, timBai, soan, vanBan, tenNgay, nguoiMatGiaPha, lanGio, docNguoi, luuNguoi, xoaNguoi, ganGiaoDien };
+  return { BAI, NHOM, nhomBai, haiNam, timBai, soan, vanBan, tenNgay, nguoiMatGiaPha, lanGio, docNguoi, luuNguoi, xoaNguoi, ganGiaoDien };
 });
