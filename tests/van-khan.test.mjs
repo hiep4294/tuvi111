@@ -200,3 +200,11 @@ test("văn khấn: ngày cuối năm âm (29 hoặc 30) nhắc tất niên, giao
   }
   assert.deepEqual(VK10.baiTheoNgay({ day: 28, month: 12, year: 2026, leap: false }, { day: 29, month: 12, year: 2026, leap: false }), []);
 });
+
+test("văn khấn: nhắc ngày giỗ trong gia phả trùng ngày đang chọn", () => {
+  const VK11 = require("../van-khan.js");
+  const ds = [{ id: "a", ten: "Ông nội", ngayAm: { day: 12, month: 3, year: 1990 } }, { id: "b", ten: "Bà nội", ngayAm: null }, { id: "c", ten: "Cụ", ngayAm: { day: 12, month: 4, year: 1970 } }];
+  assert.deepEqual(VK11.gioTrongNgay(ds, { day: 12, month: 3, year: 2027, leap: false }).map((p) => p.ten), ["Ông nội"]);
+  assert.deepEqual(VK11.gioTrongNgay(ds, { day: 13, month: 3, year: 2027, leap: false }), []);
+  assert.deepEqual(VK11.gioTrongNgay(null, { day: 12, month: 3 }), []);
+});

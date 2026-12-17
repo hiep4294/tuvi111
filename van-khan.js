@@ -409,6 +409,11 @@
     if (ds.length) return ds.slice();
     return lunar.day === 1 || lunar.day === 15 ? ["mung1-ram"] : [];
   }
+  // Người trong gia phả có ngày giỗ (âm lịch) trùng ngày đang chọn.
+  function gioTrongNgay(ds, lunar) {
+    if (!lunar || !Array.isArray(ds)) return [];
+    return ds.filter((p) => p && p.ngayAm && p.ngayAm.day === lunar.day && p.ngayAm.month === lunar.month);
+  }
   const NHOM = [
     ["Ngày thường, mùng Một, ngày Rằm", ["mung1-ram", "gia-tien", "tho-cong", "sao-giai-han"]],
     ["Tết và lễ trong năm", ["tien-tao", "tat-nien", "giao-thua-ngoai", "giao-thua-trong", "mung1-tet", "via-than-tai", "ram-gieng", "han-thuc", "doan-ngo", "vu-lan", "co-hon", "trung-thu"]],
@@ -481,7 +486,9 @@
       $("vkVanBan").innerHTML = `<h2>${esc(bai.tieuDe)}</h2>${bai.dong.map((d) => `<p>${esc(d)}</p>`).join("")}`;
       const mai = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + 1);
       const leNgay = baiTheoNgay(lunar, L.solarToLunar(mai.getDate(), mai.getMonth() + 1, mai.getFullYear())).filter((ma) => ma !== chon.value).map((ma) => timBai(ma)).filter(Boolean);
-      $("vkGoiY").textContent = [bai.goiY, leNgay.length ? `Ngày này có lễ: ${leNgay.map((b) => b.ten).join("; ")}.` : ""].filter(Boolean).join(" ");
+      const gioHom = chon.value === "gio" ? [] : gioTrongNgay(dsMat, lunar);
+      $("vkGoiY").textContent = [bai.goiY, leNgay.length ? `Ngày này có lễ: ${leNgay.map((b) => b.ten).join("; ")}.` : "",
+        gioHom.length ? `Ngày giỗ trong gia phả: ${gioHom.map((p) => p.ten).join(", ")}.` : ""].filter(Boolean).join(" ");
       if ($("vkNho").checked) luuNguoi(kho, info);
     };
     form.addEventListener("input", ve);
@@ -504,5 +511,5 @@
     else ganGiaoDien();
   }
 
-  return { BAI, NHOM, nhomBai, baiTheoNgay, haiNam, timBai, soan, vanBan, tenNgay, nguoiMatGiaPha, lanGio, docNguoi, luuNguoi, xoaNguoi, ganGiaoDien };
+  return { BAI, NHOM, nhomBai, baiTheoNgay, gioTrongNgay, haiNam, timBai, soan, vanBan, tenNgay, nguoiMatGiaPha, lanGio, docNguoi, luuNguoi, xoaNguoi, ganGiaoDien };
 });
