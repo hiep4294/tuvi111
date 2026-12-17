@@ -401,8 +401,10 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // Bài văn khấn hợp với ngày âm lịch (chỉ các ngày lễ cố định).
   const LE_CO_DINH = { "1/1": ["mung1-tet"], "10/1": ["via-than-tai"], "15/1": ["ram-gieng"], "3/3": ["han-thuc"], "5/5": ["doan-ngo"], "15/7": ["vu-lan", "co-hon"], "15/8": ["trung-thu"], "23/12": ["tien-tao"] };
-  function baiTheoNgay(lunar) {
+  // ngayMai: âm lịch của hôm sau, để biết ngày cuối năm (29 hay 30 Tết).
+  function baiTheoNgay(lunar, ngayMai) {
     if (!lunar) return [];
+    if (ngayMai && ngayMai.day === 1 && ngayMai.month === 1 && !lunar.leap) return ["tat-nien", "giao-thua-ngoai", "giao-thua-trong"];
     const ds = LE_CO_DINH[`${lunar.day}/${lunar.month}`] || [];
     if (ds.length) return ds.slice();
     return lunar.day === 1 || lunar.day === 15 ? ["mung1-ram"] : [];
@@ -477,7 +479,8 @@
       const bai = soan(chon.value, info);
       hienTai = bai;
       $("vkVanBan").innerHTML = `<h2>${esc(bai.tieuDe)}</h2>${bai.dong.map((d) => `<p>${esc(d)}</p>`).join("")}`;
-      const leNgay = baiTheoNgay(lunar).filter((ma) => ma !== chon.value).map((ma) => timBai(ma)).filter(Boolean);
+      const mai = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + 1);
+      const leNgay = baiTheoNgay(lunar, L.solarToLunar(mai.getDate(), mai.getMonth() + 1, mai.getFullYear())).filter((ma) => ma !== chon.value).map((ma) => timBai(ma)).filter(Boolean);
       $("vkGoiY").textContent = [bai.goiY, leNgay.length ? `Ngày này có lễ: ${leNgay.map((b) => b.ten).join("; ")}.` : ""].filter(Boolean).join(" ");
       if ($("vkNho").checked) luuNguoi(kho, info);
     };

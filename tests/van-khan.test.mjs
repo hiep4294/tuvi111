@@ -186,3 +186,17 @@ test("văn khấn: gợi ý bài theo ngày lễ âm lịch", () => {
   for (const ds of Object.values({ a: VK9.baiTheoNgay(L(1, 1)), b: VK9.baiTheoNgay(L(10, 1)), c: VK9.baiTheoNgay(L(3, 3)), d: VK9.baiTheoNgay(L(5, 5)) }))
     for (const ma of ds) assert.ok(VK9.timBai(ma), ma);
 });
+
+test("văn khấn: ngày cuối năm âm (29 hoặc 30) nhắc tất niên, giao thừa", () => {
+  const VK10 = require("../van-khan.js");
+  const LN = require("../lich-ngay-tot.js");
+  for (const nam of [2026, 2027, 2028]) {
+    const [d, m, y] = LN.lunarToSolar(1, 1, nam + 1, 0);
+    const jd = LN.jdFromDate(d, m, y) - 1;
+    const [d0, m0, y0] = LN.jdToDate(jd);
+    const am = LN.solarToLunar(d0, m0, y0);
+    assert.equal(am.month, 12);
+    assert.deepEqual(VK10.baiTheoNgay(am, LN.solarToLunar(d, m, y)), ["tat-nien", "giao-thua-ngoai", "giao-thua-trong"]);
+  }
+  assert.deepEqual(VK10.baiTheoNgay({ day: 28, month: 12, year: 2026, leap: false }, { day: 29, month: 12, year: 2026, leap: false }), []);
+});
