@@ -147,3 +147,43 @@ test("lịch sử thẻ xăm: mới nhất trước, bỏ trùng, tối đa 20, 
   G.xoaLichSu(kho);
   assert.deepEqual(G.docLichSu(kho), []);
 });
+
+test("bộ Huỳnh Đại Tiên đủ 100 thẻ, hạng năm bậc, có tích và lời giải", () => {
+  const hd = require("../xam-huynh-dai-tien.js");
+  assert.equal(hd.the.length, 100);
+  const dem = {};
+  for (let n = 1; n <= 100; n++) {
+    const t = GX.docThe(hd, n);
+    assert.equal(t.so, n);
+    assert.equal(t.tho.length, 4);
+    assert.equal(t.am.length, 4);
+    for (const c of t.tho) assert.ok(/^[\u3400-\u9fff]{7}$/.test(c), `thẻ ${n} "${c}"`);
+    for (const c of t.am) assert.equal(c.trim().split(/\s+/).length, 7, `thẻ ${n} âm "${c}"`);
+    assert.ok(t.nhanHang, `thẻ ${n} thiếu lời theo hạng (${t.hang})`);
+    assert.match(t.tich, /\([\u3400-\u9fff]+\)$/, `thẻ ${n} tích ${t.tich}`);
+    assert.ok(t.y.length > 10 && t.khuyen.length > 10, `thẻ ${n} thiếu lời giải`);
+    dem[t.hang] = (dem[t.hang] || 0) + 1;
+  }
+  assert.equal(GX.docThe(hd, 1).tho[0], "靈籤求得第一枝");
+  assert.equal(GX.docThe(hd, 1).hang, "Thượng thượng");
+  assert.equal(dem["Thượng thượng"], 3);
+  assert.equal(GX.timBo("huynh-dai-tien").soThe, 100);
+});
+
+test("bộ Lữ Tổ đủ 60 thẻ, can chi theo vòng Giáp Tý, không ghi hạng", () => {
+  const lt = require("../xam-lu-to.js");
+  assert.equal(lt.the.length, 60);
+  const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+  const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+  for (let n = 1; n <= 60; n++) {
+    const t = GX.docThe(lt, n);
+    assert.equal(t.so, n);
+    assert.equal(t.hang, "");
+    assert.ok(t.tich.startsWith(`Quẻ ${CAN[(n - 1) % 10]} ${CHI[(n - 1) % 12]} (`), `thẻ ${n} tích ${t.tich}`);
+    for (const c of t.tho) assert.ok(/^[\u3400-\u9fff]{7}$/.test(c), `thẻ ${n} "${c}"`);
+    for (const c of t.am) assert.equal(c.trim().split(/\s+/).length, 7, `thẻ ${n} âm "${c}"`);
+    assert.ok(t.y.length > 10 && t.khuyen.length > 10);
+    assert.ok(!/undefined/.test(GX.vanBanThe(lt, t)));
+  }
+  assert.equal(GX.timBo("lu-to").soThe, 60);
+});
