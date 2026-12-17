@@ -30,6 +30,13 @@
   const giaTien = (i) => `Con kính lạy các cụ Tổ khảo, Tổ tỷ, chư vị Hương linh gia tiên nội ngoại${ho(i)}.`;
   const tinChu = (i) => `Tín chủ con là ${ten(i)}, ngụ tại ${noi(i)}.`;
 
+  const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+  const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+  const canChi = (y) => `${CAN[(((y + 6) % 10) + 10) % 10]} ${CHI[(((y + 8) % 12) + 12) % 12]}`;
+  /** Năm cũ và năm mới của đêm Giao thừa: chọn ngày trong tháng Chạp thì năm mới là năm sau. */
+  function haiNam(l) { const moi = l.month === 12 ? l.year + 1 : l.year; return { cu: canChi(moi - 1), moi: canChi(moi) }; }
+  const goiYGiaoThua = (i) => ((i.lunar.month === 12 && i.lunar.day >= 29) || (i.lunar.month === 1 && i.lunar.day === 1) ? "" : "Lễ Giao thừa làm vào đêm 30 Tết (tháng thiếu là đêm 29), đúng lúc chuyển sang mùng Một.");
+
   const BAI = [
     {
       ma: "mung1-ram", ten: "Mùng Một và ngày Rằm (thần linh, gia tiên)",
@@ -127,6 +134,63 @@
         "Kính mời các cụ gia tiên về hưởng lễ, chứng giám lòng thành, phù hộ cho con cháu mạnh khỏe, sống hiền lành, hiếu thuận.",
         "Con xin hồi hướng công đức cho hương linh những người đã khuất được siêu thoát.",
         ...KET],
+    },
+    {
+      ma: "tat-nien", ten: "Tất niên (cuối năm)",
+      goiY: (i) => (i.lunar.month === 12 && i.lunar.day >= 23 ? "" : "Lễ tất niên thường làm vào một ngày từ 23 đến 30 tháng Chạp."),
+      soan: (i) => [...MO, ...THAN_LINH, giaTien(i),
+        `Hôm nay là ${ngayAm(i)}, năm cũ sắp qua.`, tinChu(i),
+        "Con thành tâm sắm sửa hương hoa, phẩm vật, cỗ bàn, làm lễ tất niên, tạ ơn chư vị Tôn thần và các cụ gia tiên đã che chở cho cả nhà trong năm qua.",
+        "Kính mời các cụ gia tiên về ăn Tết cùng con cháu, phù hộ cho cả nhà năm mới mạnh khỏe, bình an, mọi việc hanh thông.",
+        ...KET],
+    },
+    {
+      ma: "mung1-tet", ten: "Sáng mùng Một Tết (gia tiên)",
+      goiY: (i) => (i.lunar.month === 1 && i.lunar.day <= 3 ? "" : "Lễ cúng gia tiên ngày Tết làm sáng mùng Một (và các ngày mùng Hai, mùng Ba)."),
+      soan: (i) => [...MO, ...THAN_LINH, giaTien(i),
+        `Hôm nay là ${ngayAm(i)}, ngày đầu Xuân năm mới.`, tinChu(i),
+        "Con cháu thành tâm sắm lễ hương hoa, trà quả, bánh trái, kính dâng trước án mừng năm mới.",
+        "Kính mời các cụ gia tiên về vui Xuân cùng con cháu, phù hộ cho cả nhà một năm mạnh khỏe, bình an, làm ăn phát đạt, gia đạo hòa thuận.",
+        ...KET],
+    },
+    {
+      ma: "via-than-tai", ten: "Vía Thần Tài (mùng 10 tháng Giêng)",
+      goiY: (i) => (i.lunar.month === 1 && i.lunar.day === 10 ? "" : "Ngày vía Thần Tài là mùng 10 tháng Giêng; ngày thường có thể cúng Thần Tài vào mùng Một, ngày Rằm."),
+      soan: (i) => [...MO,
+        "Con kính lạy Ngài Thần Tài, Ngài Thổ địa cai quản nơi này.",
+        "Con kính lạy Ngài Bản cảnh Thành hoàng, Ngài Bản gia Táo quân cùng chư vị Tôn thần.",
+        `Hôm nay là ${ngayAm(i)}${i.lunar.month === 1 && i.lunar.day === 10 ? ", ngày vía Thần Tài" : ""}.`, tinChu(i),
+        "Con thành tâm sắm lễ hương hoa, trà quả, phẩm vật, kính dâng lên các Ngài.",
+        "Cúi xin các Ngài phù hộ cho việc làm ăn được thuận lợi, buôn bán hanh thông, tiền vào dồi dào, gia đình mạnh khỏe, bình an.",
+        ...KET],
+    },
+    {
+      ma: "giao-thua-ngoai", ten: "Giao thừa ngoài trời",
+      goiY: goiYGiaoThua,
+      soan: (i) => {
+        const n = haiNam(i.lunar);
+        return [...MO,
+          "Con kính lạy Đức Đương lai Hạ sinh Di Lặc Tôn Phật.",
+          "Con kính lạy Hoàng thiên Hậu thổ chư vị Tôn thần.",
+          `Con kính lạy Ngài Đương niên Hành khiển, Đương cai Thái Tuế năm ${n.moi} chí đức Tôn thần, cùng Ngài Cựu niên Hành khiển năm ${n.cu}.`,
+          "Con kính lạy Ngài Bản cảnh Thành hoàng, Ngài Bản xứ Thổ địa, Ngài Bản gia Táo quân, Long mạch cùng chư vị Tôn thần.",
+          `Hôm nay là ${ngayAm(i)}, phút Giao thừa, năm ${n.cu} đã hết, năm ${n.moi} vừa sang.`, tinChu(i),
+          `Con thành tâm sắm lễ hương hoa, phẩm vật, bày ngoài trời kính tiễn quan cũ năm ${n.cu} về chầu, kính đón quan mới năm ${n.moi} giáng lâm.`,
+          "Cúi xin các Ngài phù hộ cho cả nhà năm mới mạnh khỏe, bình an, làm ăn thuận lợi, vạn sự như ý.",
+          ...KET];
+      },
+    },
+    {
+      ma: "giao-thua-trong", ten: "Giao thừa trong nhà",
+      goiY: goiYGiaoThua,
+      soan: (i) => {
+        const n = haiNam(i.lunar);
+        return [...MO, ...THAN_LINH, giaTien(i),
+          `Hôm nay là ${ngayAm(i)}, phút Giao thừa, năm ${n.cu} đã hết, năm ${n.moi} vừa sang.`, tinChu(i),
+          "Con thành tâm sắm lễ hương hoa, mâm ngũ quả, bánh chưng và phẩm vật, kính dâng trước án.",
+          "Kính mời chư vị Tôn thần và các cụ gia tiên về đón Xuân cùng con cháu, chứng giám lòng thành, phù hộ cho cả nhà năm mới bình an, hòa thuận, mọi việc hanh thông.",
+          ...KET];
+      },
     },
     ...[
       ["nhap-trach", "Nhập trạch (về nhà mới)"],
@@ -273,5 +337,5 @@
     else ganGiaoDien();
   }
 
-  return { BAI, timBai, soan, vanBan, tenNgay, nguoiMatGiaPha, lanGio, docNguoi, luuNguoi, xoaNguoi, ganGiaoDien };
+  return { BAI, haiNam, timBai, soan, vanBan, tenNgay, nguoiMatGiaPha, lanGio, docNguoi, luuNguoi, xoaNguoi, ganGiaoDien };
 });

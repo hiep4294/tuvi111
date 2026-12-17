@@ -79,5 +79,28 @@ test("văn khấn nhập trạch, khai trương, động thổ: điền nơi là
   assert.match(VK.vanBan(VK.soan("dong-tho", i)), /khởi công xây nhà tại Số 9 đường Y\./);
   assert.equal(VK.soan("dong-tho", i).goiY, "Theo tab Ngày tốt, ngày này được xếp loại: Khá.");
   assert.match(VK.vanBan(VK.soan("dong-tho", info())), /khởi công xây dựng tại …+\./);
-  assert.equal(VK.BAI.length, 11);
+  assert.equal(VK.BAI.length, 16);
+});
+
+test("văn khấn Giao thừa: tên năm cũ, năm mới đúng", () => {
+  assert.deepEqual(VK.haiNam({ year: 2026, month: 12, day: 30 }), { cu: "Bính Ngọ", moi: "Đinh Mùi" });
+  assert.deepEqual(VK.haiNam({ year: 2027, month: 1, day: 1 }), { cu: "Bính Ngọ", moi: "Đinh Mùi" });
+  const r = VK.soan("giao-thua-ngoai", info({ lunar: { year: 2026, month: 12, day: 30 } }));
+  assert.match(VK.vanBan(r), /Thái Tuế năm Đinh Mùi chí đức Tôn thần, cùng Ngài Cựu niên Hành khiển năm Bính Ngọ\./);
+  assert.equal(r.goiY, "");
+  assert.ok(VK.soan("giao-thua-trong", info()).goiY);
+});
+
+test("văn khấn tất niên và mùng Một Tết: nhắc khi chọn sai dịp", () => {
+  assert.equal(VK.soan("tat-nien", info({ lunar: { year: 2026, month: 12, day: 28 } })).goiY, "");
+  assert.ok(VK.soan("tat-nien", info()).goiY);
+  assert.equal(VK.soan("mung1-tet", info({ lunar: { year: 2027, month: 1, day: 1 } })).goiY, "");
+  assert.match(VK.vanBan(VK.soan("mung1-tet", info({ lunar: { year: 2027, month: 1, day: 1 }, canChiNam: "Đinh Mùi" }))), /ngày mùng Một tháng Giêng năm Đinh Mùi \(âm lịch\), ngày đầu Xuân năm mới\./);
+});
+
+test("văn khấn vía Thần Tài: ghi đúng dịp mùng 10 tháng Giêng", () => {
+  const r = VK.soan("via-than-tai", info({ lunar: { year: 2027, month: 1, day: 10 }, canChiNam: "Đinh Mùi" }));
+  assert.equal(r.goiY, "");
+  assert.match(VK.vanBan(r), /ngày mùng Mười tháng Giêng năm Đinh Mùi \(âm lịch\), ngày vía Thần Tài\./);
+  assert.ok(VK.soan("via-than-tai", info()).goiY);
 });
