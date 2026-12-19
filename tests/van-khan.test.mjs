@@ -79,7 +79,7 @@ test("văn khấn nhập trạch, khai trương, động thổ: điền nơi là
   assert.match(VK.vanBan(VK.soan("dong-tho", i)), /khởi công xây nhà tại Số 9 đường Y\./);
   assert.equal(VK.soan("dong-tho", i).goiY, "Theo tab Ngày tốt, ngày này được xếp loại: Khá.");
   assert.match(VK.vanBan(VK.soan("dong-tho", info())), /khởi công xây dựng tại …+\./);
-  assert.equal(VK.BAI.length, 25);
+  assert.equal(VK.BAI.length, 35);
 });
 
 test("văn khấn Giao thừa: tên năm cũ, năm mới đúng", () => {
@@ -217,4 +217,19 @@ test("văn khấn: đường link mở thẳng một bài", () => {
   assert.equal(VK12.giaiMaLink("#vankhan=<script>"), null);
   assert.equal(VK12.giaiMaLink("#xam=quan-am-5"), null);
   for (const b of VK12.BAI) assert.equal(VK12.giaiMaLink(VK12.maLink(b.ma)), b.ma);
+});
+
+test("văn khấn đi lễ đình, đền, chùa: điền nơi lễ, điều cầu xin", () => {
+  const VK13 = require("../van-khan.js");
+  const lunar = { day: 15, month: 1, year: 2027, leap: false };
+  const ds = ["le-phat", "duc-ong", "thanh-hoang", "thanh-mau", "thanh-tran", "quan-thanh", "thien-hau", "ba-chua-xu", "ba-chua-kho", "mieu-tho-dia"];
+  const g = VK13.nhomBai().find((x) => x.ten === "Đi lễ đình, đền, chùa");
+  assert.deepEqual(g.bai.map((b) => b.ma), ds);
+  for (const ma of ds) {
+    const r = VK13.soan(ma, { hoTen: "Đoàn Văn Hiệp", diaChi: "Hà Nội", lunar, canChiNam: "Đinh Mùi", noiLe: "chùa Trấn Quốc", cau: "con thi đỗ đại học" });
+    const t = VK13.vanBan(r);
+    assert.match(t, /chùa Trấn Quốc/, ma); assert.match(t, /con thi đỗ đại học/, ma); assert.ok(r.goiY, ma);
+    const k = VK13.vanBan(VK13.soan(ma, { hoTen: "", diaChi: "", lunar, canChiNam: "Đinh Mùi" }));
+    assert.match(k, /nơi đây/, ma); assert.ok(!/undefined|cầu: \./.test(k), ma);
+  }
 });
