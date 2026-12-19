@@ -18,6 +18,8 @@
   }
   const ten = (i) => (i.hoTen || "").trim() || TRONG;
   const noi = (i) => (i.diaChi || "").trim() || TRONG;
+  const noiLe = (i) => (i.noiLe || "").trim() || "nơi đây";
+  const cauXin = (i, macDinh) => { const c = (i.cau || "").trim(); return c ? [`Con xin thành tâm cầu: ${c}.`, macDinh] : [macDinh]; };
   /** Họ gia tiên: chữ đầu của họ tên, nếu có. */
   const ho = (i) => { const h = (i.hoTen || "").trim().split(/\s+/)[0]; return h ? ` họ ${h}` : ""; };
 
@@ -228,6 +230,108 @@
         ...KET],
     },
     {
+      ma: "le-phat", ten: "Lễ Phật ở chùa (chính điện)",
+      goiY: () => "Theo lệ, vào chùa nên lễ ban Đức Ông trước rồi mới lên chính điện. Lễ dâng Phật là đồ chay: hương, hoa, quả, oản; không dâng đồ mặn ở chính điện.",
+      soan: (i) => [...MO,
+        "Con kính lạy Đức Bổn sư Thích Ca Mâu Ni Phật, Đức A Di Đà Phật, Đức Quán Thế Âm Bồ Tát, Đức Địa Tạng Vương Bồ Tát.",
+        "Con kính lạy chư Phật mười phương, chư Đại Bồ Tát, chư Hiền Thánh Tăng.",
+        `Hôm nay là ${ngayAm(i)}. ${tinChu(i)}`,
+        `Con về ${noiLe(i)} thành tâm dâng hương hoa, phẩm vật, kính lễ Tam bảo.`,
+        ...cauXin(i, "Cúi xin chư Phật, chư Bồ Tát từ bi gia hộ cho con và gia đình thân tâm an lạc, tai qua nạn khỏi, phúc tuệ tăng trưởng, mọi việc thuận duyên."),
+        "Nam mô A Di Đà Phật! (3 lần)"],
+    },
+    {
+      ma: "duc-ong", ten: "Lễ Đức Ông ở chùa",
+      goiY: () => "Ban Đức Ông thường ở bên phải chính điện (nhìn từ ngoài vào). Nên lễ Đức Ông trước khi lên chính điện.",
+      soan: (i) => [...MO,
+        "Con kính lạy Đức Ông Tu Đạt Đa, Đức Hộ pháp Già lam Chân tể, chư vị Hộ pháp Thiện thần cai quản nơi chùa này.",
+        `Hôm nay là ${ngayAm(i)}. ${tinChu(i)}`,
+        `Con về ${noiLe(i)} thành tâm sắm lễ, kính dâng trước án, xin phép Đức Ông cho con được vào lễ Phật.`,
+        ...cauXin(i, "Cúi xin Đức Ông chứng giám lòng thành, che chở cho con và gia đình được bình an, làm ăn ngay thẳng, gặp nhiều may mắn."),
+        ...KET],
+    },
+    {
+      ma: "thanh-hoang", ten: "Lễ đình làng (Thành hoàng)",
+      goiY: () => "Đình thờ Thành hoàng làng; lễ thường có hương, hoa, quả, trầu cau, rượu.",
+      soan: (i) => [...MO,
+        "Con kính lạy Đức Đương cảnh Thành hoàng bản thổ, chư vị Tôn thần được phụng thờ tại đình làng.",
+        `Hôm nay là ${ngayAm(i)}. ${tinChu(i)}`,
+        `Con đến ${noiLe(i)} thành tâm sắm lễ hương hoa, trầu cau, phẩm vật, kính dâng trước án.`,
+        ...cauXin(i, "Cúi xin Ngài chứng giám, phù hộ cho dân làng yên ổn, mùa màng tươi tốt, gia đình con mạnh khỏe, làm ăn thuận lợi."),
+        ...KET],
+    },
+    {
+      ma: "thanh-mau", ten: "Lễ đền, phủ thờ Mẫu",
+      goiY: () => "Đền, phủ thờ Mẫu thường lễ Phật ở điện Phật trước, rồi đến ban Mẫu; lễ có hương, hoa, quả, trầu cau, oản.",
+      soan: (i) => [...MO,
+        "Con kính lạy Đệ nhất Thượng thiên Thánh Mẫu, Đệ nhị Thượng ngàn Thánh Mẫu, Đệ tam Thoải phủ Thánh Mẫu.",
+        "Con kính lạy chư vị Quan lớn, Chầu bà, Ông Hoàng, Cô, Cậu cùng chư vị Thánh hiền tại đền phủ.",
+        `Hôm nay là ${ngayAm(i)}. ${tinChu(i)}`,
+        `Con về ${noiLe(i)} thành tâm dâng lễ, kính trình lên Thánh Mẫu.`,
+        ...cauXin(i, "Cúi xin Thánh Mẫu ban phúc lộc, độ cho con và gia đình bình an, khỏe mạnh, buôn bán hanh thông, cầu gì được nấy."),
+        ...KET],
+    },
+    {
+      ma: "thanh-tran", ten: "Lễ Đức Thánh Trần",
+      goiY: () => "Đền thờ Đức Thánh Trần (Hưng Đạo Đại Vương); lễ hội chính vào tháng Tám âm lịch.",
+      soan: (i) => [...MO,
+        "Con kính lạy Đức Thánh Trần Hưng Đạo Đại Vương, cùng phu nhân, các con và chư vị tướng lĩnh được phối thờ.",
+        `Hôm nay là ${ngayAm(i)}. ${tinChu(i)}`,
+        `Con đến ${noiLe(i)} thành tâm dâng lễ, ghi nhớ công đức Ngài giữ nước an dân.`,
+        ...cauXin(i, "Cúi xin Đức Thánh chứng giám, phù hộ cho con và gia đình mạnh khỏe, gặp điều lành, tránh điều dữ, công việc thuận lợi."),
+        ...KET],
+    },
+    {
+      ma: "quan-thanh", ten: "Lễ Quan Thánh Đế Quân",
+      goiY: () => "Quan Thánh thường được thờ ở đền, miếu, hội quán; hai bên là Quan Bình và Châu Xương.",
+      soan: (i) => [...MO,
+        "Con kính lạy Hiệp thiên Đại đế Quan Thánh Đế Quân, cùng Quan Bình Thái tử và Châu Xương tướng quân.",
+        `Hôm nay là ${ngayAm(i)}. ${tinChu(i)}`,
+        `Con đến ${noiLe(i)} thành tâm dâng lễ, kính trình trước án.`,
+        ...cauXin(i, "Cúi xin Đức Thánh soi xét lòng thành, phù hộ cho con giữ được chữ tín, làm ăn ngay thẳng, gia đình bình an."),
+        ...KET],
+    },
+    {
+      ma: "thien-hau", ten: "Lễ Thiên Hậu Thánh Mẫu (chùa Bà)",
+      goiY: () => "Thiên Hậu thường được thờ ở chùa Bà, hội quán người Hoa; vía Bà vào ngày 23 tháng Ba âm lịch.",
+      soan: (i) => [...MO,
+        "Con kính lạy Thiên Hậu Thánh Mẫu cùng chư vị Thần linh được phối thờ nơi đây.",
+        `Hôm nay là ${ngayAm(i)}. ${tinChu(i)}`,
+        `Con đến ${noiLe(i)} thành tâm dâng lễ, kính trình trước án.`,
+        ...cauXin(i, "Cúi xin Thánh Mẫu che chở cho con và gia đình đi lại bình an, làm ăn thuận lợi, sức khỏe dồi dào."),
+        ...KET],
+    },
+    {
+      ma: "ba-chua-xu", ten: "Lễ Bà Chúa Xứ",
+      goiY: () => "Lễ vía Bà Chúa Xứ núi Sam (An Giang) từ 23 đến 27 tháng Tư âm lịch.",
+      soan: (i) => [...MO,
+        "Con kính lạy Bà Chúa Xứ Thánh Mẫu cùng chư vị Thần linh cai quản nơi đây.",
+        `Hôm nay là ${ngayAm(i)}. ${tinChu(i)}`,
+        `Con đến ${noiLe(i)} thành tâm dâng hương hoa, phẩm vật, kính trình trước án.`,
+        ...cauXin(i, "Cúi xin Bà phù hộ cho con và gia đình mạnh khỏe, buôn bán hanh thông, tai qua nạn khỏi, mọi việc hanh thông."),
+        ...KET],
+    },
+    {
+      ma: "ba-chua-kho", ten: "Lễ Bà Chúa Kho (cầu tài lộc)",
+      goiY: () => "Đầu năm nhiều người đến đền Bà Chúa Kho xin lộc; cuối năm quay lại lễ tạ.",
+      soan: (i) => [...MO,
+        "Con kính lạy Bà Chúa Kho cùng chư vị Thần linh cai quản nơi đây.",
+        `Hôm nay là ${ngayAm(i)}. ${tinChu(i)}`,
+        `Con đến ${noiLe(i)} thành tâm sắm lễ, kính dâng trước án.`,
+        ...cauXin(i, "Cúi xin Bà ban lộc, cho con làm ăn chân chính, tiền vào như nước, giữ được của, cuối năm con xin về lễ tạ."),
+        ...KET],
+    },
+    {
+      ma: "mieu-tho-dia", ten: "Lễ miếu Thổ địa, Sơn thần",
+      goiY: () => "Miếu nhỏ ở đầu làng, ven đường, chân núi; lễ đơn giản với hương, hoa, quả.",
+      soan: (i) => [...MO,
+        "Con kính lạy Ngài Thổ địa, Ngài Sơn thần cùng chư vị Thần linh cai quản xứ này.",
+        `Hôm nay là ${ngayAm(i)}. ${tinChu(i)}`,
+        `Con đi qua ${noiLe(i)}, thành tâm thắp nén hương, kính dâng lên các Ngài.`,
+        ...cauXin(i, "Cúi xin các Ngài che chở cho con đi lại bình an, gặp điều lành, tránh điều dữ."),
+        ...KET],
+    },
+    {
       ma: "gio-to", ten: "Giỗ Tổ dòng họ (tại nhà thờ họ)",
       soan: (i) => {
         const h = dongHo(i);
@@ -425,6 +529,7 @@
     ["Tết và lễ trong năm", ["tien-tao", "tat-nien", "giao-thua-ngoai", "giao-thua-trong", "mung1-tet", "via-than-tai", "ram-gieng", "han-thuc", "doan-ngo", "vu-lan", "co-hon", "trung-thu"]],
     ["Người đã mất, dòng họ", ["gio", "chung-that", "thanh-minh", "gio-to", "bao-to"]],
     ["Việc trong nhà", ["cung-mu", "nhap-trach", "dong-tho", "khai-truong"]],
+    ["Đi lễ đình, đền, chùa", ["le-phat", "duc-ong", "thanh-hoang", "thanh-mau", "thanh-tran", "quan-thanh", "thien-hau", "ba-chua-xu", "ba-chua-kho", "mieu-tho-dia"]],
   ];
   function nhomBai() {
     const theoMa = new Map(BAI.map((b) => [b.ma, b]));
@@ -474,6 +579,7 @@
           } catch (_) { /* bỏ qua */ }
         }
       }
+      info.noiLe = $("vkNoiLe")?.value || ""; info.cau = $("vkCau")?.value || "";
       if (["nhap-trach", "khai-truong", "dong-tho"].includes(chon.value)) {
         info.noiMoi = $("vkNoiMoi").value; info.tenCoSo = $("vkTenCoSo").value; info.congViec = $("vkCongViec").value;
         try { info.danhGiaNgay = L.analyzeDay(Number(m[3]), Number(m[2]), Number(m[1])).ratingText; } catch (_) { /* bỏ qua */ }
