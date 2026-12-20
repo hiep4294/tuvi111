@@ -10,8 +10,22 @@ with zipfile.ZipFile(os.path.join(root, "engine.zip")) as z:
     z.extractall(tmp)
 sys.path.insert(0, tmp)
 
+def _lap_dia_ban(*args):
+    from tuvi_engine.legacy.App import lapDiaBan
+    from tuvi_engine.legacy.DiaBan import diaBan
+    return lapDiaBan(diaBan, *args)
+
+def _lap_thien_ban(nn, tt, nnnn, gio, gt, ten, duongLich, tz, tuHoa, profile):
+    from tuvi_engine.legacy.ThienBan import lapThienBan
+    db = _lap_dia_ban(nn, tt, nnnn, gio, gt, duongLich, tz, tuHoa, profile)
+    return lapThienBan(nn, tt, nnnn, gio, gt, ten, db, duongLich, tz)
+
+DAC_BIET = {"__lapDiaBan": _lap_dia_ban, "__lapThienBan": _lap_thien_ban}
+
 def run(cmd):
     try:
+        if cmd["fn"] in DAC_BIET:
+            return {"ok": True, "v": json.loads(json.dumps(DAC_BIET[cmd["fn"]](*cmd.get("args", [])), ensure_ascii=False, default=vars))}
         mod = importlib.import_module(cmd["mod"])
         fn = mod
         for part in cmd["fn"].split("."):
@@ -24,4 +38,4 @@ def run(cmd):
         return {"ok": False, "e": f"{type(exc).__name__}: {exc}"}
 
 cmds = json.load(sys.stdin)
-json.dump([run(c) for c in cmds], sys.stdout, ensure_ascii=False)
+json.dump([run(c) for c in cmds], sys.stdout, ensure_ascii=False, default=vars)

@@ -54,3 +54,19 @@ test("engine-js: AmDuong (can chi, nạp âm, an sao gốc) khớp bản Python"
   }
   soVoiPython("tuvi_engine.legacy.AmDuong", A, lenh);
 });
+
+test("engine-js: địa bàn, thiên bàn và an sao (lapDiaBan) khớp bản Python", () => {
+  const D = require("../engine-js/dia-ban.js"), rnd = rng(99), cmds = [], js = [];
+  const chay = (f) => { try { return { ok: true, v: JSON.parse(JSON.stringify(f())) }; } catch (_) { return { ok: false }; } };
+  for (let i = 0; i < 300; i++) {
+    const y = 1900 + rnd(160), m = 1 + rnd(12), d = 1 + rnd(28), g = 1 + rnd(12), gt = rnd(2) ? 1 : -1;
+    const tuHoa = ["nam_phai_viet", "toan_tap", "toan_thu"][rnd(3)], prof = rnd(4) ? "tracuutuvi_reference" : "legacy_v1", dl = rnd(5) !== 0;
+    cmds.push({ fn: "__lapDiaBan", args: [d, m, y, g, gt, dl, 7, tuHoa, prof] });
+    js.push(chay(() => D.lapDiaBan(d, m, y, g, gt, dl, 7, tuHoa, prof)));
+    cmds.push({ fn: "__lapThienBan", args: [d, m, y, g, gt, "Tên " + i, dl, 7, tuHoa, prof] });
+    js.push(chay(() => D.lapThienBan(d, m, y, g, gt, "Tên " + i, D.lapDiaBan(d, m, y, g, gt, dl, 7, tuHoa, prof), dl, 7)));
+  }
+  const py = JSON.parse(execFileSync("python3", [join(root, "tools", "engine-ref.py")], { input: JSON.stringify(cmds), maxBuffer: 1 << 29 }));
+  const sai = py.filter((r, i) => r.ok !== js[i].ok || (r.ok && JSON.stringify(r.v) !== JSON.stringify(js[i].v))).length;
+  assert.equal(sai, 0, `${sai}/${py.length} lá địa bàn khác bản Python`);
+});
