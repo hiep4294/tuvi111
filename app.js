@@ -367,9 +367,32 @@ function rejectPendingRequests(error) {
   state.pending.clear();
 }
 
-function initWorker() {
-  const worker = new Worker("engine-worker.js?v=1.23");
+// Bộ máy JavaScript (nhanh, ~156 KB) là mặc định. Bộ máy Python (Pyodide) giữ làm dự phòng:
+// tự chuyển sang nếu bản JS lỗi khi khởi động, hoặc ép dùng bằng ?engine=python / localStorage tuvi-engine=python.
+const ENGINE_WORKERS = { js: "engine-js-worker.js?v=1.0.0", python: "engine-worker.js?v=1.23" };
+function engineChoice() {
+  try {
+    const q = new URLSearchParams(location.search).get("engine");
+    if (q === "python" || q === "js") return q;
+    return localStorage.getItem("tuvi-engine") === "python" ? "python" : "js";
+  } catch (_) { return "js"; }
+}
+
+function initWorker(kind = engineChoice()) {
+  const worker = new Worker(ENGINE_WORKERS[kind] || ENGINE_WORKERS.js);
   state.worker = worker;
+  state.engineKind = kind;
+  state.workerReady = false;
+  const chuyenDuPhong = (why) => {
+    if (kind !== "js" || state.worker !== worker) return false;
+    console.warn("Bộ máy JavaScript lỗi, chuyển sang bộ máy Python dự phòng:", why);
+    worker.terminate();
+    rejectPendingRequests(new Error("Đang chuyển sang bộ máy dự phòng, hãy bấm lập lá số lại."));
+    $("generateButton").disabled = true;
+    $("progressWrap").style.display = "";
+    initWorker("python");
+    return true;
+  };
   worker.onmessage = (event) => {
     const msg = event.data || {};
     if (msg.type === "status") {
@@ -384,6 +407,7 @@ function initWorker() {
       // Người dùng quay lại: tự vẽ lại lá số lần trước ngay khi bộ máy sẵn sàng, khỏi bấm thêm.
       if (!state.chart && localStorage.getItem("tuvi-web-last-input")) generate(null, { auto: true });
     } else if (msg.type === "fatal") {
+      if (chuyenDuPhong(msg.error)) return;
       setEngineState("error", "Không tải được bộ máy");
       setProgress("Lỗi: " + msg.error + " — hãy nhấn Ctrl+F5 hoặc xóa dữ liệu trang rồi tải lại.", 100);
       rejectPendingRequests(new Error(msg.error || "Bộ máy khởi động thất bại"));
@@ -395,6 +419,7 @@ function initWorker() {
     }
   };
   worker.onerror = (event) => {
+    if (chuyenDuPhong(event.message)) { event.preventDefault?.(); return; }
     setEngineState("error", "Worker gặp lỗi");
     setProgress(event.message, 100);
     rejectPendingRequests(new Error(event.message || "Worker gặp lỗi"));
