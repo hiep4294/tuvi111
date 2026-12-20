@@ -70,3 +70,24 @@ test("engine-js: địa bàn, thiên bàn và an sao (lapDiaBan) khớp bản Py
   const sai = py.filter((r, i) => r.ok !== js[i].ok || (r.ok && JSON.stringify(r.v) !== JSON.stringify(js[i].v))).length;
   assert.equal(sai, 0, `${sai}/${py.length} lá địa bàn khác bản Python`);
 });
+
+test("engine-js: chuẩn hóa ngày sinh và Bát Tự (tiết khí VSOP87, đại vận) khớp bản Python", () => {
+  const C = require("../engine-js/chart-core.js"), B = require("../engine-js/bazi.js"), rnd = rng(2027), ds = [];
+  for (let i = 0; i < 400; i++) {
+    const lunar = i % 11 === 0;
+    ds.push({ name: "x", gender: rnd(2) ? 1 : -1, calendar_type: lunar ? "lunar" : "solar", day: 1 + rnd(i % 7 === 0 ? 31 : 28), month: 1 + rnd(12),
+      year: i % 10 === 0 ? 1600 + rnd(1000) : 1900 + rnd(160), hour: rnd(24), minute: rnd(60), is_leap_month: lunar && rnd(4) === 0,
+      bazi_month_method: i % 9 === 0 ? "lunar" : "jieqi", tu_hoa_method: "nam_phai_viet", placement_profile: "tracuutuvi_reference", annual_year: 2026 });
+  }
+  const py = JSON.parse(execFileSync("python3", [join(root, "tools", "engine-ref.py")], { input: JSON.stringify(ds.flatMap((d) => [{ fn: "__normalize", args: [d] }, { fn: "__bazi", args: [d] }])), maxBuffer: 1 << 28 }));
+  const sai = [];
+  ds.forEach((d, i) => {
+    let j;
+    try { const n = C.normalizeBirth(d); j = [C.normalizedToDict(n), B.generateBazi(d, n)]; } catch (_) { j = null; }
+    for (let k = 0; k < 2; k++) {
+      const r = py[2 * i + k];
+      if (r.ok !== (j !== null) || (r.ok && JSON.stringify(r.v) !== JSON.stringify(j[k]))) sai.push(`${k ? "bazi" : "normalize"} ${JSON.stringify(d)}`);
+    }
+  });
+  assert.deepEqual(sai.slice(0, 5), [], `${sai.length}/${ds.length * 2} kết quả khác`);
+});

@@ -20,7 +20,21 @@ def _lap_thien_ban(nn, tt, nnnn, gio, gt, ten, duongLich, tz, tuHoa, profile):
     db = _lap_dia_ban(nn, tt, nnnn, gio, gt, duongLich, tz, tuHoa, profile)
     return lapThienBan(nn, tt, nnnn, gio, gt, ten, db, duongLich, tz)
 
-DAC_BIET = {"__lapDiaBan": _lap_dia_ban, "__lapThienBan": _lap_thien_ban}
+def _birth(d):
+    from tuvi_engine.models import BirthInput
+    return BirthInput(**d)
+
+def _normalize(d):
+    from tuvi_engine.normalizer import normalize_birth
+    return normalize_birth(_birth(d)).to_dict()
+
+def _bazi(d):
+    from tuvi_engine.normalizer import normalize_birth
+    from tuvi_engine.bazi import generate_bazi
+    b = _birth(d)
+    return generate_bazi(b, normalize_birth(b))
+
+DAC_BIET = {"__normalize": _normalize, "__bazi": _bazi, "__lapDiaBan": _lap_dia_ban, "__lapThienBan": _lap_thien_ban}
 
 def run(cmd):
     try:
