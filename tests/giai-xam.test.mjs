@@ -97,7 +97,7 @@ test("HTML thoát ký tự đặc biệt, trang có tab và script", () => {
   const html = readFileSync(join(root, "index.html"), "utf8");
   assert.match(html, /data-tab="xinxam"/);
   assert.match(html, /id="xxForm"/);
-  assert.match(html, /giai-xam\.js\?v=/);
+  assert.match(readFileSync(join(root, "tab-lazy.js"), "utf8"), /giai-xam\.js\?v=/);
   assert.equal(GX.timBo("quan-am").soThe, 100);
 });
 
