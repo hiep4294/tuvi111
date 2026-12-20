@@ -91,3 +91,27 @@ test("engine-js: chuẩn hóa ngày sinh và Bát Tự (tiết khí VSOP87, đ�
   });
   assert.deepEqual(sai.slice(0, 5), [], `${sai.length}/${ds.length * 2} kết quả khác`);
 });
+
+test("engine-js: lá số đầy đủ và 5 loại lời nhắc AI khớp từng chữ với bản Python", () => {
+  const CH = require("../engine-js/chart.js"), PR = require("../engine-js/prompts.js"), rnd = rng(99), ds = [];
+  const TH = ["nam_phai_viet", "toan_thu", "toan_tap"];
+  const lenh = [["relations_all", 0], ["full", 0], ["relation", 0], ["relation", 13], ["combined", 7], ["auto_report_part", 15]];
+  for (let i = 1; i <= 12; i++) lenh.push(["relation", i]);
+  for (let i = 0; i < 7; i++) lenh.push(["combined", i]);
+  for (let i = 0; i < 15; i++) lenh.push(["auto_report_part", i]);
+  for (let i = 0; i < 40; i++) ds.push({ name: i % 4 ? "Lê Văn " + i : "", gender: rnd(2) ? 1 : -1, calendar_type: i % 7 === 0 ? "lunar" : "solar", day: 1 + rnd(28), month: 1 + rnd(12),
+    year: i % 10 === 0 ? 1600 + rnd(1000) : 1900 + rnd(160), hour: rnd(24), minute: rnd(60), is_leap_month: false, bazi_month_method: i % 9 === 0 ? "lunar" : "jieqi",
+    tu_hoa_method: TH[rnd(3)], placement_profile: i % 6 === 0 ? "legacy_v1" : "tracuutuvi_reference", annual_year: 1990 + rnd(60) });
+  const py = JSON.parse(execFileSync("python3", [join(root, "tools", "engine-ref.py")], { input: JSON.stringify(ds.flatMap((d) => [{ fn: "__chart", args: [d] }, { fn: "__prompts", args: [d, lenh] }])), maxBuffer: 1 << 30 }));
+  const sai = [];
+  ds.forEach((d, i) => {
+    const c = CH.generateChart(d);
+    if (!py[2 * i].ok || JSON.stringify(py[2 * i].v) !== JSON.stringify(c)) sai.push(`chart ${JSON.stringify(d)}`);
+    lenh.forEach(([k, idx], j) => {
+      const r = py[2 * i + 1].v[j]; let v = null;
+      try { v = PR.buildPrompt(c, k, idx); } catch (_) { v = null; }
+      if (r.ok ? v !== r.v : v !== null) sai.push(`${k}(${idx}) ${JSON.stringify(d)}`);
+    });
+  });
+  assert.deepEqual(sai.slice(0, 5), [], `${sai.length} kết quả khác`);
+});

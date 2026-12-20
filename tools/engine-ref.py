@@ -34,7 +34,26 @@ def _bazi(d):
     b = _birth(d)
     return generate_bazi(b, normalize_birth(b))
 
-DAC_BIET = {"__normalize": _normalize, "__bazi": _bazi, "__lapDiaBan": _lap_dia_ban, "__lapThienBan": _lap_thien_ban}
+def _chart(d):
+    from tuvi_engine.chart import generate_chart
+    return generate_chart(_birth(d)).to_dict()
+
+def _prompts(d, lenh):
+    from tuvi_engine.chart import generate_chart
+    from tuvi_engine import prompts as P
+    c = generate_chart(_birth(d))
+    fn = {"relation": P.build_relation_prompt, "relations_all": P.build_all_relations_prompt, "combined": P.build_combined_topic_prompt,
+          "full": P.build_full_report_prompt, "auto_report_part": P.build_auto_report_part_prompt}
+    out = []
+    for kind, idx in lenh:
+        try:
+            f = fn[kind]
+            out.append({"ok": True, "v": f(c, idx) if kind in ("relation", "combined", "auto_report_part") else f(c)})
+        except Exception as exc:  # noqa: BLE001
+            out.append({"ok": False, "e": f"{type(exc).__name__}: {exc}"})
+    return out
+
+DAC_BIET = {"__prompts": _prompts, "__chart": _chart, "__normalize": _normalize, "__bazi": _bazi, "__lapDiaBan": _lap_dia_ban, "__lapThienBan": _lap_thien_ban}
 
 def run(cmd):
     try:
