@@ -1,0 +1,56 @@
+// So bộ máy JavaScript (engine-js/) với bộ máy Python gốc (engine.zip) trên cùng đầu vào ngẫu nhiên có hạt giống cố định.
+// Mỗi kết quả phải giống hệt, kể cả trường hợp báo lỗi.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const require = createRequire(import.meta.url);
+
+function soVoiPython(mod, jsMod, lenh) {
+  const py = JSON.parse(execFileSync("python3", [join(root, "tools", "engine-ref.py")], { input: JSON.stringify(lenh.map(([fn, args]) => ({ mod, fn, args }))), maxBuffer: 1 << 28 }));
+  const sai = [];
+  lenh.forEach(([fn, args], i) => {
+    let j;
+    try { j = { ok: true, v: jsMod[fn](...args) }; } catch (_) { j = { ok: false }; }
+    const r = py[i];
+    if (r.ok !== j.ok || (r.ok && JSON.stringify(r.v) !== JSON.stringify(j.v))) sai.push(`${fn}(${JSON.stringify(args)}): py=${JSON.stringify(r.v ?? r.e)} js=${JSON.stringify(j.v)}`);
+  });
+  assert.deepEqual(sai.slice(0, 5), [], `${sai.length}/${lenh.length} kết quả khác`);
+}
+function rng(seed) { return (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; }; }
+
+test("engine-js: âm lịch Hồ Ngọc Đức khớp bản Python", () => {
+  const L = require("../engine-js/lich-hnd.js"), rnd = rng(12345), lenh = [];
+  for (let i = 0; i < 1500; i++) {
+    const y = 1800 + rnd(300);
+    lenh.push(["S2L", [1 + rnd(28), 1 + rnd(12), y, 7]]);
+    lenh.push(["L2S", [1 + rnd(30), 1 + rnd(12), y, rnd(5) === 0 ? 1 : 0, 7]]);
+  }
+  soVoiPython("tuvi_engine.legacy.Lich_HND", L, lenh);
+});
+
+test("engine-js: AmDuong (can chi, nạp âm, an sao gốc) khớp bản Python", () => {
+  const A = require("../engine-js/am-duong.js"), rnd = rng(7), lenh = [];
+  for (let i = 0; i < 300; i++) {
+    const y = 1850 + rnd(250), m = 1 + rnd(12), d = 1 + rnd(28);
+    lenh.push(["ngayThangNam", [d, m, y, true, 7]], ["canChiNgay", [d, m, y, true, 7, false]], ["canChiNgay", [d, m, y, false, 7, false]],
+      ["ngayThangNamCanChi", [d, m, y, true, 7]], ["ngayThangNamCanChi", [d, m, y, false, 7]]);
+  }
+  for (let c = 0; c <= 13; c++) for (let n = 0; n <= 12; n++) lenh.push(["nguHanhNapAm", [n, c]], ["nguHanhNapAm", [n, c, true]], ["timCuc", [n, c]]);
+  for (const h of ["K", "M", "T", "H", "O", "Kim", "Moc", "X"]) lenh.push(["nguHanh", [h]]);
+  for (let a = -30; a < 30; a += 3) for (let b = -5; b < 30; b += 4) lenh.push(["dichCung", [a, b]], ["dichCung", [a, b, -b]], ["khoangCachCung", [a, b]], ["khoangCachCung", [a, b, -1]]);
+  for (const cuc of [1, 2, 3, 4, 5, 6, 7]) for (let d = 1; d <= 30; d++) lenh.push(["timTuVi", [cuc, d]]);
+  for (let c = 0; c <= 7; c++) lenh.push(["timTrangSinh", [c]]);
+  for (let chi = 0; chi <= 13; chi++) {
+    for (let g = 1; g <= 12; g++) for (const gt of [1, -1]) for (const ad of [1, -1, 0]) lenh.push(["timHoaLinh", [chi, g, gt, ad]]);
+    lenh.push(["timCoThan", [chi]], ["timThienMa", [chi]], ["timPhaToai", [chi]], ["timPhaToai", [chi, "tracuutuvi_reference"]]);
+  }
+  for (let c = 0; c <= 11; c++) {
+    lenh.push(["timThienKhoi", [c]], ["timThienQuanThienPhuc", [c]], ["timTriet", [c]], ["timLuuTru", [c]]);
+    for (let chi = 0; chi <= 13; chi++) lenh.push(["timTuan", [c, chi]]);
+  }
+  soVoiPython("tuvi_engine.legacy.AmDuong", A, lenh);
+});
