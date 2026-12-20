@@ -192,3 +192,20 @@ test("ô chọn bộ xăm trong trang có đủ mọi bộ trong danh sách", ()
   const html = readFileSync(join(root, "index.html"), "utf8");
   for (const b of GX.DANH_SACH) assert.ok(html.includes(`<option value="${b.ma}">`), `thiếu ${b.ma}`);
 });
+
+test("bộ Nguyệt Lão đủ 100 thẻ, mỗi câu thơ khớp số âm Hán Việt", () => {
+  const nl = require("../xam-nguyet-lao.js");
+  assert.equal(nl.the.length, 100);
+  for (let n = 1; n <= 100; n++) {
+    const t = GX.docThe(nl, n);
+    assert.equal(t.so, n);
+    assert.equal(t.hang, "");
+    assert.ok(t.tich.length > 2, `thẻ ${n} thiếu xuất xứ`);
+    assert.equal(t.tho.length, t.am.length, `thẻ ${n} số câu`);
+    t.tho.forEach((c, i) => assert.equal(c.replace(/[^\u3400-\u9fff]/g, "").length, t.am[i].trim().split(/\s+/).length, `thẻ ${n} câu ${i + 1}`));
+    assert.ok(t.y.length > 10 && t.khuyen.length > 10);
+    assert.ok(!/undefined/.test(GX.vanBanThe(nl, t)));
+  }
+  assert.equal(nl.the[0].split("|")[3], "關關雎鳩 / 在河之洲 / 窈窕淑女 / 君子好逑");
+  assert.equal(GX.timBo("nguyet-lao").soThe, 100);
+});
