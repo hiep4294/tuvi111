@@ -124,23 +124,8 @@
     if (el("hkNam") && !el("hkNam").value) el("hkNam").value = String(today().y);
   }
 
-  // Nút "In / Lưu PDF" cho các tab tiện ích: in tab đang mở (xem phần @media print trong styles-lich.css).
-  function addPrintButtons() {
-    document.querySelectorAll(".tab-panel").forEach((panel) => {
-      const form = panel.querySelector(".lich-form");
-      if (!form || form.querySelector(".lich-print")) return;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "lich-print";
-      btn.textContent = "In / Lưu PDF";
-      btn.addEventListener("click", () => window.print());
-      form.appendChild(btn);
-    });
-  }
-
   function init() {
     if (!el("hkForm")) return;
-    addPrintButtons();
     el("hkForm").addEventListener("submit", (e) => { e.preventDefault(); renderHuyenKhong(); });
     el("tshForm").addEventListener("submit", (e) => { e.preventDefault(); renderThanSo(); });
     el("tshNgay").addEventListener("input", () => { el("tshNgay").dataset.edited = "1"; });
@@ -150,5 +135,5 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
-  window.TienIch3UI = { renderHuyenKhong, renderThanSo, addPrintButtons };
+  window.TienIch3UI = { renderHuyenKhong, renderThanSo };
 })();

@@ -21,7 +21,7 @@ const normalizeName = (s) => String(s || "").toLocaleLowerCase("vi");
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.18";
+const WEB_VERSION = "1.34";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -451,23 +451,28 @@ window.TuviHopHonHost = {
   lap: (input) => callWorker("generate_extra", input).then((r) => r.chart),
 };
 
-function populateTime24Selects(defaultHour = 17, defaultMinute = 18) {
+function populateTime24Selects() {
   const hourNode = $("birthHour");
   const minuteNode = $("birthMinute");
   if (!hourNode || !minuteNode) return;
-  hourNode.innerHTML = Array.from({ length: 24 }, (_, value) => {
+  hourNode.innerHTML = '<option value="">Chọn giờ</option>' + Array.from({ length: 24 }, (_, value) => {
     const label = String(value).padStart(2, "0");
     return `<option value="${value}">${label}</option>`;
   }).join("");
-  minuteNode.innerHTML = Array.from({ length: 60 }, (_, value) => {
+  minuteNode.innerHTML = '<option value="">Chọn phút</option>' + Array.from({ length: 60 }, (_, value) => {
     const label = String(value).padStart(2, "0");
     return `<option value="${value}">${label}</option>`;
   }).join("");
-  hourNode.value = String(Math.min(23, Math.max(0, Number(defaultHour) || 0)));
-  minuteNode.value = String(Math.min(59, Math.max(0, Number(defaultMinute) || 0)));
+}
+
+// Năm dương lịch hiện tại theo giờ Việt Nam (UTC+7, không đổi giờ mùa hè), dù máy đặt múi giờ nào.
+function namHienTaiVN(now = new Date()) {
+  return new Date(now.getTime() + 7 * 3600 * 1000).getUTCFullYear();
 }
 
 function readBirthTime24() {
+  if ($("birthHour").value === "") throw new Error("Vui lòng chọn giờ sinh.");
+  if ($("birthMinute").value === "") throw new Error("Vui lòng chọn phút sinh.");
   const hour = Number($("birthHour").value);
   const minute = Number($("birthMinute").value);
   if (!Number.isInteger(hour) || hour < 0 || hour > 23) {
@@ -516,6 +521,7 @@ function validateFixedBranchFrame(chart) {
 }
 
 function parseForm() {
+  if (!$("birthDate").value) throw new Error("Vui lòng chọn ngày sinh.");
   const [year, month, day] = $("birthDate").value.split("-").map(Number);
   const time = readBirthTime24();
   return {
@@ -817,8 +823,8 @@ function restoreProfile() {
       const match = String(p.time).match(/^(\d{1,2}):(\d{1,2})$/);
       if (match) { restoredHour = Number(match[1]); restoredMinute = Number(match[2]); }
     }
-    if (restoredHour != null) $("birthHour").value = String(Math.min(23, Math.max(0, Number(restoredHour))));
-    if (restoredMinute != null) $("birthMinute").value = String(Math.min(59, Math.max(0, Number(restoredMinute))));
+    if (restoredHour != null && restoredHour !== "") $("birthHour").value = String(Math.min(23, Math.max(0, Number(restoredHour))));
+    if (restoredMinute != null && restoredMinute !== "") $("birthMinute").value = String(Math.min(59, Math.max(0, Number(restoredMinute))));
     if (p.annual_year) $("annualYear").value = p.annual_year;
     if (p.tu_hoa_method) $("tuHoaMethod").value = p.tu_hoa_method;
   } catch (_) {}
@@ -833,7 +839,22 @@ function activateTab(tabName) {
   );
 }
 
+// Nút "In / Lưu PDF" cho các tab tiện ích: in tab đang mở (xem phần @media print trong styles-lich.css).
+function addPrintButtons() {
+  document.querySelectorAll(".tab-panel").forEach((panel) => {
+    const form = panel.querySelector(".lich-form");
+    if (!form || form.querySelector(".lich-print")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lich-print";
+    btn.textContent = "In / Lưu PDF";
+    btn.addEventListener("click", () => window.print());
+    form.appendChild(btn);
+  });
+}
+
 function bindEvents() {
+  addPrintButtons();
   $("birthForm").addEventListener("submit", generate);
   $("saveProfileButton").addEventListener("click", saveProfile);
   document.querySelectorAll(".tab-button").forEach(btn =>
@@ -874,11 +895,12 @@ function bindEvents() {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  populateTime24Selects(17, 18);
+  populateTime24Selects();
+  $("annualYear").value = String(namHienTaiVN());
   restoreProfile();
   restoreGeminiSettings();
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.26").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.34").catch(()=>{});
 });

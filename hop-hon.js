@@ -126,7 +126,7 @@
       if (!chartA) { out.innerHTML = `<section class="card lich-block"><p class="lich-empty">Hãy lập lá số của bạn ở khung bên trái trước, rồi so với người kia.</p></section>`; return; }
       const v = el("hhDate").value;
       const [y, m, d] = v.split("-").map(Number);
-      const hour = Number(el("hhHour").value), minute = Number(el("hhMinute").value);
+      const hour = el("hhHour").valueAsNumber, minute = el("hhMinute").valueAsNumber;
       if (![y, m, d].every(Number.isInteger) || !Number.isInteger(hour) || hour < 0 || hour > 23 || !Number.isInteger(minute) || minute < 0 || minute > 59) {
         notify("Ngày giờ sinh người kia chưa hợp lệ"); return;
       }

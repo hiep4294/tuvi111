@@ -1,24 +1,36 @@
 /* Tải mô-đun của từng tab khi người dùng mở tab đó (hoặc mở đường link #xam=, #vankhan=),
    để trang đầu vào nhanh hơn. Sau khi trang tải xong và máy rảnh, các mô-đun còn lại được nạp nền,
-   nên mở tab về sau vẫn tức thì. Khi đổi phiên bản một mô-đun dưới đây, sửa luôn số ?v= ở đây. */
+   nên mở tab về sau vẫn tức thì. Khi đổi phiên bản một mô-đun dưới đây, sửa luôn số ?v= ở đây.
+   gia-pha.js không nằm ở đây: thẻ "Hôm nay", lịch tháng và ô chọn người trong lich-ui.js dùng nó ngay khi mở trang. */
 (function (root) {
   "use strict";
+  const VAN_HAN = "van-han.js?v=1.3.0";
+  const TIEN_ICH_3 = ["huyen-khong.js?v=1.2.0", "than-so-hoc.js?v=1.0.0", "tien-ich-3-ui.js?v=1.34.0"];
+  // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
     kinhdich: ["kinh-dich.js?v=1.1.0"],
     xinxam: ["giai-xam.js?v=1.7.0"],
-    vankhan: ["van-khan.js?v=1.11.0"],
+    vankhan: [VAN_HAN, "van-khan.js?v=1.11.0"], // bài cúng sao giải hạn cần bảng sao của van-han.js
+    vanhan: [VAN_HAN, "van-han-ui.js?v=1.3.0"],
+    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.3.0", "hop-hon.js?v=1.34.0"],
+    huyenkhong: TIEN_ICH_3,
+    thanso: TIEN_ICH_3,
   };
   const THEO_HASH = [[/^#xam=/, "xinxam"], [/^#vankhan=/, "vankhan"]];
-  const dangTai = {};
+  const dangTai = {}, daNap = {};
 
+  // Mô-đun dùng chung nhiều tab chỉ gắn thẻ <script> một lần; tải lỗi thì lần mở sau được thử lại.
   function napScript(src) {
-    return new Promise((xong, loi) => {
-      const s = document.createElement("script");
-      s.src = src;
-      s.onload = () => xong();
-      s.onerror = () => loi(new Error("Không tải được " + src));
-      document.head.appendChild(s);
-    });
+    if (!daNap[src]) {
+      daNap[src] = new Promise((xong, loi) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = () => xong();
+        s.onerror = () => { delete daNap[src]; loi(new Error("Không tải được " + src)); };
+        document.head.appendChild(s);
+      });
+    }
+    return daNap[src];
   }
   function tai(tab) {
     const ds = NHOM[tab];

@@ -27,7 +27,7 @@ const nodes = {
   geminiEndpoint: { value: "preset" },
   geminiModel: { value: "", innerHTML: "", disabled: true },
   birthForm: { reportValidity: () => true },
-  birthDate: { value: "2023-05-18" },
+  birthDate: { value: "1990-01-15" },
   generateButton: { disabled: false, textContent: "old" },
 };
 
@@ -60,7 +60,7 @@ const context = {
   callWorker(action) {
     return Promise.resolve(action === "generate" ? { chart: { chart_id: "test-chart" } } : { ok: true });
   },
-  parseForm() { return { year: 2023, annual_year: 2026, gender: 1, name: "Mau" }; },
+  parseForm() { return { year: 1990, annual_year: 2026, gender: 1, name: "Nguyễn Văn A" }; },
   toast(message) { context.lastToast = message; },
   addEventListener(type, handler) { listeners.set(type, handler); },
   alert(message) { context.lastAlert = message; },
@@ -75,8 +75,8 @@ await context.runGeminiAnalysis({ automatic: true });
 assert.equal(context.lastAlert, undefined, "automatic mode with no chart must fail silently");
 
 const form = context.parseForm();
-assert.equal(form.year, 2023);
-nodes.birthDate.value = "2023-02-31";
+assert.equal(form.year, 1990);
+nodes.birthDate.value = "1990-02-31";
 assert.throws(() => context.parseForm(), /Ngày sinh không hợp lệ/);
 
 const reports = [];

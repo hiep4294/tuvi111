@@ -11,7 +11,7 @@ Kết quả tự động:
 
 Kết quả trình duyệt thật:
 - Pyodide tự lưu trữ khởi động thành công; không có lỗi console.
-- Lập lá số 18/05/2023 17:18 và tạo tổng luận cục bộ thành công.
+- Lập lá số mẫu và tạo tổng luận cục bộ thành công.
 - Tắt hẳn máy chủ, tải lại trang và lập lại: thành công.
 - JSON online/offline giống hệt nhau: 993.428 ký tự.
 - Tổng luận online/offline giống hệt nhau: 2.859 ký tự.

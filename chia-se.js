@@ -58,8 +58,8 @@
       name: $("name").value.trim(),
       gender: Number($("gender").value),
       birthDate: $("birthDate").value,
-      hour: Number($("birthHour").value),
-      minute: Number($("birthMinute").value),
+      hour: soNguyen($("birthHour").value, 0, 23),
+      minute: soNguyen($("birthMinute").value, 0, 59),
       annualYear: Number($("annualYear").value),
       tuHoaMethod: $("tuHoaMethod").value,
     };
@@ -96,6 +96,7 @@
     doc.getElementById("shareLinkButton").addEventListener("click", async () => {
       const info = docForm(doc);
       if (!ngayHopLe(info.birthDate)) { thongBao("Ngày sinh chưa hợp lệ"); return; }
+      if (info.hour === null || info.minute === null) { thongBao("Vui lòng chọn đủ giờ và phút sinh."); return; }
       const url = win.location.href.split("#")[0] + maHoa(info, { kemTen: doc.getElementById("shareLinkName").checked });
       if (await saoChep(url)) thongBao("Đã sao chép link. Ai mở link sẽ thấy ngày giờ sinh này.");
       else win.prompt("Sao chép link này:", url);

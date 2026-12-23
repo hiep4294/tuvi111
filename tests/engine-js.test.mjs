@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { PYTHON, PY_ENV } from "./ho-tro-python.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -10,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 
 function soVoiPython(mod, jsMod, lenh) {
-  const py = JSON.parse(execFileSync("python3", [join(root, "tools", "engine-ref.py")], { input: JSON.stringify(lenh.map(([fn, args]) => ({ mod, fn, args }))), maxBuffer: 1 << 28 }));
+  const py = JSON.parse(execFileSync(PYTHON, [join(root, "tools", "engine-ref.py")], { env: PY_ENV, input: JSON.stringify(lenh.map(([fn, args]) => ({ mod, fn, args }))), maxBuffer: 1 << 28 }));
   const sai = [];
   lenh.forEach(([fn, args], i) => {
     let j;
@@ -66,7 +67,7 @@ test("engine-js: địa bàn, thiên bàn và an sao (lapDiaBan) khớp bản Py
     cmds.push({ fn: "__lapThienBan", args: [d, m, y, g, gt, "Tên " + i, dl, 7, tuHoa, prof] });
     js.push(chay(() => D.lapThienBan(d, m, y, g, gt, "Tên " + i, D.lapDiaBan(d, m, y, g, gt, dl, 7, tuHoa, prof), dl, 7)));
   }
-  const py = JSON.parse(execFileSync("python3", [join(root, "tools", "engine-ref.py")], { input: JSON.stringify(cmds), maxBuffer: 1 << 29 }));
+  const py = JSON.parse(execFileSync(PYTHON, [join(root, "tools", "engine-ref.py")], { env: PY_ENV, input: JSON.stringify(cmds), maxBuffer: 1 << 29 }));
   const sai = py.filter((r, i) => r.ok !== js[i].ok || (r.ok && JSON.stringify(r.v) !== JSON.stringify(js[i].v))).length;
   assert.equal(sai, 0, `${sai}/${py.length} lá địa bàn khác bản Python`);
 });
@@ -79,7 +80,7 @@ test("engine-js: chuẩn hóa ngày sinh và Bát Tự (tiết khí VSOP87, đ�
       year: i % 10 === 0 ? 1600 + rnd(1000) : 1900 + rnd(160), hour: rnd(24), minute: rnd(60), is_leap_month: lunar && rnd(4) === 0,
       bazi_month_method: i % 9 === 0 ? "lunar" : "jieqi", tu_hoa_method: "nam_phai_viet", placement_profile: "tracuutuvi_reference", annual_year: 2026 });
   }
-  const py = JSON.parse(execFileSync("python3", [join(root, "tools", "engine-ref.py")], { input: JSON.stringify(ds.flatMap((d) => [{ fn: "__normalize", args: [d] }, { fn: "__bazi", args: [d] }])), maxBuffer: 1 << 28 }));
+  const py = JSON.parse(execFileSync(PYTHON, [join(root, "tools", "engine-ref.py")], { env: PY_ENV, input: JSON.stringify(ds.flatMap((d) => [{ fn: "__normalize", args: [d] }, { fn: "__bazi", args: [d] }])), maxBuffer: 1 << 28 }));
   const sai = [];
   ds.forEach((d, i) => {
     let j;
@@ -102,7 +103,7 @@ test("engine-js: lá số đầy đủ và 5 loại lời nhắc AI khớp từn
   for (let i = 0; i < 40; i++) ds.push({ name: i % 4 ? "Lê Văn " + i : "", gender: rnd(2) ? 1 : -1, calendar_type: i % 7 === 0 ? "lunar" : "solar", day: 1 + rnd(28), month: 1 + rnd(12),
     year: i % 10 === 0 ? 1600 + rnd(1000) : 1900 + rnd(160), hour: rnd(24), minute: rnd(60), is_leap_month: false, bazi_month_method: i % 9 === 0 ? "lunar" : "jieqi",
     tu_hoa_method: TH[rnd(3)], placement_profile: i % 6 === 0 ? "legacy_v1" : "tracuutuvi_reference", annual_year: 1990 + rnd(60) });
-  const py = JSON.parse(execFileSync("python3", [join(root, "tools", "engine-ref.py")], { input: JSON.stringify(ds.flatMap((d) => [{ fn: "__chart", args: [d] }, { fn: "__prompts", args: [d, lenh] }])), maxBuffer: 1 << 30 }));
+  const py = JSON.parse(execFileSync(PYTHON, [join(root, "tools", "engine-ref.py")], { env: PY_ENV, input: JSON.stringify(ds.flatMap((d) => [{ fn: "__chart", args: [d] }, { fn: "__prompts", args: [d, lenh] }])), maxBuffer: 1 << 30 }));
   const sai = [];
   ds.forEach((d, i) => {
     const c = CH.generateChart(d);
