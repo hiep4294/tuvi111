@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { PYTHON, PY_ENV } from "./ho-tro-python.mjs";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -36,8 +37,8 @@ print(json.dumps({"a": a["chart"], "b": b["chart"], "currentName": web_api._curr
 const dir = mkdtempSync(join(tmpdir(), "tuvi-hophon-"));
 let data;
 try {
-  execFileSync("python3", ["-I", "-c", "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])", join(root, "engine.zip"), dir]);
-  data = JSON.parse(execFileSync("python3", ["-c", PY, dir, extraSnippet], { encoding: "utf8", maxBuffer: 1 << 26 }).trim().split("\n").pop());
+  execFileSync(PYTHON, ["-I", "-c", "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])", join(root, "engine.zip"), dir], { env: PY_ENV });
+  data = JSON.parse(execFileSync(PYTHON, ["-c", PY, dir, extraSnippet], { env: PY_ENV, encoding: "utf8", maxBuffer: 1 << 26 }).trim().split("\n").pop());
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
@@ -100,11 +101,11 @@ test("sao phụ (saoID ngoài 1 đến 14) không tính là chính tinh", () => 
   assert.deepEqual(H.chinhTinh({ stars: [{ saoTen: "Văn xương", saoID: 57 }, { saoTen: "Hóa lộc", saoID: 94 }, { saoTen: "Thất sát", saoID: 11 }] }), ["Thất sát"]);
 });
 
-test("giao diện: có form hợp hôn, ô số mở bàn phím số, trang tải hop-hon.js", () => {
+test("giao diện: có form hợp hôn, ô số mở bàn phím số, tab-lazy tải hop-hon.js", () => {
   const html = readFileSync(join(root, "index.html"), "utf8");
   assert.match(html, /<form id="hhForm"/);
   assert.match(html, /id="hhHour" type="number" inputmode="numeric"/);
-  assert.match(html, /<script src="hop-hon\.js\?v=[\d.]+" defer><\/script>/);
+  assert.match(readFileSync(join(root, "tab-lazy.js"), "utf8"), /hop-hon\.js\?v=/);
   const app = readFileSync(join(root, "app.js"), "utf8");
   assert.match(app, /TuviHopHonHost/);
   assert.match(app, /callWorker\("generate_extra"/);

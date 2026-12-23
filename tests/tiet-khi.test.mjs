@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { PYTHON, PY_ENV } from "./ho-tro-python.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -26,8 +27,8 @@ print(json.dumps(out))`;
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dir = mkdtempSync(join(tmpdir(), "tuvi-tietkhi-"));
 try {
-  execFileSync("python3", ["-I", "-c", "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])", join(root, "engine.zip"), dir]);
-  const errs = JSON.parse(execFileSync("python3", ["-c", PY, dir, HKO], { encoding: "utf8" }));
+  execFileSync(PYTHON, ["-I", "-c", "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])", join(root, "engine.zip"), dir], { env: PY_ENV });
+  const errs = JSON.parse(execFileSync(PYTHON, ["-c", PY, dir, HKO], { env: PY_ENV, encoding: "utf8" }));
   assert.equal(errs.length, 36);
   const worst = Math.max(...errs.map(Math.abs));
   assert.ok(worst <= 1, `lệch tối đa ${worst.toFixed(2)} phút`);

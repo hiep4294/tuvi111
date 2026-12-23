@@ -5,7 +5,7 @@ PASS - JavaScript engine-worker.js syntax.
 PASS - JavaScript service-worker.js syntax.
 PASS - Python prompts.py syntax.
 PASS - Python web_api.py syntax.
-PASS - Lap du 12 cung voi du lieu mau 18/05/2023 17:18 Nu.
+PASS - Lap du 12 cung voi du lieu mau.
 PASS - Tao du 15 prompt theo dung thu tu.
 PASS - 12 prompt cung deu co dung 4 muc yeu cau.
 PASS - Prompt cung khong con muc "Y chinh".

@@ -5,7 +5,7 @@ TEST REPORT WEB V1.14
 [PASS] app.js syntax.
 [PASS] engine-worker.js syntax.
 [PASS] service-worker.js syntax.
-[PASS] Tao du 12 cung cho mau 18/05/2023 17:18 Nu.
+[PASS] Tao du 12 cung cho la so mau.
 [PASS] Tao du 2 prompt bao cao tu dong.
 [PASS] Prompt phan 1 co 6 cung dau.
 [PASS] Prompt phan 2 co 6 cung con lai va Bat Tu.

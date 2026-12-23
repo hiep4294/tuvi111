@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { PYTHON, PY_ENV } from "./ho-tro-python.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -12,8 +13,8 @@ import { fileURLToPath } from "node:url";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dir = mkdtempSync(join(tmpdir(), "tuvi-engine-saophu2-"));
 try {
-  execFileSync("python3", ["-I", "-c", "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])", join(root, "engine.zip"), dir]);
-  const out = execFileSync("python3", [join(root, "tests", "engine_reference_sao_phu_2.py"), dir, "300"], { encoding: "utf8", maxBuffer: 1 << 24 });
+  execFileSync(PYTHON, ["-I", "-c", "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])", join(root, "engine.zip"), dir], { env: PY_ENV });
+  const out = execFileSync(PYTHON, [join(root, "tests", "engine_reference_sao_phu_2.py"), dir, "300"], { env: PY_ENV, encoding: "utf8", maxBuffer: 1 << 24 });
   const r = JSON.parse(out.trim().split("\n").pop());
   assert.equal(r.checked, 300);
   assert.deepEqual(r.mismatch, {}, JSON.stringify(r.examples));

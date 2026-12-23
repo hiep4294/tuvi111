@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import vm from "node:vm";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const TL = require("../tab-lazy.js");
@@ -24,4 +25,77 @@ test("tải tab khi mở: mô-đun có thật, không còn nạp sẵn trong tra
   assert.equal(TL.tabTheoHash("#xam=quan-am-5"), "xinxam");
   assert.equal(TL.tabTheoHash("#vankhan=gio"), "vankhan");
   assert.equal(TL.tabTheoHash("#abc"), null);
+});
+
+const ten = (tab) => TL.NHOM[tab].map((src) => src.split("?")[0]);
+
+test("nhóm tab: đúng tệp, đúng thứ tự phụ thuộc, gia phả vẫn nạp sẵn", () => {
+  assert.deepEqual(ten("vanhan"), ["van-han.js", "van-han-ui.js"]);
+  assert.deepEqual(ten("tuoihop"), ["van-han.js", "van-han-ui.js", "hop-hon.js"]);
+  for (const tab of ["huyenkhong", "thanso"]) assert.deepEqual(ten(tab), ["huyen-khong.js", "than-so-hoc.js", "tien-ich-3-ui.js"]);
+  // Bài cúng sao giải hạn trong van-khan.js đọc bảng sao của van-han.js.
+  assert.deepEqual(ten("vankhan"), ["van-han.js", "van-khan.js"]);
+  // Cùng một tệp ở nhiều nhóm phải cùng số ?v=, nếu không sẽ bị nạp hai lần.
+  const ban = new Map();
+  for (const src of Object.values(TL.NHOM).flat()) {
+    const [file, v] = src.split("?");
+    assert.equal(ban.get(file) ?? v, v, file);
+    ban.set(file, v);
+  }
+  // lich-ui.js dùng GiaPha ngay khi mở trang nên gia-pha.js không được chuyển sang tải trễ.
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.match(html, /<script src="gia-pha\.js\?v=[\d.]+" defer><\/script>/);
+  assert.ok(!Object.values(TL.NHOM).flat().some((src) => src.startsWith("gia-pha.js")));
+});
+
+// Chạy tab-lazy.js với trang giả: mỗi thẻ <script> gắn vào head được ghi lại rồi báo tải xong (hoặc lỗi).
+function trangGia({ hash = "", loi = [] } = {}) {
+  const the = [], nghe = {};
+  const ctx = {
+    location: { hash }, setTimeout: () => 0,
+    addEventListener: (loai, f) => { nghe[loai] = f; },
+    document: {
+      readyState: "interactive",
+      addEventListener: (loai, f) => { nghe[loai] = f; },
+      createElement: () => ({}),
+      head: { appendChild(s) {
+        const file = s.src.split("?")[0];
+        the.push(file);
+        const i = loi.indexOf(file);
+        if (i >= 0) loi.splice(i, 1);
+        queueMicrotask(() => (i >= 0 ? s.onerror() : s.onload()));
+      } },
+    },
+  };
+  ctx.self = ctx;
+  vm.runInNewContext(readFileSync(join(root, "tab-lazy.js"), "utf8"), ctx, { filename: "tab-lazy.js" });
+  const bam = (tab) => nghe.click({ target: { closest: () => ({ dataset: { tab } }) } });
+  return { the, nghe, bam, TL: ctx.TabLazy };
+}
+const cho = () => new Promise((xong) => setTimeout(xong, 5));
+
+test("mô-đun dùng chung chỉ nạp một lần dù mở nhiều tab hoặc bấm lại", async () => {
+  const t = trangGia();
+  assert.deepEqual(t.the, [], "chưa mở tab nào thì chưa tải gì");
+  t.bam("vanhan"); t.bam("tuoihop"); t.bam("vankhan"); t.bam("vanhan");
+  await cho();
+  assert.deepEqual([...t.the].sort(), ["hop-hon.js", "van-han-ui.js", "van-han.js", "van-khan.js"]);
+  assert.equal(t.the[0], "van-han.js");
+  t.bam("huyenkhong"); await cho();
+  t.bam("thanso"); await cho();
+  assert.deepEqual(t.the.slice(4), ["huyen-khong.js", "than-so-hoc.js", "tien-ich-3-ui.js"]);
+});
+
+test("tải lỗi thì mở lại tab sẽ thử lại, không nạp lại phần đã có", async () => {
+  const t = trangGia({ loi: ["van-han-ui.js"] });
+  await assert.rejects(t.TL.tai("tuoihop"), /Không tải được van-han-ui\.js/);
+  assert.deepEqual(t.the, ["van-han.js", "van-han-ui.js"], "phần sau không chạy khi phần trước lỗi");
+  await t.TL.tai("tuoihop");
+  assert.deepEqual(t.the, ["van-han.js", "van-han-ui.js", "van-han-ui.js", "hop-hon.js"]);
+});
+
+test("mở thẳng bằng link #vankhan= tải đủ cả phần phụ thuộc", async () => {
+  const t = trangGia({ hash: "#vankhan=gio" });
+  await cho();
+  assert.deepEqual(t.the, ["van-han.js", "van-khan.js"]);
 });

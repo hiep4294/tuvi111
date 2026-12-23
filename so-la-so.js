@@ -12,7 +12,8 @@
     const ten = String(info.name || "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 80);
     return {
       name: ten, gender: Number(info.gender) === 1 ? 1 : -1, birthDate: String(info.birthDate),
-      hour: Number(info.hour), minute: Number(info.minute),
+      hour: info.hour == null || info.hour === "" ? null : Number(info.hour),
+      minute: info.minute == null || info.minute === "" ? null : Number(info.minute),
       annualYear: Number(info.annualYear), tuHoaMethod: String(info.tuHoaMethod || "nam_phai_viet"),
     };
   }

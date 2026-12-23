@@ -1,4 +1,4 @@
-const CACHE = "tuvi-battu-web-v1.32-bridge-lich41-lazy-enginejs";
+const CACHE = "tuvi-battu-web-v1.34-bridge-lich41-lazy-enginejs";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -156,7 +156,8 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(Promise.all([
     precache(CACHE, CORE_ASSETS, false),
-    precache(VENDOR_CACHE, VENDOR_ASSETS, true),
+    // Bộ máy lá số chạy bằng JavaScript nên không tải trước Pyodide (~13 MB) nữa. Nếu app phải dùng
+    // bộ máy Python dự phòng, các file Pyodide được lưu vào VENDOR_CACHE ngay lần tải đầu (xem putInCache).
   ]));
 });
 

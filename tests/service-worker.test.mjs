@@ -86,10 +86,18 @@ assert.ok(!success.stored.includes("./hiep-tuvi-06b.js"));
 assert.ok(!success.stored.includes("./hiep-tuvi-06b-worker.js"));
 assert.ok(!success.stored.includes("./hiep-tuvi-06b-domain.js"));
 assert.ok(!success.stored.includes("./cpu-ai-fallback.js"), "v1.25 must not preload the old full CPU report router");
-assert.ok(success.stored.includes("./vendor/pyodide/pyodide.asm.wasm"));
+assert.ok(!success.stored.includes("./vendor/pyodide/pyodide.asm.wasm"), "Pyodide chỉ tải khi cần bộ máy dự phòng");
+assert.ok(success.stored.includes("./engine-js-worker.js"));
 
-// Pyodide nằm trong cache riêng, không bị xoá khi đổi phiên bản app
-assert.ok(success.opened.some((n) => /^tuvi-vendor-pyodide-/.test(n)));
+// Pyodide (khi đã tải) nằm trong cache riêng, không bị xoá khi đổi phiên bản app
+{
+  const h = createHarness();
+  const req = new Request("https://example.test/tuvi111/vendor/pyodide/pyodide.asm.wasm");
+  h.context.fetch = async () => ({ ok: true, status: 200, clone() { return this; } });
+  let res; h.handlers.get("fetch")({ request: req, respondWith(p) { res = p; } }); await res;
+  assert.ok(h.opened.some((n) => /^tuvi-vendor-pyodide-/.test(n)));
+  assert.equal(h.stored.length, 1);
+}
 {
   const deleted = [];
   const h = createHarness();
@@ -99,7 +107,6 @@ assert.ok(success.opened.some((n) => /^tuvi-vendor-pyodide-/.test(n)));
   assert.deepEqual(deleted, ["tuvi-cu"]);
 }
 // Bản thư viện chuẩn đầy đủ cũ bị xoá khỏi cache Pyodide, bản lược giữ lại
-assert.ok(success.stored.includes("./vendor/pyodide/python_stdlib_tuvi_pyc.zip"));
 assert.ok(!success.stored.includes("./vendor/pyodide/python_stdlib_tuvi.zip"));
 assert.ok(!success.stored.includes("./vendor/pyodide/python_stdlib.zip"));
 {

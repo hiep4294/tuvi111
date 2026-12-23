@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { PYTHON, PY_ENV } from "./ho-tro-python.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -12,20 +13,20 @@ const require = createRequire(import.meta.url);
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dir = mkdtempSync(join(tmpdir(), "tuvi-engine-"));
 try {
-  execFileSync("python3", ["-I", "-c", "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])", join(root, "engine.zip"), dir]);
-  const out = execFileSync("python3", [join(root, "tests", "engine_reference.py"), dir, "400"], { encoding: "utf8", maxBuffer: 1 << 24 });
+  execFileSync(PYTHON, ["-I", "-c", "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])", join(root, "engine.zip"), dir], { env: PY_ENV });
+  const out = execFileSync(PYTHON, [join(root, "tests", "engine_reference.py"), dir, "400"], { env: PY_ENV, encoding: "utf8", maxBuffer: 1 << 24 });
   const r = JSON.parse(out.trim().split("\n").pop());
   assert.equal(r.checked, 400);
   assert.equal(r.mismatch, 0, r.examples.join("\n"));
 
   // Âm lịch của bộ máy Python và của lich-ngay-tot.js phải trùng nhau (cách 3 ngày, 1900–2100)
   const L = require("../lich-ngay-tot.js");
-  const lines = execFileSync("python3", ["-c", `import sys, datetime
+  const lines = execFileSync(PYTHON, ["-c", `import sys, datetime
 sys.path.insert(0, sys.argv[1])
 from tuvi_engine.legacy import Lich_HND as H
 d = datetime.date(1900, 1, 1)
 while d < datetime.date(2100, 1, 1):
-    print(d.year, d.month, d.day, *H.S2L(d.day, d.month, d.year, 7.0)); d += datetime.timedelta(days=3)`, dir], { encoding: "utf8", maxBuffer: 1 << 26 }).trim().split("\n");
+    print(d.year, d.month, d.day, *H.S2L(d.day, d.month, d.year, 7.0)); d += datetime.timedelta(days=3)`, dir], { env: PY_ENV, encoding: "utf8", maxBuffer: 1 << 26 }).trim().split("\n");
   let lech = 0;
   for (const line of lines) {
     const [y, m, d, ld, lm, ly, leap] = line.split(" ").map(Number);
