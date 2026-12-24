@@ -183,3 +183,9 @@
 
 .vk-van-ban p { margin: 0.4rem 0; line-height: 1.6; }
 .vk-van-ban h2 { text-align: center; }
+
+/* Sao trong ngày, giờ xuất hành */
+.sao-ngay { margin: 0; padding-left: 18px; }
+.sao-ngay li { margin: 2px 0; line-height: 1.5; }
+.sao-ngay li.manh b { text-decoration: underline; text-underline-offset: 2px; }
+.sao-ngay-gio summary { min-height: 32px; cursor: pointer; font-weight: 700; color: #5a4236; }

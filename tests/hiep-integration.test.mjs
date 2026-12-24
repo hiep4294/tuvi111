@@ -75,7 +75,7 @@ for (const f of ["hiep-tuvi-06b", "hiep-tuvi-06b-worker", "hiep-tuvi-06b-domain"
 }
 assert.match(serviceWorker, /\.\/ai-lite-router\.js/);
 assert.doesNotMatch(serviceWorker, /"\.\/cpu-ai-fallback\.js"/);
-assert.match(serviceWorker, /tuvi-battu-web-v1\.34-bridge/);
+assert.match(serviceWorker, /tuvi-battu-web-v1\.35-bridge/);
 
 // Core knowledge/report layers remain unchanged.
 assert.match(specialist, /VERSION = "2\.1\.0"/);
@@ -94,7 +94,7 @@ assert.match(combinations, /COMBO-SATPHATHAM-001/);
 assert.match(structures, /complete\|partial\|broken/i);
 assert.match(bazi, /BAZI-SEASON-001/);
 assert.match(schools, /MENH_LY_THIEN_CO/);
-assert.match(offline, /VERSION = "2\.2\.0"/);
+assert.match(offline, /VERSION = "3\.0\.0"/);
 assert.match(offline, /XII/);
 assert.match(guard, /Invalid ShaderModule|index_kernel/);
 assert.match(guard, /webGpuBlocked/);

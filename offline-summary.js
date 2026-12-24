@@ -1,32 +1,43 @@
 "use strict";
 
 /*
- * Hiep TuVi deterministic full report.
- * This is the guaranteed fallback when WebGPU/LLM is unavailable.
- * FACT/CALC comes only from tuvi111. Knowledge rules only interpret locked facts.
+ * Báo cáo luận giải tạo ngay trên máy, không cần mạng.
+ * Vị trí sao và số liệu lấy nguyên từ bộ máy lập lá số; tệp này chỉ ghép lời giải thích, không an lại sao.
+ * Lời nằm trong: knowledge/y-nghia-sao.js (nghĩa sao), knowledge/luan-cung.js (sao theo cung),
+ * cach-cuc.js (bộ sao), la-so-mo-rong.js (đại hạn, cân lượng...), bat-tu-mo-rong.js (Bát Tự).
+ * Thiếu tệp nào thì bỏ phần đó, không làm hỏng cả báo cáo.
  */
 (function installOfflineReading() {
-  const VERSION = "2.2.0";
+  const VERSION = "3.0.0";
   const PALACE_ORDER = Object.freeze([
     "Mệnh", "Phụ Mẫu", "Phúc Đức", "Điền Trạch", "Quan Lộc", "Nô Bộc",
     "Thiên Di", "Tật Ách", "Tài Bạch", "Tử Tức", "Phu Thê", "Huynh Đệ",
   ]);
   const ROMAN = Object.freeze(["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]);
 
-  const PALACE_PRACTICAL = Object.freeze({
-    "Mệnh": "Cần nhìn cách cá nhân vận hành trước áp lực, cách ra quyết định và khả năng tự điều chỉnh; không biến một tính chất sao thành nhãn tính cách cố định.",
-    "Phụ Mẫu": "Nên chú ý cách trao đổi kỳ vọng, ranh giới và hỗ trợ giữa các thế hệ hơn là phán tốt/xấu quan hệ gia đình.",
-    "Phúc Đức": "Nên đọc như nền tinh thần, khả năng hồi phục và mô thức gia đình; tránh quy kết nghiệp hay nguyên nhân siêu hình như sự thật.",
-    "Điền Trạch": "Nên tách khả năng tạo tài sản, giữ tài sản và thay đổi môi trường sống; không đồng nhất một sao với việc chắc chắn có nhiều hay ít nhà đất.",
-    "Quan Lộc": "Nên đọc phương thức làm việc, kiểu trách nhiệm và môi trường nghề phù hợp; không dùng lá số để khóa cứng một nghề duy nhất.",
-    "Nô Bộc": "Nên quản kỳ vọng, quyền hạn và chất lượng mạng hỗ trợ; không suy lòng trung thành hay ý đồ của người khác từ lá số.",
-    "Thiên Di": "Nên so cách biểu hiện bên ngoài với Mệnh: ra môi trường mới có được kích hoạt, hỗ trợ hay tạo ma sát khác nền gốc hay không.",
-    "Tật Ách": "Chỉ dùng như ngôn ngữ truyền thống về áp lực và thói quen; mọi vấn đề sức khỏe thực tế phải dựa trên y khoa.",
-    "Tài Bạch": "Nên tách năng lực tạo nguồn lực, giữ nguồn lực và chịu rủi ro; không dùng một sao để kết luận giàu nghèo.",
-    "Tử Tức": "Có thể đọc thêm như cách tương tác với thế hệ sau và những dự án/đầu ra do mình tạo ra; không phán khả năng sinh sản hay giới tính con.",
-    "Phu Thê": "Nên đọc mẫu tương tác, nhu cầu và điểm dễ ma sát trong quan hệ; không suy ngoại tình, đạo đức hay ý định của người khác.",
-    "Huynh Đệ": "Nên đọc cấu trúc hỗ trợ và cạnh tranh với anh chị em/người ngang hàng; đặc biệt chú ý cơ chế so sánh, vai trò và ranh giới.",
-  });
+  // Việc nên làm ở mỗi cung, theo thứ tự PALACE_ORDER.
+  const NEN_LAM = Object.freeze([
+    "để ý cách mình phản ứng khi bị ép và khi phải chọn; đó là chỗ dễ sửa nhất.",
+    "nói rõ mong muốn và giới hạn với cha mẹ, hỏi thăm đều thay vì đợi có việc.",
+    "giữ giờ ngủ, có một việc làm lòng mình nhẹ và làm đều mỗi tuần.",
+    "trước khi mua bán nhà đất, kiểm tra giấy tờ và chỉ vay mức vẫn trả được khi mất thu nhập 6 tháng.",
+    "chọn kiểu làm hợp mình (một mình hay theo nhóm, ổn định hay hay đổi), đừng tự khóa vào một nghề.",
+    "giao việc có hạn, có ghi lại; không đoán lòng người khác bằng lá số.",
+    "so mình khi ở nhà và khi đi xa, nơi nào làm được việc hơn thì tăng thời gian ở đó.",
+    "khám sức khỏe định kỳ; có triệu chứng thì gặp bác sĩ, không dựa vào lá số.",
+    "ghi thu chi ba tháng, để riêng khoản dự phòng đủ sống 3–6 tháng.",
+    "dành thời gian nghe con; lá số không nói được chuyện sinh nở hay giới tính con.",
+    "nói ra điều mình cần trước khi giận; không suy đoán bạn đời bằng lá số.",
+    "chuyện tiền bạc với anh em nên viết ra giấy.",
+  ]);
+
+  const du = {
+    get sao() { return window.YNghiaSao; },
+    get cung() { return window.LuanCung; },
+    get cach() { return window.CachCuc; },
+    get moRong() { return window.LaSoMoRong; },
+    get batTu() { return window.BatTuMoRong; },
+  };
 
   function normalize(value) {
     return String(value || "")
@@ -46,483 +57,405 @@
     })[char]);
   }
 
-  function kb() {
-    return window.HiepTuViKBData || {};
+  /* ---------- Đọc dữ liệu sao ---------- */
+  const starName = (star) => String(star?.saoTen || star?.name || star?.label || "").trim();
+  const nghia = (ten) => du.sao?.tim?.(ten) || null;
+  const nhom = (star) => nghia(starName(star))?.nhom || "";
+  const laHoa = (star) => /^hóa\s/i.test(starName(star)) || star?.nature === "transformation";
+  const chinhTinh = (palace) => (palace?.stars || []).filter((star) => star?.nature === "main");
+  const tuHoa = (palace) => (palace?.stars || []).filter(laHoa);
+  const trangSinh = (palace) => (palace?.stars || []).find((star) => star?.nature === "trang_sinh") || null;
+  const caiTen = (cung) => du.cung?.tenCung?.(cung) || String(cung || "");
+  const thuong = (text) => { const s = String(text || ""); return s.charAt(0).toLocaleLowerCase("vi") + s.slice(1); };
+  const boCham = (text) => String(text || "").replace(/[.\s]+$/, "");
+  const cauDau = (text) => boCham((/^.*?[.;](?=\s|$)/.exec(String(text || "")) || [String(text || "")])[0].replace(/;$/, ""));
+
+  // Độ sáng: bộ máy ghi một chữ (M, V, Đ, B, H); cũng nhận chữ đầy đủ.
+  function doSang(star) {
+    const v = String(star?.saoDacTinh || star?.dignity || "").trim();
+    if (!v) return null;
+    const bang = du.sao?.DO_SANG || {};
+    return bang[v] || Object.values(bang).find((x) => normalize(x.ten) === normalize(v)) || { ten: v, muc: 0, y: "" };
+  }
+  function tenSao(star) {
+    const d = doSang(star);
+    return d ? `${starName(star)} (${d.ten})` : starName(star);
   }
 
-  function starName(star) {
-    return String(star?.saoTen || star?.name || star?.label || "").trim();
-  }
-
-  function listNames(items) {
-    return (items || []).map(starName).filter(Boolean);
-  }
-
-  function unique(values) {
-    return [...new Set((values || []).filter(Boolean))];
-  }
-
-  function findPalace(chart, name) {
+  function timCung(chart, name) {
     const target = normalize(name);
     return (chart?.palaces || []).find((palace) => normalize(palace?.palace_name) === target) || null;
   }
+  const cungTheoChi = (chart, id) => (chart?.palaces || []).find((palace) => palace?.branch_id === id) || null;
+  const xoay = (id, n) => (((id - 1 + n) % 12) + 12) % 12 + 1;
+  const tuanTriet = (palace) => [palace?.has_tuan ? "Tuần" : "", palace?.has_triet ? "Triệt" : ""].filter(Boolean);
+  const namXem = (chart) => Number(chart?.annual?.year || chart?.heaven?.annual_year);
+  const tuoiAm = (chart) => namXem(chart) - Number(chart?.normalized?.chart_lunar_year) + 1;
 
-  function starRule(name) {
-    const target = normalize(name);
-    return (kb().stars || []).find((rule) => normalize(rule?.name) === target) || null;
-  }
-
-  function palaceRule(name) {
-    const target = normalize(name);
-    return (kb().palaces || []).find((rule) => normalize(rule?.name) === target) || null;
-  }
-
-  function relationFor(chart, palace) {
-    if (!palace) return null;
-    return chart?.relations?.[String(palace.branch_id)] || chart?.palace_relations?.[String(palace.branch_id)] || null;
-  }
-
-  function detailsNames(items) {
-    return unique((items || []).map(starName).filter(Boolean));
-  }
-
-  function nodeStarNames(node) {
-    if (!node) return [];
-    return unique([
-      ...detailsNames(node.major_star_details),
-      ...detailsNames(node.transformation_details),
-      ...detailsNames(node.good_star_details),
-      ...detailsNames(node.bad_star_details),
-      starName(node.trang_sinh_detail),
-    ]);
-  }
-
-  function nodeSummary(node) {
-    if (!node) return "chưa có dữ liệu";
-    const names = nodeStarNames(node).slice(0, 7);
-    const flags = [node.tuan ? "Tuần" : "", node.triet ? "Triệt" : ""].filter(Boolean);
-    return `${node.palace || "?"} tại ${node.branch || "?"}${names.length ? `: ${names.join(", ")}` : ""}${flags.length ? `; ${flags.join(" + ")}` : ""}`;
-  }
-
-  function majorStars(palace) {
-    return (palace?.stars || []).filter((star) => star?.nature === "main");
-  }
-
-  function transformationStars(palace) {
-    return (palace?.stars || []).filter((star) => star?.nature === "transformation" || /^Hóa\s/i.test(starName(star)));
-  }
-
-  function trangSinhStar(palace) {
-    return (palace?.stars || []).find((star) => star?.nature === "trang_sinh"
-      || (kb().trangSinh?.cycle || []).some((name) => normalize(name) === normalize(starName(star)))) || null;
-  }
-
-  function supportStars(palace) {
-    return (palace?.stars || []).filter((star) => {
-      const rule = starRule(starName(star));
-      return star?.nature === "good" || ["support", "resource", "social"].includes(rule?.group);
-    });
-  }
-
-  function pressureStars(palace) {
-    return (palace?.stars || []).filter((star) => {
-      const rule = starRule(starName(star));
-      return star?.nature === "bad" || rule?.group === "pressure" || normalize(starName(star)) === "hoa ky";
-    });
-  }
-
-  function displayStar(star) {
-    const name = starName(star);
-    const dignity = String(star?.saoDacTinh || star?.dignity || "").trim();
-    return dignity ? `${name} (${dignity})` : name;
-  }
-
-  function importantStarLine(palace) {
-    const ordered = [
-      ...majorStars(palace),
-      ...transformationStars(palace),
-      ...pressureStars(palace),
-      ...supportStars(palace),
-      ...(trangSinhStar(palace) ? [trangSinhStar(palace)] : []),
-      ...(palace?.stars || []),
-    ];
-    const seen = new Set();
-    const tokens = [];
-    for (const star of ordered) {
-      const key = normalize(starName(star));
-      if (!key || seen.has(key)) continue;
-      seen.add(key);
-      tokens.push(displayStar(star));
-      if (tokens.length >= 8) break;
+  /* ---------- Một cung ---------- */
+  function dongSao(palace) {
+    const theo = [
+      ...chinhTinh(palace), ...tuHoa(palace),
+      ...(palace?.stars || []).filter((s) => s?.nature === "bad" || nhom(s) === "sat"),
+      ...(palace?.stars || []).filter((s) => s?.nature === "good"),
+      trangSinh(palace), ...(palace?.stars || []),
+    ].filter(Boolean);
+    const thay = new Set(), ra = [];
+    for (const star of theo) {
+      const key = starName(star);
+      if (!key || thay.has(key)) continue;
+      thay.add(key); ra.push(tenSao(star));
+      if (ra.length >= 8) break;
     }
-    return tokens.length ? tokens.join(" – ") : "Vô Chính Diệu – cần mượn đối cung và tam phương để đọc";
+    if (!chinhTinh(palace).length) ra.unshift("Vô chính diệu");
+    return ra.join(" – ");
   }
 
-  function facetsForRule(rule, limit = 5) {
-    if (!rule?.native_meaning) return [];
-    return String(rule.native_meaning)
-      .replace(/[.;]+$/g, "")
-      .split(/[,;]/)
-      .map((part) => part.trim().replace(/^và\s+/i, ""))
-      .filter(Boolean)
-      .slice(0, limit);
+  function motSaoChinh(star, cung) {
+    const o = nghia(starName(star)), d = doSang(star), dong = du.cung?.chinhTinh?.(starName(star), cung) || o?.y || "";
+    const sang = !o || !d ? "" : d.muc >= 1 ? ` Nét chung khi sao sáng: ${thuong(o.sang)}` : d.muc < 0 ? ` Nét chung khi sao tối: ${thuong(o.toi)}` : " Độ sáng trung bình, tùy các sao đi cùng.";
+    return `- **${tenSao(star)}:** ${dong}${sang}`;
   }
 
-  function transformationMeaning(name) {
-    const fromStar = starRule(name)?.native_meaning;
-    if (fromStar) return fromStar;
-    const item = (kb().tuHoa?.transformations || []).find((entry) => normalize(entry.name) === normalize(name));
-    return item?.native || "là một modifier Tứ Hóa; phải đọc theo node và cấu trúc liên quan.";
-  }
-
-  function allGeometryStarNames(chart, palace) {
-    const rel = relationFor(chart, palace);
-    return new Set(unique([
-      ...listNames(palace?.stars),
-      ...nodeStarNames(rel?.self),
-      ...nodeStarNames(rel?.opposite),
-      ...(rel?.trine || []).flatMap(nodeStarNames),
-      ...(rel?.adjacent || []).flatMap(nodeStarNames),
-      ...nodeStarNames(rel?.six_harmony),
-    ]).map(normalize));
-  }
-
-  function relevantCombos(chart, palace) {
-    const names = allGeometryStarNames(chart, palace);
-    return (kb().combinations || []).map((combo) => {
-      const members = combo.mandatory_members || [];
-      const present = members.filter((name) => names.has(normalize(name)));
-      if (present.length < Number(combo.retrieval_min || 2)) return null;
-      return {
-        ...combo,
-        present,
-        status: present.length === members.length ? "complete" : "partial",
-      };
-    }).filter(Boolean).slice(0, 4);
-  }
-
-  function structureOpening(palace) {
-    const good = supportStars(palace).length;
-    const pressure = pressureStars(palace).length;
-    const transforms = transformationStars(palace).map((star) => normalize(starName(star)));
-    if (transforms.includes("hoa ky") && pressure >= good) {
-      return "Đây là một điểm cần quản trị tương đối rõ của nguyên cục. Không phải vì một sao riêng lẻ, mà vì nhiều tín hiệu đang cùng dồn vào một node.";
+  function phanChinhTinh(chart, palace, cung) {
+    const ds = chinhTinh(palace);
+    if (ds.length) {
+      const dong = ds.map((star) => motSaoChinh(star, cung));
+      const doi = du.cung?.dongCung?.(ds.map(starName));
+      if (doi) dong.push(`- **Hai sao đứng chung (${doi.ten}):** ${doi.y}`);
+      return ["**Sao chính**", ...dong].join("\n");
     }
-    if (pressure >= good + 2) {
-      return "Đây là cung có áp lực cấu trúc khá rõ. Tuy nhiên không nên quy thành tốt/xấu tuyệt đối; cần xem thứ gì đang bị gây sức ép và có lực cứu/chế nào đi kèm.";
-    }
-    if (good >= pressure + 2) {
-      return "Đây là cung có nền hỗ trợ đáng kể, nhưng điểm mạnh chỉ thực sự có giá trị khi tam phương, Tứ Hóa và Tuần/Triệt không phá lõi.";
-    }
-    return "Đây là một cấu trúc pha trộn: có lực hỗ trợ và lực gây ma sát cùng tồn tại. Vì vậy kết luận phải dựa trên cơ chế phối hợp, không dựa vào đếm sao tốt/xấu.";
+    const dong = [`**Cung không có sao chính (vô chính diệu).** ${du.cung?.voChinhDieu?.(cung) || "Đọc theo cung đối diện và hai cung tam hợp."}`];
+    const doi = cungTheoChi(chart, xoay(palace.branch_id, 6)), muon = chinhTinh(doi);
+    if (muon.length) dong.push("", `Mượn sao của cung đối diện là ${caiTen(doi.palace_name)}, lực nhẹ hơn sao đứng tại chỗ:`, ...muon.map((star) => `- **${tenSao(star)}:** ${du.cung?.chinhTinh?.(starName(star), cung) || nghia(starName(star))?.y || ""}`));
+    return dong.join("\n");
   }
 
-  function majorStarMarkdown(palace) {
-    const majors = majorStars(palace);
-    if (!majors.length) {
-      return [
-        "Cung này **Vô Chính Diệu** theo dữ liệu engine.",
-        "",
-        "Không được đọc là ‘cung trống’. Trọng tâm phải chuyển sang **đối cung + hai cung tam hợp + Tứ Hóa + Tuần/Triệt** để xác định cấu trúc mượn lực.",
-      ].join("\n");
-    }
-
-    const blocks = [];
-    for (const star of majors.slice(0, 2)) {
-      const rule = starRule(starName(star));
-      const dignity = String(star?.saoDacTinh || star?.dignity || "").trim();
-      blocks.push(`**${starName(star)}${dignity ? ` ${dignity.toLowerCase()}` : ""}** là lớp chính của cung này.`);
-      if (rule) {
-        const facets = facetsForRule(rule, 5);
-        if (facets.length) {
-          blocks.push("", `${starName(star)} liên quan:`, "", ...facets.map((item) => `- ${item};`));
-        }
-        if (rule.exceptions?.length) blocks.push("", `Không nên suy quá mức: ${rule.exceptions[0]}`);
-      } else {
-        blocks.push("", "Knowledge Base chưa có rule chuyên biệt cho sao này; giữ sao như evidence và hạ mức chắc chắn thay vì tự bịa nghĩa.");
-      }
-    }
-    return blocks.join("\n");
+  function phanSaoPhu(palace, cung) {
+    const sao = palace?.stars || [], cap = du.cung?.cap?.(sao.map(starName), cung) || [], trongCap = new Set(cap.flatMap((c) => c.co.map(normalize)));
+    const conLai = sao.filter((s) => !["main", "trang_sinh"].includes(s?.nature) && !laHoa(s) && !trongCap.has(normalize(starName(s))));
+    const ghiCap = (c) => `- **${sao.filter((s) => c.co.some((x) => normalize(x) === normalize(starName(s)))).map(tenSao).join(", ")}:** ${c.y}`;
+    const ghiSao = (s) => {
+      const o = nghia(starName(s)), d = doSang(s), xem = o?.xem || "", hopDoSang = d && ((d.muc >= 1 && /đắc địa|sáng/i.test(xem)) || (d.muc < 0 && /hãm/i.test(xem)));
+      return `- **${tenSao(s)}:** ${o?.y || "chưa có lời giải thích."}${hopDoSang ? ` ${xem}` : ""}`;
+    };
+    const tot = [...cap.filter((c) => c.tot).map(ghiCap), ...conLai.filter((s) => s?.nature === "good").map(ghiSao)];
+    const xau = [...cap.filter((c) => !c.tot).map(ghiCap), ...conLai.filter((s) => s?.nature === "bad").map(ghiSao)];
+    const khac = conLai.filter((s) => !["good", "bad"].includes(s?.nature)).map(ghiSao);
+    return [["**Sao nâng đỡ**", tot], ["**Sao thử thách**", xau], ["**Sao khác**", khac]].filter(([, ds]) => ds.length).map(([t, ds]) => [t, ...ds].join("\n")).join("\n\n");
   }
 
-  function transformationMarkdown(palace) {
-    const transforms = transformationStars(palace);
-    if (!transforms.length) return "";
-    const majors = majorStars(palace);
-    const majorText = majors.length ? majors.map((star) => displayStar(star)).join(" + ") : "cấu trúc Vô Chính Diệu";
-    const lines = [
-      "Điểm phải ưu tiên tiếp theo là **Tứ Hóa tại chính node này**.",
-      "",
-    ];
-    for (const star of transforms) {
-      lines.push(`- **${starName(star)}**: ${transformationMeaning(starName(star))}`);
-    }
-    lines.push("", `Vì vậy không nên chỉ nói “${majorText} tốt/xấu”. Phải đọc ${majorText} **cùng** ${transforms.map((s) => starName(s)).join(" + ")} và sau đó mới nối sang tam phương/đối cung.`);
-    return lines.join("\n");
+  function tomCung(palace) {
+    const sao = [...chinhTinh(palace), ...tuHoa(palace)].map(tenSao);
+    return `${caiTen(palace.palace_name)} (${palace.branch_name}): ${[...(chinhTinh(palace).length ? [] : ["không có sao chính"]), ...sao, ...tuanTriet(palace)].join(", ")}`;
   }
 
-  function auxiliaryMarkdown(palace) {
-    const majors = new Set(majorStars(palace).map((star) => normalize(starName(star))));
-    const transforms = new Set(transformationStars(palace).map((star) => normalize(starName(star))));
-    const ts = normalize(starName(trangSinhStar(palace)));
-    const support = unique(supportStars(palace).map(starName)).filter((name) => !majors.has(normalize(name)) && !transforms.has(normalize(name)) && normalize(name) !== ts);
-    const pressure = unique(pressureStars(palace).map(starName)).filter((name) => !majors.has(normalize(name)) && !transforms.has(normalize(name)) && normalize(name) !== ts);
-    const lines = [];
-    if (support.length) {
-      lines.push(`**Lực hỗ trợ:** ${support.slice(0, 7).join(" + ")}.`);
-      const known = support.slice(0, 3).map((name) => starRule(name)).filter(Boolean);
-      if (known.length) lines.push(`Nhóm này bổ sung các cơ chế như ${known.map((rule) => rule.native_meaning.replace(/[.]$/g, "").toLocaleLowerCase("vi")).join("; ")}.`);
-    }
-    if (pressure.length) {
-      lines.push(`**Lực gây ma sát:** ${pressure.slice(0, 7).join(" + ")}.`);
-      const known = pressure.slice(0, 3).map((name) => starRule(name)).filter(Boolean);
-      if (known.length) lines.push(`Điểm cần quản chủ yếu là ${known.map((rule) => rule.native_meaning.replace(/[.]$/g, "").toLocaleLowerCase("vi")).join("; ")}.`);
-    }
-    return lines.join("\n\n");
+  function phanCungLienQuan(chart, palace) {
+    const lay = (n) => cungTheoChi(chart, xoay(palace.branch_id, n));
+    const doi = lay(6), tam = [lay(4), lay(8)].filter(Boolean), ben = [lay(-1), lay(1)].filter(Boolean);
+    const nhi = cungTheoChi(chart, xoay(15 - palace.branch_id, 0)); // Tý–Sửu, Dần–Hợi, Mão–Tuất, Thìn–Dậu, Tỵ–Thân, Ngọ–Mùi
+    if (!doi || tam.length < 2) return "";
+    const dong = ["**Các cung cùng ảnh hưởng**", `- Đối diện: ${tomCung(doi)}.`, `- Tam hợp: ${tam.map(tomCung).join("; ")}.`];
+    if (nhi) dong.push(`- Nhị hợp: ${tomCung(nhi)}.`);
+    if (ben.length === 2) dong.push(`- Hai bên: ${ben.map(tomCung).join("; ")}.`);
+    return dong.join("\n");
   }
 
-  function trangSinhMarkdown(palace) {
-    const star = trangSinhStar(palace);
-    if (!star) return "";
-    return `**Vòng Tràng Sinh: ${starName(star)}.** Đây là pha khí/nhịp phát triển của cung, chỉ dùng để điều chỉnh cách biểu hiện. ${["Tử", "Tuyệt"].includes(starName(star)) ? "Không được đồng nhất pha này với tai họa." : starName(star) === "Đế Vượng" ? "Không được đồng nhất Đế Vượng với đại cát tự động." : "Không để Tràng Sinh lấn át chính tinh, Tứ Hóa và tam phương."}`;
+  const TUAN_Y = "Tuần như tấm màn: che bớt, làm chậm cả điều hay lẫn điều dở, nhẹ dần theo tuổi.";
+  const TRIET_Y = "Triệt như cắt ngang: lúc trẻ hay bị gián đoạn, ngoài 30 tuổi thì nhẹ đi.";
+
+  // Chỗ dựa và chỗ cần giữ, nêu tên sao để người đọc tự kiểm được.
+  function manhYeu(palace, cung) {
+    const manh = [], yeu = [];
+    for (const s of chinhTinh(palace)) { const d = doSang(s); if (d?.muc >= 1) manh.push(`${starName(s)} sáng`); else if (d?.muc < 0) yeu.push(`${starName(s)} hãm`); }
+    for (const s of tuHoa(palace)) (/kỵ/i.test(starName(s)) ? yeu : manh).push(starName(s));
+    for (const c of du.cung?.cap?.((palace?.stars || []).map(starName), cung) || []) (c.tot ? manh : yeu).push(...c.co);
+    yeu.push(...tuanTriet(palace));
+    return { manh, yeu };
   }
 
-  function relationMarkdown(chart, palace) {
-    const rel = relationFor(chart, palace);
-    if (!rel) return "**Quan hệ cung:** engine chưa cung cấp relation stack cho cung này; giữ trạng thái INSUFFICIENT thay vì tự dựng hình học.";
-    const trine = (rel.trine || []).map(nodeSummary).join(" | ") || "chưa có dữ liệu";
-    const opposite = nodeSummary(rel.opposite);
-    const six = rel.six_harmony ? nodeSummary(rel.six_harmony) : "chưa có dữ liệu";
-    const adjacent = (rel.adjacent || []).map(nodeSummary).join(" | ") || "chưa có dữ liệu";
-    return [
-      `**Tam phương tứ chính:** ${trine}.`,
-      `**Đối cung:** ${opposite}.`,
-      `**Nhị hợp:** ${six}.`,
-      `**Giáp cung:** ${adjacent}.`,
-    ].join("\n\n");
-  }
-
-  function comboMarkdown(chart, palace) {
-    const combos = relevantCombos(chart, palace);
-    if (!combos.length) return "";
-    const lines = ["**Bộ sao/cách cục cần kiểm tra:**"];
-    for (const combo of combos) {
-      lines.push(`- **${combo.name} — ${combo.status}**: hiện thấy ${combo.present.join(" + ")}. ${combo.core_function} Trạng thái này chỉ là kiểm tra thành viên; hình học/SCHOOL vẫn phải đúng trước khi gọi ‘thành cách’.`);
-    }
-    return lines.join("\n");
-  }
-
-  function blockersMarkdown(palace) {
-    const flags = [palace?.has_tuan ? "Tuần" : "", palace?.has_triet ? "Triệt" : ""].filter(Boolean);
-    if (!flags.length) return "";
-    return `**${flags.join(" + ")}** đang tác động tại cung. Đọc như bộ điều biến nhịp và tính liên tục: có thể làm chậm, ngắt hoặc đổi cách biểu hiện của cả phần thuận lẫn phần nghịch; không được dùng như ‘nút xóa sao’.`;
-  }
-
-  function bodyMarkdown(chart, palace) {
-    const than = chart?.heaven?.than_cu || chart?.heaven?.than_palace || "";
-    if (!than) return "";
-    if (normalize(than) === normalize(palace?.palace_name)) {
-      return `**Thân cư ${than}** làm cung này tăng trọng số thực hành trong đời sống: kết luận ở đây phải được nối ngược về Mệnh thay vì đọc độc lập.`;
-    }
-    if (normalize(palace?.palace_name) === "menh") {
-      return `**Mệnh–Thân:** Thân cư ${than}. Vì vậy Mệnh cho nền vận hành, còn cung ${than} cho nơi nền đó được đưa vào thực tế; hai lớp phải được đối chiếu trước kết luận cuối.`;
-    }
-    return "";
-  }
-
-  function specialConclusion(palace) {
-    const names = new Set(listNames(palace?.stars).map(normalize));
-    if (normalize(palace?.palace_name) === "huynh de" && names.has("thai duong") && names.has("hoa ky")) {
-      return "**có tình cảm và nhu cầu gắn kết, nhưng tính cạnh tranh/so sánh về vai trò, mức được công nhận và mức được chú ý cần được quản.**";
-    }
-    return "";
-  }
-
-  function conclusionForPalace(palace) {
-    const special = specialConclusion(palace);
-    if (special) return special;
-    const rule = palaceRule(palace?.palace_name);
-    const majors = majorStars(palace);
-    const transforms = transformationStars(palace);
-    const pressure = pressureStars(palace);
-    const support = supportStars(palace);
-    const core = majors.length
-      ? majors.map((star) => starRule(starName(star))?.native_meaning || starName(star)).join("; ")
-      : "phải mượn đối cung và tam phương vì Vô Chính Diệu";
-    const modifier = transforms.length ? ` Tứ Hóa tại cung (${transforms.map(starName).join(", ")}) là modifier mạnh và phải được ưu tiên.` : "";
-    const balance = pressure.length > support.length
-      ? " Cấu trúc hiện có nhiều điểm gây ma sát hơn lực hỗ trợ trực tiếp, nên ưu tiên quản rủi ro và phản ứng." 
-      : support.length > pressure.length ? " Lực hỗ trợ hiện nổi hơn, nhưng chỉ giữ kết luận thuận khi tam phương không phản chứng." 
-        : " Lực hỗ trợ và ma sát đan xen, nên tránh kết luận một chiều.";
-    return `**${rule?.theme || PALACE_PRACTICAL[palace?.palace_name] || "Cung này"}** Cơ chế lõi hiện thấy: ${core}.${modifier}${balance}`;
+  function ketCung(palace, cung, index) {
+    const { manh, yeu } = manhYeu(palace, cung), co = new Set((palace?.stars || []).map((s) => normalize(starName(s))));
+    const rieng = index === 11 && co.has("thai duong") && co.has("hoa ky")
+      ? "Có tình cảm và nhu cầu gắn kết, nhưng tính cạnh tranh/so sánh về vai trò và mức được công nhận cần được giữ chừng mực. " : "";
+    const chung = manh.length && yeu.length ? `Chỗ dựa: ${manh.join(", ")}. Chỗ cần giữ: ${yeu.join(", ")}.`
+      : manh.length ? `Chỗ dựa: ${manh.join(", ")}; vẫn phải bỏ công thì mới thành.`
+        : yeu.length ? `Chỗ cần giữ: ${yeu.join(", ")}; biết trước để phòng, không phải việc chắc xảy ra.`
+          : "Không có sao nổi bật, tùy nhiều vào cách mình sống.";
+    return `> **Tóm lại:** ${rieng}${chung} Nên làm: ${NEN_LAM[index]}`;
   }
 
   function buildPalaceSection(chart, palaceName, index) {
-    const palace = findPalace(chart, palaceName);
-    if (!palace) {
-      return `## ${ROMAN[index]}. CUNG ${palaceName.toLocaleUpperCase("vi")} – CHƯA CÓ DỮ LIỆU\n\nEngine chưa trả cung này; không tự bịa dữ liệu.`;
-    }
-    const branch = String(palace.branch_name || "?").toLocaleUpperCase("vi");
-    const title = `## ${ROMAN[index]}. CUNG ${String(palace.palace_name || palaceName).toLocaleUpperCase("vi")} – ${branch}`;
-    const subtitle = `### ${importantStarLine(palace)}`;
-    const palaceInfo = palaceRule(palace.palace_name);
-    const parts = [
-      title,
-      "",
-      subtitle,
-      "",
-      structureOpening(palace),
-      "",
-      palaceInfo?.theme ? `**Phạm vi cung:** ${palaceInfo.theme}` : "",
-      PALACE_PRACTICAL[palace.palace_name] || "",
-      "",
-      majorStarMarkdown(palace),
-      "",
-      transformationMarkdown(palace),
-      "",
-      auxiliaryMarkdown(palace),
-      "",
-      trangSinhMarkdown(palace),
-      "",
-      comboMarkdown(chart, palace),
-      "",
-      relationMarkdown(chart, palace),
-      "",
-      blockersMarkdown(palace),
-      "",
-      bodyMarkdown(chart, palace),
-      "",
-      `> **Kết luận cung:** ${conclusionForPalace(palace)}`,
-    ].filter((part) => part !== "");
-    return parts.join("\n");
-  }
-
-  function dataQualitySection(chart) {
-    const h = chart?.heaven || {};
-    const known = [h.input_time, h.chart_lunar_date, h.gender].filter(Boolean).length;
-    const dq = 70 + known * 8;
+    const palace = timCung(chart, palaceName);
+    if (!palace) return `## ${ROMAN[index]}. CUNG ${palaceName.toLocaleUpperCase("vi")} – CHƯA CÓ DỮ LIỆU\n\nBộ máy lập lá số chưa trả cung này.`;
+    const cung = caiTen(palace.palace_name), chi = String(palace.branch_name || "?").toLocaleUpperCase("vi");
+    const hoa = tuHoa(palace), ts = trangSinh(palace), tt = tuanTriet(palace), dau = du.cung?.yCung?.(cung);
+    const than = palace.is_body || normalize(chart?.heaven?.than_cu) === normalize(palace.palace_name);
     return [
-      "# HIEP TUVI – BÁO CÁO CỤC BỘ ĐẦY ĐỦ",
-      "",
-      "## DATA QUALITY CARD",
-      "",
-      `- Ngày/giờ và lịch quy đổi: ${h.input_time || h.chart_lunar_date ? "có dữ liệu từ engine" : "chưa đủ"}.`,
-      `- Giới tính: ${h.gender || "chưa rõ"}.`,
-      `- Nơi sinh/giờ mặt trời: ${h.location || h.birth_place ? "có dữ liệu" : "không có trong chart; phần mềm dùng quy tắc giờ đã khóa"}.`,
-      `- FACT/CALC: **khóa theo tuvi111**; Knowledge Base chỉ diễn giải, không được tự an lại sao.`,
-      `- DQ tham khảo: **${Math.min(98, dq)}/100** — chỉ phản ánh độ đầy đủ đầu vào, không phải xác suất dự đoán đúng.`,
-      "",
-      `**Nền tổng quát:** ${h.am_duong_menh || "—"}; bản mệnh ${h.ban_menh || "—"}; ${h.cuc || "—"}; quan hệ Mệnh–Cục: ${h.menh_cuc_relation || "—"}; Thân cư ${h.than_cu || h.than_palace || "—"}.`,
-    ].join("\n");
+      `## ${ROMAN[index]}. CUNG ${cung.toLocaleUpperCase("vi")} – ${chi}`,
+      `### ${dongSao(palace)}`,
+      dau ? `**Cung này nói về:** ${thuong(dau)}` : "",
+      phanChinhTinh(chart, palace, cung),
+      hoa.length ? ["**Tứ Hóa**", ...hoa.map((s) => `- **${starName(s)}:** ${du.cung?.tuHoa?.(starName(s), cung) || nghia(starName(s))?.y || ""}`)].join("\n") : "",
+      than ? `**Thân đóng ở đây:** ${du.cung?.thanCu?.(cung) || "nửa đời sau nghiêng về việc của cung này."}` : "",
+      tt.length ? `**Có ${tt.join(" và ")}:** ${du.cung?.tuanTriet?.(cung) || ""} ${palace.has_tuan ? TUAN_Y : ""} ${palace.has_triet ? TRIET_Y : ""}`.replace(/\s+/g, " ").trim() : "",
+      phanSaoPhu(palace, cung),
+      ts ? `**Vòng Tràng Sinh – ${starName(ts)}:** ${thuong(nghia(starName(ts))?.y || "")}` : "",
+      phanCungLienQuan(chart, palace),
+      ketCung(palace, cung, index),
+    ].filter(Boolean).join("\n\n");
   }
 
+  /* ---------- Tổng quan ---------- */
+  function motCau(chart, ten, nhan) {
+    const palace = timCung(chart, ten);
+    if (!palace) return "";
+    const cung = caiTen(palace.palace_name), ds = chinhTinh(palace);
+    const loi = ds.length ? ds.map((s) => cauDau(du.cung?.chinhTinh?.(starName(s), cung) || nghia(starName(s))?.y)).filter(Boolean).join(". ") : cauDau(du.cung?.voChinhDieu?.(cung));
+    const yeu = manhYeu(palace, cung).yeu.filter((x) => !/ hãm$/.test(x)), ten4 = (s) => `${starName(s)}${doSang(s) ? ` ${doSang(s).ten}` : ""}`;
+    return loi ? `- **${nhan} – ${ds.length ? ds.map(ten4).join(", ") : "không có sao chính"}:** ${loi}.${yeu.length ? ` Cần giữ: ${yeu.slice(0, 3).join(", ")}.` : ""}` : "";
+  }
+
+  // Trẻ dưới 16 tuổi: chưa nói chuyện chức vụ, vợ chồng; thay bằng học hành, cha mẹ, sức khỏe.
+  const DOC_NHANH_LON = [["Mệnh", "Tính cách"], ["Quan Lộc", "Công việc"], ["Tài Bạch", "Tiền bạc"], ["Phu Thê", "Tình cảm"], ["Phúc Đức", "Phúc nhà, tinh thần"]];
+  const DOC_NHANH_NHO = [["Mệnh", "Tính cách"], ["Phụ Mẫu", "Với cha mẹ"], ["Phúc Đức", "Phúc nhà, tinh thần"], ["Tật Ách", "Sức khỏe"], ["Quan Lộc", "Học hành, nghề sau này"]];
+
+  function overviewSection(chart) {
+    const h = chart?.heaven || {}, m = du.moRong?.moRong?.(chart) || null, dong = [], nam = namXem(chart), tuoi = tuoiAm(chart), nho = tuoi >= 1 && tuoi < 16;
+    const them = (nhan, chu, y) => { if (chu) dong.push(`- **${nhan}:** ${boCham(chu)}${y ? `. ${y}` : "."}`); };
+    const dau = Math.min(...(chart?.palaces || []).map((p) => Number(p.major_limit) || 99));
+    them("Người xem", [h.gender, tuoi >= 1 ? `${tuoi} tuổi âm trong năm ${nam}` : ""].filter(Boolean).join(", "), nho ? "Lá số của trẻ nhỏ: chuyện nghề nghiệp, hôn nhân để sau; lúc này đọc cung Phụ mẫu, Phúc đức, Tật ách là chính." : "");
+    them("Bản mệnh", m?.napAm?.ten || h.ban_menh, m?.napAm?.y ? `Nghĩa: ${m.napAm.y}.` : "");
+    them("Cục", h.cuc, dau < 99 ? `Đại hạn đầu tiên bắt đầu lúc ${dau} tuổi.` : "");
+    them("Mệnh và Cục", h.menh_cuc_relation, m?.cucMenh?.y);
+    them("Âm dương", h.am_duong_menh, m?.thuanLy?.y);
+    them("Mệnh chủ, Thân chủ", [h.menh_chu, h.than_chu].filter(Boolean).join(", "));
+    them("Thân cư", caiTen(h.than_cu || h.than_palace), du.cung?.thanCu?.(h.than_cu || h.than_palace));
+    if (m?.laiNhan) them("Lai nhân cung", `${caiTen(m.laiNhan.cung)} (${m.laiNhan.canChi})`, "Nơi sách coi là gốc duyên của lá số; việc của cung này hay lặp lại trong đời.");
+    if (m?.canLuong) them("Cân lượng", m.canLuong.text, `${m.canLuong.y}${m.canLuong.khac ? ` Bảng khác ghi ${m.canLuong.khac.text}.` : ""}`);
+    if (m?.tuoiHop) them("Tuổi hợp", `tam hợp ${m.tuoiHop.tamHop.join(", ")}; lục hợp ${m.tuoiHop.lucHop}; xung ${m.tuoiHop.xung}`);
+    const nhanh = (nho ? DOC_NHANH_NHO : DOC_NHANH_LON).map(([ten, nhan]) => motCau(chart, ten, nhan)).filter(Boolean);
+    const coLich = du.moRong?.daiHan && chart?.normalized, han = coLich ? du.moRong.daiHan(chart, nam).find((x) => x.dangO) : null, dong1 = coLich ? du.moRong.dongHan?.(chart, nam) : null;
+    if (han) nhanh.push(`- **Đang đi đại hạn ${han.tu}–${han.den} tuổi** (${han.tuNam}–${han.denNam}) ở cung ${caiTen(han.cung)}: ${thuong(du.cung?.daiHan?.(han.cung) || "")}`);
+    else if (dong1) nhanh.push(`- **Chưa vào đại hạn đầu tiên.** Năm ${nam} (${dong1.tuoi} tuổi) xem theo cung ${caiTen(dong1.cung)}: ${thuong(du.cung?.yCung?.(dong1.cung) || "")}`);
+    const th = tieuHan(chart);
+    if (th) nhanh.push(`- **Năm ${nam}** tiểu hạn ở cung ${caiTen(th.palace_name)}: ${thuong(du.cung?.yCung?.(th.palace_name) || "")}`);
+    return ["# HIEP TUVI – BÁO CÁO CỤC BỘ ĐẦY ĐỦ", "## TỔNG QUAN", dong.join("\n"), nhanh.length ? `### Đọc nhanh trong một phút\n\n${nhanh.join("\n")}` : ""].filter(Boolean).join("\n\n");
+  }
+
+  /* ---------- Cách cục ---------- */
+  const LOAI = { tot: "thuận", tuy: "tùy cách dùng", xau: "cần giữ" };
+  function patternSection(chart) {
+    let ds = [];
+    try { ds = du.cach?.timCachCuc?.(chart) || []; } catch (_) { ds = []; }
+    const dau = ["## CÁCH CỤC NỔI BẬT", "Cách cục là bộ sao đứng đúng vị trí với nhau quanh cung Mệnh hoặc cung Thân. Mỗi dòng ghi rõ vị trí sao để tự kiểm lại."];
+    if (!ds.length) return [...dau, "- Lá số không rơi vào bộ sao kinh điển nào. Đây là chuyện thường gặp; đọc theo từng cung bên dưới."].join("\n\n");
+    return [...dau, ds.map((c) => `- **${c.ten}** (${LOAI[c.loai] || c.loai}, xét từ ${c.cung}): ${c.y} Vị trí: ${boCham(c.vi)}.${c.yeu?.length ? ` Bị giảm lực vì gặp ${c.yeu.join(", ")}.` : ""}`).join("\n")].join("\n\n");
+  }
+
+  /* ---------- Bát Tự ---------- */
+  const phay = (n) => String(n).replace(".", ",");
   function baziSection(chart) {
-    const b = chart?.bazi || {};
-    const dm = b.day_master || {};
-    const balance = b.element_balance || {};
-    const pillars = Array.isArray(b.pillars) ? b.pillars.map((item) => typeof item === "string" ? item : (item?.text || item?.can_chi || JSON.stringify(item))).join(" – ") : "chưa đủ dữ liệu";
-    const balancing = Array.isArray(dm.balancing_elements_preliminary) ? dm.balancing_elements_preliminary.join(", ") : "chưa xác định";
-    const interactions = b.interactions || b.branch_interactions || b.stem_interactions || null;
-    const tenGods = b.ten_gods || b.ten_god_summary || null;
-    return [
-      "## XIII. TỨ TRỤ BÁT TỰ – NGŨ HÀNH",
-      "",
-      `### ${pillars}`,
-      "",
-      `**Nhật chủ:** ${dm.stem || "—"} ${dm.element || "—"}, ${dm.yin_yang || "—"}. Mức sơ bộ: ${dm.preliminary_strength || "—"}${dm.support_ratio_percent != null ? `; trợ lực ${dm.support_ratio_percent}%` : ""}.`,
-      "",
-      `**Khí mùa/tháng lệnh:** ${b.month_method_name || b.month_basis_label || "engine chưa trả chi tiết"}. Không được đếm số hành một cách cơ học để kết luận vượng/suy.`,
-      "",
-      `**Ngũ Hành:** hành nổi trội ${balance.dominant || "—"}; hành yếu ${balance.weakest || "—"}; nhóm cân bằng sơ bộ ${balancing}. Đây không phải quy tắc “thiếu hành nào bổ hành đó”.`,
-      "",
-      `**Tương tác Can Chi:** ${interactions ? JSON.stringify(interactions).slice(0, 800) : "chưa có dữ liệu chi tiết; không tự dựng hợp/xung/hình/hại/phá"}.`,
-      "",
-      `**Thập Thần:** ${tenGods ? JSON.stringify(tenGods).slice(0, 800) : "chưa có dữ liệu đủ để kết luận sâu"}.`,
-      "",
-      "> **Kết luận Bát Tự:** dùng như một hệ đối chiếu độc lập tương đối. Nếu kết luận giống Tử Vi chỉ vì cùng dùng Ngũ Hành, không được tính là hai bằng chứng độc lập.",
-    ].join("\n");
-  }
-
-  function annualSection(chart) {
-    const favorable = [];
-    const challenging = [];
-    for (const palace of chart?.palaces || []) {
-      const good = (palace.annual_stars || []).filter((star) => star?.nature === "good");
-      const bad = (palace.annual_stars || []).filter((star) => star?.nature === "bad");
-      if (good.length) favorable.push(`${palace.palace_name}: ${listNames(good).slice(0, 4).join(", ")}`);
-      if (bad.length) challenging.push(`${palace.palace_name}: ${listNames(bad).slice(0, 4).join(", ")}`);
+    const b = chart?.bazi || {}, dm = b.day_master || {}, can = b.element_balance || {}, B = du.batTu, r = B?.moRong?.(b, namXem(chart)) || null;
+    const tru = Array.isArray(b.pillars) ? b.pillars : [], text = tru.map((p) => (typeof p === "string" ? p : p?.text || "")).filter(Boolean);
+    const phan = ["## XIII. TỨ TRỤ BÁT TỰ – NGŨ HÀNH", `### ${text.join(" – ") || "chưa đủ dữ liệu"}`];
+    phan.push(`**Nhật chủ (can ngày sinh, chỉ chính mình):** ${dm.stem || "—"} ${dm.element || "—"}, ${dm.yin_yang || "—"}. Sức: ${thuong(dm.preliminary_strength || "chưa rõ")}${dm.support_ratio_percent != null ? `, phần trợ giúp ${phay(dm.support_ratio_percent)}%` : ""}.`);
+    const pc = can.percentages ? Object.entries(can.percentages).map(([k, v]) => `${k} ${phay(v)}%`).join(", ") : "";
+    phan.push(`**Ngũ Hành:** ${pc ? `${pc}. ` : ""}Nhiều nhất ${can.dominant || "—"}, ít nhất ${can.weakest || "—"}. Hành giúp cân bằng (tính sơ bộ): ${(dm.balancing_elements_preliminary || []).join(", ") || "chưa rõ"}. Đây không phải cách “thiếu gì bù nấy”.`);
+    if (r) {
+      phan.push(["**Bốn trụ**", ...r.tru.map((t, i) => {
+        const p = tru[i], than = i === 2 ? "Can ngày là chính mình, chi ngày là chỗ bạn đời" : `Thập thần: ${p.ten_god || "chưa rõ"}`;
+        return `- **${t.ten} ${t.text}** (${du.moRong?.hoaTen?.(p.nap_am) || p.nap_am || ""}). ${than}. Vòng Trường sinh: ${t.truongSinh} (${B.TS_Y[t.truongSinh]}).${t.sao.length ? ` Sao: ${t.sao.join(", ")}.` : ""}${t.khong ? " Gặp Tuần không, lực nhẹ đi." : ""}`;
+      })].join("\n"));
+      const saoCo = [...new Set(r.tru.flatMap((t) => t.sao))];
+      if (saoCo.length || r.tamKy) phan.push(["**Sao trong Bát Tự**", ...saoCo.map((s) => `- **${s}:** ${B.SAO_Y[s][1]}`), ...(r.tamKy ? [`- **Tam Kỳ (${r.tamKy}):** ${B.SAO_Y["Tam Kỳ"][1]}`] : [])].join("\n"));
+      phan.push(r.quanHe.length ? ["**Hợp, xung giữa các trụ**", ...r.quanHe.map((q) => `- **${q.loai} ${q.chu}** (trụ ${q.tru.join(", ")})${q.hanh ? `, thiên về ${q.hanh}` : ""}: ${q.y}.`)].join("\n") : "**Hợp, xung giữa các trụ:** không có cặp nào rõ.");
     }
-    const year = chart?.annual?.year || chart?.heaven?.annual_year || "năm đang xem";
-    return [
-      `## XIV. LƯU NIÊN ${year}`,
-      "",
-      `**Tín hiệu thuận:** ${favorable.slice(0, 5).join("; ") || "chưa có dữ liệu lưu tinh thuận"}.`,
-      "",
-      `**Tín hiệu cần kiểm soát:** ${challenging.slice(0, 5).join("; ") || "chưa có dữ liệu lưu tinh gây áp lực"}.`,
-      "",
-      "> Nguyên cục là nền; lưu niên chỉ là lớp kích hoạt. Không dùng một lưu tinh để dự báo sự kiện bắt buộc.",
-    ].join("\n");
+    const noi = b.ten_god_distribution ? Object.entries(b.ten_god_distribution).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([k]) => k) : [];
+    const thap = [...new Set([...noi, ...tru.map((p) => p?.ten_god)])].filter((k) => k && k !== "Nhật chủ" && B?.THAP_THAN?.[k]);
+    if (thap.length) phan.push([`**Thập thần** (nhiều nhất: ${noi.join(", ") || "chưa rõ"})`, ...thap.map((k) => `- **${k}:** ${B.THAP_THAN[k]}.`)].join("\n"));
+    if (r) phan.push(`**Thêm để tham khảo:** Tuần không ở ${r.tuanKhong.join(", ")}; thai nguyên ${r.thaiNguyen}; mệnh cung theo Bát Tự ${r.menhCung} (khác cung Mệnh của Tử Vi).`);
+    phan.push("> **Tóm lại:** đọc Bát Tự như một góc nhìn khác, không ép cho khớp với Tử Vi. Chọn hành cần bổ sung là việc của người học sâu; phần mềm chỉ tính sơ bộ.");
+    return phan.join("\n\n");
   }
 
+  /* ---------- Đại hạn ---------- */
+  function fortuneSection(chart) {
+    const dau = "## XIV. ĐẠI HẠN – MỖI CHẶNG 10 NĂM";
+    if (!du.moRong?.daiHan || !chart?.normalized) return `${dau}\n\nChưa đủ dữ liệu để xếp đại hạn.`;
+    const ds = du.moRong.daiHan(chart, namXem(chart)), dong = ds.filter((x) => x.tu <= 96 || x.dangO).map((x) => {
+      const palace = cungTheoChi(chart, x.branch_id), sao = [...x.chinh.map(tenSao), ...tuHoa(palace).map(starName), ...tuanTriet(palace)];
+      return `- **${x.tu}–${x.den} tuổi (${x.tuNam}–${x.denNam}), cung ${caiTen(x.cung)} (${x.chi})${x.dangO ? " – đang đi" : ""}:** ${du.cung?.daiHan?.(x.cung) || ""} Sao: ${sao.length ? sao.join(", ") : "không có sao chính"}.`;
+    });
+    const o = ds.findIndex((x) => x.dangO), nay = ds[o], phan = [dau, "Tuổi tính theo tuổi âm. Đại hạn đi tới cung nào thì việc của cung đó nổi lên trong 10 năm.", dong.join("\n")];
+    if (nay) {
+      const cung = caiTen(nay.cung), { manh, yeu } = manhYeu(cungTheoChi(chart, nay.branch_id), cung), sau = ds[o + 1];
+      phan.push(`### Chặng đang đi: ${nay.tu}–${nay.den} tuổi`, [
+        manh.length ? `- Chỗ dựa: ${manh.join(", ")}.` : "", yeu.length ? `- Chỗ cần giữ: ${yeu.join(", ")}.` : "",
+        `- Việc nên làm: ${NEN_LAM[PALACE_ORDER.findIndex((x) => normalize(x) === normalize(cung))]}`,
+        sau ? `- Chặng sau, từ năm ${sau.tuNam}, chuyển sang cung ${caiTen(sau.cung)}: ${thuong(du.cung?.daiHan?.(sau.cung) || "")}` : "",
+      ].filter(Boolean).join("\n"));
+    }
+    return phan.join("\n\n");
+  }
+
+  /* ---------- Năm đang xem ---------- */
+  const saoGoc = (s) => starName(s).replace(/^L\.\s*/, "");
+  // Lời của một sao lưu: sao Hóa nói theo cung nó rơi vào, sao khác dùng nghĩa của sao gốc.
+  const loiSaoLuu = (s, cung) => (/hóa\s/i.test(starName(s)) && du.cung?.tuHoa?.(saoGoc(s), cung)) || nghia(saoGoc(s))?.y || "";
+  function tieuHan(chart) {
+    const nam = namXem(chart), CHI = du.moRong?.CHI;
+    if (!CHI || !Number.isFinite(nam)) return null;
+    const chi = CHI[(((nam - 4) % 12) + 12) % 12];
+    return (chart?.palaces || []).find((p) => p.minor_limit === chi) || null;
+  }
+  const THU_TU_LUU = ["hoa loc", "hoa quyen", "hoa khoa", "hoa ky", "thai tue", "loc ton", "kinh duong", "da la", "thien ma", "tang mon", "bach ho", "thien khoc", "thien hu"];
+  function annualSection(chart) {
+    const nam = namXem(chart) || "đang xem", canChi = chart?.annual?.year_can_chi || chart?.heaven?.annual_year_can_chi || "";
+    const phan = [`## XV. NĂM ${nam}${canChi ? ` – ${String(canChi).toLocaleUpperCase("vi")}` : ""}`], th = tieuHan(chart);
+    if (th) {
+      const cung = caiTen(th.palace_name), { manh, yeu } = manhYeu(th, cung);
+      phan.push(`**Tiểu hạn ở cung ${cung} (${th.branch_name}):** năm này để ý ${thuong(du.cung?.yCung?.(cung) || "")}${manh.length ? ` Chỗ dựa: ${manh.join(", ")}.` : ""}${yeu.length ? ` Chỗ cần giữ: ${yeu.join(", ")}.` : ""}`);
+    }
+    const luu = (chart?.palaces || []).flatMap((p) => (p.annual_stars || []).map((s) => ({ s, p })));
+    const hang = (s) => { const i = THU_TU_LUU.indexOf(normalize(saoGoc(s))); return i < 0 ? 99 : i; };
+    luu.sort((a, b) => hang(a.s) - hang(b.s));
+    const hoa = luu.filter(({ s }) => /hóa\s/i.test(starName(s))), khac = luu.filter(({ s }) => !/hóa\s/i.test(starName(s)));
+    if (hoa.length) phan.push(["**Bốn sao Hóa của năm**", ...hoa.map(({ s, p }) => `- **${starName(s)} ở ${caiTen(p.palace_name)}:** ${loiSaoLuu(s, caiTen(p.palace_name))}`)].join("\n"));
+    if (khac.length) phan.push(["**Sao lưu khác**", ...khac.map(({ s, p }) => `- **${starName(s)} ở ${caiTen(p.palace_name)}:** ${thuong(loiSaoLuu(s, caiTen(p.palace_name)))}`)].join("\n"));
+    const x = du.batTu?.moRong?.(chart?.bazi, namXem(chart))?.namXem;
+    if (x) phan.push(`**Theo Bát Tự:** năm ${x.text} là ${x.thapThan} (${du.batTu.THAP_THAN[x.thapThan]}).${x.quanHe.length ? ` Với bốn trụ: ${x.quanHe.map((q) => `${q.loai} ${q.chu} với trụ ${q.tru.filter((t) => t !== "năm xem").join(", ")} (${q.y})`).join("; ")}.` : " Không xung, không hợp rõ với bốn trụ."}`);
+    if (!luu.length && !th) phan.push("Chưa có dữ liệu sao lưu của năm này.");
+    phan.push("> **Tóm lại:** lá số gốc là nền, sao của năm chỉ làm một việc nổi lên trong năm đó. Từng tháng xem ở mục Vận hạn.");
+    return phan.join("\n\n");
+  }
+
+  /* ---------- Đối chiếu, phản biện, kết luận ---------- */
+  const HANH = ["Mộc", "Hỏa", "Thổ", "Kim", "Thủy"];
+  function soHanh(a, b) {
+    const i = HANH.indexOf(a), j = HANH.indexOf(b);
+    if (i < 0 || j < 0) return "";
+    return ["cùng hành", `${a} sinh ${b}`, `${a} khắc ${b}`, `${b} khắc ${a}`, `${b} sinh ${a}`][(j - i + 5) % 5];
+  }
+  const DOI_CHIEU = {
+    MENH_NAP_AM_VS_DAY_MASTER: ["Bản mệnh theo năm sinh", "Nhật chủ theo ngày sinh"],
+    CUC_VS_DAY_MASTER: ["Cục của Tử Vi", "Nhật chủ theo ngày sinh"],
+    CUC_VS_BAZI_DOMINANT: ["Cục của Tử Vi", "hành nhiều nhất trong Bát Tự"],
+  };
   function synthesisSection(chart) {
-    const h = chart?.heaven || {};
-    const signals = chart?.combined_analysis?.cross_system_signals;
-    const cross = Array.isArray(signals) && signals.length
-      ? signals.slice(0, 6).map((signal) => `- ${signal.relation || signal.type || "đối chiếu"}: ${signal.tu_vi || signal.tuvi || ""} ${signal.bat_tu || signal.bazi || ""}`.trim()).join("\n")
-      : "- Chưa có cross-system signal đủ cấu trúc; giữ hai hệ song song thay vì ép chúng đồng thuận.";
+    const h = chart?.heaven || {}, tin = chart?.combined_analysis?.cross_system_signals;
+    const doi = (Array.isArray(tin) ? tin : []).map((s) => { const n = DOI_CHIEU[s.code], q = soHanh(s.tu_vi, s.bat_tu); return n && q ? `- ${n[0]} là ${s.tu_vi}, ${n[1]} là ${s.bat_tu}: ${q}.` : ""; }).filter(Boolean);
     return [
-      "## XV. ĐỐI CHIẾU – PHẢN BIỆN – KẾT LUẬN",
-      "",
-      "### Đối chiếu Tử Vi ↔ Bát Tự ↔ Ngũ Hành",
-      "",
-      cross,
-      "",
-      "### Red-team bắt buộc",
-      "",
-      "1. Không dùng một sao = một kết luận.",
-      "2. Không gọi một bộ sao là ‘thành cách’ khi mới chỉ thấy vài thành viên hoặc chưa xác minh hình học.",
-      "3. Không trộn nguyên cục với lưu niên để làm kết luận có vẻ mạnh hơn.",
-      "4. Không đếm sao tốt/xấu rồi lấy đa số.",
-      "5. Nếu dữ kiện đời thực phủ định diễn giải truyền thống, ưu tiên dữ kiện đời thực.",
-      "",
-      "### Tổng kết cuối",
-      "",
-      `Trục cần đọc đầu tiên vẫn là **Mệnh → Tài Bạch → Quan Lộc → Thiên Di → cung Thân (${h.than_cu || h.than_palace || "chưa rõ"})**. Sau đó mới dùng Phúc–Di–Phu và Điền–Tật–Huynh để kiểm tra các chủ đề lặp. Kết luận mạnh chỉ giữ khi cùng một cơ chế sống sót qua tam phương, Tứ Hóa, Tuần/Triệt và phản biện.`,
-      "",
-      "### 3 hành động thực tế",
-      "",
-      "1. Chọn 1–2 chủ đề nổi bật từ lá số và đối chiếu với dữ kiện thật trong 90 ngày, thay vì cố chứng minh mọi câu luận đều đúng.",
-      "2. Với công việc/tiền bạc: dùng số liệu, giới hạn rủi ro và mốc đánh giá lại; huyền học chỉ là lớp gợi ý câu hỏi.",
-      "3. Với sức khỏe/quan hệ: dùng trao đổi trực tiếp và chuyên gia phù hợp; không dùng lá số để chẩn đoán hoặc quy kết người khác.",
-      "",
-      "### Góc nhìn dễ bỏ sót",
-      "",
-      "- Cùng một cấu trúc có thể biểu hiện khác nhau khi môi trường, giáo dục và quyền lựa chọn thay đổi.",
-      "- Một cung có nhiều sát tinh chưa chắc là ‘xấu’ nếu chúng tạo áp lực cho đúng loại năng lực cần rèn và có cơ chế chế hóa.",
-      "- Một cung nhiều cát tinh chưa chắc tạo kết quả nếu thiếu hành động, kỹ năng hoặc điều kiện thực tế tương ứng.",
-      "- Bất đồng giữa Tử Vi và Bát Tự là thông tin cần giữ lại, không phải lỗi phải ép cho khớp.",
-    ].join("\n");
+      "## XVI. ĐỐI CHIẾU – PHẢN BIỆN – KẾT LUẬN",
+      ["### Tử Vi và Bát Tự nói gì với nhau", "", ...(doi.length ? doi : ["- Chưa đủ dữ liệu để so hai hệ."]), "- Hai hệ tính khác nhau nên không cần khớp. Chỗ khác nhau là thông tin, không phải lỗi."].join("\n"),
+      ["### Đọc cho đúng", "",
+        "1. Một sao không đủ để kết luận; phải xem cả cung, cung đối diện và hai cung tam hợp.",
+        "2. Không đếm sao tốt, sao xấu rồi lấy bên nhiều hơn.",
+        "3. Lá số gốc là nền; đại hạn và sao của năm chỉ làm một việc nổi lên trong một thời gian.",
+        "4. Đời thật khác lời luận thì tin đời thật.",
+        "5. Người cùng lá số vẫn sống khác nhau vì gia đình, việc học và lựa chọn khác nhau.",
+      ].join("\n"),
+      `### Nên đọc theo thứ tự nào\n\nMệnh, rồi Tài bạch, Quan lộc, Thiên di, tới cung an Thân (${caiTen(h.than_cu || h.than_palace) || "chưa rõ"}). Sau đó mới tới Phúc đức, Phu thê, Điền trạch.`,
+      ["### 3 hành động thực tế", "",
+        "1. Chọn một hai điều ở mục Đọc nhanh, ghi lại việc thật trong 90 ngày rồi so. Điều nào không khớp thì bỏ.",
+        "2. Việc tiền bạc, công việc: quyết theo con số và giới hạn rủi ro; lá số chỉ gợi ý câu nên hỏi.",
+        "3. Sức khỏe hỏi bác sĩ, giấy tờ hỏi luật sư, chuyện hai người thì nói trực tiếp với nhau.",
+      ].join("\n"),
+    ].join("\n\n");
   }
 
+  /* ---------- Ghép báo cáo ---------- */
   function buildOfflineReading(chart) {
     if (!chart?.heaven || !Array.isArray(chart?.palaces)) throw new Error("Dữ liệu lá số chưa đầy đủ.");
-    const sections = [dataQualitySection(chart)];
-    PALACE_ORDER.forEach((name, index) => sections.push(buildPalaceSection(chart, name, index)));
-    sections.push(baziSection(chart));
-    sections.push(annualSection(chart));
-    sections.push(synthesisSection(chart));
+    const phan = [
+      { id: "tong-quan", ten: "Tổng quan", md: overviewSection(chart), mo: true },
+      { id: "cach-cuc", ten: "Cách cục nổi bật", md: patternSection(chart), mo: true },
+      ...PALACE_ORDER.map((name, index) => {
+        const palace = timCung(chart, name);
+        return {
+          id: `cung-${index + 1}`, ten: `${ROMAN[index]}. Cung ${caiTen(name)}`, cung: palace?.branch_id || null, mo: index === 0,
+          phu: palace ? [palace.branch_name, chinhTinh(palace).map(tenSao).join(", ") || "không có sao chính"].join(" · ") : "", md: buildPalaceSection(chart, name, index),
+        };
+      }),
+      { id: "bat-tu", ten: "XIII. Bát Tự – Ngũ Hành", md: baziSection(chart) },
+      { id: "dai-han", ten: "XIV. Đại hạn 10 năm", md: fortuneSection(chart) },
+      { id: "nam-xem", ten: `XV. Năm ${namXem(chart) || "đang xem"}`, md: annualSection(chart) },
+      { id: "ket-luan", ten: "XVI. Đối chiếu, phản biện, kết luận", md: synthesisSection(chart) },
+    ];
+    const sections = phan.map((p) => p.md);
     return {
+      phan,
       sections,
-      actions: [],
-      markdown: sections.join("\n\n---\n\n"),
-      generatedBy: `Hiep TuVi Local Rules v${VERSION}`,
+      markdown: sections.join("\n\n"),
+      generatedBy: `Hiep TuVi, báo cáo cục bộ bản ${VERSION}`,
       mode: "deterministic_full_report",
     };
   }
 
   function readingToText(reading) {
-    return `${reading.markdown || (reading.sections || []).join("\n\n")}\n\n${reading.generatedBy} · FACT/CALC khóa theo tuvi111 · Chỉ dùng tham khảo.`;
+    return `${reading.markdown || (reading.sections || []).join("\n\n")}\n\n${reading.generatedBy} · Vị trí sao lấy nguyên từ lá số · Chỉ để tham khảo.`;
   }
+
+  // Bỏ dòng tiêu đề lớn của phần, vì tên phần đã nằm ở nút đóng mở.
+  const thanBai = (md) => String(md).replace(/^(?:#{1,2} .*\n+)+/, "");
+  const veMarkdown = (md) => (typeof window.renderMarkdownSafe === "function" ? window.renderMarkdownSafe(md) : `<pre class="offline-pre">${escapeHtml(md)}</pre>`);
+
+  function reportHtml(reading) {
+    const mucLuc = reading.phan.map((p) => `<button type="button" data-luan="${escapeHtml(p.id)}">${escapeHtml(p.ten)}</button>`).join("");
+    const phan = reading.phan.map((p) => `<details class="luan-phan" id="luan-${escapeHtml(p.id)}"${p.cung ? ` data-cung="${escapeHtml(p.cung)}"` : ""}${p.mo ? " open" : ""}><summary><span>${escapeHtml(p.ten)}</span>${p.phu ? `<small>${escapeHtml(p.phu)}</small>` : ""}</summary><div class="luan-than">${veMarkdown(thanBai(p.md))}</div></details>`).join("");
+    return `
+        <div class="ai-meta offline-meta">Tạo ngay trên máy của bạn, không cần mạng</div>
+        <nav class="luan-mucluc" aria-label="Mục lục báo cáo">${mucLuc}</nav>
+        <div class="luan-nut"><button type="button" class="ghost" data-luan-tatca="mo">Mở tất cả</button><button type="button" class="ghost" data-luan-tatca="dong">Thu gọn</button></div>
+        <div class="offline-reading full-offline-reading">${phan}</div>
+        <p class="offline-disclaimer">Báo cáo theo cách hiểu truyền thống, để tham khảo; không thay lời khuyên của bác sĩ, luật sư hay chuyên gia tài chính.</p>`;
+  }
+
+  // Phần luận của một cung theo địa chi (1 = Tý … 12 = Hợi), cho khung chi tiết khi bấm vào cung trên lá số.
+  function luanCung(chart, branchId) {
+    const palace = cungTheoChi(chart, Number(branchId));
+    if (!palace) return null;
+    const cung = caiTen(palace.palace_name), index = PALACE_ORDER.findIndex((x) => normalize(x) === normalize(cung));
+    const luu = (palace.annual_stars || []).map((s) => `- **${starName(s)}:** ${loiSaoLuu(s, cung)}`);
+    return { palace, index, ten: cung, md: thanBai(buildPalaceSection(chart, PALACE_ORDER[index] || cung, Math.max(0, index))).replace(/^### .*\n+/, ""), luu: luu.length ? [`**Sao lưu năm ${namXem(chart)}**`, ...luu].join("\n") : "" };
+  }
+
+  // Mở đúng phần rồi cuộn tới; dùng cho mục lục và cho nút đọc luận cung trên lá số.
+  function moPhan(id) {
+    const el = document.getElementById(`luan-${id}`);
+    if (!el) return false;
+    const boc = el.closest?.(".local-report-source");
+    if (boc) boc.open = true;
+    el.open = true;
+    el.scrollIntoView?.({ behavior: "smooth", block: "start" });
+    el.querySelector?.("summary")?.focus?.({ preventScroll: true });
+    return true;
+  }
+  const moCung = (branchId) => {
+    const el = document.querySelector?.(`.luan-phan[data-cung="${Number(branchId)}"]`);
+    return el ? moPhan(el.id.replace(/^luan-/, "")) : false;
+  };
+
+  function bindReport(output) {
+    if (output.dataset.luanDaGan || typeof output.addEventListener !== "function") return;
+    output.dataset.luanDaGan = "1";
+    output.addEventListener("click", (event) => {
+      const link = event.target.closest?.("[data-luan]"), tat = event.target.closest?.("[data-luan-tatca]");
+      if (link) moPhan(link.dataset.luan);
+      else if (tat) output.querySelectorAll(".luan-phan").forEach((d) => { d.open = tat.dataset.luanTatca === "mo"; });
+    });
+  }
+
+  // Khi in: mở hết các phần, in xong trả lại như cũ.
+  let dangMo = null;
+  window.addEventListener?.("beforeprint", () => {
+    dangMo = [...document.querySelectorAll(".luan-phan, .local-report-source")].map((d) => [d, d.open]);
+    for (const [d] of dangMo) d.open = true;
+  });
+  window.addEventListener?.("afterprint", () => {
+    for (const [d, mo] of dangMo || []) d.open = mo;
+    dangMo = null;
+  });
 
   function renderOfflineSummary(chart) {
     const output = document.getElementById("geminiOutput");
@@ -535,22 +468,17 @@
       const tag = panel.querySelector(".tag");
       const actions = panel.querySelector(".inline-gemini-actions");
       if (heading) heading.textContent = "Hiep TuVi — báo cáo cục bộ đầy đủ";
-      if (kicker) kicker.textContent = "12 CUNG · BÁT TỰ · PHẢN BIỆN · KHÔNG CẦN GPU";
-      if (tag) tag.textContent = "LOCAL RULES v2.2";
+      if (kicker) kicker.textContent = "12 CUNG · CÁCH CỤC · BÁT TỰ · ĐẠI HẠN";
+      if (tag) tag.textContent = "TẠO TRÊN MÁY";
       if (actions) actions.hidden = false;
       output.dataset.raw = readingToText(reading);
-      const rendered = typeof window.renderMarkdownSafe === "function"
-        ? window.renderMarkdownSafe(reading.markdown)
-        : `<pre class="offline-pre">${escapeHtml(reading.markdown)}</pre>`;
-      output.innerHTML = `
-        <div class="ai-meta offline-meta">Tạo ngay trên thiết bị · Knowledge Base V2 · Không cần Gemini/API/WebGPU</div>
-        <div class="offline-reading full-offline-reading">${rendered}</div>
-        <p class="offline-disclaimer">Báo cáo cục bộ theo hệ diễn giải truyền thống; không thay thế tư vấn y tế, pháp lý hoặc tài chính.</p>`;
+      output.innerHTML = reportHtml(reading);
+      bindReport(output);
     } catch (error) {
       output.textContent = `Không tạo được báo cáo cục bộ: ${error.message}`;
     }
   }
 
-  window.OfflineReading = Object.freeze({ VERSION, PALACE_ORDER, buildOfflineReading, readingToText, normalize });
+  window.OfflineReading = Object.freeze({ VERSION, PALACE_ORDER, buildOfflineReading, readingToText, normalize, luanCung, moPhan, moCung });
   window.renderOfflineSummary = renderOfflineSummary;
 })();

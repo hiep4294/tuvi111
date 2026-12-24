@@ -110,7 +110,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .app-shell { margin: 10px auto; }
   .input-panel { padding: 16px; }
   .field-row { grid-template-columns: 1fr; }
-  .tabs { position: sticky; top: 0; z-index: 10; }
   .selector-bar label, .prompt-controls label { min-width: 100%; }
   .selector-bar button, .prompt-controls button { flex: 1 1 auto; }
   .toolbar-actions { width: 100%; }
@@ -120,4 +119,38 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Báo cáo chia phần đóng mở (offline-summary.js) */
+.luan-mucluc { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.luan-mucluc button { min-height: 36px; padding: 5px 11px; border: 1px solid #cdbda7; border-radius: 999px; background: #fffaf2; color: #5a4236; font-size: 13px; font-weight: 700; }
+.luan-mucluc button:hover { background: #f1e4d2; }
+.offline-meta { position: static; }
+.offline-meta:not(:first-child) { margin-top: 10px; }
+.inline-gemini-actions .muted { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.luan-nut { display: flex; gap: 8px; margin-bottom: 12px; }
+.luan-nut button { min-height: 36px; padding: 5px 12px; border: 0; border-radius: 8px; background: #e9ddcf; color: #503b32; font-size: 13px; font-weight: 700; }
+.luan-phan { margin: 0 0 8px; border: 1px solid #dfd1bf; border-radius: 8px; background: #fff; scroll-margin-top: 12px; }
+.luan-phan > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-height: 44px; padding: 10px 14px; cursor: pointer; list-style: none; }
+.luan-phan > summary::-webkit-details-marker { display: none; }
+.luan-phan > summary::before { content: "▸"; color: var(--accent-2); transition: transform .15s; }
+.luan-phan[open] > summary::before { transform: rotate(90deg); }
+.luan-phan > summary span { color: var(--accent); font-weight: 800; }
+.luan-phan > summary small { color: var(--muted); font-size: 13px; }
+.luan-phan > summary:focus-visible { outline: 3px solid #0f766e; outline-offset: 2px; }
+.luan-than { padding: 0 14px 12px; }
+.luan-than > :first-child { margin-top: 0; }
+@media (max-width: 680px) {
+  .luan-mucluc { display: none; } /* tên các phần đang đóng đã là mục lục */
+  .inline-gemini-result { padding: 12px 10px; }
+  .inline-gemini-result .gemini-output { padding: 12px 10px; }
+  .inline-gemini-result .ai-meta { margin-inline: -10px; }
+  .luan-phan > summary { display: grid; grid-template-columns: 14px minmax(0, 1fr); padding: 10px; }
+  .luan-phan > summary small { grid-column: 2; }
+  .luan-than { padding: 0 10px 10px; }
+}
+@media print {
+  .luan-mucluc, .luan-nut, .inline-gemini-actions, .chatgpt-paste { display: none !important; }
+  .luan-phan { border: 0; break-inside: auto; }
+  .luan-phan > summary::before { content: none; }
 }

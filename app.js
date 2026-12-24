@@ -21,7 +21,7 @@ const normalizeName = (s) => String(s || "").toLocaleLowerCase("vi");
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.34";
+const WEB_VERSION = "1.35";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -554,6 +554,7 @@ async function generate(event, { auto = false } = {}) {
     state.combinedAll = false;
     renderAll();
     renderOfflineSummary(state.chart);
+    window.LaSoUI?.sauKhiLap?.(state.chart, { auto });
     localStorage.setItem("tuvi-web-last-input", JSON.stringify(parseForm()));
     toast(auto ? "Đã mở lại lá số lần trước" : "Đã lập lá số trên thiết bị");
   } catch (error) {
@@ -586,10 +587,13 @@ function renderChartHeader() {
 
 const gridPositions = BRANCH_GRID_POSITIONS;
 
+// Sao vẫn hiện khi xem gọn, ngoài sao chính và Tứ Hóa.
+const SAO_XEM_GON = new Set(["lộc tồn", "thiên mã", "tả phù", "hữu bật", "văn xương", "văn khúc", "thiên khôi", "thiên việt", "đào hoa", "hồng loan", "kình dương", "đà la", "hỏa tinh", "linh tinh", "địa không", "địa kiếp"]);
 function starLabel(star, includeElement=false) {
   const stateMark = star.saoDacTinh ? ` <span class="star-state">(${html(star.saoDacTinh)})</span>` : "";
   const element = includeElement ? ` (${html(star.element_name)})` : "";
-  return `<span class="star" style="color:${html(star.element_color || '#333')}">${html(star.saoTen)}${element}${stateMark}</span>`;
+  const gon = /^Hóa /.test(star.saoTen) || SAO_XEM_GON.has(star.saoTen.toLowerCase()) ? " star-gon" : "";
+  return `<span class="star${gon}" data-sao="${html(star.saoTen)}" style="color:${html(star.element_color || '#333')}">${html(star.saoTen)}${element}${stateMark}</span>`;
 }
 
 function renderStarList(stars) {
@@ -608,8 +612,9 @@ function renderPalace(p) {
   const annualGood = (p.annual_stars || []).filter(s => s.nature === "good");
   const annualBad = (p.annual_stars || []).filter(s => s.nature === "bad");
   const [row,col] = gridPositions[p.branch_id];
+  const can = window.LaSoMoRong?.canCung?.(state.chart)?.[p.branch_id];
   return `<article class="palace ${p.branch_id === state.selectedBranch ? 'selected' : ''}" data-branch="${p.branch_id}" style="grid-row:${row};grid-column:${col}">
-    <div class="palace-head"><span class="palace-branch">${html(BRANCH_NAME_BY_ID[p.branch_id] || p.branch_name)}</span><span class="palace-name">${html(p.palace_name)}${p.is_body ? '<span class="body-mark">THÂN</span>' : ''}</span><span class="palace-limit">${html(p.major_limit)}</span></div>
+    <div class="palace-head"><span class="palace-branch">${can ? `<span class="palace-can">${html(can)} </span>` : ""}${html(BRANCH_NAME_BY_ID[p.branch_id] || p.branch_name)}</span><button type="button" class="palace-name" aria-label="Xem chi tiết cung ${html(p.palace_name)}">${html(p.palace_name)}${p.is_body ? '<span class="body-mark">THÂN</span>' : ''}</button><span class="palace-limit" title="Đại hạn bắt đầu từ tuổi này">${html(p.major_limit)}</span></div>
     <div class="major-stars">${renderStarList(majors)}</div>
     <div class="star-columns">
       <div class="star-column good"><h4>SAO TỐT</h4><div class="star-list">${renderStarList(good)}</div></div>
@@ -623,22 +628,25 @@ function renderPalace(p) {
 
 function renderCenter() {
   const h = state.chart.heaven;
+  const them = window.LaSoMoRong?.moRong?.(state.chart) || null;
+  const dong = (ten, chu, phu) => `<div${phu ? ' class="phu"' : ""}><dt>${ten}</dt><dd>${chu}</dd></div>`; // phu: ẩn khi xem gọn
   return `<section class="center-info">
     <h2>THÔNG TIN LÁ SỐ</h2>
     <dl class="center-grid">
-      <dt>Họ tên</dt><dd>${html(h.name)}</dd>
-      <dt>Dương lịch</dt><dd>${html(h.input_time)}</dd>
-      <dt>Âm lịch</dt><dd>${html(h.lunar_date || h.chart_lunar_date)}${h.lunar_date && h.chart_lunar_date && h.lunar_date !== h.chart_lunar_date ? ` <small>(an sao theo ${html(h.chart_lunar_date)})</small>` : ""}${h.rolled_at_23 ? ` <small>(sau 23h, tính sang ngày hôm sau)</small>` : ""}</dd>
-      <dt>Tứ trụ</dt><dd>${html(h.year_can_chi)} · ${html(h.month_can_chi)} · ${html(h.day_can_chi)} · ${html(h.hour_can_chi)}</dd>
-      <dt>Âm dương</dt><dd>${html(h.am_duong_menh)}</dd>
-      <dt>Thân cư</dt><dd>${html(h.than_cu || h.than_palace || "—")}</dd>
-      <dt>Chiều đại hạn</dt><dd>${html(h.major_limit_direction || "—")}</dd>
-      <dt>Bản mệnh</dt><dd>${html(h.ban_menh)}</dd>
-      <dt>Cục</dt><dd>${html(h.cuc)} — ${html(h.menh_cuc_relation)}</dd>
-      <dt>Chủ Mệnh / Thân</dt><dd>${html(h.menh_chu)} / ${html(h.than_chu)}</dd>
-      <dt>Lưu niên</dt><dd>${html(h.annual_year)} — ${html(h.annual_year_can_chi)}</dd>
-      <dt>Khung địa chi</dt><dd>Dần → Mão → Thìn → Tỵ → Ngọ → Mùi → Thân → Dậu → Tuất → Hợi → Tý → Sửu</dd>
-      <dt>Mã lá số</dt><dd>${html(state.chart.chart_id)}</dd>
+      ${dong("Họ tên", html(h.name) || "—")}
+      ${dong("Dương lịch", html(h.input_time))}
+      ${dong("Âm lịch", `${html(h.lunar_date || h.chart_lunar_date)}${h.lunar_date && h.chart_lunar_date && h.lunar_date !== h.chart_lunar_date ? ` <small>(an sao theo ${html(h.chart_lunar_date)})</small>` : ""}${h.rolled_at_23 ? ` <small>(sau 23h, tính sang ngày hôm sau)</small>` : ""}`)}
+      ${dong("Tứ trụ", `${html(h.year_can_chi)} · ${html(h.month_can_chi)} · ${html(h.day_can_chi)} · ${html(h.hour_can_chi)}`)}
+      ${dong("Âm dương", html(h.am_duong_menh))}
+      ${dong("Bản mệnh", `${html(them?.napAm?.ten || h.ban_menh)}${them?.napAm?.y ? ` <small>(${html(them.napAm.y)})</small>` : ""}`)}
+      ${dong("Cục", `${html(h.cuc)} — ${html(h.menh_cuc_relation)}`)}
+      ${dong("Thân cư", html(h.than_cu || h.than_palace || "—"))}
+      ${dong("Chủ Mệnh / Thân", `${html(h.menh_chu)} / ${html(h.than_chu)}`, true)}
+      ${dong("Chiều đại hạn", html(h.major_limit_direction || "—"), true)}
+      ${dong("Lưu niên", `${html(h.annual_year)} — ${html(h.annual_year_can_chi)}`, true)}
+      ${them ? dong("Lai nhân cung", html(them.laiNhan ? `${them.laiNhan.cung} (${them.laiNhan.canChi})` : "—"), true) : ""}
+      ${them ? dong("Cân lượng", `${html(them.canLuong.text)}${them.canLuong.khac ? ` <small>(bảng khác: ${html(them.canLuong.khac.text)})</small>` : ""}`, true) : ""}
+      ${dong("Mã lá số", html(state.chart.chart_id), true)}
     </dl>
     <div class="center-note">${html(h.placement_profile_label)}. ${html(h.time_rule)}</div>
   </section>`;
@@ -647,23 +655,30 @@ function renderCenter() {
 function renderTuViBoard() {
   const board = $("tuviBoard");
   board.innerHTML = state.chart.palaces.map(renderPalace).join("") + renderCenter();
-  board.querySelectorAll(".palace").forEach(node => node.addEventListener("click", () => {
-    state.selectedBranch = Number(node.dataset.branch);
-    state.relationAll = false;
-    $("relationSelect").value = String(state.selectedBranch);
-    renderTuViBoard();
-    renderRelations();
-  }));
+}
+function selectPalace(branchId) {
+  state.selectedBranch = Number(branchId);
+  state.relationAll = false;
+  $("relationSelect").value = String(state.selectedBranch);
+  $("tuviBoard").querySelectorAll(".palace").forEach(node => node.classList.toggle("selected", Number(node.dataset.branch) === state.selectedBranch));
+  renderRelations();
+}
+function onBoardClick(event) {
+  const node = event.target.closest?.(".palace");
+  if (!node) return;
+  selectPalace(node.dataset.branch);
+  window.LaSoUI?.moCung?.(state.selectedBranch, event.target.closest(".star")?.dataset.sao || "");
 }
 
 const elementColors = {"Kim":"#6B7280","Mộc":"#15803D","Thủy":"#1D4ED8","Hỏa":"#DC2626","Thổ":"#A16207"};
 function renderBazi() {
   const b = state.chart.bazi;
   $("baziBasis").textContent = `${b.month_method_name} · ${b.month_basis_label}`;
-  $("baziPillars").innerHTML = b.pillars.map(p => `<article class="pillar">
+  const bt = window.BatTuMoRong?.moRong?.(b, state.chart.annual?.year) || null;
+  $("baziPillars").innerHTML = b.pillars.map((p, i) => `<article class="pillar">
     <div class="pillar-label">TRỤ ${html(p.label).toUpperCase()}</div>
     <div class="pillar-text">${html(p.text)}</div>
-    <div class="pillar-meta">${html(p.ten_god)}<br>Can ${html(p.stem_element)} · Chi ${html(p.branch_element)}<br>Nạp âm: ${html(p.nap_am)}<br>Tàng can: ${p.hidden_stems.map(x=>html(x.stem)+' ('+html(x.ten_god)+')').join(', ')}</div>
+    <div class="pillar-meta">${html(p.ten_god)}<br>Can ${html(p.stem_element)} · Chi ${html(p.branch_element)}<br>Nạp âm: ${html(window.LaSoMoRong?.hoaTen?.(p.nap_am) || p.nap_am)}<br>Tàng can: ${p.hidden_stems.map(x=>html(x.stem)+' ('+html(x.ten_god)+')').join(', ')}${bt ? `<br>Vòng trường sinh: ${html(bt.tru[i].truongSinh)}${bt.tru[i].khong ? " · Tuần không" : ""}${bt.tru[i].sao.length ? `<br>Sao: ${html(bt.tru[i].sao.join(", "))}` : ""}` : ""}</div>
   </article>`).join("");
   const dm = b.day_master;
   $("dayMasterCard").innerHTML = `<h3>Nhật chủ</h3><strong style="font-size:22px;color:${elementColors[dm.element] || '#333'}">${html(dm.stem)} ${html(dm.element)}</strong><p>${html(dm.yin_yang)} · ${html(dm.preliminary_strength)} · tỷ lệ trợ lực ${html(dm.support_ratio_percent)}%</p><p><b>Cân bằng sơ bộ:</b> ${html(dm.balancing_elements_preliminary.join(', '))}</p><small>${html(dm.warning)}</small>`;
@@ -690,9 +705,7 @@ function moveSelectedPalace(step) {
   index = (index + step + palaces.length) % palaces.length;
   state.selectedBranch = Number(palaces[index].branch_id);
   state.relationAll = false;
-  $("relationSelect").value = String(state.selectedBranch);
-  renderRelations();
-  renderTuViBoard();
+  selectPalace(state.selectedBranch);
 }
 function buildSelectors() {
   const palaces = orderedPalaces();
@@ -856,11 +869,12 @@ function addPrintButtons() {
 function bindEvents() {
   addPrintButtons();
   $("birthForm").addEventListener("submit", generate);
+  $("tuviBoard").addEventListener("click", onBoardClick);
   $("saveProfileButton").addEventListener("click", saveProfile);
   document.querySelectorAll(".tab-button").forEach(btn =>
     btn.addEventListener("click", () => activateTab(btn.dataset.tab))
   );
-  $("relationSelect").addEventListener("change", e => { state.selectedBranch=Number(e.target.value); state.relationAll=false; renderRelations(); renderTuViBoard(); });
+  $("relationSelect").addEventListener("change", e => selectPalace(e.target.value));
   $("relationPrev").addEventListener("click", () => moveSelectedPalace(-1));
   $("relationNext").addEventListener("click", () => moveSelectedPalace(1));
   $("relationAll").addEventListener("click", () => { state.relationAll=true; renderRelations(); });
@@ -902,5 +916,5 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.34").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.35").catch(()=>{});
 });

@@ -108,6 +108,16 @@
     }));
   }
 
+  // Trẻ chưa tới đại hạn đầu tiên: xem theo cung của từng tuổi (sách gọi là đồng hạn).
+  const DONG_HAN = ["Mệnh", "Tài bạch", "Tật ách", "Phu thê", "Phúc đức", "Quan lộc"];
+  function dongHan(chart, namXem) {
+    const tuoi = (Number(namXem) || chart.annual?.year || chart.heaven.annual_year) - chart.normalized.chart_lunar_year + 1;
+    const dau = Math.min(...chart.palaces.map((p) => p.major_limit));
+    if (tuoi < 1 || tuoi >= dau || !DONG_HAN[tuoi - 1]) return null;
+    const p = chart.palaces.find((x) => x.palace_name.toLowerCase() === DONG_HAN[tuoi - 1].toLowerCase());
+    return p ? { tuoi, dau, cung: p.palace_name, branch_id: p.branch_id } : null;
+  }
+
   /* ---------- Tháng trong năm xem ---------- */
   // Cách 1 (đang dùng sẵn ở tab Vận hạn): Đẩu quân, đếm từ cung lưu Thái Tuế.
   // Cách 2 (TraCuuTuVi): đếm từ cung tiểu hạn của năm xem. Cả hai đều lùi tới tháng sinh rồi tiến tới giờ sinh.
@@ -138,7 +148,7 @@
     };
   }
 
-  const api = Object.freeze({ VERSION, CAN, CHI, NAP_AM, nghiaNapAm, hoaTen, canCung, laiNhan, canLuong, docLuong, thaiTue, cucMenh, daiHan, thangTheoTieuHan, tuoiHop, moRong });
+  const api = Object.freeze({ VERSION, CAN, CHI, NAP_AM, nghiaNapAm, hoaTen, canCung, laiNhan, canLuong, docLuong, thaiTue, cucMenh, daiHan, dongHan, thangTheoTieuHan, tuoiHop, moRong });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.LaSoMoRong = api;
 })(typeof window !== "undefined" ? window : globalThis);

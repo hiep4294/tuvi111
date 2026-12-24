@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#6b2f24">
-  <meta name="description" content="Lập lá số Tử Vi, Bát Tự, Local Rules đầy đủ, luận AI qua máy tính của bạn.">
+  <meta name="description" content="Lập lá số Tử Vi và Bát Tự, luận đủ 12 cung, xem đại hạn, vận hạn năm, ngày tốt, Kinh Dịch. Chạy ngay trên máy, không cần tài khoản.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co https://*.workers.dev https://baohanh.103-161-17-148.sslip.io https://api.anthropic.com https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <!-- Để trống: dùng cầu nối VPS hiện tại. Muốn ẩn IP máy chủ thì điền địa chỉ Cloudflare Worker, ví dụ https://hiep-tuvi-ai.ten-ban.workers.dev. -->
   <meta name="tuvi-bridge-endpoint" content="">
-  <title>Tử Vi + Bát Tự — Web v1.34</title>
+  <title>Tử Vi + Bát Tự — Web v1.35</title>
   <link rel="icon" href="data:,">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=1.25">
-  <link rel="stylesheet" href="styles-autonomous.css?v=1.30">
-  <link rel="stylesheet" href="styles-lich.css?v=1.16.0">
+  <link rel="stylesheet" href="styles.css?v=1.26">
+  <link rel="stylesheet" href="styles-autonomous.css?v=1.31">
+  <link rel="stylesheet" href="styles-lich.css?v=1.17.0">
 </head>
 <body>
   <header class="topbar">
     <div>
-      <div class="eyebrow">WEB v1.34 · TUVI111 FACT/CALC · LOCAL RULES FULL · AI QUA MÁY TÍNH</div>
+      <div class="eyebrow">WEB v1.35 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
       <h1>Tử Vi + Bát Tự</h1>
-      <p>Tuvi111 khóa FACT/CALC và tạo đủ 12 cung bằng Local Rules. Khi máy tính ở nhà đang bật, chọn “AI phân tích” để ChatGPT luận giải.</p>
+      <p>Lập lá số và luận đủ 12 cung ngay trên máy của bạn. Muốn ChatGPT luận thêm thì bật máy tính ở nhà rồi chọn “AI phân tích”.</p>
     </div>
     <div class="engine-state" id="engineState" aria-live="polite">
       <span class="state-dot"></span>
@@ -30,7 +30,11 @@
 
   <main class="app-shell">
     <aside class="input-panel card">
-      <h2>Thông tin sinh</h2>
+      <div class="input-dau">
+        <h2>Thông tin sinh</h2>
+        <button type="button" id="suaThongTin" class="secondary-button" aria-controls="birthForm" aria-expanded="true" hidden>Thu gọn</button>
+      </div>
+      <p id="tomTatSinh" class="tom-tat-sinh"></p>
       <form id="birthForm">
         <label>Họ tên
           <input id="name" name="name" type="text" autocomplete="name" placeholder="Không bắt buộc">
@@ -85,7 +89,7 @@
         <div class="progress-track"><div id="progressBar"></div></div>
         <small id="progressText">Đang tải bộ máy lần đầu...</small>
       </div>
-      <p class="privacy-note">Local Rules luôn có trước. Trang không tải model AI nào về máy; AI chỉ chạy qua máy tính của bạn khi bạn chọn “AI phân tích”.</p>
+      <p class="privacy-note">Ngày giờ sinh chỉ nằm trên máy này. AI chỉ chạy qua máy tính của bạn khi bạn chọn “AI phân tích”.</p>
     </aside>
 
     <section class="workspace">
@@ -113,18 +117,21 @@
           <p>Chờ bộ máy sẵn sàng, sau đó nhập ngày giờ sinh và chọn “Lập lá số”.</p>
         </div>
         <div id="chartContent" hidden>
-          <p class="update-notice card" role="note">Bản cập nhật 12/2026 đã sửa vị trí Hỏa tinh, Linh tinh (tuổi Tỵ, Dậu, Sửu) và Thiên Khôi, Thiên Việt (can Đinh, Mậu, Canh, Nhâm), nên lá số của các tuổi này có thể khác bản cũ.</p>
+          <p class="update-notice card" id="thongBaoSua" role="note"><span>Bản cập nhật 12/2026 đã sửa: vị trí Hỏa tinh, Linh tinh (tuổi Tỵ, Dậu, Sửu); Thiên Khôi, Thiên Việt (can Đinh, Mậu, Canh, Nhâm); dòng “Âm dương thuận lý, nghịch lý”; sao Quan phủ (trước ghi nhầm là Quan phù); tên một số nạp âm. Lá số của bạn có thể khác bản cũ ở những chỗ này.</span><button type="button">Đã hiểu</button></p>
           <div class="chart-toolbar card">
             <div>
               <strong id="chartTitle">Lá số</strong>
               <span id="chartSubtitle"></span>
             </div>
             <div class="toolbar-actions">
+              <button id="gonButton" type="button" aria-pressed="false">Xem gọn</button>
               <button id="printButton" type="button">In / Lưu PDF</button>
               <button id="downloadJsonButton" type="button">Tải JSON</button>
             </div>
           </div>
           <div class="tuvi-board" id="tuviBoard"></div>
+          <p class="bang-goi-y">Bấm vào một cung hoặc một sao để xem lời giải thích. Chữ trong ngoặc là độ sáng: M miếu, V vượng, Đ đắc, B bình hòa, H hãm.</p>
+          <section id="daiHanDai" class="dai-han-dai card" aria-label="Đại hạn" hidden></section>
           <section class="bazi-section card">
             <div class="section-heading">
               <div><span class="section-kicker">TỨ TRỤ</span><h2>Bát Tự theo tiết khí</h2></div>
@@ -135,17 +142,17 @@
             <section id="geminiResultPanel" class="gemini-result-panel inline-gemini-result">
               <div class="gemini-heading">
                 <div>
-                  <span class="section-kicker">LOCAL RULES · AI CLOUD</span>
-                  <h2>Hiep TuVi — 12 cung đầy đủ và AI tổng hợp bổ sung</h2>
+                  <span class="section-kicker">LUẬN GIẢI</span>
+                  <h2>Luận đủ 12 cung</h2>
                 </div>
-                <span class="tag">v1.34 · LOCAL + AI</span>
+                <span class="tag">v1.35 · LOCAL + AI</span>
               </div>
               <div class="inline-gemini-actions">
                 <button id="runGeminiInlineButton" class="primary-button" type="button">AI tổng hợp lại</button>
                 <button id="sendChatGptButton" class="secondary-button" type="button">Gửi sang ChatGPT</button>
                 <button id="pasteChatGptButton" class="secondary-button" type="button" aria-controls="chatGptPaste" aria-expanded="false">Dán kết quả ChatGPT</button>
                 <button id="clearChatGptButton" class="secondary-button" type="button" hidden>Xóa luận giải đã dán</button>
-                <span class="muted">AI Cloud tự luận giải sau khi lập lá số nếu đã cấu hình và có kết nối.</span>
+                <span class="muted">Nếu đã nhập mã AI và máy tính ở nhà đang bật, ChatGPT tự luận thêm sau khi lập lá số.</span>
               </div>
               <div id="chatGptPaste" class="chatgpt-paste" hidden>
                 <label for="chatGptReply">Dán luận giải từ ChatGPT</label>
@@ -157,7 +164,7 @@
                 </div>
               </div>
               <div id="geminiOutput" class="gemini-output" aria-live="polite">
-                <p class="muted">Lập lá số để xem báo cáo Local Rules đủ 12 cung.</p>
+                <p class="muted">Lập lá số để xem lời luận đủ 12 cung.</p>
               </div>
             </section>
 
@@ -754,7 +761,7 @@
 
   <footer>
     <p>Tử Vi và Bát Tự chỉ dùng tham khảo xu hướng; không thay thế tư vấn y tế, tài chính, pháp lý hoặc nghề nghiệp.</p>
-    <p>Web v1.34 · Tuvi111 deterministic · Local Rules Full · AI qua máy tính.</p>
+    <p>Web v1.35 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -767,10 +774,17 @@
   <script src="knowledge/bazi.js?v=2.0.0" defer></script>
   <script src="knowledge/schools.js?v=2.0.0" defer></script>
   <script src="hiep-tuvi-knowledge.js?v=2.0.1" defer></script>
-  <script src="app.js?v=1.34.0" defer></script>
-  <script src="lich-ngay-tot.js?v=1.3.0" defer></script>
+  <script src="knowledge/y-nghia-sao.js?v=1.0.0" defer></script>
+  <script src="knowledge/luan-cung.js?v=1.0.0" defer></script>
+  <script src="cach-cuc.js?v=1.0.0" defer></script>
+  <script src="la-so-mo-rong.js?v=1.0.0" defer></script>
+  <script src="bat-tu-mo-rong.js?v=1.0.0" defer></script>
+  <script src="app.js?v=1.35.0" defer></script>
+  <script src="la-so-ui.js?v=1.0.0" defer></script>
+  <script src="sao-ngay.js?v=1.0.0" defer></script>
+  <script src="lich-ngay-tot.js?v=1.4.0" defer></script>
   <script src="phat-giao.js?v=1.0.0" defer></script>
-  <script src="lich-ui.js?v=1.11.0" defer></script>
+  <script src="lich-ui.js?v=1.12.0" defer></script>
   <script src="gia-pha.js?v=1.2.0" defer></script>
   <script src="chia-se.js?v=1.34.0" defer></script>
   <script src="so-la-so.js?v=1.34.0" defer></script>
@@ -778,7 +792,7 @@
   <script src="tab-lazy.js?v=1.34.0" defer></script>
   <script src="autonomous.js?v=1.31" defer></script>
   <script src="webgpu-failure-guard.js?v=1.25" defer></script>
-  <script src="offline-summary.js?v=2.2.0" defer></script>
+  <script src="offline-summary.js?v=3.0.0" defer></script>
   <script src="cloud-ai.js?v=1.5.0" defer></script>
   <script src="analysis-choice.js?v=1.31" defer></script>
   <script src="ai-lite-router.js?v=1.9.0" defer></script>

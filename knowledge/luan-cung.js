@@ -62,7 +62,7 @@
       "Sách nhắc mắt, tim mạch, đau đầu. Nên khám mắt, đo huyết áp định kỳ và tránh thức khuya.",
       "Tiền đến từ tiếng tăm và công sức, cho đi cũng nhiều. Sao tối thì vất vả hơn, nên ghi chép thu chi.",
       "Con năng động, thẳng tính. Khen đúng lúc để con tự tin, đừng so sánh với người khác.",
-      "Với nữ, sao này chỉ chồng: sáng thì chồng có tiếng, rộng rãi. Với nam, vợ tháo vát, chủ động. Tránh tranh hơn thua khi nóng.",
+      "Bạn đời rộng rãi, thẳng tính, hay lo việc bên ngoài. Với nữ, sao này còn chỉ chồng: sáng thì chồng có tiếng. Tránh tranh hơn thua khi nóng.",
       "Anh chị em có người thành đạt, thẳng tính. Sao sáng thì đỡ đần nhau; sao tối thì ít gần, nên chủ động hỏi han.",
     ],
     "Vũ khúc": [
@@ -132,7 +132,7 @@
       "Sách nhắc thận, mắt, nội tiết. Giữ ấm, ngủ sớm, khám định kỳ.",
       "Tiền tích lũy từ từ, hợp để dành bằng nhà đất. Sao tối thì tiền vào rồi lại ra, nên tự động trích tiết kiệm.",
       "Con tình cảm, khéo, nhạy. Lắng nghe hơn là ép.",
-      "Với nam, sao này chỉ vợ: sáng thì vợ hiền, đảm. Với nữ, chồng mềm mỏng, tinh tế. Nên nói rõ mong muốn thay vì để nhau đoán.",
+      "Bạn đời tinh tế, khéo vun vén, giàu cảm xúc. Với nam, sao này còn chỉ vợ: sáng thì vợ hiền, đảm. Nên nói rõ mong muốn thay vì để nhau đoán.",
       "Anh chị em tình cảm, chị em gái giúp nhiều. Sao tối thì mỗi người một nơi, nên giữ liên lạc.",
     ],
     "Tham lang": [

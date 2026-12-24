@@ -1,4 +1,4 @@
-const CACHE = "tuvi-battu-web-v1.34-bridge-lich41-lazy-enginejs";
+const CACHE = "tuvi-battu-web-v1.35-bridge-lich42-lazy-enginejs";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,11 @@ const CORE_ASSETS = [
   "./styles-autonomous.css",
   "./styles-lich.css",
   "./app.js",
+  "./cach-cuc.js",
+  "./la-so-mo-rong.js",
+  "./bat-tu-mo-rong.js",
+  "./la-so-ui.js",
+  "./sao-ngay.js",
   "./lich-ngay-tot.js",
   "./lich-ui.js",
   "./phat-giao.js",
@@ -42,6 +47,8 @@ const CORE_ASSETS = [
   "./knowledge/structures.js",
   "./knowledge/bazi.js",
   "./knowledge/schools.js",
+  "./knowledge/y-nghia-sao.js",
+  "./knowledge/luan-cung.js",
   "./cloud-ai.js",
   "./analysis-choice.js",
   "./ai-lite-router.js",
@@ -205,9 +212,9 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const isDocument = event.request.mode === "navigate";
-  const isVersionedCore = /\/(index\.html|app\.js|autonomous\.js|webgpu-failure-guard\.js|offline-summary\.js|hiep-tuvi-ai\.js|hiep-tuvi-knowledge\.js|browser-ai\.js|browser-ai-worker\.js|browser-native-ai\.js|cloud-ai\.js|analysis-choice\.js|ai-lite-router\.js|browser-cpu-ai\.js|browser-cpu-ai-worker\.js|hiep-tuvi-06b\.js|hiep-tuvi-06b-worker\.js|hiep-tuvi-06b-domain\.js|styles\.css|styles-autonomous\.css|styles-lich\.css|lich-ngay-tot\.js|lich-ui\.js|gia-pha\.js|kinh-dich\.js|giai-xam\.js|xam-quan-am\.js|xam-quan-thanh\.js|xam-thien-hau\.js|xam-huynh-dai-tien\.js|xam-lu-to\.js|xam-nguyet-lao\.js|van-khan\.js|van-han\.js|van-han-ui\.js|hop-hon\.js|phat-giao\.js|huyen-khong\.js|than-so-hoc\.js|tien-ich-3-ui\.js|chia-se\.js|so-la-so\.js|tab-a11y\.js|tab-lazy\.js|engine-worker\.js|engine-js-worker\.js|service-worker\.js|engine\.zip)$/.test(url.pathname)
+  const isVersionedCore = /\/(index\.html|app\.js|cach-cuc\.js|la-so-mo-rong\.js|bat-tu-mo-rong\.js|la-so-ui\.js|sao-ngay\.js|autonomous\.js|webgpu-failure-guard\.js|offline-summary\.js|hiep-tuvi-ai\.js|hiep-tuvi-knowledge\.js|browser-ai\.js|browser-ai-worker\.js|browser-native-ai\.js|cloud-ai\.js|analysis-choice\.js|ai-lite-router\.js|browser-cpu-ai\.js|browser-cpu-ai-worker\.js|hiep-tuvi-06b\.js|hiep-tuvi-06b-worker\.js|hiep-tuvi-06b-domain\.js|styles\.css|styles-autonomous\.css|styles-lich\.css|lich-ngay-tot\.js|lich-ui\.js|gia-pha\.js|kinh-dich\.js|giai-xam\.js|xam-quan-am\.js|xam-quan-thanh\.js|xam-thien-hau\.js|xam-huynh-dai-tien\.js|xam-lu-to\.js|xam-nguyet-lao\.js|van-khan\.js|van-han\.js|van-han-ui\.js|hop-hon\.js|phat-giao\.js|huyen-khong\.js|than-so-hoc\.js|tien-ich-3-ui\.js|chia-se\.js|so-la-so\.js|tab-a11y\.js|tab-lazy\.js|engine-worker\.js|engine-js-worker\.js|service-worker\.js|engine\.zip)$/.test(url.pathname)
     || /\/engine-js\/(lich-hnd|am-duong|dia-ban|py|chart-core|bazi|chart|prompts|web-api)\.js$/.test(url.pathname)
-    || /\/knowledge\/(stars|minor-stars|all-stars|palaces|combinations|structures|bazi|schools)\.js$/.test(url.pathname);
+    || /\/knowledge\/(stars|minor-stars|all-stars|palaces|combinations|structures|bazi|schools|y-nghia-sao|luan-cung)\.js$/.test(url.pathname);
   // File có ?v=... là bản cố định: lấy từ cache ngay, chỉ tải mạng khi chưa có.
   // Đổi phiên bản thì URL đổi nên không bao giờ dùng nhầm bản cũ.
   if (isVersionedCore && !isDocument && url.searchParams.has("v")) {
