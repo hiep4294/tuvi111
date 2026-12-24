@@ -14,6 +14,8 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: #eee7dc; min-width: 320px; }
+/* iPhone xoay ngang: chừa chỗ cho tai thỏ, vì trang dùng viewport-fit=cover. */
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 .topbar { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px clamp(18px,4vw,56px); color:#fff; background:linear-gradient(125deg,#4b201d,#7a3026 60%,#9e5932); box-shadow:var(--shadow); }

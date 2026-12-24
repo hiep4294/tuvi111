@@ -71,6 +71,10 @@
 .kd-line em { position: absolute; left: 128px; top: -3px; font-size: 11px; font-style: normal; color: var(--accent); font-weight: 800; }
 .kd-list { display: grid; gap: 6px; margin-top: 10px; }
 .kd-item { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+/* Cả hàng đều bấm được, không chỉ dòng chữ: lề của khung chuyển sang summary, trên màn hình cảm ứng cao thêm cho dễ chạm. */
+.kd-item > summary { margin: -8px -10px; padding: 8px 10px; }
+.lich-giai-thich > summary { margin: -10px -16px; padding: 10px 16px; }
+@media (pointer: coarse) { :is(.kd-item, .lich-giai-thich) > summary { padding-block: 13px; } }
 .kd-item summary { cursor: pointer; font-weight: 700; }
 .kd-item summary small { font-weight: 500; color: var(--muted); }
 .kd-num { display: inline-block; min-width: 28px; color: var(--accent); }

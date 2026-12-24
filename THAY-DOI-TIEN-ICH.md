@@ -30,6 +30,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 **In và hiển thị**
 - In / Lưu PDF: lá số vừa một trang A4, luôn đủ sao kể cả khi điện thoại đang xem gọn; nét quẻ và thanh Ngũ Hành không còn mất; báo cáo đầy đủ còn 13 trang; không in 64 quẻ đang đóng.
 - Máy tính: thấy đủ 17 tab, không phải kéo ngang; Đại vận hiện đủ 8 chặng và đánh dấu chặng đang đi.
+- Điện thoại: chạm cả hàng để mở quẻ, mục tra cứu, phần giải thích (trước chỉ nhận dòng chữ cao khoảng 20 px); xoay ngang iPhone không bị tai thỏ che chữ.
 - Khối JSON (khoảng 1 triệu ký tự) chỉ ghi ra trang khi mở.
 
 ## Tab mới

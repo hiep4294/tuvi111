@@ -850,6 +850,12 @@ function activateTab(tabName) {
   );
 }
 
+// Có máy không phát beforeprint khi in, nên tự báo trước để các phần đang đóng mở ra rồi mới in.
+function inTrang() {
+  window.dispatchEvent(new Event("beforeprint"));
+  window.print();
+}
+
 // Nút "In / Lưu PDF" cho các tab tiện ích: in tab đang mở (xem phần @media print trong styles-lich.css).
 function addPrintButtons() {
   document.querySelectorAll(".tab-panel").forEach((panel) => {
@@ -859,7 +865,7 @@ function addPrintButtons() {
     btn.type = "button";
     btn.className = "lich-print";
     btn.textContent = "In / Lưu PDF";
-    btn.addEventListener("click", () => window.print());
+    btn.addEventListener("click", inTrang);
     form.appendChild(btn);
   });
 }
@@ -904,7 +910,7 @@ function bindEvents() {
   $("copyJsonButton").addEventListener("click", () => state.chart && copyText(JSON.stringify(state.chart,null,2)));
   $("downloadJsonButton").addEventListener("click", downloadJson);
   $("downloadJsonButton2").addEventListener("click", downloadJson);
-  $("printButton").addEventListener("click", () => window.print());
+  $("printButton").addEventListener("click", inTrang);
 }
 
 window.addEventListener("DOMContentLoaded", () => {

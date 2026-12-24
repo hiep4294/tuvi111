@@ -458,10 +458,11 @@
     });
   }
 
-  // Khi in: mở hết các phần, in xong trả lại như cũ.
+  // Khi in: mở hết các phần, in xong trả lại như cũ. Sự kiện có thể đến hai lần (nút in và trình duyệt) nên giữ trạng thái của lần đầu.
   let dangMo = null;
   window.addEventListener?.("beforeprint", () => {
-    dangMo = [...document.querySelectorAll(".luan-phan, .local-report-source, .in-mo")].map((d) => [d, d.open]);
+    const cu = new Map(dangMo || []);
+    dangMo = [...document.querySelectorAll(".luan-phan, .local-report-source, .in-mo")].map((d) => [d, cu.has(d) ? cu.get(d) : d.open]);
     for (const [d] of dangMo) d.open = true;
   });
   window.addEventListener?.("afterprint", () => {
