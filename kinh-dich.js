@@ -377,7 +377,7 @@
         ${doc.muc.map((m) => haoHtml(H()?.loiHao(m.so, m.hao, m.duong))).join("")}
         <h3>Gợi ý theo việc</h3>
         ${viecHtml(r.chu.so)}
-        ${ng ? `<details class="kd-nap"><summary>Xem kỹ hơn theo lục hào</summary>
+        ${ng ? `<details class="kd-nap in-mo"><summary>Xem kỹ hơn theo lục hào</summary>
           <label>Bạn hỏi về việc gì
             <select id="kdHoi">${Object.entries(HOI).map(([k, v]) => `<option value="${k}">${esc(v[0])}</option>`).join("")}</select>
           </label>

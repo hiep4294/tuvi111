@@ -87,6 +87,8 @@
           </select>
         </label>
 
+        <button class="primary-button" id="generateButton" type="submit" disabled>Lập lá số</button>
+        <button class="secondary-button" id="saveProfileButton" type="button">Lưu hồ sơ trên máy</button>
         <div class="fixed-rules">
           <strong>Quy tắc đã khóa</strong>
           <span>Ngày nhập: dương lịch</span>
@@ -94,9 +96,6 @@
           <span>23:00: sang ngày kế tiếp</span>
           <span>Không hiệu chỉnh giờ mặt trời</span>
         </div>
-
-        <button class="primary-button" id="generateButton" type="submit" disabled>Lập lá số</button>
-        <button class="secondary-button" id="saveProfileButton" type="button">Lưu hồ sơ trên máy</button>
       </form>
       <div class="progress-wrap" id="progressWrap">
         <div class="progress-track"><div id="progressBar"></div></div>
@@ -817,12 +816,14 @@
           <p id="slThongBao" class="lich-note" role="status"></p>
           <p class="lich-note">Dữ liệu chỉ nằm trong trình duyệt này; xóa dữ liệu trình duyệt là mất. Nên tải tệp sao lưu mỗi khi thêm người vào gia phả hoặc sổ lá số. Tệp không chứa mã AI và khóa API.</p>
         </section>
-        <h2 class="lich-note">Dữ liệu lá số đang mở (JSON)</h2>
-        <div class="card json-toolbar">
-          <button id="copyJsonButton" type="button">Sao chép JSON</button>
-          <button id="downloadJsonButton2" type="button">Tải JSON</button>
-        </div>
-        <pre id="jsonOutput" class="json-output">Chưa có dữ liệu.</pre>
+        <details id="jsonRaw" class="card lich-block sl-tho">
+          <summary>Dữ liệu thô của lá số đang mở (JSON, dành cho người lập trình)</summary>
+          <div class="json-toolbar">
+            <button id="copyJsonButton" type="button">Sao chép JSON</button>
+            <button id="downloadJsonButton2" type="button">Tải JSON</button>
+          </div>
+          <pre id="jsonOutput" class="json-output">Chưa có dữ liệu.</pre>
+        </details>
       </section>
     </section>
   </main>

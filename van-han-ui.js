@@ -81,7 +81,7 @@
       return `<tr><td><b>${x.nam}</b><br>${esc(x.text)}</td><td><b>${esc(x.thapThan)}</b><br><small>${esc(B.THAP_THAN[x.thapThan] || "")}</small></td><td>${gap || "—"}</td>
         <td>${x.sao.map((s) => `<span class="lich-badge lich-${{ tot: "tot", xau: "xau" }[B.SAO_Y[s]?.[0]] || "binh"}">${esc(s)}</span>`).join(" ") || "—"}${x.tuanKhong ? " <small>tuần không</small>" : ""}</td><td>${dv ? `${esc(dv.text)}<br><small>${esc(dv.ten_god)}</small>` : "—"}</td></tr>`;
     }).join("");
-    return `<details class="lich-giai-thich"><summary>10 năm theo Bát Tự</summary>
+    return `<details class="lich-giai-thich in-mo"><summary>10 năm theo Bát Tự</summary>
         <div class="vh-scroll"><table class="vh-table vh-battu"><thead><tr><th>Năm</th><th>Chủ về</th><th>Gặp trụ nào</th><th>Sao</th><th>Đại vận</th></tr></thead><tbody>${rows}</tbody></table></div>
         <p class="lich-note">Năm Bát Tự đổi vào Lập xuân (khoảng 4/2 dương lịch), không phải mùng 1 Tết. Đại vận ghi theo lúc giữa năm.</p></details>`;
   }

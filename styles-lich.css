@@ -95,6 +95,8 @@
 .vh-table th { color: #5a4236; background: #f5ecdf; }
 .vh-scroll { overflow-x: auto; }
 .vh-battu { min-width: 620px; }
+.sl-tho > summary { cursor: pointer; color: #5a4236; font-weight: 600; }
+.sl-tho .json-toolbar { padding: 12px 0 0; }
 .vh-battu td { line-height: 1.55; }
 .vh-battu td:first-child, .vh-battu td:last-child, .vh-gap { white-space: nowrap; }
 .vh-gap { display: block; }
@@ -159,7 +161,7 @@
 
 /* Điện thoại: hiện đủ các tab, ô nhập đủ rộng, chữ ô nhập 16px để iOS không tự phóng to. */
 @media (max-width: 680px) {
-  .tabs { flex-wrap: wrap; gap: 2px 4px; padding: 5px; overflow: visible; }
+  .tabs { gap: 2px 4px; padding: 5px; }
   .tab-button { min-height: 38px; padding: 6px 9px; font-size: 13px; }
   .selector-bar label, .prompt-controls label, .lich-form label { min-width: 0; flex: 1 1 100%; }
   .lich-form button { flex: 1 1 auto; }
@@ -171,6 +173,9 @@
 
 /* In, lưu PDF: in tab đang mở, bỏ ô nhập và nút. */
 .lich-print { margin-left: auto; }
+/* Lá số in vừa một trang A4; mức thu nhỏ đo trên lá số nhiều sao nhất. */
+@media print and (orientation: portrait) { #tab-chart .tuvi-board { zoom: .72; } }
+@media print and (orientation: landscape) { #tab-chart .tuvi-board { zoom: .52; } }
 @media print {
   .tab-panel { display: none !important; }
   .tab-panel.active { display: block !important; }
@@ -179,7 +184,28 @@
   #tab-vankhan .vk-van-ban { border: 0; box-shadow: none; font-size: 14pt; }
   .tab-panel.active .lich-form, .lich-print, .lt-head button, .giapha-actions, .gp-actions, .update-notice, .chia-se-link, .so-la-so { display: none !important; }
   .card { box-shadow: none !important; break-inside: avoid; }
-  .lt-cell, .lich-badge, .tsh-num { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Trình duyệt mặc định không in màu nền: nét quẻ và thanh Ngũ Hành phải giữ lại. */
+  .lt-cell, .lich-badge, .tsh-num, .kd-line span, .element-bar, .element-fill, .luck-cycle { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .palace.selected { outline: 0; }
+  .vh-scroll, .kd-cuon { overflow: visible; }
+  .vh-battu { min-width: 0; }
+  .kd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #tab-kinhdich { zoom: .84; }
+  /* Báo cáo: bỏ các khung lồng nhau, tiêu đề không nằm trơ cuối trang. */
+  .bazi-section { break-inside: auto; }
+  .bazi-section, .inline-gemini-result, .inline-gemini-result .gemini-output { padding: 0; border: 0; background: none; }
+  .pillar-grid, .bazi-details > *, .bazi-section > :first-child, .gemini-heading { break-inside: avoid; }
+  .bazi-section > :first-child, .gemini-heading { break-after: avoid; }
+  .ai-lite-status, .ai-lite-fallback-note, .offline-meta { display: none !important; }
+  .luan-phan > summary { min-height: 0; padding: 10px 0 2px; }
+  .luan-than { padding: 0 0 6px; font-size: 13px; line-height: 1.5; }
+  .luan-phan > summary, .luan-than :is(h2, h3, h4, h5) { break-after: avoid; }
+  .luan-than :is(li, blockquote) { break-inside: avoid; }
+  .luan-than p:has(+ ul) { break-after: avoid; }
+  .dai-han-dai { zoom: .74; }
+  /* Chỉ in phần đã mở: 64 quẻ, lịch sử quẻ, giải thích thuật ngữ, ô đổi ngày. */
+  #kdHistory, .kd-item:not([open]), #tab-kinhdich label, .lich-giai-thich:not([open]), section[aria-labelledby="doiNgayTitle"] { display: none !important; }
+  #tab-kinhdich > section:not(:has(.kd-item[open])) { display: none; }
 }
 
 /* Chia sẻ link lá số */

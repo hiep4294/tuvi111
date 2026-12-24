@@ -27,3 +27,15 @@ test("in, lưu PDF in tab đang mở chứ không luôn in lá số", () => {
   assert.match(print, /\.tab-panel\.active\s*\{\s*display:\s*block !important;/);
   assert.match(print, /#tab-chart:not\(\.active\)\s*\{\s*display:\s*none !important;/);
 });
+
+test("bản in: lá số thu vừa một trang, nét quẻ và thanh Ngũ Hành không mất, phần cần đọc tự mở", () => {
+  const css = readFileSync(join(root, "styles-lich.css"), "utf8"), print = css.slice(css.lastIndexOf("@media print"));
+  for (const [huong, tran] of [["portrait", 0.75], ["landscape", 0.55]]) {
+    const z = Number(css.match(new RegExp(`@media print and \\(orientation: ${huong}\\) \\{ #tab-chart \\.tuvi-board \\{ zoom: (\\.\\d+)`))?.[1]);
+    assert.ok(z > 0.4 && z <= tran, `${huong}: ${z}`);
+  }
+  const giuMau = print.match(/([^{}]+)\{[^}]*print-color-adjust: exact/)[1];
+  for (const lop of [".kd-line span", ".element-fill", ".lich-badge", ".lt-cell"]) assert.ok(giuMau.includes(lop), lop);
+  assert.match(readFileSync(join(root, "offline-summary.js"), "utf8"), /beforeprint[\s\S]{0,200}\.luan-phan[^"]*\.in-mo/);
+  for (const tep of ["van-han-ui.js", "kinh-dich.js"]) assert.match(readFileSync(join(root, tep), "utf8"), /<details class="[^"]*\bin-mo\b/, tep);
+});

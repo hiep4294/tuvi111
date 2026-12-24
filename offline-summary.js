@@ -449,7 +449,7 @@
   // Khi in: mở hết các phần, in xong trả lại như cũ.
   let dangMo = null;
   window.addEventListener?.("beforeprint", () => {
-    dangMo = [...document.querySelectorAll(".luan-phan, .local-report-source")].map((d) => [d, d.open]);
+    dangMo = [...document.querySelectorAll(".luan-phan, .local-report-source, .in-mo")].map((d) => [d, d.open]);
     for (const [d] of dangMo) d.open = true;
   });
   window.addEventListener?.("afterprint", () => {

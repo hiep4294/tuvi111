@@ -25,6 +25,11 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Vận hạn năm: thêm cách khởi tháng Giêng từ tiểu hạn và bảng 10 năm theo Bát Tự.
 - Biểu tượng khi thêm vào màn hình chính; ảnh xem trước khi chia sẻ link.
 
+**In và hiển thị**
+- In / Lưu PDF: lá số vừa một trang A4, luôn đủ sao kể cả khi điện thoại đang xem gọn; nét quẻ và thanh Ngũ Hành không còn mất; báo cáo đầy đủ còn 13 trang; không in 64 quẻ đang đóng.
+- Máy tính: thấy đủ 17 tab, không phải kéo ngang; Đại vận hiện đủ 8 chặng và đánh dấu chặng đang đi.
+- Khối JSON (khoảng 1 triệu ký tự) chỉ ghi ra trang khi mở.
+
 ## Tab mới
 - **Ngày tốt**: chấm điểm theo Hoàng đạo, 12 Trực, 28 sao, ngày kỵ và xung tuổi (đối chiếu được hai tuổi). Có lịch tháng âm dương, lọc riêng thứ Bảy, Chủ nhật.
 - **Hướng hợp**: hướng nhà, hướng mộ (Bát trạch), hướng xuất hành theo ngày, hướng dẫn đo hướng bằng la bàn điện thoại.

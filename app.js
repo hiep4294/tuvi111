@@ -685,7 +685,10 @@ function renderBazi() {
   const percentages = b.element_balance.percentages;
   $("elementBalance").innerHTML = Object.entries(percentages).map(([el,val]) => `<div class="element-row"><b>${html(el)}</b><div class="element-bar"><div class="element-fill" style="width:${val}%;background:${elementColors[el]}"></div></div><span>${val}%</span></div>`).join("") + `<small>Vượng: ${html(b.element_balance.dominant)} · Yếu: ${html(b.element_balance.weakest)}</small>`;
   const luck = b.luck_cycles;
-  $("luckCycles").innerHTML = luck.cycles.map(c => `<div class="luck-cycle"><b>${html(c.text)}</b><br>${Number(c.start_age).toFixed(1)}–${Number(c.end_age).toFixed(1)} tuổi<br>${html(c.ten_god)}</div>`).join("");
+  // Tuổi vào giữa năm đang xem, để đánh dấu đại vận đang đi.
+  const [ny, nm, nd] = String(state.chart.normalized?.input_solar_datetime || "").slice(0, 10).split("-").map(Number);
+  const tuoi = Number(state.chart.annual?.year) + 0.5 - (ny + (nm - 1) / 12 + (nd - 1) / 365);
+  $("luckCycles").innerHTML = luck.cycles.map(c => `<div class="luck-cycle${tuoi >= c.start_age && tuoi < c.end_age ? " dang" : ""}"><b>${html(c.text)}</b><br>${Number(c.start_age).toFixed(1)}–${Number(c.end_age).toFixed(1)} tuổi<br>${html(c.ten_god)}</div>`).join("");
 }
 
 const palaceOrder = ["mệnh","phụ mẫu","phúc đức","điền trạch","quan lộc","nô bộc","thiên di","tật ách","tài bạch","tử tức","phu thê","huynh đệ"];
@@ -776,8 +779,10 @@ function renderCombined() {
   $("combinedContent").innerHTML = state.combinedAll ? topics.map(combinedReport).join("") : combinedReport(topics[state.selectedTopic]);
 }
 
+// Khối JSON dài khoảng 1 triệu ký tự nên chỉ ghi ra trang khi người dùng mở ra xem.
 function renderJson() {
-  $("jsonOutput").textContent = JSON.stringify(state.chart, null, 2);
+  if (!$("jsonRaw").open) return void ($("jsonOutput").textContent = "");
+  $("jsonOutput").textContent = state.chart ? JSON.stringify(state.chart, null, 2) : "Chưa có dữ liệu.";
 }
 
 async function buildPrompt() {
@@ -902,6 +907,7 @@ function bindEvents() {
     downloadText("luan-giai-gemini.txt", value);
   });
   $("clearGeminiButton").addEventListener("click", clearGeminiResult);
+  $("jsonRaw").addEventListener("toggle", renderJson);
   $("copyJsonButton").addEventListener("click", () => state.chart && copyText(JSON.stringify(state.chart,null,2)));
   $("downloadJsonButton").addEventListener("click", downloadJson);
   $("downloadJsonButton2").addEventListener("click", downloadJson);

@@ -183,6 +183,9 @@
       cuonToi($(`tab-${b.dataset.moTab}`));
     });
     ganThanhMuc();
+    // Bản in luôn đủ sao, kể cả khi đang xem gọn trên điện thoại.
+    root.addEventListener("beforeprint", () => $("tuviBoard")?.classList.remove("gon"));
+    root.addEventListener("afterprint", apGon);
   }
 
   root.LaSoUI = Object.freeze({ VERSION, ve, sauKhiLap, moCung });
