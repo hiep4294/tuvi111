@@ -14,7 +14,7 @@ test("an sao: engine khớp công thức sách (Mệnh, Thân, Cục, ~60 sao, T
     if (r.menh !== e.menh || r.than !== e.than) sai.push(`Mệnh/Thân ${ex}`);
     for (const [ten, pos] of Object.entries(r.S)) {
       const ep = [...(e.S[ten] || [])].sort((a, b) => a - b), rp = [...pos].sort((a, b) => a - b);
-      const ok = ten === "Phúc đức" || ten === "Quan phù" ? rp.every((p) => ep.includes(p)) : ep.join() === rp.join();
+      const ok = ten === "Phúc đức" ? rp.every((p) => ep.includes(p)) : ep.join() === rp.join();
       if (!ok) sai.push(`${ten} ${ex}`);
     }
     if ([...r.tuan].sort().join() !== [...e.tuan].sort().join() || [...r.triet].sort().join() !== [...e.triet].sort().join()) sai.push(`Tuần/Triệt ${ex}`);

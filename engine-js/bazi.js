@@ -106,7 +106,7 @@
   }
   function pillar(stem, branch, dayStem, label) {
     const hidden = HIDDEN_STEMS[branch].map((hs) => ({ stem_id: hs, stem: STEMS[hs], element: ELEMENTS[STEM_ELEMENT[hs]], yin_yang: YIN_YANG[pm(hs, 2)],
-      ten_god: hs === dayStem ? "Nhật chủ" : tenGod(dayStem, hs) }));
+      ten_god: tenGod(dayStem, hs) }));
     return { label, stem_id: stem, stem: STEMS[stem], branch_id: branch, branch: BRANCHES[branch], text: `${STEMS[stem]} ${BRANCHES[branch]}`,
       stem_element: ELEMENTS[STEM_ELEMENT[stem]], branch_element: ELEMENTS[BRANCH_ELEMENT[branch]], yin_yang: YIN_YANG[pm(stem, 2)],
       ten_god: label === "Ngày" ? "Nhật chủ" : tenGod(dayStem, stem), hidden_stems: hidden, nap_am: A.nguHanhNapAm(branch + 1, stem + 1, true) };
@@ -142,7 +142,7 @@
     pillars.forEach(([stem, branch], pi) => {
       if (pi !== 2) { const n = tenGod(dayStem, stem); r.set(n, (r.get(n) ?? 0.0) + 1.0); }
       const hidden = HIDDEN_STEMS[branch], w = HIDDEN_WEIGHTS[hidden.length];
-      hidden.forEach((hs, i) => { const n = hs === dayStem ? "Nhật chủ" : tenGod(dayStem, hs); r.set(n, (r.get(n) ?? 0.0) + w[i]); });
+      hidden.forEach((hs, i) => { const n = tenGod(dayStem, hs); r.set(n, (r.get(n) ?? 0.0) + w[i]); });
     });
     const out = {};
     for (const k of [...r.keys()].sort(cmpStr)) out[k] = round(r.get(k), 2);

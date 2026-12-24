@@ -9,7 +9,7 @@ const CUC = { Thủy: 2, Mộc: 3, Kim: 4, Thổ: 5, Hỏa: 6 };
 const grp = (z) => [[3,7,11],[9,1,5],[6,10,2],[12,4,8]].findIndex((g) => g.includes(z));
 const TS = ["Tràng sinh","Mộc dục","Quan đới","Lâm quan","Đế vượng","Suy","Bệnh","Tử","Mộ","Tuyệt","Thai","Dưỡng"];
 const TT = ["Thái tuế","Thiếu dương","Tang môn","Thiếu âm","Quan phù","Tử phù","Tuế phá","Long đức","Bạch hổ","Phúc đức","Điếu khách","Trực phù"];
-const BS = ["Bác sỹ","Lực sĩ","Thanh long","Tiểu hao","Tướng quân","Tấu thư","Phi liêm","Hỷ thần","Bệnh phù","Đại hao","Phục binh"];
+const BS = ["Bác sỹ","Lực sĩ","Thanh long","Tiểu hao","Tướng quân","Tấu thư","Phi liêm","Hỷ thần","Bệnh phù","Đại hao","Phục binh","Quan phủ"];
 const HOA = { 1: ["Liêm trinh","Phá quân","Vũ khúc","Thái Dương"], 2: ["Thiên cơ","Thiên lương","Tử vi","Thái âm"], 3: ["Thiên đồng","Thiên cơ","Văn xương","Liêm trinh"],
   4: ["Thái âm","Thiên đồng","Thiên cơ","Cự môn"], 5: ["Tham lang","Thái âm","Hữu bật","Thiên cơ"], 6: ["Vũ khúc","Tham lang","Thiên lương","Văn Khúc"],
   7: ["Thái Dương","Vũ khúc","Thiên đồng","Thái âm"], 8: ["Cự môn","Thái Dương","Văn Khúc","Văn xương"], 9: ["Thiên lương","Tử vi","Tả phù","Vũ khúc"], 10: ["Phá quân","Cự môn","Thái âm","Tham lang"] };
