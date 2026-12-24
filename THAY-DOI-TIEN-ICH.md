@@ -22,6 +22,8 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 **Tính năng mới**
 - Nhập ngày sinh âm lịch; so 13 giờ sinh khi không nhớ rõ giờ; tab Tra cứu 317 mục; lưu ảnh lá số; sao lưu và khôi phục dữ liệu (không ghi mã AI vào tệp).
 - Bấm vào cung hoặc sao để đọc giải thích; dải đại hạn; xem gọn trên điện thoại; báo cáo 18 phần đóng mở được.
+- Tab Tổng hợp viết lại: 7 chủ đề, mỗi chủ đề có lời Tử Vi, lời Bát Tự, câu so sánh hai bên, năm đáng chú ý và việc nên làm. Trước đây chỉ liệt kê dữ liệu thô, lẫn tiếng Anh. Lá số trẻ dưới 16 tuổi có lời riêng.
+- Tab Quan hệ cung: mỗi loại quan hệ (đối cung, tam hợp, giáp cung…) có một câu giải thích.
 - Vận hạn năm: thêm cách khởi tháng Giêng từ tiểu hạn và bảng 10 năm theo Bát Tự.
 - Biểu tượng khi thêm vào màn hình chính; ảnh xem trước khi chia sẻ link.
 

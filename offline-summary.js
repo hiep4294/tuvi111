@@ -111,8 +111,11 @@
     return ra.join(" – ");
   }
 
-  function motSaoChinh(star, cung) {
-    const o = nghia(starName(star)), d = doSang(star), dong = du.cung?.chinhTinh?.(starName(star), cung) || o?.y || "";
+  // Bỏ câu chỉ dành cho giới còn lại ("Với nữ, …", "Với nam, …").
+  const theoGioi = (chart, text) => String(text || "").replace(chart?.heaven?.gender === "Nữ" ? /Với nam, [^.]*\.\s*/g : /Với nữ, [^.]*\.\s*/g, "").trim();
+
+  function motSaoChinh(chart, star, cung) {
+    const o = nghia(starName(star)), d = doSang(star), dong = theoGioi(chart, du.cung?.chinhTinh?.(starName(star), cung) || o?.y);
     const sang = !o || !d ? "" : d.muc >= 1 ? ` Nét chung khi sao sáng: ${thuong(o.sang)}` : d.muc < 0 ? ` Nét chung khi sao tối: ${thuong(o.toi)}` : " Độ sáng trung bình, tùy các sao đi cùng.";
     return `- **${tenSao(star)}:** ${dong}${sang}`;
   }
@@ -120,14 +123,14 @@
   function phanChinhTinh(chart, palace, cung) {
     const ds = chinhTinh(palace);
     if (ds.length) {
-      const dong = ds.map((star) => motSaoChinh(star, cung));
+      const dong = ds.map((star) => motSaoChinh(chart, star, cung));
       const doi = du.cung?.dongCung?.(ds.map(starName));
       if (doi) dong.push(`- **Hai sao đứng chung (${doi.ten}):** ${doi.y}`);
       return ["**Sao chính**", ...dong].join("\n");
     }
     const dong = [`**Cung không có sao chính (vô chính diệu).** ${du.cung?.voChinhDieu?.(cung) || "Đọc theo cung đối diện và hai cung tam hợp."}`];
     const doi = cungTheoChi(chart, xoay(palace.branch_id, 6)), muon = chinhTinh(doi);
-    if (muon.length) dong.push("", `Mượn sao của cung đối diện là ${caiTen(doi.palace_name)}, lực nhẹ hơn sao đứng tại chỗ:`, ...muon.map((star) => `- **${tenSao(star)}:** ${du.cung?.chinhTinh?.(starName(star), cung) || nghia(starName(star))?.y || ""}`));
+    if (muon.length) dong.push("", `Mượn sao của cung đối diện là ${caiTen(doi.palace_name)}, lực nhẹ hơn sao đứng tại chỗ:`, ...muon.map((star) => `- **${tenSao(star)}:** ${theoGioi(chart, du.cung?.chinhTinh?.(starName(star), cung) || nghia(starName(star))?.y)}`));
     return dong.join("\n");
   }
 
@@ -259,7 +262,7 @@
     const b = chart?.bazi || {}, dm = b.day_master || {}, can = b.element_balance || {}, B = du.batTu, r = B?.moRong?.(b, namXem(chart)) || null;
     const tru = Array.isArray(b.pillars) ? b.pillars : [], text = tru.map((p) => (typeof p === "string" ? p : p?.text || "")).filter(Boolean);
     const phan = ["## XIII. TỨ TRỤ BÁT TỰ – NGŨ HÀNH", `### ${text.join(" – ") || "chưa đủ dữ liệu"}`];
-    phan.push(`**Nhật chủ (can ngày sinh, chỉ chính mình):** ${dm.stem || "—"} ${dm.element || "—"}, ${dm.yin_yang || "—"}. Sức: ${thuong(dm.preliminary_strength || "chưa rõ")}${dm.support_ratio_percent != null ? `, phần trợ giúp ${phay(dm.support_ratio_percent)}%` : ""}.`);
+    phan.push(`**Nhật chủ (can ngày sinh, chỉ chính mình):** ${dm.stem || "—"} ${dm.element || "—"}, ${dm.yin_yang || "—"}. Sức: ${thuong(dm.preliminary_strength || "chưa rõ")}${dm.support_ratio_percent != null ? `, phần trợ giúp ${phay(dm.support_ratio_percent)}%` : ""}.${B?.CAN_Y?.[dm.stem] ? ` ${B.CAN_Y[dm.stem]}` : ""}`);
     const pc = can.percentages ? Object.entries(can.percentages).map(([k, v]) => `${k} ${phay(v)}%`).join(", ") : "";
     phan.push(`**Ngũ Hành:** ${pc ? `${pc}. ` : ""}Nhiều nhất ${can.dominant || "—"}, ít nhất ${can.weakest || "—"}. Hành giúp cân bằng (tính sơ bộ): ${(dm.balancing_elements_preliminary || []).join(", ") || "chưa rõ"}. Đây không phải cách “thiếu gì bù nấy”.`);
     if (r) {
@@ -420,6 +423,15 @@
     return { palace, index, ten: cung, md: thanBai(buildPalaceSection(chart, PALACE_ORDER[index] || cung, Math.max(0, index))).replace(/^### .*\n+/, ""), luu: luu.length ? [`**Sao lưu năm ${namXem(chart)}**`, ...luu].join("\n") : "" };
   }
 
+  // Tóm lược một cung cho tab Tổng hợp: lời từng sao chính, chỗ dựa, chỗ cần giữ, việc nên làm.
+  function tomLuocCung(chart, ten) {
+    const palace = timCung(chart, ten);
+    if (!palace) return null;
+    const cung = caiTen(palace.palace_name), index = PALACE_ORDER.findIndex((x) => normalize(x) === normalize(cung)), ds = chinhTinh(palace);
+    const chinh = ds.length ? ds.map((s) => ({ ten: tenSao(s), y: theoGioi(chart, du.cung?.chinhTinh?.(starName(s), cung) || nghia(starName(s))?.y) })) : [{ ten: "Không có sao chính", y: du.cung?.voChinhDieu?.(cung) || "" }];
+    return { branchId: palace.branch_id, chi: palace.branch_name, cung, chinh, ...manhYeu(palace, cung), nenLam: NEN_LAM[index] || "" };
+  }
+
   // Mở đúng phần rồi cuộn tới; dùng cho mục lục và cho nút đọc luận cung trên lá số.
   function moPhan(id) {
     const el = document.getElementById(`luan-${id}`);
@@ -479,6 +491,6 @@
     }
   }
 
-  window.OfflineReading = Object.freeze({ VERSION, PALACE_ORDER, buildOfflineReading, readingToText, normalize, luanCung, moPhan, moCung });
+  window.OfflineReading = Object.freeze({ VERSION, PALACE_ORDER, buildOfflineReading, readingToText, normalize, luanCung, tomLuocCung, moPhan, moCung });
   window.renderOfflineSummary = renderOfflineSummary;
 })();

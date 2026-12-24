@@ -95,6 +95,18 @@
 .vh-table th { color: #5a4236; background: #f5ecdf; }
 .vh-scroll { overflow-x: auto; }
 .vh-battu { min-width: 620px; }
+/* Tab Tổng hợp */
+.th-mo { margin: 0 4px 10px; }
+.th-cot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.th-chu-de h3 { margin: 14px 0 6px; font-size: 16px; color: var(--accent); }
+.th-cot h3 { margin-top: 0; }
+.th-cot h4 { margin: 12px 0 4px; font-size: 15px; }
+.th-cot h3 + h4 { margin-top: 0; }
+.th-chu-de ul { margin: 4px 0 8px; padding-left: 20px; }
+.th-chu-de li { margin: 5px 0; }
+.th-chu-de :is(li, p) { line-height: 1.55; font-size: 15px; }
+.th-ket { padding: 10px 12px; border-left: 4px solid var(--accent-2); background: #f7efe3; }
+@media (max-width: 760px) { .th-cot { grid-template-columns: minmax(0, 1fr); } }
 .sl-tho > summary { cursor: pointer; color: #5a4236; font-weight: 600; }
 .sl-tho .json-toolbar { padding: 12px 0 0; }
 .vh-battu td { line-height: 1.55; }
@@ -203,6 +215,16 @@
   .luan-than :is(li, blockquote) { break-inside: avoid; }
   .luan-than p:has(+ ul) { break-after: avoid; }
   .dai-han-dai { zoom: .74; }
+  /* Quan hệ cung và Tổng hợp: khổ giấy hẹp hơn 760 px nên phải đặt lại số cột. */
+  #tab-relations .relation-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #tab-relations .relation-report { padding: 0; border: 0; zoom: .8; }
+  #tab-relations .relation-item, #tab-combined :is(.system-column, .th-ket, li) { break-inside: avoid; }
+  #tab-combined .th-cot { grid-template-columns: 1fr 1fr; }
+  #tab-combined .nut-chu { display: none; }
+  #tab-combined :is(li, p) { font-size: 13px; line-height: 1.45; }
+  #tab-combined .combined-container { display: block; zoom: .92; }
+  #tab-combined .th-chu-de { margin-bottom: 14px; padding: 0; border: 0; break-inside: auto; }
+  #tab-combined :is(h2, h3, h4, .th-ket) { break-after: avoid; }
   /* Chỉ in phần đã mở: 64 quẻ, lịch sử quẻ, giải thích thuật ngữ, ô đổi ngày. */
   #kdHistory, .kd-item:not([open]), #tab-kinhdich label, .lich-giai-thich:not([open]), section[aria-labelledby="doiNgayTitle"] { display: none !important; }
   #tab-kinhdich > section:not(:has(.kd-item[open])) { display: none; }

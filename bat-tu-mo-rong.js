@@ -13,6 +13,19 @@
   const mod = (n, m) => ((n % m) + m) % m;
 
   /* ---------- Thập thần ---------- */
+  // Tính của can ngày sinh (Nhật chủ), theo hình ảnh quen dùng trong sách Bát Tự.
+  const CAN_Y = Object.freeze({
+    "Giáp": "Ví như cây lớn. Thẳng, có chí, chậm đổi ý.",
+    "Ất": "Ví như cây leo, hoa cỏ. Mềm, khéo, biết tìm chỗ dựa.",
+    "Bính": "Ví như mặt trời. Nhiệt tình, rộng rãi, dễ nóng.",
+    "Đinh": "Ví như ngọn đèn. Ấm, tinh ý, hay nghĩ.",
+    "Mậu": "Ví như núi, đất lớn. Vững, giữ lời, chậm mà chắc.",
+    "Kỷ": "Ví như đất vườn. Kín đáo, chăm chút, hay lo.",
+    "Canh": "Ví như sắt thép. Cứng, dứt khoát, trọng lẽ phải.",
+    "Tân": "Ví như ngọc, trang sức. Kỹ tính, tự trọng, thích đẹp.",
+    "Nhâm": "Ví như sông lớn. Lanh, rộng, thích đi và đổi.",
+    "Quý": "Ví như mưa, sương. Nhẹ nhàng, nhạy, nghĩ sâu.",
+  });
   const THAP_THAN = {
     "Tỷ Kiên": "người ngang vai: anh em, bạn; tự lập, cạnh tranh lành mạnh",
     "Kiếp Tài": "chia phần, giành phần: dám làm, dễ hao tiền vì người khác",
@@ -181,7 +194,7 @@
     };
   }
 
-  const api = Object.freeze({ VERSION, CAN, CHI, HANH, THAP_THAN, TS_Y, SAO_Y, QH_Y, thapThan, truongSinh, saoTrongTru, tamKy, quanHe, tuanKhong, thaiNguyen, menhCung, truNam, ten, xetNam, moRong });
+  const api = Object.freeze({ VERSION, CAN, CHI, HANH, CAN_Y, THAP_THAN, TS_Y, SAO_Y, QH_Y, thapThan, truongSinh, saoTrongTru, tamKy, quanHe, tuanKhong, thaiNguyen, menhCung, truNam, ten, xetNam, moRong });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.BatTuMoRong = api;
 })(typeof window !== "undefined" ? window : globalThis);

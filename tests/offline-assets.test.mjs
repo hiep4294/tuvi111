@@ -38,4 +38,9 @@ test("bản in: lá số thu vừa một trang, nét quẻ và thanh Ngũ Hành 
   for (const lop of [".kd-line span", ".element-fill", ".lich-badge", ".lt-cell"]) assert.ok(giuMau.includes(lop), lop);
   assert.match(readFileSync(join(root, "offline-summary.js"), "utf8"), /beforeprint[\s\S]{0,200}\.luan-phan[^"]*\.in-mo/);
   for (const tep of ["van-han-ui.js", "kinh-dich.js"]) assert.match(readFileSync(join(root, tep), "utf8"), /<details class="[^"]*\bin-mo\b/, tep);
+  // Hai tab dạng lưới: thanh chọn không in ra (lớp lich-form) và giữ nhiều cột trên khổ A4.
+  for (const [tab, luoi] of [["relations", ".relation-grid"], ["combined", ".th-cot"]]) {
+    assert.match(html, new RegExp(`id="tab-${tab}"[^>]*>\\s*<div class="[^"]*\\blich-form\\b`), tab);
+    assert.match(print, new RegExp(`#tab-${tab} \\${luoi} \\{ grid-template-columns: (?:repeat\\(3|1fr 1fr)`), luoi);
+  }
 });

@@ -723,9 +723,20 @@ function detailsChips(details) {
   if (!details?.length) return '<span class="muted">—</span>';
   return `<div class="star-chips">${details.map(s => `<span class="star-chip" style="color:${html(s.element_color || '#333')}">${html(s.label || `${s.name} (${s.element_name})`)}</span>`).join("")}</div>`;
 }
+// Mỗi loại quan hệ một câu, xếp theo mức ảnh hưởng quen dùng: bản cung, đối cung, tam hợp, rồi tới các cung còn lại.
+const QUAN_HE_CUNG = {
+  "Bản cung": "Cung đang xem. Đọc cung này trước.",
+  "Đối cung": "Cung đối diện, chiếu thẳng sang; ảnh hưởng mạnh nhất sau bản cung.",
+  "Tam hợp": "Cùng nhóm ba cung, đỡ nhau lâu dài.",
+  "Giáp cung": "Cung nằm sát bên; xem hai bên đang đỡ hay đang kẹp.",
+  "Nhị hợp": "Hợp kín với bản cung; sức nhẹ hơn tam hợp.",
+  "Tương hại": "Dễ vướng mắc ngầm với bản cung; chỉ đọc thêm.",
+  "Tương phá": "Dễ sứt mẻ, dở dang với bản cung; chỉ đọc thêm.",
+};
 function relationItem(title, item) {
   if (!item) return "";
   return `<article class="relation-item"><h3>${html(title)} · ${html(item.palace)} tại ${html(item.branch)}</h3>
+    <p class="lich-note">${html(QUAN_HE_CUNG[title.replace(/ \d+$/, "")] || "")}</p>
     <p><span class="detail-label">Chính tinh:</span> ${detailsChips(item.major_star_details)}</p>
     <p><span class="detail-label">Sao tốt:</span> ${detailsChips(item.good_star_details)}</p>
     <p><span class="detail-label">Sao xấu:</span> ${detailsChips(item.bad_star_details)}</p>
@@ -754,29 +765,11 @@ function renderRelations() {
     : relationReport(relations[String(state.selectedBranch)]);
 }
 
-function genericFacts(obj, depth=0) {
-  if (obj == null) return "—";
-  if (typeof obj !== "object") return html(obj);
-  if (Array.isArray(obj)) return obj.slice(0,12).map(x => typeof x === "object" ? `<div class="fact-card">${genericFacts(x,depth+1)}</div>` : html(x)).join("");
-  if (obj.label && obj.text) return `<b>${html(obj.label)}:</b> ${html(obj.text)}`;
-  return Object.entries(obj).filter(([k]) => !["details","cycles","tu_vi_facts"].includes(k)).slice(0,16).map(([k,v]) => `<div class="fact-card"><b>${html(labelKey(k))}:</b> ${genericFacts(v,depth+1)}</div>`).join("");
-}
-function labelKey(k) {
-  const map = {day_master:"Nhật chủ",month_pillar:"Trụ tháng",year_pillar:"Trụ năm",hour_pillar:"Trụ giờ",element_balance:"Ngũ Hành",dominant_element:"Hành vượng",weakest_element:"Hành yếu",wealth:"Tài tinh",officer:"Quan/Sát",resource:"Ấn tinh",output:"Thực/Thương",peer:"Tỷ/Kiếp",peer_resource:"Tỷ/Kiếp + Ấn",luck_cycles:"Đại vận",day_branch_spouse_palace:"Cung phối ngẫu",spouse_ten_gods:"Sao phối ngẫu",spouse_rule:"Quy tắc"};
-  return map[k] || k.replaceAll('_',' ');
-}
-function combinedReport(topic) {
-  const signals = state.chart.combined_analysis.cross_system_signals || [];
-  return `<section class="combined-report card"><h2>${html(topic.topic)}</h2><div class="combined-columns">
-    <article class="system-column"><h3>Tử Vi</h3>${(topic.tu_vi_facts || []).map(f => `<div class="fact-card"><b>${html(f.palace)} tại ${html(f.branch)}</b>${relationItem("Bản cung",f.self)}${relationItem("Đối cung",f.opposite)}</div>`).join('')}</article>
-    <article class="system-column"><h3>Bát Tự</h3>${genericFacts(topic.bat_tu_facts)}</article>
-    <article class="system-column"><h3>Đối chiếu</h3>${signals.map(s => `<div class="signal"><b>${html(s.relation)}</b><br>Tử Vi: ${html(s.tu_vi)} · Bát Tự: ${html(s.bat_tu)}${s.note ? '<br><small>'+html(s.note)+'</small>' : ''}</div>`).join('')}<div class="fact-card">Phần mềm chỉ chuẩn hóa dữ kiện. Kết luận diễn giải được tạo qua tab Prompt AI.</div></article>
-  </div></section>`;
-}
 function renderCombined() {
   if (!state.chart) return $("combinedContent").innerHTML = '<div class="empty-state card">Chưa có lá số.</div>';
   const topics = state.chart.combined_analysis.topics || [];
-  $("combinedContent").innerHTML = state.combinedAll ? topics.map(combinedReport).join("") : combinedReport(topics[state.selectedTopic]);
+  const ve = (_, i) => window.TongHop.html(state.chart, i); // tong-hop.js
+  $("combinedContent").innerHTML = state.combinedAll ? topics.map(ve).join("") : ve(null, state.selectedTopic);
 }
 
 // Khối JSON dài khoảng 1 triệu ký tự nên chỉ ghi ra trang khi người dùng mở ra xem.
