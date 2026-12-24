@@ -369,7 +369,7 @@ function rejectPendingRequests(error) {
 
 // Bộ máy JavaScript (nhanh, ~156 KB) là mặc định. Bộ máy Python (Pyodide) giữ làm dự phòng:
 // tự chuyển sang nếu bản JS lỗi khi khởi động, hoặc ép dùng bằng ?engine=python / localStorage tuvi-engine=python.
-const ENGINE_WORKERS = { js: "engine-js-worker.js?v=1.0.0", python: "engine-worker.js?v=1.23" };
+const ENGINE_WORKERS = { js: "engine-js-worker.js?v=1.1.0", python: "engine-worker.js?v=1.24" };
 function engineChoice() {
   try {
     const q = new URLSearchParams(location.search).get("engine");

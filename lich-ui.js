@@ -45,9 +45,28 @@
         <dt>Tuổi</dt><dd>${esc(tuoi)}</dd>
         <dt>Giờ hoàng đạo</dt><dd>${esc(gio)}</dd>
         <dt>Xuất hành</dt><dd>Hỷ thần hướng ${esc(a.xuatHanh.hyThan)}, Tài thần hướng ${esc(a.xuatHanh.taiThan)}</dd>
+        ${saoNgayDong(a)}
         <dt>Điểm</dt><dd>${a.score} (${esc(a.reasons.join("; "))})</dd>
         ${phatGiaoDong(a.solar)}
       </dl>`;
+  }
+
+  /* Sao trong ngày, Bành Tổ bách kỵ, giờ xuất hành Lý Thuần Phong (sao-ngay.js). */
+  function saoNgayDong(a) {
+    const s = a.saoNgay;
+    if (!s || !a.gioXuatHanh?.length) return "";
+    const ds = (list, trong) => list.length
+      ? `<ul class="sao-ngay">${[...list].sort((x, y) => Number(y.manh) - Number(x.manh)).map((x) => `<li${x.manh ? ' class="manh"' : ""}><b>${esc(x.ten)}</b>: ${esc(x.y)}</li>`).join("")}</ul>` : trong;
+    const gio = a.gioXuatHanh.map((g) => `<tr><td>${esc(g.gio)}</td><td>${esc(g.chi)}</td><td><span class="lich-badge ${g.tot ? "lich-tot" : "lich-xau"}">${esc(g.ten)}</span></td><td>${esc(g.y)}</td></tr>`).join("");
+    const gioTot = a.gioXuatHanh.filter((g) => g.tot).map((g) => g.gio).join(", ");
+    return `<dt>Sao tốt</dt><dd>${ds(s.tot, "Không có sao đáng kể")}</dd>
+        <dt>Sao xấu</dt><dd>${ds(s.xau, "Không có sao đáng kể")}</dd>
+        <dt>Kiêng theo Bành Tổ</dt><dd>${a.banhTo.map((b) => `${esc(b.theo)}: ${esc(b.kieng)} (${esc(b.vi)})`).join("; ")}</dd>
+        <dt>Giờ xuất hành</dt><dd>Giờ tốt: ${esc(gioTot)}
+          <details class="sao-ngay-gio"><summary>Xem đủ 12 giờ (theo Lý Thuần Phong)</summary>
+            <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Giờ</th><th>Chi</th><th>Loại</th><th>Ý nghĩa</th></tr></thead><tbody>${gio}</tbody></table></div>
+            <p class="lich-note">Có lịch đổi chỗ Tốc Hỷ và Lưu Niên. Giờ này để chọn lúc ra khỏi nhà; giờ hoàng đạo dùng cho việc làm lễ.</p>
+          </details></dd>`;
   }
 
   /* Phật giáo: ngày chay, ngày vía của ngày đang xem (phat-giao.js). */

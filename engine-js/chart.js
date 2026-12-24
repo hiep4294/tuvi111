@@ -80,6 +80,7 @@
     const menhId = A.nguHanh(A.nguHanhNapAm(chiNam, canNam)).id;
     const relationText = REL[String(A.sinhKhac(menhId, cuc.id))] ?? "Quan hệ Mệnh–Cục chưa xác định";
     const displayMenh = referenceBranch(board.cungMenh), displayThan = referenceBranch(board.cungThan);
+    // Thuận lý: tuổi Dương an Mệnh ở cung Dương, tuổi Âm an Mệnh ở cung Âm; không xét giới tính.
     const menhYY = displayMenh % 2 === 1 ? 1 : -1;
     const body = palaces.find((p) => p.is_body);
     const monthBranch = pmod(n.chart_lunar_month + 1, 12) + 1;
@@ -98,7 +99,7 @@
       cuc: cuc.tenCuc,
       menh_cuc_relation: relationText,
       am_duong_year: thienCan[canNam].amDuong === 1 ? "Dương" : "Âm",
-      am_duong_menh: menhYY * data.gender === 1 ? "Âm dương thuận lý" : "Âm dương nghịch lý",
+      am_duong_menh: menhYY === thienCan[canNam].amDuong ? "Âm dương thuận lý" : "Âm dương nghịch lý",
       menh_chu: diaChi[chiNam].menhChu,
       than_chu: diaChi[chiNam].thanChu,
       menh_branch: displayMenh, than_branch: displayThan, legacy_menh_branch: board.cungMenh, legacy_than_branch: board.cungThan,

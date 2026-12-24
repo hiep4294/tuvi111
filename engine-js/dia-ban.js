@@ -122,7 +122,7 @@
     tb.chiNgayTen = diaChi[tb.chiNgay].tenChi;
     const cungAmDuong = pmod(db.cungMenh, 2) === 1 ? 1 : -1;
     tb.amDuongNamSinh = pmod(tb.chiNam, 2) === 1 ? "Dương" : "Âm";
-    tb.amDuongMenh = cungAmDuong * tb.gioiTinh === 1 ? "Âm dương thuận lý" : "Âm dương nghịch lý";
+    tb.amDuongMenh = cungAmDuong === (pmod(tb.chiNam, 2) === 1 ? 1 : -1) ? "Âm dương thuận lý" : "Âm dương nghịch lý";
     const cuc = timCuc(db.cungMenh, tb.canNam);
     tb.hanhCuc = nguHanh(cuc).id;
     tb.tenCuc = nguHanh(cuc).tenCuc;

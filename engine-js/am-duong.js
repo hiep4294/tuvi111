@@ -46,12 +46,12 @@
   function sinhKhac(hanh1, hanh2) { return MA_TRAN_SINH_KHAC[hanh1][hanh2]; }
 
   const BAN_MENH = {
-    K1: "HẢI TRUNG KIM", T1: "GIÁNG HẠ THỦY", H1: "TÍCH LỊCH HỎA", O1: "BÍCH THƯỢNG THỔ", M1: "TANG ÐỐ MỘC",
-    T2: "ÐẠI KHÊ THỦY", H2: "LƯ TRUNG HỎA", O2: "THÀNH ÐẦU THỔ", M2: "TÒNG BÁ MỘC", K2: "KIM BẠCH KIM",
-    H3: "PHÚ ÐĂNG HỎA", O3: "SA TRUNG THỔ", M3: "ÐẠI LÂM MỘC", K3: "BẠCH LẠP KIM", T3: "TRƯỜNG LƯU THỦY",
-    K4: "SA TRUNG KIM", T4: "THIÊN HÀ THỦY", H4: "THIÊN THƯỢNG HỎA", O4: "LỘ BÀN THỔ", M4: "DƯƠNG LIỄU MỘC",
-    T5: "TRUYỀN TRUNG THỦY", H5: "SƠN HẠ HỎA", O5: "ÐẠI TRẠCH THỔ", M5: "THẠCH LỰU MỘC", K5: "KIẾM PHONG KIM",
-    H6: "SƠN ÐẦU HỎA", O6: "ỐC THƯỢNG THỔ", M6: "BÌNH ÐỊA MỘC", K6: "XOA XUYẾN KIM", T6: "ÐẠI HẢI THỦY",
+    K1: "HẢI TRUNG KIM", T1: "GIẢN HẠ THỦY", H1: "TÍCH LỊCH HỎA", O1: "BÍCH THƯỢNG THỔ", M1: "TANG ĐỐ MỘC",
+    T2: "ĐẠI KHÊ THỦY", H2: "LƯ TRUNG HỎA", O2: "THÀNH ĐẦU THỔ", M2: "TÙNG BÁCH MỘC", K2: "KIM BẠCH KIM",
+    H3: "PHÚ ĐĂNG HỎA", O3: "SA TRUNG THỔ", M3: "ĐẠI LÂM MỘC", K3: "BẠCH LẠP KIM", T3: "TRƯỜNG LƯU THỦY",
+    K4: "SA TRUNG KIM", T4: "THIÊN HÀ THỦY", H4: "THIÊN THƯỢNG HỎA", O4: "LỘ BÀNG THỔ", M4: "DƯƠNG LIỄU MỘC",
+    T5: "TUYỀN TRUNG THỦY", H5: "SƠN HẠ HỎA", O5: "ĐẠI TRẠCH THỔ", M5: "THẠCH LỰU MỘC", K5: "KIẾM PHONG KIM",
+    H6: "SƠN ĐẦU HỎA", O6: "ỐC THƯỢNG THỔ", M6: "BÌNH ĐỊA MỘC", K6: "THOA XUYẾN KIM", T6: "ĐẠI HẢI THỦY",
   };
   const F = false;
   const MA_TRAN_NAP_AM = [

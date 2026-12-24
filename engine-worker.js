@@ -1,4 +1,4 @@
-/* Tu Vi + Bat Tu Web - self-hosted Pyodide worker v1.23 */
+/* Tu Vi + Bat Tu Web - self-hosted Pyodide worker v1.24 */
 const PYODIDE_VERSION = "0.27.7";
 const PYODIDE_BASE = new URL("./vendor/pyodide/", self.location.href).href;
 const PYODIDE_SCRIPT = new URL("pyodide.js", PYODIDE_BASE).href;

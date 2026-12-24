@@ -6,7 +6,9 @@
 (function (root) {
   "use strict";
 
-  const VERSION = "1.3.0";
+  const VERSION = "1.4.0";
+  // Sao trong ngày nằm ở sao-ngay.js (nạp trước); thiếu tệp đó thì vẫn xem được ngày, chỉ không có phần sao.
+  const SN = root.SaoNgay || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./sao-ngay.js") : null);
   const TZ = 7;
   const PI = Math.PI;
   const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
@@ -251,13 +253,31 @@
 
   /* ---------- Mục đích ---------- */
   // Điểm Trực theo việc: +2 rất hợp, +1 hợp, 0 bình thường, -1 kém, -2 kỵ, -3 rất kỵ.
+  // saoTot/saoXau: các sao trong ngày (sao-ngay.js) có liên quan riêng tới việc đó, mỗi sao cộng/trừ 1 điểm (tối đa 2).
   const MUC_DICH = {
     chung: { ten: "Việc chung", truc: { Kiến: 0, Trừ: 0, Mãn: 1, Bình: 0, Định: 1, Chấp: 0, Phá: -3, Nguy: -2, Thành: 2, Thu: 0, Khai: 2, Bế: -2 } },
-    cuoi_hoi: { ten: "Cưới hỏi, dạm ngõ", truc: { Kiến: 1, Trừ: -1, Mãn: 1, Bình: 0, Định: 2, Chấp: 0, Phá: -3, Nguy: -3, Thành: 2, Thu: 0, Khai: 1, Bế: -3 }, kyTamNuong: true },
-    dong_tho: { ten: "Động thổ, khởi công xây dựng", truc: { Kiến: -2, Trừ: 0, Mãn: 1, Bình: 1, Định: 1, Chấp: 2, Phá: -3, Nguy: -2, Thành: 2, Thu: -1, Khai: 2, Bế: -2 } },
-    khai_truong: { ten: "Khai trương, ký kết, giao dịch", truc: { Kiến: 1, Trừ: -1, Mãn: 2, Bình: 0, Định: 2, Chấp: 0, Phá: -3, Nguy: -2, Thành: 2, Thu: -2, Khai: 2, Bế: -3 } },
-    xuat_hanh: { ten: "Xuất hành, đi xa", truc: { Kiến: 2, Trừ: 0, Mãn: 1, Bình: 0, Định: -1, Chấp: -2, Phá: -3, Nguy: -3, Thành: 2, Thu: 0, Khai: 1, Bế: -2 }, kyTamNuong: true },
-    nhap_trach: { ten: "Nhập trạch, chuyển nhà", truc: { Kiến: 0, Trừ: 1, Mãn: 1, Bình: 0, Định: 1, Chấp: -2, Phá: -3, Nguy: -2, Thành: 2, Thu: 1, Khai: 2, Bế: -2 } },
+    cuoi_hoi: { ten: "Cưới hỏi, dạm ngõ", truc: { Kiến: 1, Trừ: -1, Mãn: 1, Bình: 0, Định: 2, Chấp: 0, Phá: -3, Nguy: -3, Thành: 2, Thu: 0, Khai: 1, Bế: -3 }, kyTamNuong: true,
+      saoTot: ["thien-hy", "ich-hau", "tuc-the", "yeu-yen", "luc-hop"], saoXau: ["co-than", "qua-tu", "nguyet-yem", "vang-vong"] },
+    dong_tho: { ten: "Động thổ, khởi công xây dựng", truc: { Kiến: -2, Trừ: 0, Mãn: 1, Bình: 1, Định: 1, Chấp: 2, Phá: -3, Nguy: -2, Thành: 2, Thu: -1, Khai: 2, Bế: -2 },
+      saoTot: ["sinh-khi", "thien-phu"], saoXau: ["tho-cam", "tho-phu", "ha-khoi", "thien-tac"] },
+    khai_truong: { ten: "Khai trương, ký kết, giao dịch", truc: { Kiến: 1, Trừ: -1, Mãn: 2, Bình: 0, Định: 2, Chấp: 0, Phá: -3, Nguy: -2, Thành: 2, Thu: -2, Khai: 2, Bế: -3 },
+      saoTot: ["thien-phu", "nguyet-tai"], saoXau: ["dai-hao", "tieu-hao", "thien-tac"] },
+    xuat_hanh: { ten: "Xuất hành, đi xa", truc: { Kiến: 2, Trừ: 0, Mãn: 1, Bình: 0, Định: -1, Chấp: -2, Phá: -3, Nguy: -3, Thành: 2, Thu: 0, Khai: 1, Bế: -2 }, kyTamNuong: true,
+      saoTot: ["dich-ma", "nguyet-tai"], saoXau: ["vang-vong", "kiep-sat", "nguyet-yem"] },
+    nhap_trach: { ten: "Nhập trạch, chuyển nhà", truc: { Kiến: 0, Trừ: 1, Mãn: 1, Bình: 0, Định: 1, Chấp: -2, Phá: -3, Nguy: -2, Thành: 2, Thu: 1, Khai: 2, Bế: -2 },
+      saoTot: ["sinh-khi", "thien-phu"], saoXau: ["thien-tac", "vang-vong"] },
+    sua_nha: { ten: "Sửa nhà, lợp mái, làm bếp", truc: { Kiến: -1, Trừ: 1, Mãn: 1, Bình: 2, Định: 1, Chấp: 2, Phá: -2, Nguy: -2, Thành: 2, Thu: 0, Khai: 1, Bế: -1 },
+      saoTot: ["sinh-khi"], saoXau: ["hoa-tai", "thien-hoa", "tho-cam"] },
+    mua_sam: { ten: "Mua xe, mua sắm lớn", truc: { Kiến: 1, Trừ: 0, Mãn: 2, Bình: 0, Định: 1, Chấp: 0, Phá: -3, Nguy: -2, Thành: 2, Thu: 1, Khai: 2, Bế: -2 },
+      saoTot: ["thien-phu", "nguyet-tai"], saoXau: ["dai-hao", "tieu-hao"] },
+    nhap_hoc: { ten: "Nhập học, thi cử, nhận việc", truc: { Kiến: 2, Trừ: 0, Mãn: -1, Bình: 0, Định: 1, Chấp: 0, Phá: -3, Nguy: -2, Thành: 2, Thu: 0, Khai: 2, Bế: -2 },
+      saoTot: ["thien-hy", "phuc-sinh"], saoXau: ["thien-cuong"] },
+    cung_te: { ten: "Cúng lễ, cầu an, giải hạn", truc: { Kiến: 1, Trừ: 2, Mãn: 2, Bình: 0, Định: 1, Chấp: 0, Phá: -2, Nguy: 0, Thành: 2, Thu: 0, Khai: 1, Bế: -1 },
+      saoTot: ["thanh-tam", "giai-than", "pho-ho", "phuc-sinh"], saoXau: ["thien-cuong"] },
+    chua_benh: { ten: "Khám, chữa bệnh (việc không gấp)", truc: { Kiến: 0, Trừ: 2, Mãn: -1, Bình: 0, Định: -1, Chấp: 0, Phá: 1, Nguy: -1, Thành: 1, Thu: -1, Khai: 1, Bế: -2 },
+      saoTot: ["sinh-khi", "giai-than"], saoXau: ["thien-cuong"] },
+    an_tang: { ten: "An táng, cải táng, xây mộ", truc: { Kiến: -1, Trừ: 1, Mãn: 0, Bình: 0, Định: 1, Chấp: 1, Phá: -2, Nguy: 0, Thành: 1, Thu: -2, Khai: -3, Bế: 1 },
+      saoTot: [], saoXau: ["tho-cam", "kiep-sat", "ha-khoi"] },
   };
 
   /* ---------- Hướng xuất hành theo Can ngày ---------- */
@@ -346,6 +366,16 @@
     score += tu[2];
     reasons.push(`Sao ${tu[0]} ${tu[2] > 0 ? "cát +1" : "hung −1"}`);
 
+    // Sao tốt/xấu trong ngày: sao mạnh tính cho mọi việc, sao khác chỉ tính khi liên quan đúng việc đang xem.
+    const saoNgay = SN ? SN.saoNgay({ m: lunar.month, can: day.can, chi: day.chi }) : { tot: [], xau: [] };
+    const daiKy = saoNgay.xau.filter((x) => x.manh);
+    for (const x of daiKy) { score -= 3; reasons.push(`${x.ten} −3`); }
+    const satTot = saoNgay.tot.filter((x) => x.manh);
+    if (satTot.length) { score += 1; reasons.push(`${satTot.map((x) => x.ten).join(", ")} +1`); }
+    const rieng = (ds, cua) => ds.filter((x) => !x.manh && (cua || []).includes(x.ma)).slice(0, 2);
+    for (const x of rieng(saoNgay.tot, purpose.saoTot)) { score += 1; reasons.push(`${x.ten} +1`); }
+    for (const x of rieng(saoNgay.xau, purpose.saoXau)) { score -= 1; reasons.push(`${x.ten} −1`); }
+
     let hardBad = false;
     for (const k of ky) {
       const heavy = k === "Dương công kỵ nhật" || (k === "Tam nương" && purpose.kyTamNuong);
@@ -382,7 +412,7 @@
 
     let rating;
     if (hardBad || score <= -2) rating = "xau";
-    else if (score >= 4) rating = "tot";
+    else if (score >= 4 && !daiKy.length) rating = "tot"; // Sát chủ, Thụ tử: không bao giờ xếp "Tốt"
     else if (score >= 1) rating = "kha";
     else rating = "binh";
     const RATING_TEXT = { tot: "Tốt", kha: "Khá", binh: "Trung bình", xau: "Xấu" };
@@ -398,6 +428,9 @@
       truc: { ten: trucName, ghiChu: TRUC_GHI_CHU[trucName] },
       sao: { ten: tu[0], day: `${tu[0]} ${tu[1]}`, cat: tu[2] > 0 },
       ky,
+      saoNgay,
+      banhTo: SN ? SN.banhTo(day.can, day.chi) : [],
+      gioXuatHanh: SN ? SN.gioLyThuanPhong(lunar.day, lunar.month) : [],
       tuoi,
       tuoiList,
       gioHoangDao: gioHoangDao(day.chi),
