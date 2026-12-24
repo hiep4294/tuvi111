@@ -2,6 +2,29 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.35: đủ dữ liệu, đủ tính năng
+
+**Sửa lỗi làm đổi kết quả**
+- Dòng “Âm dương thuận lý, nghịch lý”: xét âm dương của năm sinh với âm dương của cung Mệnh (trước đây xét theo giới tính; thử 1.500 lá số ngẫu nhiên thì 48,9% đổi dòng này, không sao nào đổi vị trí).
+- Sao Quan phủ (vòng Lộc Tồn) trước ghi nhầm là Quan phù (vòng Thái Tuế). Vị trí sao không đổi, chỉ sửa tên.
+- Tên một số nạp âm viết sai chính tả. Can tàng trùng can ngày ghi đúng là Tỷ Kiên.
+- Lịch âm: 9 ngày trong khoảng 1600–2600 từng ra “ngày 0” (ví dụ 07/05/2054 nay là 30/3 âm).
+- Ngày tốt: ngày có Sát chủ, Thụ tử không còn được xếp “Tốt”.
+- Kinh Dịch: từ 23:00 tính sang ngày hôm sau, giống phần lập lá số.
+
+**Dữ liệu mới**
+- Ý nghĩa 109 sao; 14 chính tinh ở 12 cung; 24 cặp sao đứng chung; Tứ Hóa, Tuần Triệt, cung không có sao chính, đại hạn, Thân cư.
+- Cách cục; can cung, lai nhân cung; cân lượng (có ghi các bảng khác nhau); bảng đại hạn.
+- Bát Tự mở rộng: thần sát, hợp xung hình hại, tuần không, thai nguyên, cung mệnh, 10 năm tới.
+- Ngày tốt: 12 loại việc, sao tốt sao xấu trong ngày, kiêng theo Bành Tổ, giờ xuất hành.
+- Kinh Dịch: đủ lời 384 hào và Dụng cửu, Dụng lục; gợi ý công việc, tiền bạc, tình cảm; bảng lục hào (nạp giáp).
+
+**Tính năng mới**
+- Nhập ngày sinh âm lịch; so 13 giờ sinh khi không nhớ rõ giờ; tab Tra cứu 317 mục; lưu ảnh lá số; sao lưu và khôi phục dữ liệu (không ghi mã AI vào tệp).
+- Bấm vào cung hoặc sao để đọc giải thích; dải đại hạn; xem gọn trên điện thoại; báo cáo 18 phần đóng mở được.
+- Vận hạn năm: thêm cách khởi tháng Giêng từ tiểu hạn và bảng 10 năm theo Bát Tự.
+- Biểu tượng khi thêm vào màn hình chính; ảnh xem trước khi chia sẻ link.
+
 ## Tab mới
 - **Ngày tốt**: chấm điểm theo Hoàng đạo, 12 Trực, 28 sao, ngày kỵ và xung tuổi (đối chiếu được hai tuổi). Có lịch tháng âm dương, lọc riêng thứ Bảy, Chủ nhật.
 - **Hướng hợp**: hướng nhà, hướng mộ (Bát trạch), hướng xuất hành theo ngày, hướng dẫn đo hướng bằng la bàn điện thoại.

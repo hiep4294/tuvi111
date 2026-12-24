@@ -71,6 +71,11 @@ const CORE_ASSETS = [
   "./engine-js/web-api.js",
   "./engine.zip",
   "./manifest.webmanifest",
+  "./icons/bieu-tuong.svg",
+  "./icons/bieu-tuong-180.png",
+  "./icons/bieu-tuong-192.png",
+  "./icons/bieu-tuong-512.png",
+  "./icons/bieu-tuong-512-day.png",
 ];
 // Pyodide (~13 MB) nằm trong cache riêng theo phiên bản Pyodide, nên mỗi lần
 // cập nhật app không phải tải lại 13 MB này.
