@@ -24,7 +24,7 @@ function soVoiPython(mod, jsMod, lenh) {
 function rng(seed) { return (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; }; }
 
 test("engine-js: âm lịch Hồ Ngọc Đức khớp bản Python", () => {
-  const L = require("../engine-js/lich-hnd.js"), rnd = rng(12345), lenh = [];
+  const L = require("../engine-js/lich-hnd.js"), rnd = rng(12345), lenh = [["S2L", [7, 5, 2054, 7]], ["S2L", [9, 4, 2062, 7]]]; // hai ngày từng ra "ngày 0"
   for (let i = 0; i < 1500; i++) {
     const y = 1800 + rnd(300);
     lenh.push(["S2L", [1 + rnd(28), 1 + rnd(12), y, 7]]);

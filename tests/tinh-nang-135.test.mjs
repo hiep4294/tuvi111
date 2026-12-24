@@ -31,6 +31,16 @@ test("nhập ngày âm: đổi đúng, báo lỗi rõ, có tháng nhuận", () =
   assert.ok(thieu > 300);
 });
 
+test("lịch âm: từ 1800 đến 2200 không có ngày 0, ngày nào cũng nối tiếp ngày trước", () => {
+  let truoc = null;
+  for (let jd = L.jdFromDate(1, 1, 1800); jd <= L.jdFromDate(31, 12, 2200); jd++) {
+    const [d, m, y] = L.jdToDate(jd), a = L.solarToLunar(d, m, y);
+    if (a.day < 1 || a.day > 30 || (truoc && a.day !== 1 && a.day !== truoc.day + 1)) assert.fail(`${d}/${m}/${y} ra ${a.day}/${a.month}/${a.year}`);
+    truoc = a;
+  }
+  assert.deepEqual([L.solarToLunar(7, 5, 2054), L.solarToLunar(9, 4, 2062)].map((a) => `${a.day}/${a.month}/${a.year}`), ["30/3/2054", "30/2/2062"]);
+});
+
 test("so giờ sinh: 13 lá số, trụ giờ đúng tên giờ, giờ Tý đêm bằng giờ Tý sớm của ngày hôm sau", async () => {
   const goi = []; const ds = await G.soGio(async (dau) => { goi.push(dau); return lap(dau); }, { gender: -1, day: 15, month: 5, year: 1990, annual_year: 2026, tu_hoa_method: "nam_phai_viet" });
   assert.equal(ds.length, 13); assert.ok(goi.every((d) => d.name === ""));

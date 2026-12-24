@@ -77,6 +77,7 @@
     const k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
     let monthStart = getNewMoonDay(k + 1, timeZone);
     if (monthStart > dayNumber) monthStart = getNewMoonDay(k, timeZone);
+    if (monthStart > dayNumber) monthStart = getNewMoonDay(k - 1, timeZone); // Sóc thật có khi rơi sau sóc trung bình một ngày: lùi thêm một tháng để không ra ngày 0 (ví dụ 07/05/2054).
     let a11 = getLunarMonth11(yy, timeZone), b11 = a11, lunarYear;
     if (a11 >= monthStart) { lunarYear = yy; a11 = getLunarMonth11(yy - 1, timeZone); }
     else { lunarYear = yy + 1; b11 = getLunarMonth11(yy + 1, timeZone); }

@@ -39,7 +39,7 @@ def ref(lm, ld, ycan, ychi, hb, g):
     names = ["Tràng sinh","Mộc dục","Quan đới","Lâm quan","Đế vượng","Suy","Bệnh","Tử","Mộ","Tuyệt","Thai","Dưỡng"]
     for i, n in enumerate(names): s[n] = M(start + (i if thuan else -i))
     loc = [3,4,6,7,6,7,9,10,12,1][ycan]
-    for i, n in enumerate(["Bác sỹ","Lực sĩ","Thanh long","Tiểu hao","Tướng quân","Tấu thư","Phi liêm","Hỷ thần","Bệnh phù","Đại hao","Phục binh","Quan phù"]):
+    for i, n in enumerate(["Bác sỹ","Lực sĩ","Thanh long","Tiểu hao","Tướng quân","Tấu thư","Phi liêm","Hỷ thần","Bệnh phù","Đại hao","Phục binh","Quan phủ"]):
         s["BS:" + n] = M(loc + (i if thuan else -i))
     for i, n in enumerate(["Thái tuế","Thiếu dương","Tang môn","Thiếu âm","Quan phù","Tử phù","Tuế phá","Long đức","Bạch hổ","Phúc đức","Điếu khách","Trực phù"]):
         s["TT:" + n] = M(Y + i)
@@ -61,7 +61,7 @@ for _ in range(N):
     for p in c['palaces']:
         for x in p['stars']:
             got.setdefault(x['saoTen'], p['branch_id'])
-    # vòng Bác sỹ và vòng Thái tuế có tên trùng (Quan phù, Phúc đức): lấy mọi cung chứa tên đó
+    # Quan phủ thuộc vòng Bác sỹ, Quan phù thuộc vòng Thái tuế: hai sao khác nhau, từ bản 1.35 mỗi sao một tên
     allpos = {}
     for p in c['palaces']:
         for x in p['stars']:
