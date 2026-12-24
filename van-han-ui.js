@@ -41,10 +41,9 @@
     const tieuHan = c.palaces.find((p) => p.minor_limit === chiNam);
     const thaiTue = byBranch.get(yearBranch);
     const dq = V.dauQuan(yearBranch, Number(n.chart_lunar_month), Number(n.hour_branch));
-    const rows = dq.thang.map((t) => {
-      const p = byBranch.get(t.branch);
-      return `<tr><td>Tháng ${t.thang}</td><td>${esc(p?.branch_name)}</td><td>${esc(p?.palace_name)}</td></tr>`;
-    }).join("");
+    const o = (p) => (p ? `${esc(p.palace_name)} <small>(${esc(p.branch_name)})</small>` : "—");
+    const cach2 = window.LaSoMoRong?.thangTheoTieuHan?.(c, year)?.thang || [];
+    const rows = dq.thang.map((t, i) => `<tr><td>Tháng ${t.thang}</td><td>${o(byBranch.get(t.branch))}</td><td>${o(byBranch.get(cach2[i]))}</td></tr>`).join("");
     const now = new Date();
     const ngay = Array.from({ length: 7 }, (_, i) => {
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
@@ -61,10 +60,30 @@
         <dt>Lưu Thái Tuế</dt><dd>${thaiTue ? `Cung ${esc(thaiTue.palace_name)} (${esc(thaiTue.branch_name)})` : "—"}${annualNote}</dd>
       </dl>
       <h3>Lưu nguyệt năm ${year}</h3>
-      <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Tháng âm</th><th>Địa chi</th><th>Cung</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Tháng âm</th><th>Khởi từ lưu Thái Tuế</th><th>Khởi từ tiểu hạn</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="lich-note">Ở Việt Nam đang dùng cả hai cách khởi tháng Giêng này. Nên chọn một cách rồi theo suốt năm, đừng trộn hai cột.</p>
       <h3>Lưu nhật 7 ngày tới</h3>
       <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Dương lịch</th><th>Âm lịch</th><th>Địa chi</th><th>Cung</th></tr></thead><tbody>${ngay}</tbody></table></div>
-      <p class="lich-note">Lưu nhật lấy cung lưu nguyệt của tháng làm mồng 1 rồi đếm thuận; tháng nhuận tính như tháng chính. Các phái có thể khác nhau.</p>`;
+      <p class="lich-note">Lưu nhật lấy cung lưu nguyệt (khởi từ lưu Thái Tuế) làm mồng 1 rồi đếm thuận; tháng nhuận tính như tháng chính. Các phái có thể khác nhau.</p>
+      ${batTuPart(c, year)}`;
+  }
+
+  // 10 năm theo Bát Tự: thập thần của can năm so với nhật chủ, chỗ gặp với tứ trụ, sao, và đại vận đang đi lúc giữa năm.
+  function batTuPart(c, year) {
+    const B = window.BatTuMoRong, n = c.normalized, ds = c.bazi && B ? B.moRong(c.bazi, year)?.muoiNam || [] : [];
+    if (!ds.length) return "";
+    const [y, m, d] = String(n.input_solar_datetime).slice(0, 10).split("-").map(Number), sinh = y + (m - 1) / 12 + (d - 1) / 365;
+    const daiVan = (nam) => (c.bazi.luck_cycles?.cycles || []).find((v) => nam + 0.5 - sinh >= v.start_age && nam + 0.5 - sinh < v.end_age);
+    const rows = ds.map((x) => {
+      const dv = daiVan(x.nam), nhom = new Map(); // gộp các chỗ gặp cùng loại: "Can xung: năm, ngày, giờ"
+      for (const q of x.quanHe) nhom.set(q.loai, { tot: q.tot, tru: [...new Set([...(nhom.get(q.loai)?.tru || []), ...q.tru.filter((t) => t !== "năm xem")])] });
+      const gap = [...nhom].map(([loai, q]) => `<span class="vh-gap">${badge(q.tot, loai)} <small>${esc(q.tru.join(", ").toLowerCase())}</small></span>`).join("");
+      return `<tr><td><b>${x.nam}</b><br>${esc(x.text)}</td><td><b>${esc(x.thapThan)}</b><br><small>${esc(B.THAP_THAN[x.thapThan] || "")}</small></td><td>${gap || "—"}</td>
+        <td>${x.sao.map((s) => `<span class="lich-badge lich-${{ tot: "tot", xau: "xau" }[B.SAO_Y[s]?.[0]] || "binh"}">${esc(s)}</span>`).join(" ") || "—"}${x.tuanKhong ? " <small>tuần không</small>" : ""}</td><td>${dv ? `${esc(dv.text)}<br><small>${esc(dv.ten_god)}</small>` : "—"}</td></tr>`;
+    }).join("");
+    return `<details class="lich-giai-thich"><summary>10 năm theo Bát Tự</summary>
+        <div class="vh-scroll"><table class="vh-table vh-battu"><thead><tr><th>Năm</th><th>Chủ về</th><th>Gặp trụ nào</th><th>Sao</th><th>Đại vận</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <p class="lich-note">Năm Bát Tự đổi vào Lập xuân (khoảng 4/2 dương lịch), không phải mùng 1 Tết. Đại vận ghi theo lúc giữa năm.</p></details>`;
   }
 
   function renderVanHan(birthYear, gender, year) {

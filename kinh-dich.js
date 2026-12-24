@@ -1,8 +1,9 @@
-/* Kinh Dịch: 64 quẻ, lập quẻ Mai Hoa theo thời gian hoặc theo số, gieo 3 đồng xu.
+/* Kinh Dịch: 64 quẻ, lập quẻ Mai Hoa theo thời gian hoặc theo số, gieo 3 đồng xu, an nạp giáp (Kinh Phòng).
+ * Lời 384 hào và gợi ý theo việc nằm ở kinh-dich-hao.js.
  * Lời giải là tóm tắt ngắn tự biên soạn, chỉ để tham khảo. */
 (function (root) {
   "use strict";
-  const VERSION = "1.0.0";
+  const VERSION = "1.2.0";
 
   // Bát quái theo số Tiên thiên. lines: hào 1 (dưới) → hào 3 (trên), 1 = dương.
   const QUAI = {
@@ -157,6 +158,111 @@
     return build(lines, moving, { cach: "Gieo 3 đồng xu", tosses: t });
   }
 
+  /** Lời nào nên đọc, theo số hào động (lệ của Chu Hy). muc: các hào cần đọc, hào chính đứng trước. */
+  function loiCanDoc(r) {
+    const n = r.dong.length, tinh = [1, 2, 3, 4, 5, 6].filter((i) => !r.dong.includes(i));
+    const hao = (q, i, ten) => ({ que: ten, so: q.so, hao: i, duong: i <= 6 ? q.lines[i - 1] : 0 });
+    if (n === 0) return { ghi: "Không có hào động: đọc lời quẻ chủ.", muc: [] };
+    if (n === 1) return { ghi: "Có một hào động: đọc lời hào đó.", muc: [hao(r.chu, r.dong[0], "Quẻ chủ")] };
+    if (n === 2) return { ghi: "Có hai hào động: đọc cả hai, lấy hào trên làm chính.", muc: [hao(r.chu, r.dong[1], "Quẻ chủ"), hao(r.chu, r.dong[0], "Quẻ chủ")] };
+    if (n === 3) return { ghi: "Có ba hào động: đọc lời quẻ chủ trước, lời quẻ biến sau.", muc: [] };
+    if (n === 4) return { ghi: "Có bốn hào động: đọc hai hào không động của quẻ biến, lấy hào dưới làm chính.", muc: tinh.map((i) => hao(r.bien, i, "Quẻ biến")) };
+    if (n === 5) return { ghi: "Có năm hào động: đọc hào không động của quẻ biến.", muc: [hao(r.bien, tinh[0], "Quẻ biến")] };
+    if (r.chu.so <= 2) return { ghi: "Cả sáu hào đều động ở quẻ Càn, Khôn: đọc lời dùng riêng.", muc: [hao(r.chu, 7, "Quẻ chủ")] };
+    return { ghi: "Cả sáu hào đều động: đọc lời quẻ biến.", muc: [] };
+  }
+
+  /* ---------- Nạp giáp theo Kinh Phòng ---------- */
+  const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+  const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+  const HANH_CHI = ["Thủy", "Thổ", "Mộc", "Mộc", "Thổ", "Hỏa", "Hỏa", "Thổ", "Kim", "Kim", "Thổ", "Thủy"];
+  // Mỗi quái: [can hào 1–3, can hào 4–6, chi hào 1, bước]. Quái dương đi thuận, quái âm đi nghịch, cách một chi.
+  const NAP = { 1: ["Giáp", "Nhâm", 0, 2], 2: ["Đinh", "Đinh", 5, -2], 3: ["Kỷ", "Kỷ", 3, -2], 4: ["Canh", "Canh", 0, 2], 5: ["Tân", "Tân", 1, -2], 6: ["Mậu", "Mậu", 2, 2], 7: ["Bính", "Bính", 4, 2], 8: ["Ất", "Quý", 7, -2] };
+  const LUC_THU = ["Thanh Long", "Chu Tước", "Câu Trần", "Đằng Xà", "Bạch Hổ", "Huyền Vũ"];
+  const THU_DAU = [0, 0, 1, 1, 2, 3, 4, 4, 5, 5]; // con thú ở hào 1 theo can ngày
+  const LUC_THAN = ["Phụ mẫu", "Huynh đệ", "Tử tôn", "Thê tài", "Quan quỷ"];
+  const DOI = ["Bát thuần", "Đời 1", "Đời 2", "Đời 3", "Đời 4", "Đời 5", "Du hồn", "Quy hồn"];
+  const THE_HAO = [6, 1, 2, 3, 4, 5, 4, 3];
+
+  // 64 quẻ chia 8 cung: từ quẻ thuần đổi dần hào 1 → 5, rồi trả lại hào 4 (du hồn), rồi trả lại ba hào dưới (quy hồn).
+  const CUNG_QUE = new Map();
+  for (const q of Object.keys(QUAI).map(Number)) {
+    let l = [...QUAI[q].lines, ...QUAI[q].lines];
+    const ghi = (doi) => CUNG_QUE.set(l.join(""), { cung: q, doi });
+    ghi(0);
+    for (let i = 0; i < 5; i++) { l = l.map((v, j) => (j === i ? 1 - v : v)); ghi(i + 1); }
+    l = l.map((v, j) => (j === 3 ? 1 - v : v)); ghi(6);
+    l = l.map((v, j) => (j < 3 ? 1 - v : v)); ghi(7);
+  }
+
+  const lucThan = (cungHanh, hanh) => (hanh === cungHanh ? "Huynh đệ" : SINH[cungHanh] === hanh ? "Tử tôn" : KHAC[cungHanh] === hanh ? "Thê tài" : KHAC[hanh] === cungHanh ? "Quan quỷ" : "Phụ mẫu");
+  function napHao(h, cungHanh) {
+    return h.lines.map((_, i) => {
+      const [canDuoi, canTren, dau, buoc] = NAP[i < 3 ? h.duoi : h.tren], chi = (dau + buoc * i + 24) % 12;
+      return { hao: i + 1, can: i < 3 ? canDuoi : canTren, chi, hanh: HANH_CHI[chi], than: lucThan(cungHanh, HANH_CHI[chi]) };
+    });
+  }
+
+  /** An nạp giáp cho quẻ đã lập. ngay = { canNgay, chiNgay, chiThang } (số thứ tự từ 0); thiếu thì bỏ lục thú, tuần không. */
+  function napGiap(r, ngay) {
+    const { cung, doi } = CUNG_QUE.get(r.chu.lines.join("")), hanh = QUAI[cung].hanh;
+    const the = THE_HAO[doi], ung = the > 3 ? the - 3 : the + 3;
+    const khong = ngay ? tuanKhong(ngay.canNgay, ngay.chiNgay) : [];
+    const goc = napHao(fromTrigrams(cung, cung), hanh), bien = r.bien ? napHao(r.bien, hanh) : null;
+    const hao = napHao(r.chu, hanh).map((x, i) => ({
+      ...x, thu: ngay ? LUC_THU[(THU_DAU[ngay.canNgay] + i) % 6] : "", the: x.hao === the, ung: x.hao === ung,
+      dong: r.dong.includes(x.hao), khong: khong.includes(x.chi), bien: r.dong.includes(x.hao) ? bien[i] : null, phuc: null,
+    }));
+    // Lục thân nào không hiện trong quẻ thì nằm ẩn dưới hào tương ứng của quẻ thuần cùng cung (phục thần).
+    for (const t of LUC_THAN) if (!hao.some((x) => x.than === t)) for (const g of goc) if (g.than === t) hao[g.hao - 1].phuc = { ...g, khong: khong.includes(g.chi) };
+    return { cung: QUAI[cung].ten, hanh, doi: DOI[doi], the, ung, hao, khong, ngay: ngay || null };
+  }
+  function tuanKhong(can, chi) { const dau = (chi - can + 12) % 12; return [(dau + 10) % 12, (dau + 11) % 12]; }
+
+  /* ---------- Xem gọn theo dụng thần ---------- */
+  const HOI = {
+    minh: ["Việc của chính mình", null], viec: ["Công việc, chức vụ", "Quan quỷ"], tien: ["Tiền bạc, buôn bán", "Thê tài"],
+    hoc: ["Học hành, thi cử, giấy tờ, nhà cửa", "Phụ mẫu"], cha: ["Cha mẹ, người lớn tuổi", "Phụ mẫu"], con: ["Con cái", "Tử tôn"],
+    ban: ["Anh em, bạn bè", "Huynh đệ"], vo: ["Vợ, bạn gái", "Thê tài"], chong: ["Chồng, bạn trai", "Quan quỷ"],
+  };
+  const xung = (a, b) => (a + 6) % 12 === b;
+  // Sức của một hào so với chi của tháng hoặc ngày.
+  function soVoi(x, chi, ten) {
+    const h = HANH_CHI[chi];
+    if (x.chi === chi) return [2, `trùng chi của ${ten} nên rất mạnh`];
+    if (xung(x.chi, chi)) return [h === x.hanh ? -1 : -2, `bị ${ten} xung, dễ lung lay`];
+    if (h === x.hanh || SINH[h] === x.hanh) return [2, `được ${ten} nâng đỡ`];
+    if (KHAC[h] === x.hanh) return [-2, `bị ${ten} khắc nên yếu`];
+    return [0, `không được ${ten} giúp`];
+  }
+  /** Tìm hào đại diện cho việc đang hỏi (dụng thần), cân sức theo tháng, ngày và các hào động. */
+  function xemViec(ng, hoi) {
+    if (!ng?.ngay || !HOI[hoi]) return null;
+    const { chiThang, chiNgay } = ng.ngay, than = HOI[hoi][1];
+    const can = (x) => { const a = soVoi(x, chiThang, "tháng này"), b = soVoi(x, chiNgay, "ngày này"); return { diem: a[0] + b[0], ly: [a[1], b[1]] }; };
+    let ds = than ? ng.hao.filter((x) => x.than === than) : ng.hao.filter((x) => x.the), an = false;
+    if (!ds.length) { ds = ng.hao.filter((x) => x.phuc?.than === than).map((x) => ({ ...x.phuc, duoi: x })); an = true; }
+    // Có hai hào cùng loại: ưu tiên hào động, rồi hào giữ Thế, rồi hào mạnh hơn.
+    const x = ds.map((v) => ({ v, u: (v.dong ? 100 : 0) + (v.the ? 50 : 0) + can(v).diem })).sort((a, b) => b.u - a.u)[0].v;
+    let { diem, ly } = can(x);
+    if (an) { diem -= 1; ly.push(`đang ẩn dưới hào ${x.hao}, việc chưa lộ ra`); }
+    if (x.khong) { diem -= 1; ly.push("đang ở tuần trống, phải chờ qua tuần mới có kết quả"); }
+    if (x.dong) {
+      const b = x.bien;
+      if (SINH[b.hanh] === x.hanh) { diem += 1; ly.push("đang động và biến ra chỗ nâng lại mình, càng về sau càng tốt"); }
+      else if (KHAC[b.hanh] === x.hanh) { diem -= 2; ly.push("đang động nhưng biến ra chỗ khắc lại mình, đầu có vẻ được, sau dễ hỏng"); }
+      else ly.push("đang động nên việc sẽ có thay đổi");
+    }
+    for (const y of ng.hao) {
+      if (!y.dong || y.hao === x.hao) continue;
+      if (SINH[y.hanh] === x.hanh) { diem += 1; ly.push(`hào ${y.hao} động nâng đỡ`); }
+      else if (KHAC[y.hanh] === x.hanh) { diem -= 1; ly.push(`hào ${y.hao} động gây cản`); }
+    }
+    const muc = diem >= 3 ? 2 : diem >= 1 ? 1 : diem >= -1 ? 0 : -1;
+    const ket = { 2: "Thuận: có sức, nên làm.", 1: "Khá thuận: làm được nhưng phải bỏ công.", 0: "Lưng chừng: chưa rõ, nên chờ thêm hoặc làm nhỏ.", "-1": "Khó: chưa phải lúc, nên hoãn hoặc đổi cách." }[muc];
+    return { hoi: HOI[hoi][0], than: x.than, hao: x.hao, an, chi: CHI[x.chi], hanh: x.hanh, diem, muc, ket, ly };
+  }
+
   /** Lịch sử quẻ đã lập: lưu trên máy này, tối đa 20 quẻ, mới nhất trước. */
   const KHOA_LS = "tuvi.kinhdich.lichsu";
   const MAX_LS = 20;
@@ -177,11 +283,20 @@
     return ds;
   }
   function moLaiLichSu(x) {
-    return build(x.lines.split("").map(Number), x.dong, x.tosses ? { cach: x.cach, tosses: x.tosses } : { cach: x.cach, soLieu: x.soLieu });
+    return build(x.lines.split("").map(Number), x.dong, { cach: x.cach, t: x.t, ...(x.tosses ? { tosses: x.tosses } : { soLieu: x.soLieu }) });
   }
   function xoaLichSu(kho) { try { if (kho) kho.removeItem(KHOA_LS); } catch (_) { /* bỏ qua */ } }
 
-  const api = { VERSION, QUAI, QUE, hexagram, fromTrigrams, build, maiHoaThoiGian, maiHoaTheoSo, gieoDongXu, quaiByLines, docLichSu, themLichSu, moLaiLichSu, xoaLichSu };
+  /** Các số của một thời điểm. Từ 23:00 tính sang ngày hôm sau, giống phần lập lá số. */
+  function ngayGio(d) {
+    const L = root.LichNgayTot, n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (d.getHours() === 23 ? 1 : 0));
+    const dd = n.getDate(), mm = n.getMonth() + 1, yy = n.getFullYear(), jd = L.jdFromDate(dd, mm, yy), lunar = L.solarToLunar(dd, mm, yy), c = L.canChiDay(jd);
+    const chiThang = (Math.floor(((L.kinhDoMatTroi(jd) - 315 + 360) % 360) / 30) + 2) % 12; // tháng theo tiết khí, Lập xuân là tháng Dần
+    return { lunar, yearChi: L.canChiYear(lunar.year).chi, hourChi: Math.floor(((d.getHours() + 1) % 24) / 2), canNgay: c.can, chiNgay: c.chi, chiThang };
+  }
+
+  const api = { VERSION, QUAI, QUE, hexagram, fromTrigrams, build, maiHoaThoiGian, maiHoaTheoSo, gieoDongXu, quaiByLines, docLichSu, themLichSu, moLaiLichSu, xoaLichSu,
+    loiCanDoc, napGiap, xemViec, tuanKhong, HOI, LUC_THAN, CAN, CHI, ngayGio };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.KinhDich = api;
 
@@ -222,10 +337,31 @@
   }
   function lapQue(r) { themLichSu(kho, r); renderResult(r); renderHistory(); }
 
+  const H = () => root.KinhDichHao || null;
+  const haoHtml = (l) => (l ? `<p class="kd-hao"><strong>Hào ${l.hao <= 6 ? l.hao : "dùng riêng"} · ${esc(l.ten)}:</strong> ${esc(l.y)}<br><em lang="vi">${esc(l.han)}</em></p>` : "");
+  const viecHtml = (so) => {
+    const v = H()?.viec(so);
+    return v ? `<dl class="kd-viec"><div><dt>Công việc</dt><dd>${esc(v.congViec)}</dd></div><div><dt>Tiền bạc</dt><dd>${esc(v.tienBac)}</dd></div><div><dt>Tình cảm</dt><dd>${esc(v.tinhCam)}</dd></div></dl>` : "";
+  };
+
+  function bangNapGiap(ng) {
+    const ten = (x) => `${esc(x.than)} ${esc(CHI[x.chi])} <small>${esc(x.hanh)}</small>`;
+    const n = ng.ngay;
+    return `<p>Cung ${esc(ng.cung)} (${esc(ng.hanh)}), ${esc(ng.doi)}. Thế ở hào ${ng.the}, Ứng ở hào ${ng.ung}.${n ? ` Tháng ${esc(CHI[n.chiThang])}, ngày ${esc(CAN[n.canNgay])} ${esc(CHI[n.chiNgay])}, tuần trống ở ${ng.khong.map((c) => esc(CHI[c])).join(", ")}.` : ""}</p>
+      <div class="kd-cuon"><table class="kd-bang"><thead><tr><th>Hào</th><th>Lục thú</th><th>Lục thân</th><th>Biến ra</th><th>Ẩn dưới</th></tr></thead><tbody>
+      ${[...ng.hao].reverse().map((x) => `<tr${x.dong ? ' class="dong"' : ""}><th>${x.hao}${x.the ? " Thế" : x.ung ? " Ứng" : ""}</th><td>${esc(x.thu)}</td><td>${ten(x)}${x.khong ? " <small>(trống)</small>" : ""}</td><td>${x.bien ? ten(x.bien) : ""}</td><td>${x.phuc ? ten(x.phuc) : ""}</td></tr>`).join("")}
+      </tbody></table></div>`;
+  }
+  function viecDangHoi(ng, hoi) {
+    const x = xemViec(ng, hoi);
+    return x ? `<p><strong>${esc(x.ket)}</strong></p><p>Hào đại diện: ${esc(x.than)} ở hào ${x.hao}${x.an ? " (đang ẩn)" : ""}, ${esc(x.chi)} ${esc(x.hanh)}. Lý do: ${esc(x.ly.join("; "))}.</p>` : "";
+  }
+
   function renderResult(r) {
     const info = r.tosses ? `Kết quả gieo từ hào 1 lên: ${r.tosses.join(", ")} (6 và 9 là hào động).`
       : r.soLieu?.a != null ? `Số trên ${r.soLieu.a}, số dưới ${r.soLieu.b}, giờ ${r.soLieu.gio}.`
       : `Số năm ${r.soLieu.nam}, tháng ${r.soLieu.thang}, ngày ${r.soLieu.ngay}, giờ ${r.soLieu.gio}.`;
+    const doc = loiCanDoc(r), ng = root.LichNgayTot ? napGiap(r, ngayGio(new Date(r.t || Date.now()))) : null;
     el("kdResult").innerHTML = `
       <section class="card lich-block">
         <h2>${esc(r.cach)}</h2>
@@ -236,39 +372,55 @@
           ${r.bien ? hexCard("Quẻ biến (kết quả)", r.bien, []) : ""}
         </div>
         ${r.theDung ? `<p><strong>Thể ${esc(r.theDung.the)} (${esc(r.theDung.theHanh)}), Dụng ${esc(r.theDung.dung)} (${esc(r.theDung.dungHanh)}):</strong> ${esc(r.theDung.ketLuan.text)}</p>` : ""}
+        <h3>Lời nên đọc</h3>
+        <p>${esc(doc.ghi)}</p>
+        ${doc.muc.map((m) => haoHtml(H()?.loiHao(m.so, m.hao, m.duong))).join("")}
+        <h3>Gợi ý theo việc</h3>
+        ${viecHtml(r.chu.so)}
+        ${ng ? `<details class="kd-nap"><summary>Xem kỹ hơn theo lục hào</summary>
+          <label>Bạn hỏi về việc gì
+            <select id="kdHoi">${Object.entries(HOI).map(([k, v]) => `<option value="${k}">${esc(v[0])}</option>`).join("")}</select>
+          </label>
+          <div id="kdHoiKet" aria-live="polite">${viecDangHoi(ng, "minh")}</div>
+          ${bangNapGiap(ng)}
+          <p class="lich-note">Cách xem gọn: tìm hào đại diện cho việc đang hỏi, rồi xét sức của nó theo tháng, ngày và các hào động. Chỉ để tham khảo.</p>
+        </details>` : ""}
       </section>`;
+    el("kdHoi")?.addEventListener("change", (e) => { el("kdHoiKet").innerHTML = viecDangHoi(ng, e.target.value); });
   }
 
-  function nowParts() {
-    const L = root.LichNgayTot;
-    const d = new Date();
-    let jdDay = d, hour = d.getHours();
-    const lunar = L.solarToLunar(jdDay.getDate(), jdDay.getMonth() + 1, jdDay.getFullYear());
-    return { lunar, yearChi: L.canChiYear(lunar.year).chi, hourChi: Math.floor(((hour + 1) % 24) / 2) };
-  }
-
+  const boDau = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
+  const chuTim = (h) => { const x = H(); return boDau([h.so, h.ten, h.tenDay, h.loiGiai, x ? x.VIEC[h.so - 1] : "", x ? x.HAO[h.so - 1].join(" ") : ""].join(" ")); };
+  let khoTim = null; // 64 quẻ kèm chữ không dấu để tìm
   function renderList() {
-    const q = (el("kdSearch").value || "").trim().toLowerCase();
-    const items = QUE.map((x) => hexagram([...QUAI[x[3]].lines, ...QUAI[x[2]].lines]))
-      .filter((h) => !q || `${h.so} ${h.ten} ${h.tenDay} ${h.loiGiai}`.toLowerCase().includes(q));
-    el("kdList").innerHTML = items.map((h) => `
-      <details class="kd-item">
+    khoTim ||= QUE.map((x) => { const h = fromTrigrams(x[2], x[3]); return { h, chu: chuTim(h) }; });
+    const q = boDau(el("kdSearch").value || "").trim();
+    const items = khoTim.filter(({ h, chu }) => !q || (/^\d+$/.test(q) ? String(h.so) === q : chu.includes(q)));
+    el("kdList").innerHTML = items.map(({ h }) => `
+      <details class="kd-item" data-so="${h.so}">
         <summary><span class="kd-num">${h.so}</span> ${esc(h.tenDay)} <small>${esc(XU[h.xuHuong])}</small></summary>
-        <div class="kd-item-body">${drawHex(h)}<p>${esc(h.trenTen)} trên, ${esc(h.duoiTen)} dưới. ${esc(h.loiGiai)}</p></div>
       </details>`).join("") || `<p class="lich-note">Không tìm thấy quẻ.</p>`;
+  }
+  // Nội dung từng quẻ chỉ dựng khi mở, để trang nhẹ.
+  function moQue(e) {
+    const d = e.target;
+    if (!d.open || !d.dataset?.so || d.querySelector(".kd-item-body")) return;
+    const { h } = khoTim[Number(d.dataset.so) - 1], x = H();
+    const hao = x ? x.HAO[h.so - 1].map((_, i) => haoHtml(x.loiHao(h.so, i + 1, h.lines[i]))).join("") : "";
+    d.insertAdjacentHTML("beforeend", `<div class="kd-item-body">${drawHex(h)}<p>${esc(h.trenTen)} trên, ${esc(h.duoiTen)} dưới. ${esc(h.loiGiai)}</p></div>${viecHtml(h.so)}${hao}`);
   }
 
   function init() {
     if (!el("tab-kinhdich")) return;
     el("kdTimeButton").addEventListener("click", () => {
-      const p = nowParts();
+      const p = ngayGio(new Date());
       lapQue(maiHoaThoiGian(p.yearChi, p.lunar.month, p.lunar.day, p.hourChi));
     });
     el("kdNumberForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const a = Number(el("kdNumA").value), b = Number(el("kdNumB").value);
       if (!(Number.isInteger(a) && Number.isInteger(b) && a > 0 && b > 0)) return;
-      lapQue(maiHoaTheoSo(a, b, nowParts().hourChi));
+      lapQue(maiHoaTheoSo(a, b, ngayGio(new Date()).hourChi));
     });
     el("kdCoinButton").addEventListener("click", () => lapQue(gieoDongXu()));
     const o = el("kdHistory");
@@ -281,6 +433,7 @@
     });
     renderHistory();
     el("kdSearch").addEventListener("input", renderList);
+    el("kdList").addEventListener("toggle", moQue, true);
     renderList();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

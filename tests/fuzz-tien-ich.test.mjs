@@ -13,7 +13,8 @@ const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 214748364
 const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
 
 test("ngày tốt: mọi ngày 1900–2100 (cách 3 ngày), mọi việc, không lỗi và kết quả hợp lệ", () => {
-  const MUC = ["chung", "cuoi_hoi", "dong_tho", "khai_truong", "xuat_hanh", "nhap_trach"];
+  const MUC = Object.keys(L.MUC_DICH);
+  assert.equal(MUC.length, 12);
   const hang = new Set();
   const a = L.jdFromDate(1, 1, 1900), b = L.jdFromDate(31, 12, 2100);
   for (let jd = a, i = 0; jd <= b; jd += 3, i++) {

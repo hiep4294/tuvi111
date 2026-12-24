@@ -11,11 +11,11 @@
     tracuu: ["tra-sao.js?v=1.0.0"],
     giosinh: ["gio-sinh.js?v=1.0.0"],
     json: ["sao-luu.js?v=1.0.0"],
-    kinhdich: ["kinh-dich.js?v=1.1.0"],
+    kinhdich: ["kinh-dich-hao.js?v=1.0.0", "kinh-dich.js?v=1.2.0"],
     xinxam: ["giai-xam.js?v=1.7.0"],
     vankhan: [VAN_HAN, "van-khan.js?v=1.11.0"], // bài cúng sao giải hạn cần bảng sao của van-han.js
-    vanhan: [VAN_HAN, "van-han-ui.js?v=1.3.0"],
-    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.3.0", "hop-hon.js?v=1.34.0"],
+    vanhan: [VAN_HAN, "van-han-ui.js?v=1.4.0"],
+    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.4.0", "hop-hon.js?v=1.34.0"],
     huyenkhong: TIEN_ICH_3,
     thanso: TIEN_ICH_3,
   };

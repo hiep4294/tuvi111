@@ -11,6 +11,11 @@ Thư mục này chứa **dữ liệu diễn giải cục bộ** cho Hiep TuVi AI
 - `bazi.js`: Bát Tự, Thập Thần, vượng suy và chống shortcut.
 - `schools.js`: trường phái, provenance, confidence và claim states.
 
+Hai tệp dưới đây là chữ hiện thẳng cho người đọc (báo cáo trên máy, bấm vào sao, tab Tra cứu), không đưa vào prompt AI. Viết tiếng Việt phổ thông, câu ngắn, không dùng từ tiếng Anh:
+
+- `y-nghia-sao.js`: ý nghĩa 109 sao (tính chất, khi sáng, khi tối, việc hợp).
+- `luan-cung.js`: 14 chính tinh ở 12 cung, 24 cặp sao đứng chung, Tứ Hóa, Tuần Triệt, cung không có sao chính, đại hạn và Thân cư theo cung.
+
 ## Rule schema
 
 Rule quan trọng nên có:

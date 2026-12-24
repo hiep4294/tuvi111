@@ -66,7 +66,7 @@
 .kd-hex { display: grid; gap: 5px; width: 120px; margin: 4px 0; }
 .kd-line { position: relative; display: flex; gap: 12px; height: 11px; }
 .kd-line span { flex: 1; background: #3b2a22; border-radius: 2px; }
-.kd-duong span + span { margin-left: -12px; }
+.kd-duong span + span { display: none; }
 .kd-dong span { background: var(--accent); }
 .kd-line em { position: absolute; left: 128px; top: -3px; font-size: 11px; font-style: normal; color: var(--accent); font-weight: 800; }
 .kd-list { display: grid; gap: 6px; margin-top: 10px; }
@@ -76,10 +76,28 @@
 .kd-num { display: inline-block; min-width: 28px; color: var(--accent); }
 .kd-item-body { display: flex; gap: 14px; align-items: center; margin-top: 8px; }
 .kd-item-body p { margin: 0; font-size: 14px; }
+.kd-hao { margin: 8px 0; font-size: 14.5px; line-height: 1.5; }
+.kd-hao em { color: var(--muted); font-size: 13px; }
+.kd-viec { display: grid; gap: 6px; margin: 8px 0; font-size: 14.5px; line-height: 1.45; }
+.kd-viec > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; }
+.kd-viec dt { font-weight: 700; }
+.kd-viec dd { margin: 0; }
+.kd-nap { margin-top: 10px; }
+.kd-nap summary { cursor: pointer; font-weight: 700; min-height: 40px; display: list-item; padding: 8px 0; }
+.kd-nap label { display: grid; gap: 4px; max-width: 360px; margin-bottom: 8px; }
+.kd-cuon { overflow-x: auto; }
+.kd-bang { width: 100%; border-collapse: collapse; font-size: 14px; }
+.kd-bang th, .kd-bang td { padding: 6px 7px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.kd-bang small { color: var(--muted); }
+.kd-bang tr.dong { background: #fff3e0; }
 .vh-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .vh-table th, .vh-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .vh-table th { color: #5a4236; background: #f5ecdf; }
 .vh-scroll { overflow-x: auto; }
+.vh-battu { min-width: 620px; }
+.vh-battu td { line-height: 1.55; }
+.vh-battu td:first-child, .vh-battu td:last-child, .vh-gap { white-space: nowrap; }
+.vh-gap { display: block; }
 @media (max-width: 900px) {
   .huong-grid, .giapha-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kd-grid { grid-template-columns: 1fr; }
