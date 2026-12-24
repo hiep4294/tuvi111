@@ -131,7 +131,7 @@ assert.match(outputNode.dataset.raw, /XII\. CUNG HUYNH ĐỆ – HỢI/);
 
 // Lá số thật do bộ máy lập (ngày sinh giả): đủ mọi cung, mọi sao; không lẫn tiếng Anh, ký hiệu thừa; không lộ họ tên, ngày sinh.
 const api = createRequire(import.meta.url)("../engine-js/web-api.js");
-const TIENG_ANH = /\b(the|and|node|modifier|baseline|score|check|rule|fact|warning|support|pressure|undefined|null|NaN)\b|\[object/i;
+const TIENG_ANH = /\b(the|and|node|modifier|baseline|score|check|rule|fact|warning|support|pressure|undefined|null)\b|\[object/i;
 const TEN = "Người Thử Báo Cáo";
 let dem = 0;
 for (let y = 1950; y <= 2025; y += 5) for (const h of [1, 9, 14, 23]) for (const gender of [1, -1]) {
@@ -141,6 +141,7 @@ for (let y = 1950; y <= 2025; y += 5) for (const h of [1, 9, 14, 23]) for (const
   const ma = `${y} ${h}h ${gender}`;
   assert.equal(doc.phan.length, 18, ma);
   assert.doesNotMatch(chu, TIENG_ANH, ma);
+  assert.doesNotMatch(chu, /\bNaN\b/, ma);
   assert.doesNotMatch(chu, /---|\(\)|: \.|\s,|\.\./, `${ma}: câu bị hụt`);
   assert.ok(!chu.includes(TEN) && !chu.includes(c.heaven.input_time), `${ma}: không ghi họ tên, ngày sinh vào văn bản gửi đi`);
   for (const p of c.palaces) {

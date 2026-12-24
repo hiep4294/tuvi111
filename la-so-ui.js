@@ -112,7 +112,7 @@
     if (o && h) o.textContent = [h.name, h.gender, h.input_time, `xem năm ${h.annual_year}`].filter(Boolean).join(" · ");
   }
 
-  function ve(chart) { dang = chart; apGon(); veDaiHan(chart); tomTat(chart); }
+  function ve(chart) { dang = chart; apGon(); veDaiHan(chart); tomTat(chart); root.NhapAm?.capNhat?.(); }
   function sauKhiLap(chart, { auto = false } = {}) {
     ve(chart);
     thuONhap(true);
@@ -143,6 +143,7 @@
       nut.find((x) => x.dataset.tab === b.dataset.muc)?.click();
       ten(); cuonToi(nav);
     });
+    nav.addEventListener("click", () => setTimeout(ten)); // tab đổi từ chỗ khác thì tên trên thanh cũng đổi theo
     $("thanhMucLen").addEventListener("click", () => { dong(); root.scrollTo({ top: 0 }); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !ds.hidden) { dong(); mo.focus(); } });
     const xet = () => {
@@ -173,6 +174,13 @@
     $("daiHanDai")?.addEventListener("click", (e) => {
       const b = e.target.closest("[data-cung]");
       if (b) { root.selectPalace?.(Number(b.dataset.cung)); moCung(Number(b.dataset.cung)); }
+    });
+    // Nút mở nhanh một tab, ví dụ "Không nhớ rõ giờ sinh?" cạnh ô giờ sinh.
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest?.("[data-mo-tab]");
+      if (!b) return;
+      document.querySelector(`.tab-button[data-tab="${b.dataset.moTab}"]`)?.click();
+      cuonToi($(`tab-${b.dataset.moTab}`));
     });
     ganThanhMuc();
   }

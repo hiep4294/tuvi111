@@ -65,6 +65,7 @@
             </label>
           </div>
           <small id="birthTimeHint" class="field-hint">Dùng trực tiếp 00–23 giờ; không có SA/CH hoặc AM/PM.</small>
+          <button type="button" class="nut-chu" data-mo-tab="giosinh">Không nhớ rõ giờ sinh?</button>
         </fieldset>
         <label>Bảng Tứ Hóa
           <select id="tuHoaMethod" name="tuHoaMethod">
@@ -97,8 +98,8 @@
         <button class="tab-button active" data-tab="chart">Tử Vi + Bát Tự</button>
         <button class="tab-button" data-tab="relations">Quan hệ cung</button>
         <button class="tab-button" data-tab="combined">Tổng hợp</button>
-        <button class="tab-button" data-tab="prompt">AI local / Prompt</button>
-        <button class="tab-button" data-tab="json">JSON</button>
+        <button class="tab-button" data-tab="tracuu">Tra cứu</button>
+        <button class="tab-button" data-tab="giosinh">So giờ sinh</button>
         <button class="tab-button" data-tab="ngaytot">Ngày tốt</button>
         <button class="tab-button" data-tab="huong">Hướng hợp</button>
         <button class="tab-button" data-tab="giapha">Gia phả &amp; ngày giỗ</button>
@@ -109,6 +110,8 @@
         <button class="tab-button" data-tab="tuoihop">Tuổi hợp &amp; ngũ hành</button>
         <button class="tab-button" data-tab="huyenkhong">Huyền không</button>
         <button class="tab-button" data-tab="thanso">Thần số học</button>
+        <button class="tab-button" data-tab="prompt">AI / Prompt</button>
+        <button class="tab-button" data-tab="json">Dữ liệu &amp; sao lưu</button>
       </nav>
 
       <section id="tab-chart" class="tab-panel active">
@@ -125,6 +128,7 @@
             </div>
             <div class="toolbar-actions">
               <button id="gonButton" type="button" aria-pressed="false">Xem gọn</button>
+              <button id="anhButton" type="button">Lưu ảnh</button>
               <button id="printButton" type="button">In / Lưu PDF</button>
               <button id="downloadJsonButton" type="button">Tải JSON</button>
             </div>
@@ -199,6 +203,35 @@
           <button id="combinedAll" type="button">Xem tất cả</button>
         </div>
         <div id="combinedContent" class="combined-container"></div>
+      </section>
+
+      <section id="tab-tracuu" class="tab-panel" data-khong-in>
+        <div class="card selector-bar lich-form">
+          <label>Tìm sao, cách cục, thuật ngữ
+            <input id="tcTim" type="search" autocomplete="off" placeholder="Ví dụ: Tham lang, đào hoa, tam hợp">
+          </label>
+          <label>Nhóm
+            <select id="tcNhom"></select>
+          </label>
+        </div>
+        <p id="tcDem" class="lich-note" role="status"></p>
+        <div id="tcKetQua" class="kd-list"></div>
+        <p class="lich-note">Gõ không dấu cũng tìm được. Lời giải tóm tắt theo cách hiểu phổ biến trong sách Tử Vi Việt Nam; mỗi thầy có thể đọc khác nhau.</p>
+      </section>
+
+      <section id="tab-giosinh" class="tab-panel">
+        <form id="gioSinhForm" class="card selector-bar lich-form">
+          <label>Ngày sinh dương lịch
+            <input id="gsNgay" type="date" min="1600-01-01" max="2600-12-31" required>
+          </label>
+          <label>Giới tính
+            <select id="gsGioi"><option value="1">Nam</option><option value="-1" selected>Nữ</option></select>
+          </label>
+          <button id="gsLay" type="button">Lấy từ thông tin sinh</button>
+          <button class="primary-button" type="submit">So các giờ</button>
+        </form>
+        <p class="lich-note">Dùng khi không nhớ chắc giờ sinh. Mở từng giờ, so lời tả với người thật: tính nết, cha mẹ, anh chị em, hôn nhân, công việc. Giờ nào khớp nhiều hơn thì đáng tin hơn, nhưng đây chỉ là gợi ý. Giấy khai sinh hoặc lời người nhà vẫn chắc hơn.</p>
+        <div id="gsKetQua" class="gs-ds"></div>
       </section>
 
       <section id="tab-prompt" class="tab-panel">
@@ -750,6 +783,26 @@
       </section>
 
       <section id="tab-json" class="tab-panel">
+        <section id="saoLuu" class="card lich-block" aria-labelledby="slTen">
+          <h2 id="slTen">Sao lưu dữ liệu trên máy</h2>
+          <p id="slDangCo"></p>
+          <div class="sl-nut">
+            <button id="slTai" class="primary-button" type="button">Tải tệp sao lưu</button>
+            <label class="secondary-button sl-tep">Khôi phục từ tệp<input id="slTep" type="file" accept="application/json,.json"></label>
+            <button id="slHoanTac" class="secondary-button" type="button" hidden>Hoàn tác khôi phục</button>
+          </div>
+          <div id="slChon" class="sl-chon" hidden>
+            <p id="slTrongTep"></p>
+            <div class="sl-nut">
+              <button id="slGop" class="primary-button" type="button">Gộp thêm vào máy này</button>
+              <button id="slThay" class="secondary-button" type="button">Thay toàn bộ</button>
+              <button id="slHuy" class="secondary-button" type="button">Hủy</button>
+            </div>
+          </div>
+          <p id="slThongBao" class="lich-note" role="status"></p>
+          <p class="lich-note">Dữ liệu chỉ nằm trong trình duyệt này; xóa dữ liệu trình duyệt là mất. Nên tải tệp sao lưu mỗi khi thêm người vào gia phả hoặc sổ lá số. Tệp không chứa mã AI và khóa API.</p>
+        </section>
+        <h2 class="lich-note">Dữ liệu lá số đang mở (JSON)</h2>
         <div class="card json-toolbar">
           <button id="copyJsonButton" type="button">Sao chép JSON</button>
           <button id="downloadJsonButton2" type="button">Tải JSON</button>
@@ -781,15 +834,17 @@
   <script src="bat-tu-mo-rong.js?v=1.0.0" defer></script>
   <script src="app.js?v=1.35.0" defer></script>
   <script src="la-so-ui.js?v=1.0.0" defer></script>
+  <script src="anh-la-so.js?v=1.0.0" defer></script>
   <script src="sao-ngay.js?v=1.0.0" defer></script>
   <script src="lich-ngay-tot.js?v=1.4.0" defer></script>
+  <script src="nhap-am-lich.js?v=1.0.0" defer></script>
   <script src="phat-giao.js?v=1.0.0" defer></script>
   <script src="lich-ui.js?v=1.12.0" defer></script>
   <script src="gia-pha.js?v=1.2.0" defer></script>
   <script src="chia-se.js?v=1.34.0" defer></script>
   <script src="so-la-so.js?v=1.34.0" defer></script>
   <script src="tab-a11y.js?v=1.0.0" defer></script>
-  <script src="tab-lazy.js?v=1.34.0" defer></script>
+  <script src="tab-lazy.js?v=1.35.0" defer></script>
   <script src="autonomous.js?v=1.31" defer></script>
   <script src="webgpu-failure-guard.js?v=1.25" defer></script>
   <script src="offline-summary.js?v=3.0.0" defer></script>

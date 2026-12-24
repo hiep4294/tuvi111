@@ -856,7 +856,7 @@ function activateTab(tabName) {
 function addPrintButtons() {
   document.querySelectorAll(".tab-panel").forEach((panel) => {
     const form = panel.querySelector(".lich-form");
-    if (!form || form.querySelector(".lich-print")) return;
+    if (!form || "khongIn" in panel.dataset || form.querySelector(".lich-print")) return;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "lich-print";

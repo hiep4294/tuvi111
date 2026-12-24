@@ -8,6 +8,9 @@
   const TIEN_ICH_3 = ["huyen-khong.js?v=1.2.0", "than-so-hoc.js?v=1.0.0", "tien-ich-3-ui.js?v=1.34.0"];
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
+    tracuu: ["tra-sao.js?v=1.0.0"],
+    giosinh: ["gio-sinh.js?v=1.0.0"],
+    json: ["sao-luu.js?v=1.0.0"],
     kinhdich: ["kinh-dich.js?v=1.1.0"],
     xinxam: ["giai-xam.js?v=1.7.0"],
     vankhan: [VAN_HAN, "van-khan.js?v=1.11.0"], // bài cúng sao giải hạn cần bảng sao của van-han.js
