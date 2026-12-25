@@ -17,6 +17,7 @@
     { khoa: "tuvi.vankhan.nguoi", nhom: "Tên, địa chỉ trong văn khấn", kieu: "json" },
     { khoa: "tuvi.giaixam.bo", nhom: "Cài đặt", kieu: "chu" },
     { khoa: "tuvi-xem-gon", nhom: "Cài đặt", kieu: "chu" },
+    { khoa: "tuvi.laban", nhom: "Cài đặt", kieu: "json" },
   ];
   const CHO_PHEP = new Map(KHOA.map((x) => [x.khoa, x]));
   const NHOM_LUAN = "Luận giải ChatGPT đã dán";

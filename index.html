@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#6b2f24">
-  <meta name="description" content="Lập lá số Tử Vi và Bát Tự, luận đủ 12 cung, xem đại hạn, vận hạn năm, ngày tốt, Kinh Dịch. Chạy ngay trên máy, không cần tài khoản.">
+  <meta name="description" content="Lập lá số Tử Vi và Bát Tự, luận đủ 12 cung, xem đại hạn, vận hạn năm, ngày tốt, la bàn 24 sơn, Kinh Dịch. Chạy ngay trên máy, không cần tài khoản.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co https://*.workers.dev https://baohanh.103-161-17-148.sslip.io https://api.anthropic.com https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <!-- Để trống: dùng cầu nối VPS hiện tại. Muốn ẩn IP máy chủ thì điền địa chỉ Cloudflare Worker, ví dụ https://hiep-tuvi-ai.ten-ban.workers.dev. -->
   <meta name="tuvi-bridge-endpoint" content="">
-  <title>Tử Vi + Bát Tự — Web v1.35</title>
+  <title>Tử Vi + Bát Tự — Web v1.36</title>
   <link rel="icon" type="image/svg+xml" href="icons/bieu-tuong.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/bieu-tuong-192.png">
   <link rel="apple-touch-icon" href="icons/bieu-tuong-180.png">
@@ -23,14 +23,14 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=1.26">
-  <link rel="stylesheet" href="styles-autonomous.css?v=1.31">
-  <link rel="stylesheet" href="styles-lich.css?v=1.17.0">
+  <link rel="stylesheet" href="styles.css?v=1.27">
+  <link rel="stylesheet" href="styles-autonomous.css?v=1.32">
+  <link rel="stylesheet" href="styles-lich.css?v=1.18.0">
 </head>
 <body>
   <header class="topbar">
     <div>
-      <div class="eyebrow">WEB v1.35 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
+      <div class="eyebrow">WEB v1.36 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
       <h1>Tử Vi + Bát Tự</h1>
       <p>Lập lá số và luận đủ 12 cung ngay trên máy của bạn. Muốn ChatGPT luận thêm thì bật máy tính ở nhà rồi chọn “AI phân tích”.</p>
     </div>
@@ -113,6 +113,7 @@
         <button class="tab-button" data-tab="giosinh">So giờ sinh</button>
         <button class="tab-button" data-tab="ngaytot">Ngày tốt</button>
         <button class="tab-button" data-tab="huong">Hướng hợp</button>
+        <button class="tab-button" data-tab="laban">La bàn</button>
         <button class="tab-button" data-tab="giapha">Gia phả &amp; ngày giỗ</button>
         <button class="tab-button" data-tab="kinhdich">Kinh Dịch</button>
         <button class="tab-button" data-tab="xinxam">Giải xăm</button>
@@ -131,7 +132,7 @@
           <p>Chờ bộ máy sẵn sàng, sau đó nhập ngày giờ sinh và chọn “Lập lá số”.</p>
         </div>
         <div id="chartContent" hidden>
-          <p class="update-notice card" id="thongBaoSua" role="note"><span>Bản cập nhật 12/2026 đã sửa: vị trí Hỏa tinh, Linh tinh (tuổi Tỵ, Dậu, Sửu); Thiên Khôi, Thiên Việt (can Đinh, Mậu, Canh, Nhâm); dòng “Âm dương thuận lý, nghịch lý”; sao Quan phủ (trước ghi nhầm là Quan phù); tên một số nạp âm. Lá số của bạn có thể khác bản cũ ở những chỗ này.</span><button type="button">Đã hiểu</button></p>
+          <p class="update-notice card" id="thongBaoSua" role="note"><span><b>Mới: tab La bàn</b>, đo hướng nhà bằng điện thoại và xem theo tuổi. Bản cập nhật 12/2026 đã sửa: vị trí Hỏa tinh, Linh tinh (tuổi Tỵ, Dậu, Sửu); Thiên Khôi, Thiên Việt (can Đinh, Mậu, Canh, Nhâm); dòng “Âm dương thuận lý, nghịch lý”; sao Quan phủ (trước ghi nhầm là Quan phù); tên một số nạp âm. Lá số của bạn có thể khác bản cũ ở những chỗ này.</span><button type="button">Đã hiểu</button></p>
           <div class="chart-toolbar card">
             <div>
               <strong id="chartTitle">Lá số</strong>
@@ -160,7 +161,7 @@
                   <span class="section-kicker">LUẬN GIẢI</span>
                   <h2>Luận đủ 12 cung</h2>
                 </div>
-                <span class="tag">v1.35 · LOCAL + AI</span>
+                <span class="tag">v1.36 · LOCAL + AI</span>
               </div>
               <div class="inline-gemini-actions">
                 <button id="runGeminiInlineButton" class="primary-button" type="button">AI tổng hợp lại</button>
@@ -330,7 +331,7 @@
           </form>
           <p id="doiNgayKetQua" class="lich-note" role="status"></p>
         </section>
-        <form id="ngayTotForm" class="card selector-bar lich-form">
+        <form id="ngayTotForm" class="card selector-bar lich-form" data-nut-in>
           <label>Việc cần làm
             <select id="ngayTotPurpose"></select>
           </label>
@@ -396,10 +397,83 @@
             <select id="huongPerson"><option value="">— Không chọn —</option></select>
           </label>
           <button id="huongFromBirth" type="button">Lấy từ thông tin sinh</button>
+          <button id="huongLaBan" type="button">Xem trên la bàn</button>
           <button class="primary-button" type="submit">Xem hướng</button>
         </form>
         <div id="huongResult"></div>
         <p class="lich-note">Hướng nhà, mộ, bàn thờ, bếp, giường, bàn làm việc tính theo Bát trạch (cung mệnh theo năm sinh âm lịch và giới tính). Hướng xuất hành theo Hỷ thần, Tài thần của Can ngày. Hướng mộ dùng tuổi người mất; khi xây mộ thực tế còn xét địa hình, long mạch.</p>
+      </section>
+
+      <section id="tab-laban" class="tab-panel" data-khong-in>
+        <div class="lb-cot">
+          <section class="card lb-mat" aria-label="Mặt la bàn">
+            <p class="lb-do"><b id="lbDo">–</b><span id="lbHuong"></span></p>
+            <p id="lbToa" class="lb-toa"></p>
+            <p id="lbNhac" class="lb-nhac" role="status"></p>
+            <div id="lbDia" class="lb-dia">
+              <svg id="lbXoay" class="lb-svg lb-xoay" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+              <svg id="lbYen" class="lb-svg lb-yen" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+              <button id="lbBat" class="primary-button lb-bat" type="button" hidden>Bật la bàn</button>
+            </div>
+            <div id="lbKet" class="lb-ket"></div>
+            <div class="lb-nut">
+              <button id="lbKhoa" class="primary-button" type="button" hidden>Khóa số đo</button>
+              <button id="lbHuyenKhong" type="button">Lập tinh bàn Huyền không</button>
+              <button id="lbHuongHop" type="button">Xem Hướng hợp</button>
+              <button id="lbChep" type="button">Chép số đo</button>
+              <button id="lbIn" type="button">In / Lưu PDF</button>
+            </div>
+          </section>
+          <div>
+            <form id="lbNhapForm" class="card selector-bar lich-form" novalidate>
+              <label>Nhập số độ (đọc trên la kinh hoặc bản vẽ)
+                <input id="lbNhap" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="9" placeholder="184,1" aria-describedby="lbNhapLoi">
+              </label>
+              <button type="submit">Xem hướng này</button>
+              <p id="lbNhapLoi" class="lb-loi" role="alert"></p>
+            </form>
+            <form id="lbForm" class="card selector-bar lich-form">
+              <label>Năm sinh gia chủ (âm lịch)
+                <input id="lbNam" type="number" inputmode="numeric" min="1600" max="2600">
+              </label>
+              <label>Giới tính
+                <select id="lbGioi">
+                  <option value="1">Nam</option>
+                  <option value="-1">Nữ</option>
+                </select>
+              </label>
+              <label>Lấy theo người trong gia phả
+                <select id="lbNguoi"><option value="">— Không chọn —</option></select>
+              </label>
+              <button id="lbTuSinh" type="button">Lấy từ thông tin sinh</button>
+              <p id="lbTuoiGhiChu" class="lich-note lb-ghi-chu"></p>
+              <label class="lich-check"><input id="lbHan" type="checkbox"> Hiện chữ Hán</label>
+              <label class="lich-check"><input id="lbPhanKim" type="checkbox"> Hiện vòng phân kim dùng được</label>
+            </form>
+            <section id="lbChiTiet" class="card lich-block" aria-label="Chi tiết số đo"></section>
+          </div>
+        </div>
+        <details class="card lich-giai-thich">
+          <summary>Cách đo hướng nhà bằng điện thoại</summary>
+          <ol>
+            <li>Đứng ở cửa chính, quay lưng vào nhà, mặt nhìn thẳng ra ngoài. Hướng nhà là hướng mặt bạn đang nhìn.</li>
+            <li>Đặt điện thoại nằm phẳng, đỉnh máy chĩa ra ngoài, song song với tường bên. Đứng cách cửa sắt, xe máy, tủ lạnh, cột bê tông ít nhất 1–2 m; tháo ốp lưng có nam châm.</li>
+            <li>Đợi số đứng yên rồi bấm “Khóa số đo”.</li>
+            <li>Đo 3 lần ở 3 chỗ khác nhau (cửa, giữa nhà, sân), lấy số ở giữa. Nếu 3 lần lệch nhau quá 5° là có vật nhiễm từ gần đó.</li>
+            <li>Hướng chỉ cách ranh giới sơn dưới 3° thì nên đo lại bằng la bàn chuyên dụng cho chắc.</li>
+          </ol>
+        </details>
+        <details class="card lich-giai-thich">
+          <summary>Cách đọc đĩa la bàn</summary>
+          <ul>
+            <li><b>Tam giác vàng ở trên</b> chỉ hướng đang đo; vạch tối ở dưới là tọa (lưng nhà).</li>
+            <li><b>Vòng 8 cung:</b> xanh là hướng tốt, đỏ là hướng xấu theo Bát trạch của tuổi đang xem; càng đậm càng mạnh.</li>
+            <li><b>Vòng 24 sơn:</b> chấm xanh là sơn hợp tuổi (Lộc, Quý nhân, Tam hợp…), dấu × đỏ là sơn kỵ tuổi (Xung, Hại, Hình).</li>
+            <li><b>Kiêm hướng</b> là lệch giữa sơn 3° đến 6°, vẫn dùng được. <b>Không vong</b> là nằm trong 1,5° sát ranh giới hai sơn, hai cung, nên tránh.</li>
+            <li><b>Phân kim:</b> mỗi sơn chia 5 ô 3°; hai ô vượng tướng là dùng được.</li>
+          </ul>
+        </details>
+        <p class="lich-note">Số độ tính theo Bắc từ như la kinh. Điện thoại thường lệch vài độ và rất dễ nhiễu bởi sắt thép: kết quả chỉ để tham khảo, việc xây dựng nên đo lại bằng la kinh.</p>
       </section>
 
       <section id="tab-giapha" class="tab-panel">
@@ -741,6 +815,7 @@
           <label>Độ hướng nhà (0–359°, đo mặt tiền nhìn ra)
             <input id="hkDo" type="number" inputmode="decimal" min="0" max="359.9" step="0.1" required placeholder="Ví dụ 180">
           </label>
+          <button id="hkLaBan" type="button">Đo bằng la bàn</button>
           <label>Năm xây hoặc nhập trạch
             <input id="hkNam" type="number" inputmode="numeric" min="1864" max="2043" required>
           </label>
@@ -758,13 +833,8 @@
         <div id="hkResult"></div>
         <p class="lich-note">Huyền không phi tinh theo phép Tam nguyên cửu vận: vận bàn, sơn tinh, hướng tinh bay theo âm dương của 24 sơn; niên tinh, nguyệt tinh tính theo tiết khí (năm bắt đầu từ Lập xuân). Nhà sửa lớn (thay mái, thay cửa chính) thì tính lại theo vận lúc sửa. Nhà kiêm hướng (cách ranh giới sơn dưới 3°) dùng thế quái theo khẩu quyết phổ biến; các phái có thể khác nhau. Chỉ để tham khảo.</p>
         <details class="card lich-giai-thich" open>
-          <summary>Cách đo hướng nhà bằng điện thoại</summary>
-          <ol>
-            <li>Đứng ở cửa chính, quay lưng vào nhà, mặt nhìn thẳng ra ngoài. Hướng nhà là hướng mặt bạn đang nhìn.</li>
-            <li>Mở app la bàn, đặt điện thoại nằm phẳng, cách cửa sắt, xe máy, tủ lạnh, cột bê tông ít nhất 1–2 m.</li>
-            <li>Đo 3 lần ở 3 chỗ khác nhau (cửa, giữa nhà, sân), lấy số ở giữa. Nếu 3 lần lệch nhau quá 5°, có vật nhiễm từ gần đó.</li>
-            <li>Nhập số độ (ví dụ 180 là Nam, 90 là Đông). Nhà hướng cách ranh giới sơn dưới 3° là nhà kiêm hướng, app tính theo thế quái; nên đo lại bằng la bàn chuyên dụng cho chắc.</li>
-          </ol>
+          <summary>Cách đo hướng nhà, cách đọc tinh bàn</summary>
+          <p><b>Cách đo hướng nhà:</b> bấm “Đo bằng la bàn”, đặt điện thoại nằm phẳng, đỉnh máy chĩa ra trước nhà, bấm “Khóa số đo” rồi “Lập tinh bàn Huyền không”. Đã đo sẵn thì nhập số độ (180 là Nam, 90 là Đông). Hướng cách ranh giới sơn dưới 3° là nhà kiêm hướng, app tính theo thế quái; nên đo lại bằng la bàn chuyên dụng cho chắc.</p>
           <p><b>Cách đọc tinh bàn:</b> hướng tinh (số phải trên) chủ tiền bạc, hợp đặt cửa, phòng khách, nơi làm việc ở cung có sao vượng hoặc sinh khí. Sơn tinh (số trái trên) chủ sức khỏe, con người, hợp đặt phòng ngủ ở cung có sao vượng hoặc sinh khí. Cung gặp Ngũ Hoàng hoặc Nhị Hắc của năm nên giữ yên, tránh khoan đục, sửa chữa.</p>
         </details>
       </section>
@@ -832,7 +902,7 @@
 
   <footer>
     <p>Tử Vi và Bát Tự chỉ dùng tham khảo xu hướng; không thay thế tư vấn y tế, tài chính, pháp lý hoặc nghề nghiệp.</p>
-    <p>Web v1.35 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
+    <p>Web v1.36 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -850,20 +920,20 @@
   <script src="cach-cuc.js?v=1.0.0" defer></script>
   <script src="la-so-mo-rong.js?v=1.0.0" defer></script>
   <script src="bat-tu-mo-rong.js?v=1.0.0" defer></script>
-  <script src="app.js?v=1.35.0" defer></script>
+  <script src="app.js?v=1.36.0" defer></script>
   <script src="tong-hop.js?v=1.0.0" defer></script>
-  <script src="la-so-ui.js?v=1.0.0" defer></script>
+  <script src="la-so-ui.js?v=1.1.0" defer></script>
   <script src="anh-la-so.js?v=1.0.0" defer></script>
   <script src="sao-ngay.js?v=1.0.0" defer></script>
-  <script src="lich-ngay-tot.js?v=1.4.0" defer></script>
+  <script src="lich-ngay-tot.js?v=1.5.0" defer></script>
   <script src="nhap-am-lich.js?v=1.0.0" defer></script>
   <script src="phat-giao.js?v=1.0.0" defer></script>
-  <script src="lich-ui.js?v=1.12.0" defer></script>
+  <script src="lich-ui.js?v=1.13.0" defer></script>
   <script src="gia-pha.js?v=1.2.0" defer></script>
   <script src="chia-se.js?v=1.34.0" defer></script>
   <script src="so-la-so.js?v=1.34.0" defer></script>
   <script src="tab-a11y.js?v=1.0.0" defer></script>
-  <script src="tab-lazy.js?v=1.35.0" defer></script>
+  <script src="tab-lazy.js?v=1.36.0" defer></script>
   <script src="autonomous.js?v=1.31" defer></script>
   <script src="webgpu-failure-guard.js?v=1.25" defer></script>
   <script src="offline-summary.js?v=3.0.0" defer></script>

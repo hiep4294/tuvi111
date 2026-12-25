@@ -2,6 +2,20 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.36: la bàn 24 sơn
+
+**Tính năng mới**
+- Tab La bàn: đo hướng nhà bằng cảm biến điện thoại, đọc 24 sơn, kiêm hướng, không vong, 120 phân kim; tô tốt xấu theo tuổi gia chủ (Bát trạch, Lộc, Quý nhân, Dịch mã, Tam hợp, Xung, Hại, Hình). Tuổi tự lấy từ Thông tin sinh hoặc chọn người trong gia phả.
+- Khóa số đo rồi bấm một nút là lập tinh bàn Huyền không bằng đúng số đó. Tab Hướng hợp có nút mở la bàn với tuổi đang xem.
+- Máy không có cảm biến: kéo đĩa bằng tay hoặc nhập số độ. Cảm biến chỉ chạy khi tab đang mở. Mở thẳng bằng đường link `#laban` hoặc lối tắt của biểu tượng trên màn hình chính.
+- Người sinh giữa Tết và Lập xuân: tab Hướng hợp, La bàn nói rõ cung mệnh nếu tính năm theo Lập xuân.
+
+**Sửa lỗi trình bày**
+- Tab Văn khấn hiện cả các ô không liên quan; ô “Việc khác” chỉ hiện khi chọn việc khác; hai nút In gộp thành một.
+- Số thập phân viết dấu phẩy (32,4%). Bảng rộng hơn màn hình có bóng báo kéo ngang được.
+- Hướng hợp, So giờ sinh tự lấy ngày sinh mỗi lần mở tab; ô đã tự sửa thì giữ nguyên.
+- Nhãn chỉ có chú thích khi rê chuột nay bấm vào cũng hiện, để dùng được trên điện thoại.
+
 ## v1.35: đủ dữ liệu, đủ tính năng
 
 **Sửa lỗi làm đổi kết quả**

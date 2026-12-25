@@ -150,6 +150,69 @@ button.lich-badge { border: 0; font-family: inherit; line-height: 1.4; cursor: p
 .hk-van { font-size: 1.4rem; font-weight: 700; opacity: .55; line-height: 1.2; }
 .hk-nien, .hk-name { font-size: .78rem; opacity: .8; }
 .lich-xau-note { color: #b71c1c; }
+/* La bàn: xanh là tốt, đỏ là xấu, càng đậm càng mạnh. */
+@font-face { font-family: "Han La Ban"; src: url("fonts/han-la-ban.woff2") format("woff2"); font-display: swap; }
+.lb-cot { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 12px; align-items: start; }
+.lb-mat { padding: 12px; margin-bottom: 12px; text-align: center; overflow: hidden; } /* đĩa xoay: phần góc của khung vuông không được làm trang rộng ra */
+.lb-do { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin: 0; color: var(--accent); line-height: 1.1; }
+.lb-do b { font-size: clamp(40px, 12vw, 54px); font-variant-numeric: tabular-nums; }
+.lb-do span { font-size: clamp(22px, 6.4vw, 30px); font-weight: 800; }
+.lb-toa { margin: 2px 0 0; min-height: 1.5em; font-weight: 700; }
+.lb-nhac { display: grid; align-content: center; margin: 0 0 6px; min-height: 2.7em; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.lb-xau { color: var(--bad); }
+.lb-dia { position: relative; width: min(100%, 520px, max(280px, 100vh - 340px)); aspect-ratio: 1; margin: 0 auto; }
+.lb-dia.lb-xoaytay { cursor: grab; touch-action: none; }
+.lb-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lb-xoay { will-change: transform; }
+.lb-yen { pointer-events: none; }
+.lb-bat { position: absolute; inset: 0; margin: auto; width: 176px; height: 56px; border-radius: 28px; font-size: 17px; box-shadow: 0 0 0 6px rgba(255, 255, 255, .85); }
+.lb-svg text { text-anchor: middle; fill: var(--ink); -webkit-user-select: none; user-select: none; }
+.lb-svg .lb-so { font-size: 25px; font-weight: 600; }
+.lb-svg .lb-chinh { font-size: 31px; font-weight: 800; }
+.lb-svg .lb-son { font-size: 35px; font-weight: 800; }
+.lb-svg .lb-han { font-family: "Han La Ban", serif; font-size: 32px; fill: var(--accent); }
+.lb-svg .lb-dn { font-size: 30px; font-weight: 800; fill: #fff; }
+.lb-svg .lb-huong { font-size: 31px; fill: #fff; }
+.lb-svg .lb-to { font-size: 32px; font-weight: 800; fill: var(--ink); }
+.lb-nen, .lb-tam { fill: var(--paper); }
+.lb-v1, .lb-v2, .lb-v3, .lb-que { fill: none; stroke: #8a5a3c; }
+.lb-v1 { stroke-width: 2; }
+.lb-v2 { stroke-width: 3.5; }
+.lb-v3 { stroke-width: 6; }
+.lb-pk { fill: #a93a25; }
+.lb-hop { fill: #137a51; }
+.lb-ky { fill: none; stroke: #a93a25; stroke-width: 5.5; stroke-linecap: round; }
+.lb-trong { fill: #f1e4cf; }
+.lb-que { stroke: #fff; stroke-width: 6.5; }
+.lb-trong ~ .lb-que { stroke: #8a5a3c; }
+.lb-h1 { fill: #04583a; } .lb-h2 { fill: #0a6b45; } .lb-h3 { fill: #137a51; } .lb-h4 { fill: #2a8159; }
+.lb-h5 { fill: #b9503a; } .lb-h6 { fill: #a93a25; } .lb-h7 { fill: #932917; } .lb-h8 { fill: #76160c; }
+.lb-bac { fill: #d3311b; }
+.lb-nam { fill: #5a4236; }
+.lb-moc { fill: #f2b01e; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.lb-moctoa { fill: var(--ink); }
+.lb-vongbot, .lb-bot { display: none; fill: none; stroke: var(--ink); stroke-width: 3; }
+.lb-cobot :is(.lb-vongbot, .lb-bot) { display: inline; }
+.lb-bot { fill: #f2b01e; }
+.lb-ket { display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; justify-content: center; gap: 2px 8px; min-height: 84px; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.lb-ket strong { font-size: 19px; }
+.lb-ket small { flex: 1 1 100%; font-size: 13px; }
+.lb-nut { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.lb-nut button { padding: 9px 8px; border: 1px solid #cdbda7; border-radius: 8px; background: #fffaf2; color: #5a4236; font-weight: 700; }
+.lb-nut .primary-button { grid-column: 1 / -1; border-color: var(--accent); background: var(--accent); color: #fff; }
+.lb-nut button:disabled { opacity: .45; cursor: not-allowed; }
+.lb-loi, .lb-ghi-chu { flex: 1 1 100%; margin: 0; font-size: 14px; }
+.lb-loi { color: var(--bad); }
+.lb-loi:empty, .lb-ghi-chu:empty, #lbChiTiet:empty { display: none; }
+#lbChiTiet .lich-note { margin: 0; }
+/* Điện thoại: chi tiết số đo nằm ngay dưới đĩa, các ô nhập ở sau. */
+@media (max-width: 860px) {
+  .lb-cot { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lb-cot > div { display: contents; }
+  #lbNhapForm, #lbForm { order: 1; }
+}
+@media (max-width: 680px) { .lb-mat { padding: 10px 6px; } }
+
 /* Thần số học */
 .tsh-num { display: inline-block; min-width: 1.8em; padding: 0 .4em; border-radius: 999px; background: #6d4c41; color: #fff; text-align: center; font-weight: 700; }
 .tsh-grid { display: grid; grid-template-columns: repeat(3, 72px); gap: 4px; margin: 8px 0; }
@@ -218,6 +281,9 @@ button.lich-badge { border: 0; font-family: inherit; line-height: 1.4; cursor: p
   .vh-battu { min-width: 0; }
   .kd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #tab-kinhdich { zoom: .84; }
+  .lb-cot { display: block; }
+  .lb-dia { width: 400px; }
+  .lb-nut, .lb-nhac, .lb-yen :is(.lb-bot, .lb-vongbot) { display: none; }
   /* Báo cáo: bỏ các khung lồng nhau, tiêu đề không nằm trơ cuối trang. */
   .bazi-section { break-inside: auto; }
   .bazi-section, .inline-gemini-result, .inline-gemini-result .gemini-output { padding: 0; border: 0; background: none; }

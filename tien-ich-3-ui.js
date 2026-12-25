@@ -128,6 +128,7 @@
   function init() {
     if (!el("hkForm")) return;
     el("hkForm").addEventListener("submit", (e) => { e.preventDefault(); renderHuyenKhong(); });
+    el("hkLaBan").addEventListener("click", () => { window.TabLazy.mo("laban").catch(() => notify("Chưa tải được tab La bàn.")); });
     el("tshForm").addEventListener("submit", (e) => { e.preventDefault(); renderThanSo(); });
     el("tshNgay").addEventListener("input", () => { el("tshNgay").dataset.edited = "1"; });
     document.querySelectorAll('.tab-button[data-tab="huyenkhong"], .tab-button[data-tab="thanso"]').forEach((btn) => btn.addEventListener("click", prefill));

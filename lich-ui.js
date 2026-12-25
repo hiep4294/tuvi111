@@ -15,7 +15,7 @@
     const [y, m, d] = v.split("-").map(Number);
     if (![y, m, d].every(Number.isFinite)) return null;
     const lunar = L.solarToLunar(d, m, y);
-    return { lunarYear: lunar.year, gender: Number(el("gender")?.value || 1), name: el("name")?.value || "" };
+    return { lunarYear: lunar.year, namLapXuan: L.namLapXuan(d, m, y), gender: Number(el("gender")?.value || 1), name: el("name")?.value || "" };
   }
 
   function namThuHai() {
@@ -337,12 +337,16 @@
     }
     const gender = Number(el("huongGender").value);
     const c = L.cungMenh(year, gender);
+    // Người sinh giữa Tết và Lập xuân: có thầy tính năm theo Lập xuân, cung mệnh khi đó khác.
+    const b = huongTuSua ? null : birthInfo();
+    const c2 = b && b.lunarYear === year && b.namLapXuan !== year ? L.cungMenh(b.namLapXuan, gender) : null;
     const info = NEED_TEXT[need];
     const row = (h) => `<div class="huong-cell ${h.tot ? "huong-tot" : "huong-xau"}"><strong>${esc(h.ten)}</strong><span>${esc(h.huong)}</span><small>${esc(h.y)}</small></div>`;
     box.innerHTML = `
       <section class="card lich-block">
         <h2>${esc(info.title)}</h2>
         <p>Năm ${year} (${esc(L.canChiName(L.canChiYear(year)))}), ${gender === 1 ? "nam" : "nữ"}: cung <strong>${esc(c.cung)}</strong> (${esc(c.hanh)}), thuộc <strong>${esc(c.nhom)}</strong>.</p>
+        ${c2 && c2.cung !== c.cung ? `<p class="lich-note">Ngày sinh nằm giữa Tết và Lập xuân. Nếu tính năm theo Lập xuân thì là tuổi ${esc(L.canChiName(L.canChiYear(b.namLapXuan)))}, cung ${esc(c2.cung)}, ${esc(c2.nhom)}: hướng tốt sẽ khác.</p>` : ""}
         <p>${esc(info.tip)}</p>
         <h3>4 hướng tốt</h3>
         <div class="huong-grid">${c.huongTot.map(row).join("")}</div>
@@ -389,6 +393,7 @@
 
   /* Cho gia phả gọi: xem hướng theo một người. */
   window.LichUI = {
+    thongTinSinh: birthInfo,
     showHuongFor(person) {
       huongTuSua = true;
       el("huongYear").value = person.lunarBirthYear;
@@ -422,6 +427,11 @@
     el("lichThang")?.addEventListener("keydown", onMonthKey);
     el("huongForm").addEventListener("submit", renderHuong);
     el("huongFromBirth").addEventListener("click", fillFromBirth);
+    el("huongLaBan").addEventListener("click", () => {
+      // Tuổi lấy từ khung Thông tin sinh thì tab La bàn tự lấy; tuổi đã sửa hoặc chọn người khác thì chuyển sang.
+      const nam = Number(el("huongYear").value), nguoi = huongTuSua && nam >= 1600 && nam <= 2600 ? { lunarBirthYear: nam, gender: Number(el("huongGender").value) } : null;
+      window.TabLazy.mo("laban").then(() => { if (nguoi) window.LaBanUI.xemCho(nguoi); }, () => notify("Chưa tải được tab La bàn."));
+    });
     el("huongPerson").addEventListener("change", pickPerson);
     el("birthDate")?.addEventListener("change", () => { renderToday(); renderMonth(); });
     document.addEventListener("giapha:changed", () => { refreshPersonSelect(); renderGioNhac(); renderMonth(); });

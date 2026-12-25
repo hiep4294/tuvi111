@@ -184,6 +184,13 @@
     return (idx + 2) % 12;
   }
 
+  /** Năm tính từ Lập xuân (cả ngày có Lập xuân là năm mới). Khác năm âm lịch với người sinh giữa Tết và Lập xuân. */
+  function namLapXuan(d, m, y) {
+    if (m > 2) return y;
+    const lon = sunLongitudeDeg(jdFromDate(d, m, y) + 0.5 - TZ / 24);
+    return lon >= 270 && lon < 315 ? y - 1 : y;
+  }
+
   const TIET_KHI = ["Xuân phân", "Thanh minh", "Cốc vũ", "Lập hạ", "Tiểu mãn", "Mang chủng", "Hạ chí", "Tiểu thử", "Đại thử", "Lập thu", "Xử thử", "Bạch lộ", "Thu phân", "Hàn lộ", "Sương giáng", "Lập đông", "Tiểu tuyết", "Đại tuyết", "Đông chí", "Tiểu hàn", "Đại hàn", "Lập xuân", "Vũ thủy", "Kinh trập"];
   function tietKhi(jd) {
     return TIET_KHI[Math.floor(sunLongitudeDeg(jd + 0.5 - TZ / 24) / 15)];
@@ -501,7 +508,7 @@
     canChiDay, canChiMonth, canChiYear, canChiName: name,
     gioHoangDao, gioHienTai, icsNgay, analyzeDay, scanRange, tietKhi,
     kinhDoMatTroi: (jd) => sunLongitudeDeg(jd + 0.5 - TZ / 24),
-    huongXuatHanh, cungMenh, BAT_TRACH,
+    namLapXuan, huongXuatHanh, cungMenh, BAT_TRACH,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.LichNgayTot = api;
