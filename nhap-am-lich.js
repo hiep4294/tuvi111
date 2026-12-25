@@ -57,7 +57,7 @@
       thang.innerHTML = ds.map((x) => `<option value="${x.gia}">${x.ten}</option>`).join("");
       thang.value = ds.some((x) => x.gia === cu) ? cu : cu.replace("n", "");
     };
-    const capNhat = () => { const am = ngayAm(L, o.value); $("ngayAmGhi").textContent = am ? `Âm lịch: ${am}` : ""; };
+    const capNhat = () => { const am = ngayAm(L, o.value); $("ngayAmGhi").textContent = am ? `Âm lịch: ${am}` : ""; root.GioCu?.capNhat?.(); }; // lời nhắc giờ đồng hồ cũ đổi theo ngày
     const doiNgay = () => {
       if (!$("amNgay").value || !$("amNam").value) { kq.textContent = "Điền đủ ngày và năm; ngày dương sẽ tự hiện ở ô trên."; return; }
       const r = doi(L, { ngay: nguyen($("amNgay").value), thang: parseInt(thang.value, 10), nam: nguyen($("amNam").value), nhuan: thang.value.endsWith("n") });

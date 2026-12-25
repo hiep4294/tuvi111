@@ -10,7 +10,14 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Máy không có cảm biến: kéo đĩa bằng tay hoặc nhập số độ. Cảm biến chỉ chạy khi tab đang mở. Mở thẳng bằng đường link `#laban` hoặc lối tắt của biểu tượng trên màn hình chính.
 - Người sinh giữa Tết và Lập xuân: tab Hướng hợp, La bàn nói rõ cung mệnh nếu tính năm theo Lập xuân.
 
+- Nhắc trừ giờ cho người sinh vào các năm đồng hồ Việt Nam chạy nhanh hơn GMT+7: 1943–1945, 1947–1955 (vùng Pháp kiểm soát), miền Nam 1/1/1960–12/6/1975. Bấm mới trừ, trả lại được, mở lại trang không trừ lần hai. Mốc khớp dữ liệu múi giờ IANA.
+
+**Sửa lỗi**
+- Tiết khí rơi sát nửa đêm từng ghi lệch một ngày, kéo theo trực của ngày đó (36 trên 4.824 tiết trong 1900–2100, ví dụ Thanh minh 2034 là 5/4). Nay còn 3, đều cách nửa đêm dưới một phút.
+- Ảnh lá số: tích “Bỏ họ tên” rồi bấm Tải ngay có thể nhận ảnh cũ còn tên. Nay hai nút Tải, Chia sẻ chỉ mở lại khi ảnh mới vẽ xong.
+
 **Sửa lỗi trình bày**
+- Chữ phụ đủ tương phản trên mọi tab. Thanh mục trên điện thoại đưa thẳng tới nội dung tab.
 - Tab Văn khấn hiện cả các ô không liên quan; ô “Việc khác” chỉ hiện khi chọn việc khác; hai nút In gộp thành một.
 - Số thập phân viết dấu phẩy (32,4%). Bảng rộng hơn màn hình có bóng báo kéo ngang được.
 - Hướng hợp, So giờ sinh tự lấy ngày sinh mỗi lần mở tab; ô đã tự sửa thì giữ nguyên.

@@ -50,6 +50,7 @@
   function layTuForm() {
     if ($("birthDate")?.value) $("gsNgay").value = $("birthDate").value;
     if ($("gender")) $("gsGioi").value = $("gender").value;
+    root.GioCu?.capNhat?.();
   }
   function the(x, i) {
     return `<details class="card gs-o"><summary><b>Giờ ${esc(x.ten)}</b> <span>${esc(x.khung)}</span><small>Mệnh ở ${esc(x.menhChi)}: ${esc(x.saoText)} · Thân cư ${esc(x.thanCu)} · ${esc(x.cuc)} · trụ giờ ${esc(x.truGio)}</small></summary>
@@ -75,6 +76,7 @@
     if (!g || !$("birthDate")) return;
     $("birthDate").value = $("gsNgay").value; $("gender").value = $("gsGioi").value;
     $("birthHour").value = String(g.gio); $("birthMinute").value = String(g.phut);
+    root.GioCu?.laGioNay?.($("birthDate").value, g.gio, g.phut);
     root.NhapAm?.capNhat?.();
     document.querySelector('.tab-button[data-tab="chart"]')?.click();
     $("generateButton")?.click();

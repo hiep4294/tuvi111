@@ -271,6 +271,9 @@ footer { max-width:1600px; margin:12px auto 28px; padding:0 22px; color:#6b5e57;
 .hop-nut button { padding:8px 6px; border:1px solid #cdbda7; border-radius:8px; background:#fffaf2; color:#5a4236; font-size:14px; font-weight:700; }
 
 .nut-chu { min-height:36px; padding:4px 0; border:0; background:none; color:#7a3026; font-size:13px; font-weight:700; text-align:left; text-decoration:underline; text-underline-offset:3px; }
+.gio-cu { margin:8px 0 0; padding:8px 12px; border-left:4px solid var(--accent-2); background:#f7efe3; font-size:13px; line-height:1.5; }
+.gio-cu p { margin:0; }
+.selector-bar .gio-cu { flex:1 1 100%; grid-column:1 / -1; }
 .nhap-am { margin-top:-8px; }
 .nhap-am-o:not([hidden]) { display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:8px; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fffaf1; }
 .nhap-am-o label { align-content:end; font-size:13px; }

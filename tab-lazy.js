@@ -16,7 +16,7 @@
     xinxam: ["giai-xam.js?v=1.7.0"],
     vankhan: [VAN_HAN, "van-khan.js?v=1.12.0"], // bài cúng sao giải hạn cần bảng sao của van-han.js
     vanhan: [VAN_HAN, "van-han-ui.js?v=1.5.0"],
-    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.5.0", "hop-hon.js?v=1.34.0"],
+    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.5.0", "hop-hon.js?v=1.36.0"],
     huyenkhong: TIEN_ICH_3,
     thanso: TIEN_ICH_3,
   };

@@ -114,6 +114,7 @@
       el("hhHour").value = String(h.hour ?? 12);
       el("hhMinute").value = String(h.minute ?? 0);
       el("hhGender").value = String(h.gender === 1 ? 1 : -1);
+      root.GioCu?.capNhat?.();
     };
     chonSo?.addEventListener("focus", () => { ds = napSo(); });
     chonSo?.addEventListener("change", () => { const h = ds[Number(chonSo.value)]; if (chonSo.value !== "" && h) dien(h); });
