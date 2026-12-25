@@ -9,7 +9,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const source = readFileSync(join(root, "ai-lite-router.js"), "utf8");
 const autonomous = readFileSync(join(root, "autonomous.js"), "utf8");
 
-assert.match(source, /VERSION = "1.9.0"/);
+assert.match(source, /VERSION = "1.10.0"/);
 assert.match(source, /root\.runGeminiAnalysis = runLite/);
 // Chỉ luận AI qua máy tính (cầu nối); không còn model miễn phí chạy trên trình duyệt.
 for (const gone of [/Qwen/, /webgpu-lite/, /cpu-wasm-lite/, /chrome-built-in/, /browser-ai\.js/, /browser-cpu-ai\.js/, /HiepNativeAI/, /0\.6B/]) {
@@ -213,7 +213,7 @@ for (const [reply, label] of [
     return { text: "<kết quả>", ...reply };
   };
   const pending = window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
-  assert.equal(output.querySelector(".ai-lite-status").textContent, "AI đang luận giải trên máy nhà (có thể mất 2–8 phút)...");
+  assert.equal(output.querySelector(".ai-lite-status").textContent, "AI đang luận giải trên máy nhà, thường khoảng 1 phút");
   await pending;
   assert.equal(output.childNodes[0].textContent, "LUẬN GIẢI AI · " + label);
   assert.equal(output.childNodes[1].innerHTML, "&lt;kết quả&gt;");
@@ -433,4 +433,27 @@ test("MODEL_LIMIT has a distinct local fallback note", async () => {
     assert.equal(output.childNodes[1], local);
     assert.equal(output.dataset.raw, localRaw);
   }
+});
+
+test("bài AI được lưu: mở lại hiện ngay không gọi mạng, AI lỗi thì giữ bài cũ, xóa được", async () => {
+  const baiAi = readFileSync(new URL("../bai-ai.js", import.meta.url), "utf8");
+  const storage = new Map();
+  const mo = (tuyChon = {}) => { const t = router({ storage, ...tuyChon }); vm.runInNewContext(baiAi, t.window); return t; };
+  await mo().window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
+
+  const lai = mo();
+  assert.equal((await lai.window.runGeminiAnalysis({ automatic: true })).backend, "saved-reading");
+  assert.deepEqual(lai.calls, []);
+  assert.match(lai.output.childNodes[0].textContent, /^LUẬN GIẢI AI · Claude · viết ngày \d+\/\d+\/\d{4}$/);
+  assert.equal(lai.output.childNodes[1].innerHTML, "&lt;synthesis&gt;");
+  assert.equal(lai.nodes.clearChatGptButton.hidden, false);
+
+  const loi = mo({ cloudFails: true });
+  assert.equal((await loi.window.runGeminiAnalysis()).backend, "saved-reading");
+  assert.equal(loi.output.childNodes[1].innerHTML, "&lt;synthesis&gt;");
+  assert.match(loi.window.status, /đang hiện bài AI đã lưu/);
+
+  lai.nodes.clearChatGptButton.click();
+  assert.equal(lai.nodes.clearChatGptButton.hidden, true);
+  assert.equal((await mo().window.runGeminiAnalysis({ automatic: true })).reason, "not-requested");
 });

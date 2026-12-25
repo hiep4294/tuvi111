@@ -82,6 +82,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .ai-lite-body > :first-child { margin-top: 0; }
 .ai-lite-body > :last-child { margin-bottom: 0; }
 
+.hoi-them { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e2d5c4; }
+.hoi-them h2 { margin: 0 0 10px; }
+.hoi-them label { display: block; margin-bottom: 6px; font-weight: 700; }
+.hoi-them textarea { box-sizing: border-box; width: 100%; resize: vertical; font-size: 16px; }
+.hoi-goi-y { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.hoi-goi-y button { padding: 8px 14px; border: 1px solid #d9c9b3; border-radius: 22px; background: #fffaf1; color: #7a3026; font-size: 15px; }
+.hoi-cau { margin-bottom: 14px; padding: 12px 14px; border: 1px solid #e2d5c4; border-radius: var(--radius); }
+.hoi-cau h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.hoi-bao { min-height: 1.5em; margin: 8px 0 0; font-weight: 700; }
+.hoi-bao.loi { color: var(--bad); }
 .chatgpt-paste { margin: 0 0 14px; }
 .chatgpt-paste label { display: block; margin-bottom: 6px; font-weight: 700; }
 .chatgpt-paste textarea { box-sizing: border-box; width: 100%; resize: vertical; }
@@ -151,7 +161,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .luan-than { padding: 0 10px 10px; }
 }
 @media print {
-  .luan-mucluc, .luan-nut, .inline-gemini-actions, .chatgpt-paste { display: none !important; }
+  .luan-mucluc, .luan-nut, .inline-gemini-actions, .chatgpt-paste, #hoiThemForm, #hoiThemBao { display: none !important; }
   .luan-phan { border: 0; break-inside: auto; }
   .luan-phan > summary::before { content: none; }
 }

@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css?v=1.27">
-  <link rel="stylesheet" href="styles-autonomous.css?v=1.32">
+  <link rel="stylesheet" href="styles-autonomous.css?v=1.33">
   <link rel="stylesheet" href="styles-lich.css?v=1.18.0">
 </head>
 <body>
@@ -167,7 +167,7 @@
                 <button id="runGeminiInlineButton" class="primary-button" type="button">AI tổng hợp lại</button>
                 <button id="sendChatGptButton" class="secondary-button" type="button">Gửi sang ChatGPT</button>
                 <button id="pasteChatGptButton" class="secondary-button" type="button" aria-controls="chatGptPaste" aria-expanded="false">Dán kết quả ChatGPT</button>
-                <button id="clearChatGptButton" class="secondary-button" type="button" hidden>Xóa luận giải đã dán</button>
+                <button id="clearChatGptButton" class="secondary-button" type="button" hidden>Xóa bài AI đã lưu</button>
                 <span class="muted">Chọn “AI phân tích” khi lập lá số và để máy tính ở nhà bật, AI sẽ tự luận thêm.</span>
               </div>
               <div id="chatGptPaste" class="chatgpt-paste" hidden>
@@ -182,6 +182,23 @@
               <div id="geminiOutput" class="gemini-output" aria-live="polite">
                 <p class="muted">Lập lá số để xem lời luận đủ 12 cung.</p>
               </div>
+              <section id="hoiThem" class="hoi-them" aria-labelledby="hoiThemTen" hidden>
+                <h2 id="hoiThemTen">Hỏi thêm về lá số</h2>
+                <div id="hoiThemDs"></div>
+                <form id="hoiThemForm">
+                  <label for="hoiThemCau">Bạn muốn hỏi điều gì?</label>
+                  <div id="hoiThemGoiY" class="hoi-goi-y">
+                    <button type="button">Tôi hợp nghề gì nhất?</button>
+                    <button type="button">Năm nay có nên đổi việc không?</button>
+                    <button type="button">Vợ chồng tôi cần để ý điều gì?</button>
+                    <button type="button">Tiền bạc nên giữ thế nào?</button>
+                  </div>
+                  <textarea id="hoiThemCau" rows="2" maxlength="500"></textarea>
+                  <div class="chatgpt-paste-actions"><button id="hoiThemNut" class="primary-button" type="submit">Hỏi</button></div>
+                  <p class="muted">Bấm Hỏi thì lá số, bài luận và câu hỏi được gửi tới AI qua máy tính của bạn. Câu trả lời lưu trên máy này.</p>
+                </form>
+                <p id="hoiThemBao" class="hoi-bao" role="status"></p>
+              </section>
             </section>
 
             <div class="bazi-details">
@@ -934,12 +951,13 @@
   <script src="chia-se.js?v=1.34.0" defer></script>
   <script src="so-la-so.js?v=1.34.0" defer></script>
   <script src="tab-a11y.js?v=1.0.0" defer></script>
-  <script src="tab-lazy.js?v=1.36.0" defer></script>
+  <script src="tab-lazy.js?v=1.36.1" defer></script>
   <script src="autonomous.js?v=1.31" defer></script>
   <script src="webgpu-failure-guard.js?v=1.25" defer></script>
   <script src="offline-summary.js?v=3.0.0" defer></script>
-  <script src="cloud-ai.js?v=1.7.1" defer></script>
+  <script src="cloud-ai.js?v=1.8.0" defer></script>
   <script src="analysis-choice.js?v=1.36.4" defer></script>
-  <script src="ai-lite-router.js?v=1.12.0" defer></script>
+  <script src="bai-ai.js?v=1.0.0" defer></script>
+  <script src="ai-lite-router.js?v=1.13.0" defer></script>
 </body>
 </html>

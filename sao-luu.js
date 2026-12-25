@@ -11,6 +11,7 @@
     { khoa: "tuvi.kinhdich.lichsu", nhom: "Quẻ đã lập", kieu: "ds" },
     { khoa: "tuvi.giaixam.lichsu", nhom: "Thẻ xăm đã xem", kieu: "ds" },
     { khoa: "tuvi-chatgpt-recent", nhom: "", kieu: "ds" },
+    { khoa: "tuvi-ai-bai", nhom: "Bài AI đã lưu", kieu: "ds" },
     { khoa: "tuvi-web-profile", nhom: "Hồ sơ đang dùng", kieu: "json" },
     { khoa: "tuvi-web-last-input", nhom: "Hồ sơ đang dùng", kieu: "json" },
     { khoa: "tuvi-hop-hon-nguoi-kia", nhom: "Người thứ hai khi xem tuổi hợp", kieu: "json" },

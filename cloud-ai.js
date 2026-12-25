@@ -166,6 +166,11 @@
     }
   }
 
+  function answersQuestions(version) {
+    const [major, minor] = String(version).split(".").map(Number);
+    return major > 1 || (major === 1 && minor >= 7);
+  }
+
   async function analyze(prompt, { maxTokens = 1800, signal, timeoutMs, bridge = false } = {}) {
     const config = activeSettings({ bridge });
     let { provider } = config;
@@ -197,6 +202,18 @@
     return { text: text.trim(), provider, model };
   }
 
+  // Hỏi thêm một câu về lá số, chỉ qua cầu nối. Bản cầu nối cũ trả cả bài dài thì coi như chưa hỗ trợ.
+  async function ask({ prompt, question, reading = "", history = [] }, { signal, timeoutMs = 650000 } = {}) {
+    const config = activeSettings({ bridge: true });
+    const health = await workerHealth(config, signal);
+    if (health.service !== "tuvi-bridge" || !answersQuestions(health.version)) {
+      throw Object.assign(new Error("Cầu nối chưa hỗ trợ hỏi thêm."), { code: "NOT_SUPPORTED" });
+    }
+    const data = await request(config.endpoint + "/analyze", workerHeaders(config), { prompt, question, reading, history }, signal, timeoutMs);
+    if (data.kind !== "answer" || typeof data.text !== "string" || !data.text.trim()) throw new Error("AI không trả lời câu hỏi.");
+    return { text: data.text.trim(), provider: data.provider, model: data.model };
+  }
+
   async function test() {
     const config = activeSettings();
     if (config.mode === "worker") {
@@ -210,5 +227,5 @@
     return model;
   }
 
-  root.HiepCloudAI = Object.freeze({ DEFAULT_BRIDGE_ENDPOINT, settings, save, isAvailable, verifyToken, analyze, test });
+  root.HiepCloudAI = Object.freeze({ DEFAULT_BRIDGE_ENDPOINT, settings, save, isAvailable, verifyToken, analyze, ask, test });
 })(window);

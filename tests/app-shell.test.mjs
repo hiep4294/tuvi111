@@ -34,7 +34,7 @@ for (const origin of ["https://*.workers.dev", "https://baohanh.103-161-17-148.s
 }
 assert.doesNotMatch(html, /connect-src[^;]*chatgpt\.com/);
 assert.match(html, /autonomous\.js\?v=1\.31/);
-assert.match(html, /cloud-ai\.js\?v=1\.7\.1" defer><\/script>\s*<script src="analysis-choice\.js\?v=1\.36\.4" defer><\/script>\s*<script src="ai-lite-router\.js\?v=1\.12\.0" defer/);
+assert.match(html, /cloud-ai\.js\?v=1\.8\.0" defer><\/script>\s*<script src="analysis-choice\.js\?v=1\.36\.4" defer><\/script>\s*<script src="bai-ai\.js\?v=1\.0\.0" defer><\/script>\s*<script src="ai-lite-router\.js\?v=1\.13\.0" defer/);
 
 // Deterministic engine remains the FACT/CALC authority and always renders Local Rules first.
 assert.match(app, /renderOfflineSummary\(state\.chart\)/);
@@ -46,7 +46,7 @@ for (const f of ["hiep-tuvi-06b", "hiep-tuvi-06b-worker", "hiep-tuvi-06b-domain"
 }
 assert.match(serviceWorker, /vendor\/pyodide\/pyodide\.asm\.wasm/);
 
-assert.match(router, /VERSION = "1.9.0"/);
+assert.match(router, /VERSION = "1.10.0"/);
 assert.doesNotMatch(router, /Qwen/);
 assert.match(router, /root\.runGeminiAnalysis = runLite/);
 

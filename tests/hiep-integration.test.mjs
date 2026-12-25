@@ -32,7 +32,7 @@ const guard = readFileSync(join(root, "webgpu-failure-guard.js"), "utf8");
 assert.match(autonomous, /__HIEP_TUVI_CHART__/);
 assert.match(autonomous, /scheduleAutomaticReport/);
 assert.match(liteRouter, /root\.runGeminiAnalysis = runLite/);
-assert.match(liteRouter, /VERSION = "1.9.0"/);
+assert.match(liteRouter, /VERSION = "1.10.0"/);
 assert.match(liteRouter, /runCloudInterpretation\(chart, run, bridge\)/);
 assert.doesNotMatch(liteRouter, /fullReportPlan/);
 // Trang chính chỉ luận AI qua máy tính; không gọi model trên trình duyệt.

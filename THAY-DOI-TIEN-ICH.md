@@ -13,7 +13,12 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Nhập mã AI khi bộ gõ tiếng Việt đang bật: báo đúng là mã có dấu, không còn báo nhầm "Máy ở nhà đang tắt".
 - Nhắc trừ giờ cho người sinh vào các năm đồng hồ Việt Nam chạy nhanh hơn GMT+7: 1943–1945, 1947–1955 (vùng Pháp kiểm soát), miền Nam 1/1/1960–12/6/1975. Bấm mới trừ, trả lại được, mở lại trang không trừ lần hai. Mốc khớp dữ liệu múi giờ IANA.
 
+- Hỏi thêm về lá số: sau bài luận có ô để hỏi một câu, AI trên máy ở nhà trả lời ngắn dựa trên lá số, bài đã viết và ba câu hỏi gần nhất. Chỉ gửi khi bấm Hỏi; chưa nhập mã AI thì ô này ẩn.
+- Bài AI và các câu đã hỏi được lưu trên máy (12 lá số gần nhất, riêng từng năm xem). Mở lại trang là thấy ngay, có trong tệp sao lưu, xóa được.
+
 **Sửa lỗi**
+- Lúc chờ AI hiện đồng hồ và thời gian thật (thường khoảng 1 phút), không còn ghi 2–8 phút. AI lỗi thì giữ lại bài đã lưu.
+- Lời dặn khi gửi sang ChatGPT cùng giọng, cùng bố cục với bài AI trên máy ở nhà.
 - Mở hoặc tải lại trang không còn tự gửi lá số cũ cho AI: chỉ gọi khi bấm “AI phân tích” lúc lập lá số hoặc “AI tổng hợp lại”.
 - Luận giải AI qua máy tính ở nhà: ChatGPT viết trước, hết lượt hoặc bỏ dở thì Claude viết thay trong cùng lần bấm; bài ghi rõ bên nào viết. Cả hai hết lượt thì trang nói rõ và hiện báo cáo cục bộ.
 - Tiết khí rơi sát nửa đêm từng ghi lệch một ngày, kéo theo trực của ngày đó (36 trên 4.824 tiết trong 1900–2100, ví dụ Thanh minh 2034 là 5/4). Nay còn 3, đều cách nửa đêm dưới một phút.
