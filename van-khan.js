@@ -562,6 +562,7 @@
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($("vkNgay").value);
       if (!m || !L) { $("vkVanBan").innerHTML = ""; return; }
       document.querySelectorAll("#vkForm [data-bai]").forEach((x) => { x.hidden = !x.dataset.bai.split(" ").includes(chon.value); });
+      if ($("vkViecBao")?.value !== "khac") { const o = $("vkViecKhac")?.closest("label"); if (o) o.hidden = true; }
       const lunar = L.solarToLunar(Number(m[3]), Number(m[2]), Number(m[1]));
       const info = { hoTen: $("vkTen").value, diaChi: $("vkDiaChi").value, viec: $("vkViec")?.value || "", lunar, canChiNam: L.canChiName(L.canChiYear(lunar.year)),
         dongHo: $("vkDongHo")?.value || "", thuyTo: $("vkThuyTo")?.value || "", nhaTho: $("vkNhaTho")?.value || "", viecBao: $("vkViecBao")?.value || "", tuan: $("vkTuan")?.value || "49", tenBe: $("vkTenBe")?.value || "", leBe: $("vkLeBe")?.value || "" };
@@ -615,7 +616,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(chu).then(() => { tb.textContent = "Đã sao chép."; }, loi);
       else loi();
     });
-    $("vkIn").addEventListener("click", () => { if (typeof root.print === "function") root.print(); });
+    $("vkIn").addEventListener("click", () => { const f = root.inTrang || root.print; if (typeof f === "function") f.call(root); });
     const nutLink = $("vkLink");
     if (nutLink) nutLink.addEventListener("click", () => {
       const link = location.origin + location.pathname + maLink(chon.value);

@@ -50,7 +50,7 @@
       const lu = L.solarToLunar(d.getDate(), d.getMonth() + 1, d.getFullYear());
       const ln = V.luuNhat(Number(n.chart_lunar_month), Number(n.hour_branch), lu);
       const p = byBranch.get(ln.branch);
-      return `<tr><td>${i === 0 ? "Hôm nay " : ""}${d.getDate()}/${d.getMonth() + 1}</td><td>${lu.day}/${lu.month}${lu.leap ? " nhuận" : ""}</td><td>${esc(p?.branch_name)}</td><td>${esc(p?.palace_name)}</td></tr>`;
+      return `<tr><td>${i === 0 ? "Hôm nay " : ""}${d.getDate()}/${d.getMonth() + 1}</td><td>${lu.day}/${lu.month}${lu.leap ? " nhuận" : ""}</td><td>${o(p)}</td></tr>`;
     }).join("");
     const annualNote = Number(c.annual?.year) === year ? "" : ` <small>(sao lưu niên trên lá số đang tính cho năm ${esc(c.annual?.year)}; đổi "Năm lưu niên" rồi lập lại lá số để khớp)</small>`;
     return `
@@ -63,7 +63,7 @@
       <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Tháng âm</th><th>Khởi từ lưu Thái Tuế</th><th>Khởi từ tiểu hạn</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="lich-note">Ở Việt Nam đang dùng cả hai cách khởi tháng Giêng này. Nên chọn một cách rồi theo suốt năm, đừng trộn hai cột.</p>
       <h3>Lưu nhật 7 ngày tới</h3>
-      <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Dương lịch</th><th>Âm lịch</th><th>Địa chi</th><th>Cung</th></tr></thead><tbody>${ngay}</tbody></table></div>
+      <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Dương lịch</th><th>Âm lịch</th><th>Cung</th></tr></thead><tbody>${ngay}</tbody></table></div>
       <p class="lich-note">Lưu nhật lấy cung lưu nguyệt (khởi từ lưu Thái Tuế) làm mồng 1 rồi đếm thuận; tháng nhuận tính như tháng chính. Các phái có thể khác nhau.</p>
       ${batTuPart(c, year)}`;
   }
@@ -190,7 +190,7 @@
       hanh = ds[0];
       const pct = c.bazi.element_balance?.percentages || {};
       tieuDe = `Dụng thần sơ bộ: ${ds.join(", ")} (nhật chủ ${dm.stem} ${dm.element}, ${dm.preliminary_strength})`;
-      them = `<p>Tỉ lệ ngũ hành trong tứ trụ: ${esc(V.HANH.map((h) => `${h} ${pct[h] ?? "?"}%`).join(", "))}.</p>`;
+      them = `<p>Tỉ lệ ngũ hành trong tứ trụ: ${esc(V.HANH.map((h) => `${h} ${String(pct[h] ?? "?").replace(".", ",")}%`).join(", "))}.</p>`;
       if (ds.length > 1) {
         const r2 = V.mauSoHop(ds[1]);
         them += `<p>Hành phụ ${esc(ds[1])}: màu ${esc(r2.mauBanMenh.join(", "))}; số ${esc(V.mauSoHop(ds[1]).soHop.slice(0, 2).join(", "))}.</p>`;
@@ -206,7 +206,7 @@
     const ten = V.goiYTen(hanh);
     const dsAll = nguon === "dungthan" ? (currentChart()?.bazi?.day_master?.balancing_elements_preliminary || []) : [hanh];
     const tranhLaDungThan = dsAll.includes(ms.hanhKhac);
-    const tenList = (arr) => arr.map((t) => `<span class="lich-badge lich-binh" title="${esc(t.nghia)}">${esc(t.ten)} ${esc(t.han)}</span>`).join(" ");
+    const tenList = (arr) => arr.map((t) => `<button type="button" class="lich-badge lich-binh" title="${esc(t.nghia)}" data-nghia="${esc(`${t.ten} ${t.han}: ${t.nghia}`)}">${esc(t.ten)} ${esc(t.han)}</button>`).join(" ");
     const tenCheck = (el("nhTen").value || "").trim();
     let check = "";
     if (tenCheck) {
@@ -230,7 +230,7 @@
         </dl>
         <h3>Tên gợi ý hành ${esc(hanh)}</h3><p>${tenList(ten.cungHanh)}</p>
         <h3>Tên hành ${esc(ten.hanhSinh)} (sinh ${esc(hanh)})</h3><p>${tenList(ten.tenHanhSinh)}</p>
-        <p class="lich-note">${tranhLaDungThan ? "" : `Nên tránh tên mang hành ${esc(ten.hanhNenTranh)}. `}Rê chuột hoặc chạm giữ vào tên để xem nghĩa.</p>
+        <p class="lich-note">${tranhLaDungThan ? "" : `Nên tránh tên mang hành ${esc(ten.hanhNenTranh)}. `}Bấm vào tên để xem nghĩa.</p>
         ${check}
       </section>`;
   }

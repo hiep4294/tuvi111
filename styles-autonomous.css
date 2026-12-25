@@ -142,9 +142,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .luan-than > :first-child { margin-top: 0; }
 @media (max-width: 680px) {
   .luan-mucluc { display: none; } /* tên các phần đang đóng đã là mục lục */
-  .inline-gemini-result { padding: 12px 10px; }
-  .inline-gemini-result .gemini-output { padding: 12px 10px; }
-  .inline-gemini-result .ai-meta { margin-inline: -10px; }
+  /* Bốn khung lồng nhau chiếm mất 1/4 bề ngang điện thoại: chỉ giữ khung ngoài cùng và khung từng phần. */
+  .bazi-section { padding: 14px 12px; }
+  .inline-gemini-result, .inline-gemini-result .gemini-output { padding: 0; border: 0; background: none; }
+  .inline-gemini-result .ai-meta { margin-inline: 0; }
   .luan-phan > summary { display: grid; grid-template-columns: 14px minmax(0, 1fr); padding: 10px; }
   .luan-phan > summary small { grid-column: 2; }
   .luan-than { padding: 0 10px 10px; }

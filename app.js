@@ -16,6 +16,7 @@ const state = {
 const $ = (id) => document.getElementById(id);
 const html = (value) => String(value ?? "—").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
 const normalizeName = (s) => String(s || "").toLocaleLowerCase("vi");
+const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thập phân viết theo lối Việt Nam: 32,4
 
 
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
@@ -683,12 +684,12 @@ function renderBazi() {
   const dm = b.day_master;
   $("dayMasterCard").innerHTML = `<h3>Nhật chủ</h3><strong style="font-size:22px;color:${elementColors[dm.element] || '#333'}">${html(dm.stem)} ${html(dm.element)}</strong><p>${html(dm.yin_yang)} · ${html(dm.preliminary_strength)} · tỷ lệ trợ lực ${html(dm.support_ratio_percent)}%</p><p><b>Cân bằng sơ bộ:</b> ${html(dm.balancing_elements_preliminary.join(', '))}</p><small>${html(dm.warning)}</small>`;
   const percentages = b.element_balance.percentages;
-  $("elementBalance").innerHTML = Object.entries(percentages).map(([el,val]) => `<div class="element-row"><b>${html(el)}</b><div class="element-bar"><div class="element-fill" style="width:${val}%;background:${elementColors[el]}"></div></div><span>${val}%</span></div>`).join("") + `<small>Vượng: ${html(b.element_balance.dominant)} · Yếu: ${html(b.element_balance.weakest)}</small>`;
+  $("elementBalance").innerHTML = Object.entries(percentages).map(([el,val]) => `<div class="element-row"><b>${html(el)}</b><div class="element-bar"><div class="element-fill" style="width:${val}%;background:${elementColors[el]}"></div></div><span>${soVN(val)}%</span></div>`).join("") + `<small>Vượng: ${html(b.element_balance.dominant)} · Yếu: ${html(b.element_balance.weakest)}</small>`;
   const luck = b.luck_cycles;
   // Tuổi vào giữa năm đang xem, để đánh dấu đại vận đang đi.
   const [ny, nm, nd] = String(state.chart.normalized?.input_solar_datetime || "").slice(0, 10).split("-").map(Number);
   const tuoi = Number(state.chart.annual?.year) + 0.5 - (ny + (nm - 1) / 12 + (nd - 1) / 365);
-  $("luckCycles").innerHTML = luck.cycles.map(c => `<div class="luck-cycle${tuoi >= c.start_age && tuoi < c.end_age ? " dang" : ""}"><b>${html(c.text)}</b><br>${Number(c.start_age).toFixed(1)}–${Number(c.end_age).toFixed(1)} tuổi<br>${html(c.ten_god)}</div>`).join("");
+  $("luckCycles").innerHTML = luck.cycles.map(c => `<div class="luck-cycle${tuoi >= c.start_age && tuoi < c.end_age ? " dang" : ""}"><b>${html(c.text)}</b><br>${soVN(c.start_age)}–${soVN(c.end_age)} tuổi<br>${html(c.ten_god)}</div>`).join("");
 }
 
 const palaceOrder = ["mệnh","phụ mẫu","phúc đức","điền trạch","quan lộc","nô bộc","thiên di","tật ách","tài bạch","tử tức","phu thê","huynh đệ"];
@@ -911,6 +912,8 @@ function bindEvents() {
   $("downloadJsonButton").addEventListener("click", downloadJson);
   $("downloadJsonButton2").addEventListener("click", downloadJson);
   $("printButton").addEventListener("click", inTrang);
+  // Nghĩa của nhãn: màn hình cảm ứng không hiện chú thích khi rê chuột nên bấm vào nhãn là hiện.
+  document.addEventListener("click", e => { const n = e.target.closest?.("[data-nghia]"); if (n) toast(n.dataset.nghia); });
 }
 
 window.addEventListener("DOMContentLoaded", () => {

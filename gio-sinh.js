@@ -46,6 +46,7 @@
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const thuongDau = (s) => (s ? s[0].toLowerCase() + s.slice(1) : s);
   let lan = 0;
+  let tuSua = false; // người dùng đã tự chọn ngày hoặc giới tính ở tab này
   function layTuForm() {
     if ($("birthDate")?.value) $("gsNgay").value = $("birthDate").value;
     if ($("gender")) $("gsGioi").value = $("gender").value;
@@ -84,7 +85,9 @@
     form.dataset.daGan = "1";
     layTuForm();
     form.addEventListener("submit", chay);
-    $("gsLay").addEventListener("click", layTuForm);
+    $("gsLay").addEventListener("click", () => { tuSua = false; layTuForm(); });
+    ["gsNgay", "gsGioi"].forEach((id) => $(id).addEventListener("input", () => { tuSua = true; }));
+    document.querySelector('.tab-button[data-tab="giosinh"]')?.addEventListener("click", () => { if (!tuSua) layTuForm(); });
     $("gsKetQua").addEventListener("click", (e) => { const b = e.target.closest("[data-gio]"); if (b) lapGio(Number(b.dataset.gio)); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

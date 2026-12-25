@@ -10,6 +10,7 @@
   const badge = (tot, text) => `<span class="lich-badge ${tot === true ? "lich-tot" : tot === false ? "lich-xau" : "lich-binh"}">${esc(text)}</span>`;
   // Lưới 3×3 theo lối phong thủy: Nam ở trên.
   const LUOI = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+  const soVN = (x) => x.toFixed(1).replace(".", ",");
   const today = () => { const d = new Date(); return { d: d.getDate(), m: d.getMonth() + 1, y: d.getFullYear() }; };
 
   /* ---------- Huyền không ---------- */
@@ -39,7 +40,7 @@
       </div>`;
     };
     const canhBao = t.huong.canhRanh < 3
-      ? `<p class="lich-xau-note">Hướng chỉ cách ranh giới sơn ${t.huong.canhRanh.toFixed(1)}°${t.huong.xuatQuai ? " và nằm sát ranh giới hai quẻ (xuất quái), nên đo lại thật kỹ" : ""}. Nhà kiêm hướng nên dùng thế quái: ${dungTheQuai ? "tinh bàn dưới đây đã tính theo thế quái" : "tinh bàn dưới đây đang tính theo hạ quái (không thay sao)"}. Nên đo lại bằng la bàn ở vài điểm.</p>` : "";
+      ? `<p class="lich-xau-note">Hướng chỉ cách ranh giới sơn ${soVN(t.huong.canhRanh)}°${t.huong.xuatQuai ? " và nằm sát ranh giới hai quẻ (xuất quái), nên đo lại thật kỹ" : ""}. Nhà kiêm hướng nên dùng thế quái: ${dungTheQuai ? "tinh bàn dưới đây đã tính theo thế quái" : "tinh bàn dưới đây đang tính theo hạ quái (không thay sao)"}. Nên đo lại bằng la bàn ở vài điểm.</p>` : "";
     const tot = [], xau = [], hoa = [];
     t.cungs.filter((c) => c.so !== 5).forEach((c) => {
       const h = H.khiSao(c.huongTinh, van), s = H.khiSao(c.sonTinh, van);
@@ -55,7 +56,7 @@
     el("hkResult").innerHTML = `
       <section class="card lich-block">
         <h2>Vận ${van} (${vv.tu}–${vv.den}): tọa ${esc(t.toa.ten)} hướng ${esc(t.huong.ten)}${t.theQuai ? " (thế quái)" : ""}</h2>
-        <p>Hướng ${t.huong.do.toFixed(1)}° thuộc sơn ${esc(t.huong.ten)} (${esc(t.huong.nguyen)}, quẻ ${esc(t.huong.cung.quai)}). ${badge(t.cuc.tot, t.cuc.ten)} ${t.ngam.map((n) => badge(false, n)).join(" ")}</p>
+        <p>Hướng ${soVN(t.huong.do)}° thuộc sơn ${esc(t.huong.ten)} (${esc(t.huong.nguyen)}, quẻ ${esc(t.huong.cung.quai)}). ${badge(t.cuc.tot, t.cuc.ten)} ${t.ngam.map((n) => badge(false, n)).join(" ")}</p>
         <p>${esc(t.cuc.y)}</p>
         ${canhBao}
         <div class="hk-grid">${LUOI.map(o).join("")}</div>
@@ -112,8 +113,8 @@
         ${r.dinhCao.map((p, i) => `<tr><td>${i + 1}</td><td>${p.tuoi}</td><td>${p.so}</td><td>${p.thuThach}</td></tr>`).join("")}
         </tbody></table></div>
         <h3>Tháng cá nhân năm ${nam}</h3>
-        <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Tháng</th>${r.thangCaNhan.map((_, i) => `<th>${i + 1}</th>`).join("")}</tr></thead>
-        <tbody><tr><td>Số</td>${r.thangCaNhan.map((n) => `<td title="${esc(T.NAM_Y_NGHIA[n])}">${n}</td>`).join("")}</tr></tbody></table></div>
+        <div class="vh-scroll"><table class="vh-table vh-12"><thead><tr><th>Tháng</th>${r.thangCaNhan.map((_, i) => `<th>${i + 1}</th>`).join("")}</tr></thead>
+        <tbody><tr><td>Số</td>${r.thangCaNhan.map((n, i) => `<td title="${esc(T.NAM_Y_NGHIA[n])}" data-nghia="Tháng ${i + 1}, số ${n}: ${esc(T.NAM_Y_NGHIA[n])}">${n}</td>`).join("")}</tr></tbody></table></div>
       </section>`;
   }
 

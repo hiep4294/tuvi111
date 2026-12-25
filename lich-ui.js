@@ -351,11 +351,18 @@
       </section>`;
   }
 
+  // Ô người dùng đã tự sửa thì giữ nguyên; ô chưa sửa lấy theo ngày sinh ở khung bên trái mỗi lần mở tab.
+  let huongTuSua = false;
+  function layNamSinh() {
+    const b = huongTuSua ? null : birthInfo();
+    if (b) { el("huongYear").value = b.lunarYear; el("huongGender").value = String(b.gender); }
+  }
+
   function fillFromBirth() {
     const b = birthInfo();
     if (!b) return notify("Chưa có ngày sinh ở ô bên trái.");
-    el("huongYear").value = b.lunarYear;
-    el("huongGender").value = String(b.gender);
+    huongTuSua = false;
+    layNamSinh();
     renderHuong();
   }
 
@@ -373,6 +380,7 @@
   function pickPerson() {
     const p = (window.GiaPha?.list?.() || []).find((x) => x.id === el("huongPerson").value);
     if (!p) return;
+    huongTuSua = true;
     el("huongYear").value = p.lunarBirthYear;
     el("huongGender").value = String(p.gender);
     if (p.deceased) el("huongNeed").value = "mo";
@@ -382,6 +390,7 @@
   /* Cho gia phả gọi: xem hướng theo một người. */
   window.LichUI = {
     showHuongFor(person) {
+      huongTuSua = true;
       el("huongYear").value = person.lunarBirthYear;
       el("huongGender").value = String(person.gender);
       el("huongNeed").value = person.deceased ? "mo" : "nha";
@@ -398,8 +407,9 @@
     el("ngayTotFrom").value = iso(today);
     el("ngayTotTo").value = iso(later);
     el("huongDate").value = iso(today);
-    const b = birthInfo();
-    if (b) { el("huongYear").value = b.lunarYear; el("huongGender").value = String(b.gender); }
+    layNamSinh();
+    ["huongYear", "huongGender"].forEach((id) => el(id).addEventListener("input", () => { huongTuSua = true; }));
+    document.querySelector('.tab-button[data-tab="huong"]')?.addEventListener("click", layNamSinh);
     el("ngayTotForm").addEventListener("submit", search);
     el("doiDuongForm")?.addEventListener("submit", doiDuong);
     el("doiAmForm")?.addEventListener("submit", doiAm);

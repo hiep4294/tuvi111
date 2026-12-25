@@ -97,7 +97,12 @@
 .vh-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .vh-table th, .vh-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .vh-table th { color: #5a4236; background: #f5ecdf; }
-.vh-scroll { overflow-x: auto; }
+.vh-scroll, .kd-cuon { overflow-x: auto; }
+/* Bảng rộng hơn khung: mép còn phần chưa thấy thì có bóng mờ, để biết là kéo ngang được. */
+.vh-scroll, .kd-cuon { background: linear-gradient(to right, var(--paper) 40%, transparent) left / 36px 100% no-repeat local, linear-gradient(to left, var(--paper) 40%, transparent) right / 36px 100% no-repeat local, linear-gradient(to right, rgb(63 39 25 / 26%), transparent) left / 14px 100% no-repeat scroll, linear-gradient(to left, rgb(63 39 25 / 26%), transparent) right / 14px 100% no-repeat scroll; }
+.vh-12 :is(th, td) + :is(th, td) { text-align: center; }
+button.lich-badge { border: 0; font-family: inherit; line-height: 1.4; cursor: pointer; }
+@media (pointer: coarse) { button.lich-badge { min-height: 32px; } }
 .vh-battu { min-width: 620px; }
 /* Tab Tổng hợp */
 .th-mo { margin: 0 4px 10px; }
@@ -184,6 +189,12 @@
   input, select, textarea { font-size: 16px; }
   .lich-facts { grid-template-columns: 1fr; }
   .hk-grid { max-width: none; }
+  .vh-table { font-size: 13px; }
+  .vh-table th, .vh-table td { padding: 6px; }
+  .vh-12 :is(th, td) { padding: 6px 2px; }
+  .lt-head h2 { order: -1; flex: 1 1 100%; }
+  .lt-head button { flex: 1 1 0; min-height: 44px; }
+  .lt-head [data-lt="1"] { order: 1; }
   .tsh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 260px; }
 }
 
@@ -253,6 +264,9 @@
 
 .vk-van-ban p { margin: 0.4rem 0; line-height: 1.6; }
 .vk-van-ban h2 { text-align: center; }
+.vk-no-print > p { flex: 1 1 100%; margin: 0; }
+.vk-no-print > p:empty { display: none; }
+.vk-nut { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 8px; }
 
 /* Sao trong ngày, giờ xuất hành */
 .sao-ngay { margin: 0; padding-left: 18px; }

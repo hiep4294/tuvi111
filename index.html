@@ -565,7 +565,7 @@
                 <option value="khac">Việc khác</option>
               </select>
             </label>
-            <label data-bai="bao-to" hidden>Việc khác (nếu chọn Việc khác)
+            <label data-bai="bao-to" hidden>Việc khác là việc gì
               <input id="vkViecKhac" type="text" maxlength="120" autocomplete="off">
             </label>
             <label data-bai="cung-mu" hidden>Tên bé
@@ -616,10 +616,11 @@
             <label id="vkViecWrap" data-bai="gia-tien" hidden>Việc cần thưa (không bắt buộc)
               <input id="vkViec" type="text" maxlength="200" placeholder="ví dụ: con sắp đi xa làm ăn">
             </label>
-            <label><input id="vkNho" type="checkbox"> Nhớ tên, địa chỉ trên máy này</label>
+            <label class="lich-check"><input id="vkNho" type="checkbox"> Nhớ tên, địa chỉ trên máy này</label>
           </form>
           <p class="lich-xau-note" id="vkGoiY" aria-live="polite"></p>
-          <p><button id="vkChep" type="button">Sao chép bài khấn</button> <button id="vkIn" type="button">In</button> <button id="vkLink" type="button">Sao chép link</button> <span id="vkThongBao" class="lich-note" aria-live="polite"></span></p>
+          <div class="vk-nut"><button id="vkChep" type="button">Sao chép bài khấn</button><button id="vkLink" type="button">Sao chép link</button><button id="vkIn" class="lich-print" type="button">In / Lưu PDF</button></div>
+          <p id="vkThongBao" class="lich-note" aria-live="polite"></p>
         </div>
         <article id="vkVanBan" class="card lich-block vk-van-ban"></article>
         <p class="lich-note vk-no-print">Bài khấn do ứng dụng soạn theo lối khấn truyền thống phổ biến; mỗi vùng, mỗi nhà có thể khác. Chỗ để trống (……) là chỗ tự điền. Đọc với lòng thành là chính.</p>
