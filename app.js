@@ -615,7 +615,7 @@ function renderPalace(p) {
   const [row,col] = gridPositions[p.branch_id];
   const can = window.LaSoMoRong?.canCung?.(state.chart)?.[p.branch_id];
   return `<article class="palace ${p.branch_id === state.selectedBranch ? 'selected' : ''}" data-branch="${p.branch_id}" style="grid-row:${row};grid-column:${col}">
-    <div class="palace-head"><span class="palace-branch">${can ? `<span class="palace-can">${html(can)} </span>` : ""}${html(BRANCH_NAME_BY_ID[p.branch_id] || p.branch_name)}</span><button type="button" class="palace-name" aria-label="Xem chi tiết cung ${html(p.palace_name)}">${html(p.palace_name)}${p.is_body ? '<span class="body-mark">THÂN</span>' : ''}</button><span class="palace-limit" title="Đại hạn bắt đầu từ tuổi này">${html(p.major_limit)}</span></div>
+    <div class="palace-head"><span class="palace-branch">${can ? `<span class="palace-can">${html(can)} </span>` : ""}${html(BRANCH_NAME_BY_ID[p.branch_id] || p.branch_name)}</span><button type="button" class="palace-name" aria-label="${html(p.palace_name)}${p.is_body ? ", cung an Thân" : ""}. Xem chi tiết">${html(p.palace_name)}${p.is_body ? '<span class="body-mark">THÂN</span>' : ''}</button><span class="palace-limit" title="Đại hạn bắt đầu từ tuổi này">${html(p.major_limit)}</span></div>
     <div class="major-stars">${renderStarList(majors)}</div>
     <div class="star-columns">
       <div class="star-column good"><h4>SAO TỐT</h4><div class="star-list">${renderStarList(good)}</div></div>

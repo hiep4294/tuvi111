@@ -141,7 +141,7 @@
       if (!b) return;
       dong();
       nut.find((x) => x.dataset.tab === b.dataset.muc)?.click();
-      ten(); cuonToi(nav);
+      ten(); cuonToi(document.querySelector(".tab-panel.active") || nav); // tới thẳng nội dung; thanh mục vẫn còn ở dưới để đổi tiếp
     });
     nav.addEventListener("click", () => setTimeout(ten)); // tab đổi từ chỗ khác thì tên trên thanh cũng đổi theo
     $("thanhMucLen").addEventListener("click", () => { dong(); root.scrollTo({ top: 0 }); });

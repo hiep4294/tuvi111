@@ -222,17 +222,17 @@ button.lich-badge { border: 0; font-family: inherit; line-height: 1.4; cursor: p
 /* Lịch tháng */
 .lt-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .lt-head h2 { margin: 0; font-size: 18px; flex: 1 1 auto; text-align: center; }
-.lt-head h2 small { font-weight: 400; color: #76695f; font-size: 13px; }
+.lt-head h2 small { font-weight: 400; color: #6b5e57; font-size: 13px; }
 .lt-head button { border: 1px solid #cdbda7; border-radius: 8px; padding: 6px 12px; background: #fffaf2; color: #5a4236; font-weight: 700; }
 .lt-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
-.lt-thu { text-align: center; font-size: 12px; font-weight: 800; color: #76695f; }
+.lt-thu { text-align: center; font-size: 12px; font-weight: 800; color: #6b5e57; }
 .lt-cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; border: 1px solid transparent; border-radius: 8px; padding: 4px 2px; font: inherit; cursor: pointer; }
 .lt-cell.lt-trong { background: transparent; cursor: default; }
 .lt-cell.lt-homnay { border-color: var(--accent); }
 .lt-cell.lt-chon { outline: 2px solid #5a4236; }
 .lt-cell:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 1px; }
 .lt-duong { font-size: 17px; font-weight: 800; line-height: 1.1; }
-.lt-am { font-size: 11px; opacity: .8; }
+.lt-am { font-size: 11px; opacity: .95; }
 .lt-am.lt-mung1 { font-weight: 800; color: var(--bad); opacity: 1; }
 .lt-hd { position: absolute; top: 2px; right: 5px; font-size: 12px; line-height: 1; }
 .lt-gio { position: absolute; bottom: 2px; left: 4px; font-size: 10px; font-weight: 800; color: #b45309; line-height: 1; }

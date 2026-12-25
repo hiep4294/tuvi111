@@ -90,6 +90,9 @@ test("một số đo đầy đủ: nam 1994 đo nhà hướng 184,1°", () => {
 test("số độ gõ tay và cách viết số", () => {
   for (const [go, ra] of [["184,1", 184.1], [" 90 ", 90], ["184.1°", 184.1], ["184°30'", 184.5], ["360", 0], ["0", 0]]) assert.equal(B.docDo(go), ra, go);
   for (const go of ["", "abc", "-5", "361", "1e2", "184°60'", "12,5°30'", "1 2", null, undefined]) assert.equal(B.docDo(go), null, String(go));
+  // Số đưa sang tab Huyền không, chép ra bản chữ: không được lẻ kiểu 184.10000000000002.
+  for (let k = 0; k < 3600; k++) for (const lech of [0, 0.03, -0.03, 360, -360]) { const t = String(B.lamTron(k / 10 + lech)); assert.equal(t, String(k / 10)); }
+  assert.equal(B.lamTron(359.97), 0); assert.equal(B.chuanGoc(184.1), 184.1);
   assert.deepEqual([359.96, 0.04, 184.06, -0.02].map(B.doChu), ["0,0°", "0,0°", "184,1°", "0,0°"]);
 });
 
@@ -125,4 +128,23 @@ test("giao diện: mọi ô mà la-ban-ui.js dùng đều có trong trang, cảm
   for (const [tep, nut] of [["lich-ui.js", "huongLaBan"], ["tien-ich-3-ui.js", "hkLaBan"]]) { assert.ok(html.includes(`id="${nut}"`)); assert.match(doc(tep), new RegExp(`el\\("${nut}"\\)`)); }
   assert.equal(require("../tab-lazy.js").tabTheoHash("#laban"), "laban");
   assert.equal(JSON.parse(doc("manifest.webmanifest")).shortcuts[0].url, "./#laban");
+});
+
+test("khớp từng số với app la bàn riêng: 24 sơn, 8 cung, 120 phân kim, 60 tuổi nam nữ, góc nghiêng, bộ lọc", () => {
+  // Bộ số sinh từ mã nguồn app la bàn riêng (viết bằng TypeScript); riêng "loc" là ảnh chụp bộ lọc của trang này.
+  const G = JSON.parse(doc("tests/doc-lap/la-ban-goc.json")), gan = (a, b) => lech(a, b) < 2e-4;
+  assert.deepEqual(B.SON.map((s) => [s.ten, s.han, s.hanh, s.can ?? "", s.chi ?? "", s.tam, s.cung.ten, s.cung.huong]), G.son);
+  assert.deepEqual(B.CUNG.map((c) => [c.ten, c.huong, c.hao.join(""), c.nhom, c.tam]), G.cung);
+  assert.deepEqual(B.SON.flatMap((s) => [0, 1, 2, 3, 4].map((o) => { const p = B.phanKimTai(s.tam - 6 + 3 * o); return [p.ten, p.napAm, p.hanh, p.vuong ? 1 : 0, p.loai].join("|"); })), G.phanKim);
+  for (const [d, son, loai, ke, l, pk] of G.bien) { const t = B.tuyenTai(d); assert.deepEqual([B.sonTai(d).ten, t.loai, t.ke.ten, Math.round(t.lech * 1e4) / 1e4, B.phanKimTai(d).ten], [son, loai, ke, l, pk], `${d}°`); }
+  G.tuoi.forEach(([ten, napAm, hanh, cungNam, cungNu, ds], i) => {
+    const t = B.tuoi(1984 + i, 1), u = B.tuoi(1984 + i, -1);
+    assert.deepEqual([t.tenNam, t.napAm.ten, t.napAm.hanh, t.menh.ten, u.menh.ten], [ten, napAm, hanh, cungNam, cungNu]);
+    ds.split(";").forEach((x, k) => {
+      const a = B.phanTich(B.SON[k].tam, t).theoTuoi, b = B.phanTich(B.SON[k].tam, u).theoTuoi;
+      assert.equal(`${a.dauHuong.map((d) => d.ten + (d.tot ? "+" : "-")).join(",")}/${a.duNien.ten.toLowerCase()}/${b.duNien.ten.toLowerCase()}/${a.cungNhom ? 1 : 0}${a.phanKim.tot ? 1 : 0}`, x, `${ten}, sơn ${B.SON[k].ten}`);
+    });
+  });
+  for (const [a, b, g, ra] of G.euler) assert.ok(gan(B.huongTuEuler(a, b, g), ra), `góc ${a} ${b} ${g}`);
+  const loc = new B.BoLoc(); for (const [g, t, ra] of G.loc) assert.ok(gan(loc.cap(g, t), ra), `lọc ${t}`);
 });

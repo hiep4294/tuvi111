@@ -79,6 +79,25 @@
     return L;
   }
 
+  /* Kinh độ biểu kiến dùng cho tiết khí: VSOP87 rút gọn (Meeus), thêm quang sai, chương động và chênh giờ TT–UT, cùng nguồn với phần Bát Tự.
+     Công thức trên lệch tới 27 phút nên sai ngày khi tiết rơi sát nửa đêm; tháng âm lịch vẫn dùng nó để giữ đúng lịch đã công bố. */
+  const VSOP_L0 = [
+    [175347046, 0, 0], [3341656, 4.6692568, 6283.07585], [34894, 4.6261, 12566.1517], [3497, 2.7441, 5753.3849], [3418, 2.8289, 3.5231], [3136, 3.6277, 77713.7715],
+    [2676, 4.4181, 7860.4194], [2343, 6.1352, 3930.2097], [1324, 0.7425, 11506.7698], [1273, 2.0371, 529.691], [1199, 1.1096, 1577.3435], [990, 5.233, 5884.927],
+    [902, 2.045, 26.298], [857, 3.508, 398.149], [780, 1.179, 5223.694], [753, 2.533, 5507.553], [505, 4.583, 18849.228], [492, 4.205, 775.523], [357, 2.92, 0.067],
+    [317, 5.849, 11790.629], [284, 1.899, 796.298], [271, 0.315, 10977.079], [243, 0.345, 5486.778], [206, 4.806, 2544.314], [205, 1.869, 5573.143],
+    [202, 2.458, 6069.777],
+  ];
+  function kinhDoTietKhi(jdUt) {
+    const nam = (jdUt - 2451545) / 365.25, t = (jdUt + (59 + 0.6 * nam) / 86400 - 2451545) / 365250, dr = PI / 180; // chênh giờ xấp xỉ: 1950 là 29 giây, 2025 là 74 giây
+    let l = 0;
+    for (const [a, b, c] of VSOP_L0) l += a * Math.cos(b + c * t);
+    l += t * (628331966747 + 206059 * Math.cos(2.678235 + 6283.07585 * t) + 4303 * Math.cos(2.6351 + 12566.1517 * t) + 425 * Math.cos(1.59 + 3.523 * t));
+    l += t * t * (52919 + 8720 * Math.cos(1.0721 + 6283.0758 * t));
+    const L = l / 1e8 / dr + 180 - 0.00572 - 0.00478 * Math.sin((125.04 - 19341.36 * t) * dr) - 0.00037 * Math.sin((200.93 + 720015.4 * t) * dr);
+    return ((L % 360) + 360) % 360;
+  }
+
   function getNewMoonDay(k) { return Math.floor(newMoon(k) + 0.5 + TZ / 24); }
   function getSunSector(dayNumber) { return Math.floor(sunLongitudeDeg(dayNumber - 0.5 - TZ / 24) / 30); }
 
@@ -179,7 +198,7 @@
   /* Tháng theo tiết khí (Lập Xuân 315° mở tháng Dần). Lấy vị trí mặt trời cuối ngày,
    * nên ngày giao tiết thuộc tháng mới và Trực ngày đó lặp lại Trực hôm trước. */
   function solarTermMonthChi(jd) {
-    const lon = sunLongitudeDeg(jd + 0.5 - TZ / 24);
+    const lon = kinhDoTietKhi(jd + 0.5 - TZ / 24);
     const idx = Math.floor((((lon - 315) % 360) + 360) % 360 / 30); // 0 = tháng Dần
     return (idx + 2) % 12;
   }
@@ -187,13 +206,13 @@
   /** Năm tính từ Lập xuân (cả ngày có Lập xuân là năm mới). Khác năm âm lịch với người sinh giữa Tết và Lập xuân. */
   function namLapXuan(d, m, y) {
     if (m > 2) return y;
-    const lon = sunLongitudeDeg(jdFromDate(d, m, y) + 0.5 - TZ / 24);
+    const lon = kinhDoTietKhi(jdFromDate(d, m, y) + 0.5 - TZ / 24);
     return lon >= 270 && lon < 315 ? y - 1 : y;
   }
 
   const TIET_KHI = ["Xuân phân", "Thanh minh", "Cốc vũ", "Lập hạ", "Tiểu mãn", "Mang chủng", "Hạ chí", "Tiểu thử", "Đại thử", "Lập thu", "Xử thử", "Bạch lộ", "Thu phân", "Hàn lộ", "Sương giáng", "Lập đông", "Tiểu tuyết", "Đại tuyết", "Đông chí", "Tiểu hàn", "Đại hàn", "Lập xuân", "Vũ thủy", "Kinh trập"];
   function tietKhi(jd) {
-    return TIET_KHI[Math.floor(sunLongitudeDeg(jd + 0.5 - TZ / 24) / 15)];
+    return TIET_KHI[Math.floor(kinhDoTietKhi(jd + 0.5 - TZ / 24) / 15)];
   }
 
   /* ---------- Thần trực nhật: Hoàng đạo / Hắc đạo ---------- */
@@ -507,7 +526,7 @@
     jdFromDate, jdToDate, solarToLunar, lunarToSolar, lunarMonthLength,
     canChiDay, canChiMonth, canChiYear, canChiName: name,
     gioHoangDao, gioHienTai, icsNgay, analyzeDay, scanRange, tietKhi,
-    kinhDoMatTroi: (jd) => sunLongitudeDeg(jd + 0.5 - TZ / 24),
+    kinhDoMatTroi: (jd) => kinhDoTietKhi(jd + 0.5 - TZ / 24),
     namLapXuan, huongXuatHanh, cungMenh, BAT_TRACH,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

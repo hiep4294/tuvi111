@@ -2,7 +2,7 @@
  * Có thể bỏ họ tên và ngày giờ sinh khỏi ảnh trước khi chia sẻ. */
 (function (root) {
   "use strict";
-  const VERSION = "1.0.0";
+  const VERSION = "1.0.1";
   const RONG = 1640, LE = 20, COT = (RONG - 2 * LE) / 4, DEM = 12;
   const O = { 6: [0, 0], 7: [0, 1], 8: [0, 2], 9: [0, 3], 5: [1, 0], 10: [1, 3], 4: [2, 0], 11: [2, 3], 3: [3, 0], 2: [3, 1], 1: [3, 2], 12: [3, 3] };
   const CHU = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
@@ -89,15 +89,15 @@
   if (typeof document === "undefined") return;
 
   /* ---------- Hộp xem trước, chia sẻ, tải về ---------- */
-  let hop = null, url = "", tep = null;
+  let hop = null, url = "", tep = null, lan = 0;
   const $ = (id) => document.getElementById(id);
-  const chia = () => { try { return Boolean(tep && root.navigator.canShare?.({ files: [tep] })); } catch (_) { return false; } };
+  const chia = () => { try { return Boolean(tep && root.navigator.share && root.navigator.canShare?.({ files: [tep] })); } catch (_) { return false; } };
   function taoHop() {
     hop = document.createElement("dialog");
     hop.className = "hop-cung hop-anh"; hop.setAttribute("aria-labelledby", "hopAnhTen");
     hop.innerHTML = `<div class="hop-dau"><h2 id="hopAnhTen">Ảnh lá số</h2><button type="button" class="hop-dong" aria-label="Đóng">×</button></div>
       <div class="hop-than"><label class="lich-check"><input id="anhAn" type="checkbox"> Bỏ họ tên, ngày giờ sinh khỏi ảnh</label><img id="anhXem" alt="Ảnh lá số xem trước"><p class="field-hint" id="anhGoiY"></p></div>
-      <div class="hop-nut hop-nut-2"><button type="button" id="anhChia">Chia sẻ</button><a id="anhTai" role="button">Tải ảnh về</a></div>`;
+      <div class="hop-nut hop-nut-2"><button type="button" id="anhChia" hidden>Chia sẻ</button><a id="anhTai" role="button">Tải ảnh về</a></div>`;
     document.body.append(hop);
     hop.addEventListener("click", (e) => { if (e.target === hop || e.target.closest(".hop-dong")) hop.close(); });
     $("anhAn").addEventListener("change", tao);
@@ -106,7 +106,10 @@
   async function tao() {
     const chart = root.TuviHopHonHost?.chart?.();
     if (!chart) return;
+    // Trong lúc vẽ lại, gỡ ảnh cũ khỏi hai nút: vừa tích "Bỏ họ tên" mà bấm ngay thì không được gửi nhầm ảnh còn tên.
+    const toi = ++lan; tep = null; $("anhChia").hidden = true; $("anhTai").removeAttribute("href");
     const an = $("anhAn").checked, anh = await new Promise((xong) => ve(chart, { an }).toBlob(xong, "image/png"));
+    if (toi !== lan) return; // đã có lần vẽ mới hơn
     if (!anh) { $("anhGoiY").textContent = "Trình duyệt này không tạo được ảnh. Hãy dùng nút In / Lưu PDF."; return; }
     if (url) URL.revokeObjectURL(url);
     url = URL.createObjectURL(anh); tep = new File([anh], "la-so-tu-vi.png", { type: "image/png" });

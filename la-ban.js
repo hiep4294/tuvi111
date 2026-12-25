@@ -13,11 +13,11 @@
   const RAD = Math.PI / 180;
 
   /* ---------- Góc và số ---------- */
-  const chuanGoc = (d) => ((d % 360) + 360) % 360;
+  const chuanGoc = (d) => (d >= 0 && d < 360 ? d : ((d % 360) + 360) % 360); // đã nằm trong khoảng thì giữ nguyên, khỏi sinh số lẻ 184,10000000000002
   /** Hiệu góc có dấu a − b, trong khoảng (−180, 180]. */
   const lechGoc = (a, b) => { const d = chuanGoc(a - b); return d > 180 ? d - 360 : d; };
   /** Làm tròn 1 số lẻ; 359,96 thành 0 chứ không phải 360. */
-  const lamTron = (d) => chuanGoc(Math.round(chuanGoc(d) * 10) / 10);
+  const lamTron = (d) => (Math.round(chuanGoc(d) * 10) % 3600) / 10;
   const soVN = (n) => n.toFixed(1).replace(".", ",");
   const doChu = (d) => `${soVN(lamTron(d))}°`;
   /** Đọc số độ người dùng gõ: "184,1", "184.1°", "184°30'". Không phải số từ 0 đến 360 thì trả về null. */
