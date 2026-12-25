@@ -301,7 +301,7 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
       if (!automatic) alert("Chưa lập lá số.");
       return { skipped: true, reason: "no-chart" };
     }
-    const choice = options.analysisChoice === undefined ? root.__HIEP_ANALYSIS_CHOICE__ : options.analysisChoice;
+    const choice = options.analysisChoice;
     if (automatic && choice === "local") {
       if (busyRun) setBusy(null);
       if (chatGptDraftChart && chatGptDraftChart !== chart) setChatGptPasteChart();
@@ -312,7 +312,8 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
       return { skipped: true, reason: "user-chose-local" };
     }
     const bridge = automatic && choice === "ai";
-    const useCloud = root.HiepCloudAI?.isAvailable({ bridge });
+    // Chỉ gọi mạng khi người dùng vừa bấm: chọn "AI phân tích" hoặc "AI tổng hợp lại". Mở lại trang thì không.
+    const useCloud = (bridge || !automatic) && root.HiepCloudAI?.isAvailable({ bridge });
     const savedReply = savedChatGptReply(chart);
     if (automatic) {
       if (chatGptDraftChart && chatGptDraftChart !== chart) setChatGptPasteChart();
@@ -328,10 +329,11 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
         return { ok: true, backend: "chatgpt-paste" };
       }
       const offline = root.navigator?.onLine === false;
-      const note = `${offline ? "Offline" : "Chưa cấu hình AI Cloud"} · đang hiển thị báo cáo cục bộ`;
+      const why = !bridge ? "Bấm “AI tổng hợp lại” nếu muốn AI luận giải" : offline ? "Offline" : "Chưa cấu hình AI Cloud";
+      const note = `${why} · đang hiển thị báo cáo cục bộ`;
       restoreLocalReport(chart, note);
       setStatus(note, "ready");
-      return { skipped: true, reason: offline ? "offline" : "cloud-not-configured" };
+      return { skipped: true, reason: !bridge ? "not-requested" : offline ? "offline" : "cloud-not-configured" };
     }
 
     const run = { chart };

@@ -136,7 +136,7 @@ function router({ cloudFails = false, online = true, configured = true, storage 
 test("automatic and manual cloud read the full local report and display safe HTML above a closed source", async () => {
   const { window, calls, output, local, heading } = router();
   for (const automatic of [true, false]) {
-    const pending = window.runGeminiAnalysis({ automatic });
+    const pending = window.runGeminiAnalysis({ automatic, analysisChoice: "ai" });
     assert.match(output.querySelector(".ai-lite-status").textContent, /Đang luận giải/);
     assert.equal((await pending).backend, "cloud");
     const [label, body, details] = output.childNodes;
@@ -157,10 +157,9 @@ test("automatic and manual cloud read the full local report and display safe HTM
 test("automatic local choice bypasses cloud and the pasted reply but still allows manual analysis", async () => {
   const storage = new Map([["tuvi-chatgpt-reply:1", "Bản ChatGPT đã dán"]]);
   const { window, calls, output, local } = router({ storage });
-  window.__HIEP_ANALYSIS_CHOICE__ = "local";
   let availabilityChecks = 0;
   window.HiepCloudAI.isAvailable = () => { availabilityChecks++; return true; };
-  assert.deepEqual({ ...await window.runGeminiAnalysis({ automatic: true }) }, { skipped: true, reason: "user-chose-local" });
+  assert.deepEqual({ ...await window.runGeminiAnalysis({ automatic: true, analysisChoice: "local" }) }, { skipped: true, reason: "user-chose-local" });
   assert.equal(availabilityChecks, 0);
   assert.deepEqual(calls, []);
   assert.equal(output.childNodes[0].textContent, "Đã chọn lá số cục bộ");
@@ -192,7 +191,7 @@ for (const [options, reason] of [
 ]) {
   test(`automatic preserves the local report and skips local models when ${reason}`, async () => {
     const { window, calls, output, local, heading } = router(options);
-    await window.runGeminiAnalysis({ automatic: true });
+    await window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
     assert.deepEqual(calls, options.cloudFails ? ["cloud"] : []);
     assert.equal(output.childNodes[0].textContent, `${reason} · đang hiển thị báo cáo cục bộ`);
     assert.equal(output.childNodes[1], local);
@@ -210,7 +209,7 @@ test("desktop bridge displays the waiting message, safe reply and provider label
     assert.equal(timeoutMs, 650000);
     return { text: "<kết quả>", model: "ChatGPT", provider: "chatgpt-desktop" };
   };
-  const pending = window.runGeminiAnalysis({ automatic: true });
+  const pending = window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
   assert.equal(output.querySelector(".ai-lite-status").textContent, "ChatGPT đang luận giải trên máy nhà (có thể mất 1–5 phút)...");
   await pending;
   assert.equal(output.childNodes[0].textContent, "LUẬN GIẢI AI · ChatGPT (trò chuyện)");
@@ -228,7 +227,7 @@ test("failed bridge health restores the report and identifies the offline home P
   const calls = [];
   window.fetch = async url => { calls.push(url); return new Response(null, { status: 502 }); };
   vm.runInNewContext(readFileSync(join(root, "cloud-ai.js"), "utf8"), window);
-  assert.equal((await window.runGeminiAnalysis({ automatic: true })).backend, "local-rules");
+  assert.equal((await window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" })).backend, "local-rules");
   assert.equal(calls.length, 1);
   assert.ok(calls[0].endsWith("/health"));
   assert.equal(output.childNodes[0].textContent, "Máy ChatGPT đang tắt · hiển thị báo cáo cục bộ");
@@ -238,9 +237,9 @@ test("failed bridge health restores the report and identifies the offline home P
 
 test("cloud failure restores the original report after an earlier successful interpretation", async () => {
   const { window, output, local, heading } = router();
-  await window.runGeminiAnalysis({ automatic: true });
+  await window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
   window.HiepCloudAI.analyze = async () => { throw new Error("HTTP 503"); };
-  await window.runGeminiAnalysis({ automatic: true });
+  await window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
   assert.match(output.childNodes[0].textContent, /AI Cloud gặp lỗi/);
   assert.equal(output.childNodes[1], local);
   assert.equal(output.childNodes.length, 2);
@@ -252,14 +251,14 @@ test("new charts start their own cloud analysis and ignore older results", async
   const { window, output } = router();
   const finish = [];
   window.HiepCloudAI.analyze = () => new Promise(resolve => finish.push(resolve));
-  const oldRun = window.runGeminiAnalysis({ automatic: true });
+  const oldRun = window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
   window.__HIEP_TUVI_CHART__ = { chart_id: "1" };
   const newReport = element("div");
   newReport.className = "full-offline-reading";
   output.replaceChildren(newReport);
   delete output.dataset.localRulesRaw;
   output.dataset.raw = "Báo cáo mới";
-  const newRun = window.runGeminiAnalysis({ automatic: true });
+  const newRun = window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
   finish[1]({ text: "Luận giải mới", provider: "openai", model: "test" });
   await newRun;
   finish[0]({ text: "Luận giải cũ", provider: "anthropic", model: "test" });
@@ -295,7 +294,7 @@ test("without the computer bridge, manual analysis shows the local report and ru
 
 test("sending to ChatGPT copies the original report even when it is inside closed details", async () => {
   const { window, nodes, clip, tabs, toasts } = router();
-  await window.runGeminiAnalysis({ automatic: true });
+  await window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
   await nodes.sendChatGptButton.click();
   assert.match(clip[0], /BẮT ĐẦU BÁO CÁO CỤC BỘ/);
   assert.ok(clip[0].includes(localRaw));
@@ -320,7 +319,7 @@ test("sending falls back to textarea copy and requires a chart", async () => {
 
 test("applying ChatGPT uses safe rendering with closed details and removes the previous cloud error", async () => {
   const { window, nodes, output, local, heading } = router({ cloudFails: true });
-  await window.runGeminiAnalysis({ automatic: true });
+  await window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
   assert.ok(output.querySelector(".ai-lite-fallback-note"));
 
   nodes.pasteChatGptButton.click();
@@ -371,15 +370,15 @@ test("saved replies restore only for the same chart when cloud is unavailable an
   const options = { configured: false, storage: first.storage };
   const other = router(options);
   other.window.__HIEP_TUVI_CHART__ = { chart_id: "2" };
-  await other.window.runGeminiAnalysis({ automatic: true });
+  await other.window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
   assert.equal(other.output.dataset.raw, localRaw);
   assert.equal(other.nodes.clearChatGptButton.hidden, true);
 
   const cloud = router({ storage: first.storage });
-  assert.equal((await cloud.window.runGeminiAnalysis({ automatic: true })).backend, "cloud");
+  assert.equal((await cloud.window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" })).backend, "cloud");
 
   const same = router(options);
-  assert.equal((await same.window.runGeminiAnalysis({ automatic: true })).backend, "chatgpt-paste");
+  assert.equal((await same.window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" })).backend, "chatgpt-paste");
   assert.equal(same.output.dataset.raw, `Bản đã lưu\n\n---\n\n${localRaw}`);
   assert.equal(same.nodes.clearChatGptButton.hidden, false);
   same.nodes.clearChatGptButton.click();
@@ -407,7 +406,7 @@ test("a cloud request already in flight cannot replace a reply applied by the us
   const { window, nodes, output } = router();
   let rejectCloud;
   window.HiepCloudAI.analyze = () => new Promise((_, reject) => { rejectCloud = reject; });
-  const cloud = window.runGeminiAnalysis({ automatic: true });
+  const cloud = window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
   nodes.pasteChatGptButton.click();
   nodes.chatGptReply.value = "Bản ChatGPT";
   nodes.applyChatGptButton.click();
@@ -426,7 +425,7 @@ test("MODEL_LIMIT has a distinct local fallback note", async () => {
     window.HiepCloudAI.analyze = async () => {
       throw Object.assign(new Error("HTTP 503"), {code});
     };
-    await window.runGeminiAnalysis({automatic: true});
+    await window.runGeminiAnalysis({automatic: true, analysisChoice: "ai"});
     assert.equal(output.childNodes[0].textContent, note);
     assert.equal(output.childNodes[1], local);
     assert.equal(output.dataset.raw, localRaw);

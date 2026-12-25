@@ -13,6 +13,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Nhắc trừ giờ cho người sinh vào các năm đồng hồ Việt Nam chạy nhanh hơn GMT+7: 1943–1945, 1947–1955 (vùng Pháp kiểm soát), miền Nam 1/1/1960–12/6/1975. Bấm mới trừ, trả lại được, mở lại trang không trừ lần hai. Mốc khớp dữ liệu múi giờ IANA.
 
 **Sửa lỗi**
+- Mở hoặc tải lại trang không còn tự gửi lá số cũ cho AI: chỉ gọi khi bấm “AI phân tích” lúc lập lá số hoặc “AI tổng hợp lại”.
 - Luận giải AI: khi ChatGPT hết lượt và dừng giữa chừng, trang nói rõ “ChatGPT đang bị giới hạn” thay vì chỉ báo AI Cloud gặp lỗi.
 - Tiết khí rơi sát nửa đêm từng ghi lệch một ngày, kéo theo trực của ngày đó (36 trên 4.824 tiết trong 1900–2100, ví dụ Thanh minh 2034 là 5/4). Nay còn 3, đều cách nửa đêm dưới một phút.
 - Ảnh lá số: tích “Bỏ họ tên” rồi bấm Tải ngay có thể nhận ảnh cũ còn tên. Nay hai nút Tải, Chia sẻ chỉ mở lại khi ảnh mới vẽ xong.

@@ -34,7 +34,7 @@ for (const origin of ["https://*.workers.dev", "https://baohanh.103-161-17-148.s
 }
 assert.doesNotMatch(html, /connect-src[^;]*chatgpt\.com/);
 assert.match(html, /autonomous\.js\?v=1\.31/);
-assert.match(html, /cloud-ai\.js\?v=1\.6\.0" defer><\/script>\s*<script src="analysis-choice\.js\?v=1\.31" defer><\/script>\s*<script src="ai-lite-router\.js\?v=1\.10\.0" defer/);
+assert.match(html, /cloud-ai\.js\?v=1\.6\.0" defer><\/script>\s*<script src="analysis-choice\.js\?v=1\.36\.2" defer><\/script>\s*<script src="ai-lite-router\.js\?v=1\.11\.0" defer/);
 
 // Deterministic engine remains the FACT/CALC authority and always renders Local Rules first.
 assert.match(app, /renderOfflineSummary\(state\.chart\)/);

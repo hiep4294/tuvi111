@@ -48,7 +48,11 @@
       close();
       approvedChoice = choice;
       try { form.requestSubmit(); }
-      finally { approvedChoice = null; }
+      finally {
+        // Lần lập này đã đọc xong lựa chọn; không để nó dính sang lần khác.
+        approvedChoice = null;
+        root.__HIEP_ANALYSIS_CHOICE__ = null;
+      }
     }
 
     localButton.addEventListener("click", () => submit("local"));
