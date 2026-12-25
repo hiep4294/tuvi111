@@ -57,6 +57,18 @@ test("dữ liệu nhớ bị hỏng hoặc trình duyệt chặn lưu thì lời
   assert.equal(t.nut.textContent, "Trừ 2 giờ, còn 06:00"); t.bam(); assert.equal(t.o.h.value, "6");
 });
 
+test("giờ lấy từ bảng So giờ sinh đã là giờ hiện nay: không nhắc trừ, đổi giờ khác thì nhắc lại", () => {
+  const cuKho = Object.getOwnPropertyDescriptor(globalThis, "localStorage"), kho = khoGia();
+  Object.defineProperty(globalThis, "localStorage", { value: kho, configurable: true, writable: true });
+  try {
+    G.laGioNay("1965-05-06", 9, 0); G.laGioNay("1994-02-09", 9, 0);
+    assert.deepEqual(G.doc(kho), ["1965-05-06T09:00|0"], "ngày thường thì không cần nhớ");
+    const t = trang("1965-05-06", "9", "0", kho); assert.equal(t.khung.hidden, true);
+    t.dat("1965-05-06", "9", "1"); assert.equal(t.khung.hidden, false); assert.equal(t.nut.textContent, "Trừ 1 giờ, còn 08:01");
+    for (let i = 0; i < 60; i++) G.laGioNay("1966-01-01", i % 24, i); assert.equal(G.doc(kho).length, 50, "chỉ giữ 50 giờ gần nhất");
+  } finally { if (cuKho) Object.defineProperty(globalThis, "localStorage", cuKho); else delete globalThis.localStorage; }
+});
+
 test("nối vào trang: tải ngay khi mở, có trong bộ nhớ ngoại tuyến, trong bản sao lưu; giờ từ bảng So giờ sinh không bị nhắc trừ", () => {
   assert.match(doc("index.html"), /nhap-am-lich\.js\?v=[\d.]+" defer><\/script>\s*<script src="gio-cu\.js\?v=1\.0\.0" defer>/);
   assert.match(doc("service-worker.js"), /"\.\/gio-cu\.js"/); assert.match(doc("service-worker.js"), /\|gio-cu\\\.js\|/);
