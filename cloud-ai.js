@@ -200,7 +200,7 @@
     if (config.mode === "worker") {
       const health = await workerHealth(config);
       if (health.providers && !Object.values(health.providers).some(Boolean)) throw new Error("Worker chưa cấu hình khóa API.");
-      return health.service === "tuvi-bridge" || health.providers?.bridge ? "ChatGPT (trò chuyện)" : "Worker";
+      return health.service === "tuvi-bridge" || health.providers?.bridge ? "AI trên máy nhà" : "Worker";
     }
     const { base, headers } = directApi(config);
     const model = MODELS[config.provider];

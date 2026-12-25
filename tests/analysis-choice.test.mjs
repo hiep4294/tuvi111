@@ -97,7 +97,7 @@ test("birth form shows the modal every time and only a local choice or a verifie
   assert.equal(h.control("Status").textContent, "Nhập mã AI");
   assert.deepEqual(h.probes, []);
   h.control("Token").value = " token-test ";
-  for (const [result, message] of [["wrong", "Mã không đúng"], ["offline", "Máy ChatGPT đang tắt — hãy chọn Lá số cục bộ"]]) {
+  for (const [result, message] of [["wrong", "Mã không đúng"], ["offline", "Máy ở nhà đang tắt — hãy chọn Lá số cục bộ"]]) {
     const checking = h.submitAi();
     assert.ok(h.dialog.buttons.every(button => button.disabled));
     assert.equal(h.control("Status").textContent, "Đang kiểm tra mã...");

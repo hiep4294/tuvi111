@@ -179,7 +179,7 @@ test("scheduled AI choice uses the bridge even if a newer selection is local", a
   window.HiepCloudAI.analyze = async (_, { bridge, timeoutMs }) => {
     assert.equal(bridge, true);
     assert.equal(timeoutMs, 650000);
-    return { text: "Luận giải", provider: "chatgpt-desktop" };
+    return { text: "Luận giải", provider: "claude-code" };
   };
   assert.equal((await window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" })).backend, "cloud");
 });
@@ -201,18 +201,21 @@ for (const [options, reason] of [
   });
 }
 
-test("desktop bridge displays the waiting message, safe reply and provider label", async () => {
+for (const [reply, label] of [
+  [{ provider: "claude-code", model: "claude-sonnet-5-6" }, "Claude · claude-sonnet-5-6"],
+  [{ provider: "chatgpt-desktop", model: "ChatGPT" }, "ChatGPT (trò chuyện)"],
+]) test(`home bridge displays the waiting message, safe reply and the ${reply.provider} label`, async () => {
   const { window, output, local } = router();
   window.HiepCloudAI.settings = () => ({ mode: "worker", token: "demo" });
   window.HiepCloudAI.analyze = async (prompt, { timeoutMs }) => {
     assert.ok(prompt.includes(localRaw));
     assert.equal(timeoutMs, 650000);
-    return { text: "<kết quả>", model: "ChatGPT", provider: "chatgpt-desktop" };
+    return { text: "<kết quả>", ...reply };
   };
   const pending = window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" });
-  assert.equal(output.querySelector(".ai-lite-status").textContent, "ChatGPT đang luận giải trên máy nhà (có thể mất 1–5 phút)...");
+  assert.equal(output.querySelector(".ai-lite-status").textContent, "AI đang luận giải trên máy nhà (có thể mất 2–8 phút)...");
   await pending;
-  assert.equal(output.childNodes[0].textContent, "LUẬN GIẢI AI · ChatGPT (trò chuyện)");
+  assert.equal(output.childNodes[0].textContent, "LUẬN GIẢI AI · " + label);
   assert.equal(output.childNodes[1].innerHTML, "&lt;kết quả&gt;");
   assert.equal(output.querySelector("details").childNodes[1], local);
 });
@@ -230,7 +233,7 @@ test("failed bridge health restores the report and identifies the offline home P
   assert.equal((await window.runGeminiAnalysis({ automatic: true, analysisChoice: "ai" })).backend, "local-rules");
   assert.equal(calls.length, 1);
   assert.ok(calls[0].endsWith("/health"));
-  assert.equal(output.childNodes[0].textContent, "Máy ChatGPT đang tắt · hiển thị báo cáo cục bộ");
+  assert.equal(output.childNodes[0].textContent, "Máy ở nhà đang tắt · hiển thị báo cáo cục bộ");
   assert.equal(output.childNodes[1], local);
   assert.equal(output.dataset.raw, localRaw);
 });
@@ -418,7 +421,7 @@ test("a cloud request already in flight cannot replace a reply applied by the us
 
 test("MODEL_LIMIT has a distinct local fallback note", async () => {
   for (const [code, note] of [
-    ["MODEL_LIMIT", "ChatGPT đang bị giới hạn, hãy thử lại sau · đang hiển thị báo cáo cục bộ"],
+    ["MODEL_LIMIT", "ChatGPT và Claude đều đang hết lượt, hãy thử lại sau · đang hiển thị báo cáo cục bộ"],
     ["ACK_TIMEOUT", "AI Cloud gặp lỗi · đang hiển thị báo cáo cục bộ"]
   ]) {
     const {window, output, local} = router();

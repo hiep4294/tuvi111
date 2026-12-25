@@ -150,7 +150,7 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
     const localRaw = rememberLocalRaw(localReportFor(chart));
     const config = root.HiepCloudAI.settings({ bridge });
     const worker = config.mode === "worker";
-    const message = worker && config.token ? "ChatGPT đang luận giải trên máy nhà (có thể mất 1–5 phút)..." : "Đang luận giải bằng AI Cloud...";
+    const message = worker && config.token ? "AI đang luận giải trên máy nhà (có thể mất 2–8 phút)..." : "Đang luận giải bằng AI Cloud...";
     renderLoading(message);
     setStatus(message);
 
@@ -160,7 +160,7 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
     if (chart !== root.__HIEP_TUVI_CHART__) return { skipped: true, reason: "chart-changed" };
     if (busyRun !== run) return { skipped: true, reason: "chatgpt-replaced" };
 
-    const label = { "chatgpt-desktop": CHATGPT_LABEL, anthropic: "Claude", openai: "ChatGPT", gemini: "Gemini" }[result.provider] || "AI Cloud";
+    const label = { "chatgpt-desktop": CHATGPT_LABEL, "claude-code": "Claude", anthropic: "Claude", openai: "ChatGPT", gemini: "Gemini" }[result.provider] || "AI Cloud";
     const model = result.model || "";
     renderAiInterpretation(chart, result.text, label, result.provider === "chatgpt-desktop" ? "" : model);
     return { ok: true, backend: "cloud", model };
@@ -352,14 +352,14 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
           if (isStale()) return stale();
           latestDiagnostics.push({ backend: "cloud", error: String(error?.message || error) });
           const offline = error?.code === "BRIDGE_OFFLINE";
-          const note = offline ? "Máy ChatGPT đang tắt · hiển thị báo cáo cục bộ" : error?.code === "MODEL_LIMIT" ? "ChatGPT đang bị giới hạn, hãy thử lại sau · đang hiển thị báo cáo cục bộ" : cloudErrorNote;
+          const note = offline ? "Máy ở nhà đang tắt · hiển thị báo cáo cục bộ" : error?.code === "MODEL_LIMIT" ? "ChatGPT và Claude đều đang hết lượt, hãy thử lại sau · đang hiển thị báo cáo cục bộ" : cloudErrorNote;
           restoreLocalReport(chart, note);
           setStatus(note, "ready");
         }
         return { ok: false, backend: "local-rules", diagnostics: latestDiagnostics };
       }
 
-      // Chỉ luận AI qua máy tính ở nhà (cầu nối ChatGPT); không chạy model miễn phí trên trình duyệt.
+      // Chỉ luận AI qua máy tính ở nhà (cầu nối: ChatGPT, hết lượt thì Claude); không chạy model miễn phí trên trình duyệt.
       const note = root.navigator?.onLine === false
         ? "Offline · đang hiển thị báo cáo cục bộ"
         : "AI chỉ chạy qua máy tính của bạn: chọn AI phân tích và nhập mã khi lập lá số · đang hiển thị báo cáo cục bộ";

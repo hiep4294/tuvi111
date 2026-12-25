@@ -123,7 +123,7 @@ test("default bridge needs a token and sends it on both requests", async () => {
   assert.equal((await api.analyze("abc")).provider, "chatgpt-desktop");
   assert.deepEqual(calls.map(call => call.url), [base + "/health", base + "/analyze"]);
   assert.ok(calls.every(call => call.headers["X-Tuvi-Token"] === "demo"));
-  assert.equal(await api.test(), "ChatGPT (trò chuyện)");
+  assert.equal(await api.test(), "AI trên máy nhà");
   api.save({ mode: "direct", provider: "openai", key: "" });
   assert.equal(storage.has("tuvi-bridge-token"), false);
   assert.equal(api.isAvailable(), false);

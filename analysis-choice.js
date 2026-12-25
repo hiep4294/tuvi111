@@ -21,9 +21,9 @@
       <h2 id="analysisChoiceTitle">Chọn cách lập lá số</h2>
       <button class="secondary-button" type="button" id="analysisChoiceLocal">Lá số cục bộ</button>
       <form id="analysisChoiceAi">
-        <label for="analysisChoiceToken">Mã AI (ChatGPT)</label>
+        <label for="analysisChoiceToken">Mã AI</label>
         <input id="analysisChoiceToken" type="password" autocomplete="off" spellcheck="false" aria-describedby="analysisChoiceStatus">
-        <button class="primary-button" type="submit">AI phân tích (ChatGPT)</button>
+        <button class="primary-button" type="submit">AI phân tích</button>
       </form>
       <p id="analysisChoiceStatus" class="analysis-choice-status" role="status"></p>
       <button class="secondary-button" type="button" id="analysisChoiceCancel">Hủy</button>`;
@@ -84,7 +84,7 @@
       if (result !== "ok") {
         status.textContent = result === "wrong" ? "Mã không đúng"
           : result === "unconfigured" ? "Chưa cài địa chỉ cầu nối AI — hãy chọn Lá số cục bộ"
-          : "Máy ChatGPT đang tắt — hãy chọn Lá số cục bộ";
+          : "Máy ở nhà đang tắt — hãy chọn Lá số cục bộ";
         (result === "wrong" ? tokenInput : localButton).focus();
         return;
       }
