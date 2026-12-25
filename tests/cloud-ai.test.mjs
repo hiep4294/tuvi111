@@ -213,3 +213,27 @@ test("an empty meta keeps the current VPS bridge so AI via the home computer wor
   // Meta không hợp lệ (http thường) cũng quay về cầu nối hiện tại.
   assert.equal(browser({}, {}, 200, undefined, "http://1.2.3.4/tuvi-bridge").api.DEFAULT_BRIDGE_ENDPOINT, legacy);
 });
+
+test("cloud HTTP errors preserve only valid string error codes", async () => {
+  const cases = [
+    [() => Response.json({error: "MODEL_LIMIT"}, {status: 503}), 503, "MODEL_LIMIT"],
+    [() => new Response("<html>", {status: 502}), 502, undefined],
+    [() => new Response("", {status: 502}), 502, undefined],
+    [() => Response.json({error: {message: "x"}}, {status: 502}), 502, undefined],
+    [() => Response.json(null, {status: 502}), 502, undefined]
+  ];
+  for (const [makeResponse, status, code] of cases) {
+    const {api, window} = browser({[endpointKey]: endpoint}, {}, 200);
+    window.fetch = async (url) => {
+      const path = new URL(String(url), endpoint).pathname;
+      if (path.endsWith("/health")) return Response.json({ok: true}, {status: 200});
+      assert.ok(path.endsWith("/analyze"));
+      return makeResponse();
+    };
+    await assert.rejects(async () => api.analyze("abc"), error => {
+      assert.equal(error.message, "AI Cloud HTTP " + status);
+      assert.equal(error.code, code);
+      return true;
+    });
+  }
+});

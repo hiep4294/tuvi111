@@ -350,7 +350,7 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
           if (isStale()) return stale();
           latestDiagnostics.push({ backend: "cloud", error: String(error?.message || error) });
           const offline = error?.code === "BRIDGE_OFFLINE";
-          const note = offline ? "Máy ChatGPT đang tắt · hiển thị báo cáo cục bộ" : cloudErrorNote;
+          const note = offline ? "Máy ChatGPT đang tắt · hiển thị báo cáo cục bộ" : error?.code === "MODEL_LIMIT" ? "ChatGPT đang bị giới hạn, hãy thử lại sau · đang hiển thị báo cáo cục bộ" : cloudErrorNote;
           restoreLocalReport(chart, note);
           setStatus(note, "ready");
         }

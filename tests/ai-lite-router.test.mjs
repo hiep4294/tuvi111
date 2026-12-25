@@ -416,3 +416,19 @@ test("a cloud request already in flight cannot replace a reply applied by the us
   assert.equal(output.querySelector(".ai-lite-fallback-note"), null);
   assert.equal(output.dataset.raw, `Bản ChatGPT\n\n---\n\n${localRaw}`);
 });
+
+test("MODEL_LIMIT has a distinct local fallback note", async () => {
+  for (const [code, note] of [
+    ["MODEL_LIMIT", "ChatGPT đang bị giới hạn, hãy thử lại sau · đang hiển thị báo cáo cục bộ"],
+    ["ACK_TIMEOUT", "AI Cloud gặp lỗi · đang hiển thị báo cáo cục bộ"]
+  ]) {
+    const {window, output, local} = router();
+    window.HiepCloudAI.analyze = async () => {
+      throw Object.assign(new Error("HTTP 503"), {code});
+    };
+    await window.runGeminiAnalysis({automatic: true});
+    assert.equal(output.childNodes[0].textContent, note);
+    assert.equal(output.childNodes[1], local);
+    assert.equal(output.dataset.raw, localRaw);
+  }
+});

@@ -107,8 +107,20 @@
     }
   }
 
-  function readJson(response) {
-    if (!response.ok) throw new Error(`AI Cloud HTTP ${response.status}`);
+  async function readJson(response) {
+    if (!response.ok) {
+      const error = new Error(`AI Cloud HTTP ${response.status}`);
+      let body;
+      try {
+        body = await response.json();
+      } catch {
+        // Preserve the original HTTP error for invalid or empty bodies.
+      }
+      if (typeof body?.error === "string" && /^[A-Z][A-Z_]{1,49}$/.test(body.error)) {
+        error.code = body.error;
+      }
+      throw error;
+    }
     return response.json();
   }
 
