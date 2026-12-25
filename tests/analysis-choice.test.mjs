@@ -97,7 +97,7 @@ test("birth form shows the modal every time and only a local choice or a verifie
   assert.equal(h.control("Status").textContent, "Nhập mã AI");
   assert.deepEqual(h.probes, []);
   h.control("Token").value = " token-test ";
-  for (const [result, message] of [["wrong", "Mã không đúng"], ["offline", "Máy ở nhà đang tắt — hãy chọn Lá số cục bộ"]]) {
+  for (const [result, message] of [["wrong", "Mã không đúng"], ["accented", "Mã có chữ có dấu hoặc khoảng trắng — hãy tắt bộ gõ tiếng Việt rồi nhập lại"], ["offline", "Máy ở nhà đang tắt — hãy chọn Lá số cục bộ"]]) {
     const checking = h.submitAi();
     assert.ok(h.dialog.buttons.every(button => button.disabled));
     assert.equal(h.control("Status").textContent, "Đang kiểm tra mã...");
@@ -110,7 +110,7 @@ test("birth form shows the modal every time and only a local choice or a verifie
   h.control("Local").click();
   assert.equal(h.dialog, null);
   assert.deepEqual(h.submitted, ["local"]);
-  assert.deepEqual(h.probes, ["token-test", "token-test"]);
+  assert.deepEqual(h.probes, ["token-test", "token-test", "token-test"]);
   assert.equal(h.storage.get(choiceKey), "local");
 
   h.form.requestSubmit();

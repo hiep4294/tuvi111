@@ -10,6 +10,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Máy không có cảm biến: kéo đĩa bằng tay hoặc nhập số độ. Cảm biến chỉ chạy khi tab đang mở. Mở thẳng bằng đường link `#laban` hoặc lối tắt của biểu tượng trên màn hình chính.
 - Người sinh giữa Tết và Lập xuân: tab Hướng hợp, La bàn nói rõ cung mệnh nếu tính năm theo Lập xuân.
 
+- Nhập mã AI khi bộ gõ tiếng Việt đang bật: báo đúng là mã có dấu, không còn báo nhầm "Máy ở nhà đang tắt".
 - Nhắc trừ giờ cho người sinh vào các năm đồng hồ Việt Nam chạy nhanh hơn GMT+7: 1943–1945, 1947–1955 (vùng Pháp kiểm soát), miền Nam 1/1/1960–12/6/1975. Bấm mới trừ, trả lại được, mở lại trang không trừ lần hai. Mốc khớp dữ liệu múi giờ IANA.
 
 **Sửa lỗi**

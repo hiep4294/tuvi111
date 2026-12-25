@@ -83,9 +83,10 @@
 
       if (result !== "ok") {
         status.textContent = result === "wrong" ? "Mã không đúng"
+          : result === "accented" ? "Mã có chữ có dấu hoặc khoảng trắng — hãy tắt bộ gõ tiếng Việt rồi nhập lại"
           : result === "unconfigured" ? "Chưa cài địa chỉ cầu nối AI — hãy chọn Lá số cục bộ"
           : "Máy ở nhà đang tắt — hãy chọn Lá số cục bộ";
-        (result === "wrong" ? tokenInput : localButton).focus();
+        (result === "wrong" || result === "accented" ? tokenInput : localButton).focus();
         return;
       }
 

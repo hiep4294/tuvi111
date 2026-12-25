@@ -147,6 +147,14 @@ test("token verification posts an empty body and classifies bridge HTTP statuses
   assert.equal(await api.verifyToken("test-token"), "offline");
 });
 
+test("mã bị bộ gõ thêm dấu: báo riêng, không gửi mạng, không nhầm là máy tắt", async () => {
+  const { api, calls } = browser({ [endpointKey]: endpoint }, {}, 401);
+  for (const token of ["mấgia", "mã-ai", "ma gia"]) assert.equal(await api.verifyToken(token), "accented");
+  assert.equal(calls.length, 0);
+  assert.equal(await api.verifyToken("123456"), "wrong");
+  assert.equal(calls.length, 1);
+});
+
 test("verification times out at the default or requested limit", async () => {
   const delays = [];
   const { api } = browser({}, {}, 200, {

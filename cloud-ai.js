@@ -127,6 +127,8 @@
   async function verifyToken(token, { timeoutMs = 8000 } = {}) {
     const { endpoint } = settings({ bridge: true });
     if (!endpoint) return "unconfigured";
+    // Bộ gõ tiếng Việt có thể biến mã thành chữ có dấu; trình duyệt không gửi được, đừng báo nhầm là máy tắt.
+    if (!/^[\x21-\x7e]+$/.test(token)) return "accented";
     try {
       return await request(endpoint + "/analyze", workerHeaders({ token }), {}, undefined, timeoutMs, (response) => {
         if (response.status === 400 || response.ok) return "ok";
