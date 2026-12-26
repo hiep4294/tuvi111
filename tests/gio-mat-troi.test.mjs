@@ -47,3 +47,29 @@ test("mặc định tắt: ô chọn không đánh dấu sẵn, ô nhập và d�
   assert.match(app, /callWorker\("generate", apGioThat\(parseForm\(\)\)\)/);
   assert.match(app, /ghiMay\("tuvi-web-last-input", JSON\.stringify\(\{ \.\.\.parseForm\(\), nam_luu: namHienTaiVN\(\) \}\)\)/);
 });
+
+test("múi giờ cũ miền Nam khớp dữ liệu múi giờ của trình chạy (Intl, Asia/Ho_Chi_Minh) từ 1912 đến 2000", () => {
+  const fmt = new Intl.DateTimeFormat("en", { timeZone: "Asia/Ho_Chi_Minh", timeZoneName: "shortOffset" });
+  const lechCua = (ms) => Number(/GMT([+-]\d+)/.exec(fmt.format(new Date(ms)))?.[1] ?? 0);
+  const sai = [];
+  for (let ms = Date.UTC(1912, 0, 1); ms < Date.UTC(2000, 0, 1); ms += 5 * 3600000 + 7 * 60000) {
+    const o = lechCua(ms);
+    if (lechCua(ms - 3 * 3600000) !== o || lechCua(ms + 3 * 3600000) !== o) continue; // bỏ mấy giờ sát lúc đổi múi (giờ lặp lại)
+    const t = new Date(ms + o * 3600000), f = { year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate(), hour: t.getUTCHours(), minute: t.getUTCMinutes() };
+    if (G.muiGio(f, "nam") !== o) sai.push(`${t.toISOString()} ${G.muiGio(f, "nam")} ≠ ${o}`);
+    if (sai.length > 5) break;
+  }
+  assert.deepEqual(sai, []);
+});
+
+test("miền Bắc giữ UTC+7 từ 1/7/1955; bật giờ mặt trời thật thì trừ múi giờ cũ", () => {
+  assert.equal(G.muiGio({ year: 1965, month: 6, day: 1, hour: 10, minute: 0 }, "bac"), 7);
+  assert.equal(G.muiGio({ year: 1950, month: 6, day: 1, hour: 10, minute: 0 }, "bac"), 8);
+  assert.equal(G.mienTinh("Quảng Trị"), "nam");
+  assert.equal(G.mienTinh("Quảng Bình"), "bac");
+  // Sài Gòn 1/6/1965 lúc 10:00 đồng hồ (UTC+8): trừ 60 phút, kinh độ +6,8, theo mùa +2,3 → 09:09.
+  const h = G.hieuChinh({ year: 1965, month: 6, day: 1, hour: 10, minute: 0 }, G.kinhDoTinh("TP Hồ Chí Minh"), "nam");
+  assert.deepEqual([h.hour, h.minute, h.truMuiGio], [9, 9, 60]);
+  // Không truyền miền thì như cũ.
+  assert.equal(G.hieuChinh({ year: 1965, month: 6, day: 1, hour: 10, minute: 0 }, 106.7).truMuiGio, 0);
+});

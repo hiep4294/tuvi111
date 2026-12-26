@@ -22,7 +22,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.46";
+const WEB_VERSION = "1.47";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -541,8 +541,9 @@ function apGioThat(f) {
   const ghi = $("gioThatGhi");
   if (ghi && !ghi.dataset.goc) ghi.dataset.goc = ghi.textContent;
   if (!G || !bat || kd == null) { if (ghi) ghi.textContent = ghi.dataset.goc; return f; }
-  const h = G.hieuChinh(f, kd), p2 = (n) => String(n).padStart(2, "0");
-  if (ghi) ghi.textContent = `Lá số lập theo ${p2(h.hour)}:${p2(h.minute)} ngày ${h.day}/${h.month}/${h.year}, giờ mặt trời thật ở ${tinh}: kinh độ ${h.kinhDo >= 0 ? "+" : ""}${String(h.kinhDo).replace(".", ",")} phút, theo mùa ${h.eot >= 0 ? "+" : ""}${String(h.eot).replace(".", ",")} phút, tổng ${h.lech >= 0 ? "+" : ""}${h.lech} phút.`;
+  const h = G.hieuChinh(f, kd, G.mienTinh?.(tinh) || null), p2 = (n) => String(n).padStart(2, "0");
+  const mui = h.truMuiGio ? `đồng hồ khi đó chạy theo UTC+${h.muiGio} nên trừ ${h.truMuiGio} phút, ` : "";
+  if (ghi) ghi.textContent = `Lá số lập theo ${p2(h.hour)}:${p2(h.minute)} ngày ${h.day}/${h.month}/${h.year}, giờ mặt trời thật ở ${tinh}: ${mui}kinh độ ${h.kinhDo >= 0 ? "+" : ""}${String(h.kinhDo).replace(".", ",")} phút, theo mùa ${h.eot >= 0 ? "+" : ""}${String(h.eot).replace(".", ",")} phút, tổng ${h.lech >= 0 ? "+" : ""}${h.lech} phút.`;
   return { ...f, year: h.year, month: h.month, day: h.day, hour: h.hour, minute: h.minute };
 }
 function ganGioThat() {
@@ -966,5 +967,5 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.46").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.47").catch(()=>{});
 });

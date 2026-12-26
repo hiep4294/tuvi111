@@ -2,10 +2,12 @@
  * Giờ đồng hồ Việt Nam theo múi UTC+7, tức kinh tuyến 105° Đông. Giờ mặt trời thật = giờ đồng hồ
  *   + 4 phút cho mỗi độ kinh lệch khỏi 105° + phương trình thời gian (mặt trời đi nhanh chậm theo mùa, từ −14 đến +16 phút).
  * Kinh độ lấy theo tỉnh lỵ của 63 tỉnh, thành cũ (trước khi sáp nhập năm 2025), làm tròn 0,1°.
- * Không tính các thời kỳ đồng hồ theo múi khác (ví dụ miền Nam 1959–1975 dùng UTC+8): người dùng tự đổi giờ trước. */
+ * Múi giờ cũ: đồng hồ Việt Nam từng chạy theo UTC+8, UTC+9 (1943–1975, tùy vùng). Khi bật, giờ đồng hồ được trừ phần chênh
+ * so với UTC+7 trước khi tính. Mốc chuyển miền Nam theo cơ sở dữ liệu múi giờ IANA (Asia/Ho_Chi_Minh); miền Bắc giống miền Nam tới
+ * 1/7/1955, sau đó giữ UTC+7. Tỉnh từ Quảng Trị trở vào tính là miền Nam (vĩ tuyến 17). Trước 1911 đồng hồ theo giờ địa phương: không tính. */
 (function (root) {
   "use strict";
-  const VERSION = "1.0.0";
+  const VERSION = "1.1.0";
   const TINH = [
     ["An Giang", 105.4], ["Bà Rịa - Vũng Tàu", 107.1], ["Bạc Liêu", 105.7], ["Bắc Giang", 106.2], ["Bắc Kạn", 105.8], ["Bắc Ninh", 106.1], ["Bến Tre", 106.4],
     ["Bình Dương", 106.7], ["Bình Định", 109.2], ["Bình Phước", 106.9], ["Bình Thuận", 108.1], ["Cà Mau", 105.2], ["Cao Bằng", 106.3], ["Cần Thơ", 105.8],
@@ -23,14 +25,31 @@
     const B = (2 * Math.PI * (ngayTrongNam(y, m, d) - 81)) / 364;
     return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
   }
+
+  // Mốc đổi múi giờ (giờ đồng hồ lúc đổi) và múi giờ mới. Nguồn: IANA tzdata, vùng Asia/Ho_Chi_Minh.
+  const MOC_NAM = [[[1942, 12, 31, 23, 0], 8], [[1945, 3, 14, 23, 0], 9], [[1945, 9, 2, 0, 0], 7], [[1947, 4, 1, 0, 0], 8], [[1955, 7, 1, 1, 0], 7], [[1959, 12, 31, 23, 0], 8], [[1975, 6, 13, 0, 0], 7]];
+  const MOC_BAC = MOC_NAM.slice(0, 5);
+  const TINH_NAM = new Set(["Quảng Trị", "Thừa Thiên Huế", "Đà Nẵng", "Quảng Nam", "Quảng Ngãi", "Bình Định", "Phú Yên", "Khánh Hòa", "Ninh Thuận", "Bình Thuận",
+    "Kon Tum", "Gia Lai", "Đắk Lắk", "Đắk Nông", "Lâm Đồng", "Bình Phước", "Bình Dương", "Đồng Nai", "Tây Ninh", "Bà Rịa - Vũng Tàu", "TP Hồ Chí Minh", "Long An",
+    "Tiền Giang", "Bến Tre", "Trà Vinh", "Vĩnh Long", "Đồng Tháp", "An Giang", "Kiên Giang", "Cần Thơ", "Hậu Giang", "Sóc Trăng", "Bạc Liêu", "Cà Mau"]);
+  const mienTinh = (ten) => (TINH_NAM.has(ten) ? "nam" : "bac");
+  /** Múi giờ đồng hồ (số giờ so với UTC) tại thời điểm ghi theo giờ đồng hồ, ở miền "nam" hoặc "bac". */
+  function muiGio({ year, month, day, hour, minute }, mien = "nam") {
+    const t = Date.UTC(year, month - 1, day, hour, minute);
+    let o = 7;
+    for (const [[y, m, d, h, mi], moi] of mien === "bac" ? MOC_BAC : MOC_NAM) if (t >= Date.UTC(y, m - 1, d, h, mi)) o = moi;
+    return o;
+  }
   /** Đổi giờ đồng hồ (UTC+7) sang giờ mặt trời thật ở kinh độ `kinhDo`. Có thể sang ngày trước hoặc ngày sau. */
-  function hieuChinh({ year, month, day, hour, minute }, kinhDo) {
-    const kd = (Number(kinhDo) - 105) * 4, eot = phuongTrinhTG(year, month, day), lech = Math.round(kd + eot);
+  // mien (tùy chọn): "nam" hoặc "bac" thì trừ thêm phần chênh của múi giờ cũ so với UTC+7.
+  function hieuChinh({ year, month, day, hour, minute }, kinhDo, mien = null) {
+    const mui = mien ? muiGio({ year, month, day, hour, minute }, mien) : 7, tru = (mui - 7) * 60;
+    const kd = (Number(kinhDo) - 105) * 4, eot = phuongTrinhTG(year, month, day), lech = Math.round(kd + eot) - tru;
     const t = new Date(Date.UTC(year, month - 1, day, hour, minute) + lech * 60000);
-    return { year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate(), hour: t.getUTCHours(), minute: t.getUTCMinutes(), lech, kinhDo: Math.round(kd * 10) / 10, eot: Math.round(eot * 10) / 10 };
+    return { year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate(), hour: t.getUTCHours(), minute: t.getUTCMinutes(), lech, kinhDo: Math.round(kd * 10) / 10, eot: Math.round(eot * 10) / 10, muiGio: mui, truMuiGio: tru };
   }
   const kinhDoTinh = (ten) => TINH.find((x) => x[0] === ten)?.[1] ?? null;
-  const api = { VERSION, TINH, phuongTrinhTG, hieuChinh, kinhDoTinh };
+  const api = { VERSION, TINH, phuongTrinhTG, hieuChinh, kinhDoTinh, muiGio, mienTinh };
   root.GioMatTroi = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
