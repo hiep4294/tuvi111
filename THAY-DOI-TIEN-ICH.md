@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.38: lời phụ tinh theo từng cung
+
+- Thêm 12 bộ phụ tinh, mỗi bộ một câu riêng cho từng cung trong 12 cung: Thiên hình; Thiên riêu; Đại hao, Tiểu hao; Tang môn, Bạch hổ; Thiên khốc, Thiên hư; Cô thần, Quả tú; Long trì, Phượng các; Tam thai, Bát tọa; Ân quang, Thiên quý; Thai phụ, Phong cáo; Thiên quan, Thiên phúc; ba sao Giải.
+- Trước đây các sao này chỉ có nghĩa chung. Nay luận cung, bảng bấm vào cung và tab Tổng hợp đều dùng câu đúng cung. Tổng cộng 20 bộ phụ tinh có lời theo cung.
+
 ## v1.37: Tứ Hóa phi tinh, Tứ Hóa đại hạn
 
 - Bấm vào một cung: thêm mục Tứ Hóa phi tinh. Lấy can của cung (Ngũ hổ độn), xem bốn sao Lộc, Quyền, Khoa, Kỵ đang nằm ở cung nào; sao hóa nằm ngay trong cung thì ghi "tự hóa".
