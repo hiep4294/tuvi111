@@ -34,7 +34,7 @@ test("nhóm tab: đúng tệp, đúng thứ tự phụ thuộc, gia phả vẫn 
   assert.deepEqual(ten("tuoihop"), ["van-han.js", "van-han-ui.js", "hop-hon.js"]);
   for (const tab of ["huyenkhong", "thanso"]) assert.deepEqual(ten(tab), ["huyen-khong.js", "than-so-hoc.js", "tien-ich-3-ui.js"]);
   // Bài cúng sao giải hạn trong van-khan.js đọc bảng sao của van-han.js.
-  assert.deepEqual(ten("vankhan"), ["van-han.js", "van-khan.js"]);
+  assert.deepEqual(ten("vankhan"), ["van-han.js", "van-khan.js", "hat-van.js"]);
   // Cùng một tệp ở nhiều nhóm phải cùng số ?v=, nếu không sẽ bị nạp hai lần.
   const ban = new Map();
   for (const src of Object.values(TL.NHOM).flat()) {
@@ -79,11 +79,11 @@ test("mô-đun dùng chung chỉ nạp một lần dù mở nhiều tab hoặc b
   assert.deepEqual(t.the, [], "chưa mở tab nào thì chưa tải gì");
   t.bam("vanhan"); t.bam("tuoihop"); t.bam("vankhan"); t.bam("vanhan");
   await cho();
-  assert.deepEqual([...t.the].sort(), ["hop-hon.js", "van-han-ui.js", "van-han.js", "van-khan.js"]);
+  assert.deepEqual([...t.the].sort(), ["hat-van.js", "hop-hon.js", "van-han-ui.js", "van-han.js", "van-khan.js"]);
   assert.equal(t.the[0], "van-han.js");
   t.bam("huyenkhong"); await cho();
   t.bam("thanso"); await cho();
-  assert.deepEqual(t.the.slice(4), ["huyen-khong.js", "than-so-hoc.js", "tien-ich-3-ui.js"]);
+  assert.deepEqual(t.the.slice(5), ["huyen-khong.js", "than-so-hoc.js", "tien-ich-3-ui.js"]);
 });
 
 test("tải lỗi thì mở lại tab sẽ thử lại, không nạp lại phần đã có", async () => {
@@ -97,5 +97,5 @@ test("tải lỗi thì mở lại tab sẽ thử lại, không nạp lại phầ
 test("mở thẳng bằng link #vankhan= tải đủ cả phần phụ thuộc", async () => {
   const t = trangGia({ hash: "#vankhan=gio" });
   await cho();
-  assert.deepEqual(t.the, ["van-han.js", "van-khan.js"]);
+  assert.deepEqual(t.the, ["van-han.js", "van-khan.js", "hat-van.js"]);
 });

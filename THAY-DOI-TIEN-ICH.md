@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.50 — Hát văn (văn chầu) cổ truyền
+
+- Thẻ Văn khấn có thêm mục Hát văn: lời văn chầu khuyết danh, đối chiếu từng câu giữa hai nguồn công khai (daomautuphu.vn và Wikia Đạo Mẫu).
+- Bài đầu tiên: Cô Đôi Thượng Ngàn, hai bản, kèm ghi chú dị bản. Lời bài hát mới có tác giả không đưa vào.
+
 ## v1.49: nền tối theo máy
 
 - Đã đo độ tương phản chữ trên nền tối ở cả 18 tab và bảng bấm vào cung trên trang thật. Sửa ba chỗ khó đọc: nút tab đang chọn, chip sao màu ngũ hành ở tab Quan hệ cung, tên Nhật chủ ở phần Bát Tự.
