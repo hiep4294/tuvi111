@@ -4,7 +4,7 @@
  * Chỉ để tham khảo, không tự chọn Dụng thần. */
 (function (root) {
   "use strict";
-  const VERSION = "1.0.0";
+  const VERSION = "1.1.0";
   const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
   const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
   const HANH = ["Mộc", "Hỏa", "Thổ", "Kim", "Thủy"];
@@ -180,6 +180,50 @@
     return { nam: y, text: ten(n), thapThan: thapThan(tru[2].can, n.can), truongSinh: truongSinh(tru[2].can, n.chi), quanHe: qh, sao: saoTrongTru([...tru, n])[4], tuanKhong: tuanKhong(tru[2].can, tru[2].chi).includes(n.chi) };
   }
 
+
+  /* ---------- Cách cục (theo Tử Bình Chân Thuyên: lấy cách theo tháng sinh) ----------
+   * Tàng can của chi tháng xét theo thứ tự bản khí, trung khí, dư khí. Can nào lộ ra ở can năm, tháng hoặc giờ thì lấy
+   * thập thần của can đó làm cách; không can nào lộ thì lấy bản khí. Bản khí là Tỷ Kiên, Kiếp Tài thì gọi Kiến lộc
+   * (chi tháng là Lộc của can ngày), Dương nhận (can dương, chi tháng là Đế vượng) hoặc Nguyệt kiếp.
+   * Phái khác lấy cách theo vượng suy hoặc có thêm ngoại cách (tòng, hóa khí); ở đây chỉ xét chính cách. */
+  const TANG_CAN = [[9], [5, 9, 7], [0, 2, 4], [1], [4, 1, 9], [2, 4, 6], [3, 5], [5, 3, 1], [6, 8, 4], [7], [4, 7, 3], [8, 0]];
+  const CACH_Y = {
+    "Chính Quan": ["Chính quan cách", "thiện", "Trọng nề nếp, hợp làm trong tổ chức, có đường công danh. Mừng có Tài sinh Quan, Ấn bảo vệ; sợ Thương Quan lộ ra phá Quan."],
+    "Thất Sát": ["Thất sát cách", "ác", "Quyết đoán, chịu áp lực tốt, hợp việc cần dũng khí. Cần Thực Thần chế hoặc Ấn hóa thì Sát thành quyền; không có gì chế thì dễ chịu sức ép."],
+    "Chính Tài": ["Chính tài cách", "thiện", "Cần kiệm, giữ của, làm ăn chắc chắn. Mừng Thực Thương sinh Tài hoặc Quan đi kèm; sợ Tỷ Kiếp lộ ra tranh tài."],
+    "Thiên Tài": ["Thiên tài cách", "thiện", "Hào phóng, nhạy cơ hội, hợp buôn bán. Mừng Thực Thương sinh Tài; sợ Tỷ Kiếp lộ ra tranh tài."],
+    "Chính Ấn": ["Chính ấn cách", "thiện", "Hiền, ham học, được che chở. Mừng Quan Sát sinh Ấn; sợ Tài mạnh lộ ra phá Ấn."],
+    "Thiên Ấn": ["Thiên ấn cách", "ác", "Suy nghĩ riêng, giỏi nghiên cứu, trực giác tốt. Mừng Tài chế bớt; sợ gặp Thực Thần (Kiêu đoạt thực)."],
+    "Thực Thần": ["Thực thần cách", "thiện", "Ôn hòa, khéo tay, có khiếu sáng tạo, biết hưởng. Mừng Tài đi theo; sợ Thiên Ấn lộ ra đoạt thực."],
+    "Thương Quan": ["Thương quan cách", "ác", "Tài hoa, nói thẳng, không thích gò bó. Mừng Ấn chế hoặc Tài tiết bớt; sợ gặp Chính Quan."],
+    "Kiến lộc": ["Kiến lộc cách", "", "Nhật chủ có gốc ở tháng, tự lập, tự gây dựng. Không lấy chính tháng làm dụng mà xem Quan, Tài, Thực lộ ra ở trụ khác."],
+    "Dương nhận": ["Dương nhận cách", "ác", "Nhật chủ rất mạnh, cứng, dám làm. Cần Quan Sát chế; không có thì dễ nóng vội, va chạm."],
+    "Nguyệt kiếp": ["Nguyệt kiếp cách", "", "Tháng sinh là Kiếp Tài: tự lập, có bạn bè anh em quanh mình. Xem thêm Quan, Tài, Thực lộ ra ở trụ khác."],
+  };
+  const CACH_PHA = { "Chính Quan": ["Thương Quan"], "Chính Tài": ["Kiếp Tài", "Tỷ Kiên"], "Thiên Tài": ["Kiếp Tài", "Tỷ Kiên"], "Chính Ấn": ["Chính Tài", "Thiên Tài"], "Thực Thần": ["Thiên Ấn"], "Thương Quan": ["Chính Quan"] };
+  const CACH_CUU = { "Chính Quan": ["Chính Ấn", "Thiên Ấn"], "Chính Tài": ["Chính Quan", "Thất Sát"], "Thiên Tài": ["Chính Quan", "Thất Sát"], "Chính Ấn": ["Tỷ Kiên", "Kiếp Tài"], "Thực Thần": ["Thiên Tài", "Chính Tài"], "Thương Quan": ["Chính Ấn", "Thiên Ấn"] };
+  const CACH_CHE = { "Thất Sát": ["Thực Thần", "Chính Ấn", "Thiên Ấn"], "Dương nhận": ["Chính Quan", "Thất Sát"], "Thiên Ấn": ["Thiên Tài", "Chính Tài"] };
+  function cachCuc(tru) {
+    const ngay = tru[2].can, chiThang = tru[1].chi, lo = [tru[0].can, tru[1].can, tru[3].can], tt = (c) => thapThan(ngay, c);
+    const tang = TANG_CAN[chiThang], loThan = lo.map(tt);
+    let goc = tang[0], cach;
+    const ban = tt(tang[0]);
+    if (ban === "Tỷ Kiên" || ban === "Kiếp Tài") {
+      const ts = truongSinh(ngay, chiThang);
+      cach = ts === "Lâm quan" ? "Kiến lộc" : ts === "Đế vượng" && ngay % 2 === 0 ? "Dương nhận" : "Nguyệt kiếp";
+    } else {
+      goc = tang.find((c) => lo.includes(c) && !["Tỷ Kiên", "Kiếp Tài"].includes(tt(c))) ?? tang[0];
+      cach = tt(goc);
+    }
+    const [ten, loai, y] = CACH_Y[cach];
+    const pha = (CACH_PHA[cach] || []).filter((x) => loThan.includes(x)), cuu = (CACH_CUU[cach] || []).filter((x) => loThan.includes(x)), che = (CACH_CHE[cach] || []).filter((x) => loThan.includes(x));
+    let xet = "";
+    if (pha.length) xet = `Can lộ có ${pha.join(", ")}: cách bị phá${cuu.length ? `, nhưng có ${cuu.join(", ")} lộ ra cứu` : ""}.`;
+    else if (CACH_CHE[cach]) xet = che.length ? `Có ${che.join(", ")} lộ ra chế hóa: cách thành.` : "Can lộ chưa thấy thần chế hóa.";
+    else if (CACH_PHA[cach]) xet = "Can lộ không thấy thần phá cách.";
+    return { cach, ten, loai, y, xet, can: CAN[goc], lo: lo.includes(goc) && !["Kiến lộc", "Dương nhận", "Nguyệt kiếp"].includes(cach) };
+  }
+
   function moRong(bazi, namXem) {
     if (!bazi?.pillars || bazi.pillars.length !== 4) return null;
     const tru = bazi.pillars.map((p) => ({ can: p.stem_id, chi: p.branch_id }));
@@ -187,14 +231,14 @@
     const sao = saoTrongTru(tru), khong = tuanKhong(tru[2].can, tru[2].chi), ky = tamKy(tru), nam = Number(namXem);
     return {
       tru: tru.map((t, i) => ({ ten: TRU[i], text: ten(t), truongSinh: truongSinh(tru[2].can, t.chi), sao: sao[i], khong: khong.includes(t.chi) })),
-      quanHe: quanHe(tru), tuanKhong: khong.map((c) => CHI[c]), tamKy: ky,
+      quanHe: quanHe(tru), tuanKhong: khong.map((c) => CHI[c]), tamKy: ky, cachCuc: cachCuc(tru),
       thaiNguyen: ten(thaiNguyen(tru[1])), menhCung: ten(menhCung(tru[0], tru[1], tru[3])),
       namXem: Number.isFinite(nam) ? xetNam(tru, nam) : null,
       muoiNam: Number.isFinite(nam) ? Array.from({ length: 10 }, (_, i) => xetNam(tru, nam + i)) : [],
     };
   }
 
-  const api = Object.freeze({ VERSION, CAN, CHI, HANH, CAN_Y, THAP_THAN, TS_Y, SAO_Y, QH_Y, thapThan, truongSinh, saoTrongTru, tamKy, quanHe, tuanKhong, thaiNguyen, menhCung, truNam, ten, xetNam, moRong });
+  const api = Object.freeze({ VERSION, CAN, CHI, HANH, CAN_Y, THAP_THAN, TS_Y, SAO_Y, QH_Y, thapThan, truongSinh, saoTrongTru, tamKy, quanHe, tuanKhong, thaiNguyen, menhCung, truNam, ten, xetNam, moRong, cachCuc, TANG_CAN });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.BatTuMoRong = api;
 })(typeof window !== "undefined" ? window : globalThis);

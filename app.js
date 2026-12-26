@@ -22,7 +22,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.42";
+const WEB_VERSION = "1.43";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -696,6 +696,12 @@ function onBoardClick(event) {
 }
 
 const elementColors = {"Kim":"#6B7280","Mộc":"#15803D","Thủy":"#1D4ED8","Hỏa":"#DC2626","Thổ":"#A16207"};
+function cachCucHtml(bt) {
+  const c = bt?.cachCuc;
+  if (!c) return "";
+  return `<div class="cach-cuc-bt"><h4>Cách cục: ${html(c.ten)}</h4><p>${html(c.y)}</p>${c.xet ? `<p>${html(c.xet)}</p>` : ""}<p class="muted">Lấy theo tháng sinh (Tử Bình Chân Thuyên)${c.lo ? `, can ${html(c.can)} tàng trong chi tháng lộ ra` : ""}. Chỉ xét chính cách, chưa xét ngoại cách (tòng, hóa khí); phái xét theo vượng suy có thể ra kết quả khác.</p></div>`;
+}
+
 function renderBazi() {
   const b = state.chart.bazi;
   $("baziBasis").textContent = `${b.month_method_name} · ${b.month_basis_label}`;
@@ -706,7 +712,7 @@ function renderBazi() {
     <div class="pillar-meta">${html(p.ten_god)}<br>Can ${html(p.stem_element)} · Chi ${html(p.branch_element)}<br>Nạp âm: ${html(window.LaSoMoRong?.hoaTen?.(p.nap_am) || p.nap_am)}<br>Tàng can: ${p.hidden_stems.map(x=>html(x.stem)+' ('+html(x.ten_god)+')').join(', ')}${bt ? `<br>Vòng trường sinh: ${html(bt.tru[i].truongSinh)}${bt.tru[i].khong ? " · Tuần không" : ""}${bt.tru[i].sao.length ? `<br>Sao: ${html(bt.tru[i].sao.join(", "))}` : ""}` : ""}</div>
   </article>`).join("");
   const dm = b.day_master;
-  $("dayMasterCard").innerHTML = `<h3>Nhật chủ</h3><strong style="font-size:22px;color:${elementColors[dm.element] || '#333'}">${html(dm.stem)} ${html(dm.element)}</strong><p>${html(dm.yin_yang)} · ${html(dm.preliminary_strength)} · tỷ lệ trợ lực ${html(dm.support_ratio_percent)}%</p><p><b>Cân bằng sơ bộ:</b> ${html(dm.balancing_elements_preliminary.join(', '))}</p><small>${html(dm.warning)}</small>`;
+  $("dayMasterCard").innerHTML = `<h3>Nhật chủ</h3><strong style="font-size:22px;color:${elementColors[dm.element] || '#333'}">${html(dm.stem)} ${html(dm.element)}</strong><p>${html(dm.yin_yang)} · ${html(dm.preliminary_strength)} · tỷ lệ trợ lực ${html(dm.support_ratio_percent)}%</p><p><b>Cân bằng sơ bộ:</b> ${html(dm.balancing_elements_preliminary.join(', '))}</p><small>${html(dm.warning)}</small>` + cachCucHtml(bt);
   const percentages = b.element_balance.percentages;
   $("elementBalance").innerHTML = Object.entries(percentages).map(([el,val]) => `<div class="element-row"><b>${html(el)}</b><div class="element-bar"><div class="element-fill" style="width:${val}%;background:${elementColors[el]}"></div></div><span>${soVN(val)}%</span></div>`).join("") + `<small>Vượng: ${html(b.element_balance.dominant)} · Yếu: ${html(b.element_balance.weakest)}</small>`;
   const luck = b.luck_cycles;
@@ -949,5 +955,5 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.42").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.43").catch(()=>{});
 });

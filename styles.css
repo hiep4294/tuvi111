@@ -318,3 +318,4 @@ footer { max-width:1600px; margin:12px auto 28px; padding:0 22px; color:#6b5e57;
 .gio-that summary { cursor: pointer; min-height: 32px; }
 .gio-that label { display: block; margin: 6px 0; }
 .gio-that-bat input { width: auto; margin-right: 6px; }
+.cach-cuc-bt { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line, #e5ddd0); }
