@@ -1,5 +1,6 @@
 /* Kinh Dịch: lời Thoán (lời quẻ của Văn Vương) và lời Đại Tượng của 64 quẻ, theo thứ tự Văn Vương.
- * Âm Hán Việt theo văn bản Chu Dịch; đã đối chiếu lời quẻ cả 64 quẻ và Đại Tượng quẻ 1–32 với bản Chu Dịch trên Wikisource tiếng Hàn.
+ * Âm Hán Việt theo văn bản Chu Dịch; đã đối chiếu lời quẻ cả 64 quẻ và Đại Tượng quẻ 1–32 với bản Chu Dịch trên Wikisource tiếng Hàn,
+ * Đại Tượng quẻ 33–54 với sách tham khảo Chu Dịch trên wikidocs.net (26/12/2026). Đại Tượng quẻ 55–64 chưa đối chiếu được nguồn.
  * Vài chỗ các bản chép khác nhau một chữ (quẻ 14 "át ác", quẻ 23 "phụ ư địa", quẻ 49 "dĩ nhật"): dùng cách chép phổ biến.
  * Lời giải nghĩa do ứng dụng viết, ngắn gọn, chỉ để tham khảo.
  * Mỗi quẻ: "lời Thoán|lời Đại Tượng|nghĩa lời Thoán|nghĩa Đại Tượng". */
