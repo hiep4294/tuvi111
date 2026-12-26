@@ -2,6 +2,12 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.43: cách cục Bát Tự
+
+- Tab Bát Tự, thẻ Nhật chủ có thêm Cách cục: lấy theo tháng sinh như Tử Bình Chân Thuyên (tàng can của chi tháng lộ ra ở can năm, tháng, giờ thì lấy thập thần của can đó; không lộ thì lấy bản khí; Tỷ Kiếp ở tháng thành Kiến lộc, Dương nhận hoặc Nguyệt kiếp).
+- Mỗi cách có lời giải ngắn, kèm xét nhanh các can lộ: có thần phá cách không, có thần cứu hay chế hóa không.
+- Ghi rõ chỉ xét chính cách, chưa xét ngoại cách (tòng, hóa khí).
+
 ## v1.42: thước Lỗ Ban
 
 - Tab La bàn có thêm mục Thước Lỗ Ban: nhập một kích thước (cm), xem nó rơi vào cung nào trên cả ba thước 52,2 cm (lọt lòng cửa), 42,9 cm (bếp, bệ, giường, khối xây), 38,8 cm (đồ thờ, mộ). Cung xấu thì gợi ý số đẹp gần nhất hai bên.
