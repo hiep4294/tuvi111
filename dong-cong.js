@@ -1,6 +1,6 @@
 /* Chọn ngày theo Đổng Công (董公選擇日要覽): 12 tháng tiết khí × 12 trực, kèm ngày can chi riêng.
    Nguyên văn: zh.wikisource "董公選擇日要覽"; đối chiếu laiboyee.com (bản đã chấm câu): danh sách ngày can chi
-   khớp ở các mục đã so được. Mức tốt xấu và lời tóm tắt do tuvi111 tự viết theo nguyên văn.
+   khớp ở 141 mục; ba mục tháng Ba (Thu, Khai, Bế) laiboyee thiếu, đối chiếu với blog bowiesite.wordpress.com (三月擇日法). Mức tốt xấu và lời tóm tắt do tuvi111 tự viết theo nguyên văn.
    Mỗi dòng: tháng+trực (chữ Hán)|mức chung|tóm tắt|ngày riêng "can chi:mức" cách bằng dấu phẩy.
    Mức: 2 rất tốt, 1 tốt, 0 chỉ dùng việc nhỏ, -1 xấu, -2 rất xấu. Tháng 1 là tháng Dần (từ Lập xuân). */
 (function (root, factory) {
@@ -14,7 +14,7 @@
   const TRUC_VI = ["Kiến", "Trừ", "Mãn", "Bình", "Định", "Chấp", "Phá", "Nguy", "Thành", "Thu", "Khai", "Bế"];
   const MUC = { "2": "Rất tốt", "1": "Tốt", "0": "Chỉ dùng việc nhỏ", "-1": "Xấu", "-2": "Rất xấu" };
   /** Mục còn chờ so với nguồn thứ hai; khi còn mục ở đây, giao diện chưa hiện Đổng Công. */
-  const CHO_DOI_CHIEU = ["3收", "3開", "3閉"];
+  const CHO_DOI_CHIEU = [];
   const DATA = [
     "1建|-2|Ngày vãng vong; không nên xây dựng, cưới hỏi, nạp lễ; phạm thì người nhỏ ốm đau, trong năm có tang; trăm việc không nên.|",
     "1除|-2|Không nên xây dựng, cưới hỏi; phạm thì hại gia trưởng, kiện tụng, anh em chia lìa.|",
