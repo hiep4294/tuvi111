@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.56 — Văn Ngôn quẻ Càn, Khôn
+
+- Quẻ Càn và Khôn có thêm mục mở ra "Văn Ngôn": lời bàn của Khổng Tử, Càn 28 đoạn, Khôn 7 đoạn, gồm nghĩa, âm Hán Việt và chữ Hán.
+- Chữ Hán theo Wikisource tiếng Trung, so với trang 周易/文言: Càn lệch 9 chữ, Khôn 1 chữ, đều là chữ dị thể. Âm và lời giải do ứng dụng viết, chỉ để tham khảo.
+
 ## v1.55 — Thoán truyện 64 quẻ
 
 - Dưới lời quẻ và Đại Tượng có mục mở ra "Thoán truyện (lời giải quẻ)": nghĩa, âm Hán Việt và chữ Hán, đủ 64 quẻ.

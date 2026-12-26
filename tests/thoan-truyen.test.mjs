@@ -37,5 +37,5 @@ test("âm Hán Việt đủ số chữ, mỗi chữ đọc thống nhất cả �
 test("tab Kinh Dịch hiện Thoán truyện dưới Đại Tượng", () => {
   const kd = readFileSync(new URL("../kinh-dich.js", import.meta.url), "utf8");
   assert.match(kd, /thoanTruyen\(so\)/);
-  assert.match(kd, /\$\{thoanTruyenHtml\(h\.so\)\}<\/div>/);
+  assert.match(kd, /\$\{thoanTruyenHtml\(h\.so\)\}(\$\{vanNgonHtml\(h\.so\)\})?<\/div>/);
 });
