@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.52 — Ghi chú dị bản xăm Thiên Hậu 100
+
+- 81 thẻ Thiên Hậu 100 mà hai nguồn chép khác chữ nay hiện dòng "Dị bản" dưới thẻ, ghi chữ của nguồn còn lại.
+
 ## v1.51 — Xăm Thiên Hậu 100 thẻ
 
 - Thẻ Giải xăm có thêm bộ Thiên Hậu 100 thẻ (天后宮一百籤), bộ của các miếu Thiên Hậu lớn ở Đài Loan.
