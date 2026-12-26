@@ -18,8 +18,11 @@ test("sổ lá số: thêm, bỏ trùng, xóa, nhãn", () => {
   assert.deepEqual(S.xoa(ds, 0).map(h => h.name), ["Bé"]);
   assert.throws(() => S.them(ds, { ...a, hour: 24 }));
   let nhieu = [];
-  for (let i = 0; i < 120; i++) nhieu = S.them(nhieu, { ...b, name: "Người " + i });
-  assert.equal(nhieu.length, S.TOI_DA);
+  for (let i = 0; i < S.TOI_DA; i++) nhieu = S.them(nhieu, { ...b, name: "Người " + i });
+  assert.throws(() => S.them(nhieu, { ...b, name: "Người mới" }), /Sổ đã đủ/, "đầy thì từ chối, không lặng lẽ bỏ người cũ");
+  assert.equal(S.them(nhieu, { ...b, name: "Người 0", annualYear: 2030 }).length, S.TOI_DA, "người đã có vẫn cập nhật được");
+  const gop = [...nhieu, { ...b, name: "Gộp từ tệp" }];
+  assert.equal(S.them(gop, { ...b, name: "Người 1" }).length, S.TOI_DA + 1, "gộp quá số thì không cắt bớt ai");
 });
 
 test("sổ lá số: dữ liệu hỏng trong máy không làm vỡ app", () => {

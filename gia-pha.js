@@ -46,11 +46,25 @@
     } catch (_) { return []; }
   }
   let people = load();
+  let chuaLuu = false; // lần ghi gần nhất thất bại: bản trong bộ nhớ mới hơn bản đã lưu
+  // Trang có thể đang mở ở hai nơi (thẻ khác, ứng dụng đã cài): đọc lại trước khi sửa để không ghi đè người vừa thêm ở nơi kia.
+  function docLai() { if (!chuaLuu) people = load(); }
+  /** Trả về true nếu đã ghi được xuống máy. */
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(people)); } catch (_) { notify("Không lưu được vào trình duyệt."); }
+    try { localStorage.setItem(KEY, JSON.stringify(people)); chuaLuu = false; }
+    catch (_) { chuaLuu = true; }
     render();
     document.dispatchEvent(new CustomEvent("giapha:changed"));
+    if (chuaLuu) notify("Máy hết chỗ nên CHƯA lưu được gia phả. Hãy bấm Xuất JSON ngay để giữ dữ liệu.");
+    else window.NhacSaoLuu?.daGhi?.();
+    return !chuaLuu;
   }
+  window.addEventListener?.("storage", (e) => {
+    if ((e.key !== KEY && e.key !== null) || chuaLuu) return;
+    people = load();
+    render();
+    document.dispatchEvent(new CustomEvent("giapha:changed"));
+  });
   const byId = (id) => people.find((p) => p.id === id);
 
   function lunarBirthYear(p) {
@@ -253,6 +267,7 @@
 
   function submitForm(event) {
     event.preventDefault();
+    docLai();
     const id = el("gpId").value || newId();
     const deceased = el("gpDeceased").checked;
     let deathLunar = null;
@@ -289,13 +304,13 @@
     }
     people = old ? people.map((x) => (x.id === id ? p : x)) : [...people, p];
     closeForm();
-    save();
-    notify(old ? "Đã lưu thay đổi." : "Đã thêm vào gia phả.");
+    if (save()) notify(old ? "Đã lưu thay đổi." : "Đã thêm vào gia phả.");
   }
 
   function removePerson(id) {
     const p = byId(id);
     if (!p || !window.confirm(`Xóa ${p.name} khỏi gia phả?`)) return;
+    docLai();
     people = people.filter((x) => x.id !== id).map((x) => ({
       ...x,
       fatherId: x.fatherId === id ? "" : x.fatherId,
@@ -354,8 +369,7 @@
       const list = arr.map(clean).filter(Boolean);
       if (!window.confirm(`Thay gia phả hiện tại bằng ${list.length} thành viên trong tệp?`)) return;
       people = list;
-      save();
-      notify(`Đã nhập ${list.length} thành viên.`);
+      if (save()) notify(`Đã nhập ${list.length} thành viên.`);
     }).catch((err) => notify(`Không nhập được: ${err.message}`)).finally(() => { event.target.value = ""; });
   }
 

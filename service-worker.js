@@ -1,4 +1,4 @@
-const CACHE = "tuvi-battu-web-v1.36-bridge-lich47-lazy-enginejs";
+const CACHE = "tuvi-battu-web-v1.37-bridge-lich48-lazy-enginejs";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -43,6 +43,7 @@ const CORE_ASSETS = [
   "./tien-ich-3-ui.js",
   "./chia-se.js",
   "./so-la-so.js",
+  "./nhac-nho.js",
   "./tab-a11y.js",
   "./tab-lazy.js",
   "./autonomous.js",
@@ -94,6 +95,7 @@ const VENDOR_ASSETS = [
   "./vendor/pyodide/pyodide-lock-tuvi.json",
 ];
 
+const DOCUMENT_TIMEOUT_MS = 3500;
 let hiepAiEndpoint = "";
 
 function normalizeAiEndpoint(value) {
@@ -203,6 +205,10 @@ async function pruneVendorCache() {
 }
 
 async function putInCache(request, response) {
+  // Máy hết chỗ hoặc chặn lưu trữ thì vẫn phải trả tệp vừa tải cho trang.
+  try { await putInCacheOrThrow(request, response); } catch (_) { /* bỏ qua */ }
+}
+async function putInCacheOrThrow(request, response) {
   if (!response.ok) return;
   const cacheName = new URL(request.url).pathname.includes("/vendor/pyodide/") ? VENDOR_CACHE : CACHE;
   const cache = await caches.open(cacheName);
@@ -229,7 +235,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const isDocument = event.request.mode === "navigate";
-  const isVersionedCore = /\/(index\.html|app\.js|cach-cuc\.js|kinh-dich-hao\.js|la-so-mo-rong\.js|bat-tu-mo-rong\.js|la-so-ui\.js|tong-hop\.js|anh-la-so\.js|nhap-am-lich\.js|gio-cu\.js|tra-sao\.js|gio-sinh\.js|sao-luu\.js|sao-ngay\.js|autonomous\.js|webgpu-failure-guard\.js|offline-summary\.js|hiep-tuvi-ai\.js|hiep-tuvi-knowledge\.js|browser-ai\.js|browser-ai-worker\.js|browser-native-ai\.js|cloud-ai\.js|analysis-choice\.js|bai-ai\.js|ai-lite-router\.js|browser-cpu-ai\.js|browser-cpu-ai-worker\.js|hiep-tuvi-06b\.js|hiep-tuvi-06b-worker\.js|hiep-tuvi-06b-domain\.js|styles\.css|styles-autonomous\.css|styles-lich\.css|lich-ngay-tot\.js|lich-ui\.js|gia-pha\.js|kinh-dich\.js|giai-xam\.js|xam-quan-am\.js|xam-quan-thanh\.js|xam-thien-hau\.js|xam-huynh-dai-tien\.js|xam-lu-to\.js|xam-nguyet-lao\.js|van-khan\.js|van-han\.js|van-han-ui\.js|hop-hon\.js|phat-giao\.js|huyen-khong\.js|la-ban\.js|la-ban-ui\.js|than-so-hoc\.js|tien-ich-3-ui\.js|chia-se\.js|so-la-so\.js|tab-a11y\.js|tab-lazy\.js|engine-worker\.js|engine-js-worker\.js|service-worker\.js|engine\.zip)$/.test(url.pathname)
+  const isVersionedCore = /\/(index\.html|app\.js|cach-cuc\.js|kinh-dich-hao\.js|la-so-mo-rong\.js|bat-tu-mo-rong\.js|la-so-ui\.js|tong-hop\.js|anh-la-so\.js|nhap-am-lich\.js|gio-cu\.js|tra-sao\.js|gio-sinh\.js|sao-luu\.js|sao-ngay\.js|autonomous\.js|webgpu-failure-guard\.js|offline-summary\.js|hiep-tuvi-ai\.js|hiep-tuvi-knowledge\.js|browser-ai\.js|browser-ai-worker\.js|browser-native-ai\.js|cloud-ai\.js|analysis-choice\.js|bai-ai\.js|ai-lite-router\.js|browser-cpu-ai\.js|browser-cpu-ai-worker\.js|hiep-tuvi-06b\.js|hiep-tuvi-06b-worker\.js|hiep-tuvi-06b-domain\.js|styles\.css|styles-autonomous\.css|styles-lich\.css|lich-ngay-tot\.js|lich-ui\.js|gia-pha\.js|kinh-dich\.js|giai-xam\.js|xam-quan-am\.js|xam-quan-thanh\.js|xam-thien-hau\.js|xam-huynh-dai-tien\.js|xam-lu-to\.js|xam-nguyet-lao\.js|van-khan\.js|van-han\.js|van-han-ui\.js|hop-hon\.js|phat-giao\.js|huyen-khong\.js|la-ban\.js|la-ban-ui\.js|than-so-hoc\.js|tien-ich-3-ui\.js|chia-se\.js|so-la-so\.js|nhac-nho\.js|tab-a11y\.js|tab-lazy\.js|engine-worker\.js|engine-js-worker\.js|service-worker\.js|engine\.zip)$/.test(url.pathname)
     || /\/engine-js\/(lich-hnd|am-duong|dia-ban|py|chart-core|bazi|chart|prompts|web-api)\.js$/.test(url.pathname)
     || /\/knowledge\/(stars|minor-stars|all-stars|palaces|combinations|structures|bazi|schools|y-nghia-sao|luan-cung)\.js$/.test(url.pathname);
   // File có ?v=... là bản cố định: lấy từ cache ngay, chỉ tải mạng khi chưa có.
@@ -245,8 +251,30 @@ self.addEventListener("fetch", (event) => {
     })));
     return;
   }
-  if (isDocument || isVersionedCore) {
-    // Trang chính và file không có ?v: hỏi máy chủ, nếu chưa đổi thì chỉ nhận 304.
+  if (isDocument) {
+    // Mạng yếu hoặc máy chủ lỗi thì mở bản đã lưu; lượt tải vẫn chạy tiếp để lần sau có bản mới.
+    const network = fetch(event.request, { cache: "no-cache" }).then(async (response) => {
+      await putInCache(event.request, response.clone());
+      return response;
+    });
+    const cached = async () => (await caches.match(event.request, { ignoreSearch: true })) || caches.match("./index.html");
+    event.waitUntil?.(network.catch(() => {}));
+    event.respondWith((async () => {
+      let timer;
+      const slow = new Promise((resolve) => { timer = setTimeout(() => resolve(null), DOCUMENT_TIMEOUT_MS); });
+      let response = null, failure = null;
+      try { response = await Promise.race([network, slow]); } catch (error) { failure = error; }
+      clearTimeout(timer);
+      if (response && response.status < 500) return response;
+      const hit = await cached();
+      if (hit) return hit;
+      if (failure) throw failure;
+      return response || network; // chưa có bản lưu thì đành chờ mạng
+    })());
+    return;
+  }
+  if (isVersionedCore) {
+    // File không có ?v: hỏi máy chủ, nếu chưa đổi thì chỉ nhận 304.
     event.respondWith(fetch(event.request, { cache: "no-cache" })
       .then(async (response) => {
         await putInCache(event.request, response.clone());
@@ -255,7 +283,6 @@ self.addEventListener("fetch", (event) => {
       .catch(async () => {
         const hit = await caches.match(event.request, { ignoreSearch: true });
         if (hit) return hit;
-        if (isDocument) return caches.match("./index.html");
         throw new Error(`Offline core asset missing: ${url.pathname}`);
       }));
     return;

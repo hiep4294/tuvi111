@@ -130,7 +130,7 @@ test("default bridge needs a token and sends it on both requests", async () => {
 });
 
 test("token verification posts an empty body and classifies bridge HTTP statuses", async () => {
-  for (const [status, expected] of [[200, "ok"], [400, "ok"], [401, "wrong"], [403, "wrong"], [500, "offline"], [502, "offline"], [504, "offline"]]) {
+  for (const [status, expected] of [[200, "ok"], [400, "ok"], [401, "wrong"], [403, "wrong"], [429, "blocked"], [500, "offline"], [502, "offline"], [504, "offline"]]) {
     const { api, calls, storage } = browser({ [endpointKey]: endpoint }, {}, status);
     assert.equal(await api.verifyToken("test-token"), expected);
     assert.equal(calls.length, 1);

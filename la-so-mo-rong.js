@@ -129,6 +129,33 @@
     return { tieuHan: p.branch_id, thang: Array.from({ length: 12 }, (_, i) => mod(dau - 1 + i, 12) + 1) };
   }
 
+  // Cách 1, đếm từ cung lưu Thái Tuế của năm xem (cùng phép với VanHan.dauQuan), kèm can chi của tháng.
+  function thangTheoThaiTue(chart, namXem) {
+    const nam = Number(namXem) || chart.annual?.year || chart.heaven.annual_year, n = chart.normalized;
+    const dau = mod(chiOf(nam) - (n.chart_lunar_month - 1) + (n.hour_branch - 1), 12);
+    return Array.from({ length: 12 }, (_, i) => ({ thang: i + 1, branch_id: mod(dau + i, 12) + 1, canChi: `${CAN[mod((canOf(nam) % 5) * 2 + 2 + i, 10)]} ${CHI[mod(i + 2, 12)]}` }));
+  }
+
+  /* ---------- Tứ Hóa của đại hạn ---------- */
+  // Mã sao hóa Lộc, Quyền, Khoa, Kỵ theo từng can; cùng bảng với bộ máy (engine-js/chart-core.js), có test giữ khớp.
+  const HOA_CAN = [[2, 14, 4, 5], [6, 12, 1, 8], [3, 6, 57, 2], [8, 3, 6, 10], [9, 8, 62, 6], [4, 9, 12, 58], [5, 4, 3, 8], [10, 5, 58, 57], [12, 1, 61, 4], [14, 10, 8, 9]];
+  function maHoa(can, cach) {
+    let [loc, quyen, khoa, ky] = HOA_CAN[can];
+    if (can === 6 && cach === "toan_tap") [khoa, ky] = [8, 3];
+    if (can === 8 && cach === "toan_thu") khoa = 7;
+    return [loc, quyen, khoa, ky];
+  }
+  // Lấy can của cung đại hạn rồi tra sao nào hóa; mỗi mục cho biết sao đó đang ở cung nào của lá số gốc.
+  function tuHoaDaiHan(chart, branchId) {
+    const can = canCung(chart)[branchId];
+    if (!can) return null;
+    const hoa = maHoa(CAN.indexOf(can), chart.input?.tu_hoa_method).map((ma, i) => {
+      for (const p of chart.palaces) { const s = p.stars.find((x) => x.saoID === ma); if (s) return { hoa: ["Hóa lộc", "Hóa quyền", "Hóa khoa", "Hóa kỵ"][i], sao: s.saoTen, cung: p.palace_name, branch_id: p.branch_id }; }
+      return null;
+    }).filter(Boolean);
+    return { can, hoa };
+  }
+
   const TAM_HOP = [["Thân", "Tý", "Thìn"], ["Dần", "Ngọ", "Tuất"], ["Tỵ", "Dậu", "Sửu"], ["Hợi", "Mão", "Mùi"]];
   const LUC_HOP = { Tý: "Sửu", Sửu: "Tý", Dần: "Hợi", Hợi: "Dần", Mão: "Tuất", Tuất: "Mão", Thìn: "Dậu", Dậu: "Thìn", Tỵ: "Thân", Thân: "Tỵ", Ngọ: "Mùi", Mùi: "Ngọ" };
   function tuoiHop(chart) {
@@ -148,7 +175,7 @@
     };
   }
 
-  const api = Object.freeze({ VERSION, CAN, CHI, NAP_AM, nghiaNapAm, hoaTen, canCung, laiNhan, canLuong, docLuong, thaiTue, cucMenh, daiHan, dongHan, thangTheoTieuHan, tuoiHop, moRong });
+  const api = Object.freeze({ VERSION, CAN, CHI, NAP_AM, nghiaNapAm, hoaTen, canCung, laiNhan, canLuong, docLuong, thaiTue, cucMenh, daiHan, dongHan, thangTheoTieuHan, thangTheoThaiTue, maHoa, tuHoaDaiHan, tuoiHop, moRong });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.LaSoMoRong = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -133,6 +133,7 @@
       return await request(endpoint + "/analyze", workerHeaders({ token }), {}, undefined, timeoutMs, (response) => {
         if (response.status === 400 || response.ok) return "ok";
         if (response.status === 401 || response.status === 403) return "wrong";
+        if (response.status === 429) return "blocked"; // sai mã quá nhiều lần, cầu nối tạm chặn 10 phút
         return "offline";
       });
     } catch (_) {

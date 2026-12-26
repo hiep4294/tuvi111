@@ -39,7 +39,7 @@
     [null, null, null, null, null, null],
     [null, 0, -1, 1, "-j", "j"],
     [null, "-j", 0, "j", 1, -1],
-    [null, "j", 1, 0, 1, "-j"],
+    [null, "j", 1, 0, -1, "-j"],
     [null, -1, "j", "-j", 0, 1],
     [null, 1, "-j", -1, "j", 0],
   ];

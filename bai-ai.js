@@ -7,8 +7,14 @@
   const el = (id) => root.document.getElementById(id);
   let dangHoi = null;
 
-  // Cùng ngày giờ sinh nhưng khác năm xem là một bài khác.
-  const maBai = (chart) => (chart?.chart_id == null ? "" : `${chart.chart_id}:${chart.annual?.annual_year ?? chart.input?.annual_year ?? ""}`);
+  // Cùng ngày giờ sinh nhưng khác năm xem là một bài khác. chart_id lặp lại sau 60 năm và không phân biệt cách an Tứ Hóa,
+  // nên mã bài có thêm năm sinh âm lịch và cách an Tứ Hóa.
+  const maCu = (chart) => (chart?.chart_id == null ? "" : `${chart.chart_id}:${chart.annual?.annual_year ?? chart.annual?.year ?? chart.input?.annual_year ?? ""}`);
+  const cachHoa = (chart) => chart?.input?.tu_hoa_method || "nam_phai_viet";
+  function maBai(chart) {
+    const ma = maCu(chart), nam = chart?.normalized?.chart_lunar_year;
+    return ma && nam != null ? `${ma}:${nam}:${cachHoa(chart)}` : ma;
+  }
 
   function doc() {
     try {
@@ -23,12 +29,18 @@
     }
     return false;
   }
-  function lay(chart) { const id = maBai(chart); return (id && doc().find((b) => b.id === id)) || null; }
+  // Bài lưu trước bản 1.37 dùng mã ngắn; chỉ nhận lại khi lá số dùng cách an Tứ Hóa mặc định.
+  function lay(chart) {
+    const id = maBai(chart);
+    if (!id) return null;
+    const ds = doc();
+    return ds.find((b) => b.id === id) || (cachHoa(chart) === "nam_phai_viet" && ds.find((b) => b.id === maCu(chart))) || null;
+  }
   function sua(chart, thay) {
     const id = maBai(chart);
     if (!id) return false;
-    const ds = doc(), cu = ds.find((b) => b.id === id) || { id, text: "", nhan: "", luc: "", hoi: [] };
-    return ghi([{ ...cu, ...thay(cu) }, ...ds.filter((b) => b.id !== id)]);
+    const ds = doc(), cu = lay(chart) || { text: "", nhan: "", luc: "", hoi: [] };
+    return ghi([{ ...cu, ...thay(cu), id }, ...ds.filter((b) => b.id !== id && b.id !== cu.id)]);
   }
   const luu = (chart, { text, nhan }) => sua(chart, () => ({ text, nhan, luc: new Date().toISOString() }));
   // Xóa bài nhưng giữ các câu đã hỏi.
@@ -88,7 +100,11 @@
       });
       const cau = { q, a: kq.text, nhan: NHAN[kq.provider] || "AI", luc: new Date().toISOString() };
       const daLuu = sua(chart, (cu) => ({ hoi: [...(cu.hoi || []), cau].slice(-TOI_DA_HOI) }));
-      if (chart !== root.__HIEP_TUVI_CHART__) return;
+      if (chart !== root.__HIEP_TUVI_CHART__) {
+        dangHoi = null;
+        bao(daLuu ? "Đã trả lời xong câu hỏi của lá số trước; mở lại lá số đó để xem." : "Đã trả lời xong câu hỏi của lá số trước nhưng máy hết chỗ nên không lưu lại được.", !daLuu);
+        return;
+      }
       if (o.value.trim() === q) o.value = "";
       dangHoi = null;
       if (daLuu) capNhat(); else el("hoiThemDs").append(veCau(cau));
@@ -96,6 +112,7 @@
       el("hoiThemDs").lastElementChild?.scrollIntoView?.({ block: "nearest" });
     } catch (error) {
       if (chart === root.__HIEP_TUVI_CHART__) bao(LOI[error?.code] || "Chưa hỏi được, hãy thử lại sau ít phút.", true);
+      else bao("Chưa trả lời được câu hỏi của lá số trước.", true);
     } finally {
       dung();
       if (dangHoi === luot) dangHoi = null;

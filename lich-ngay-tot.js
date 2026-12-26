@@ -521,9 +521,16 @@
     return lines.map(fold).join("\r\n") + "\r\n";
   }
 
+  /** Ngày âm của lúc sinh: từ 23:00 tính sang ngày hôm sau, giống bộ máy lập lá số. */
+  function amLichLucSinh(d, m, y, gio) {
+    if (Number(gio) !== 23 || gio === "" || gio == null) return solarToLunar(d, m, y);
+    const [d2, m2, y2] = jdToDate(jdFromDate(d, m, y) + 1);
+    return solarToLunar(d2, m2, y2);
+  }
+
   const api = {
     VERSION, CAN, CHI, TRUC, MUC_DICH,
-    jdFromDate, jdToDate, solarToLunar, lunarToSolar, lunarMonthLength,
+    jdFromDate, jdToDate, solarToLunar, amLichLucSinh, lunarToSolar, lunarMonthLength,
     canChiDay, canChiMonth, canChiYear, canChiName: name,
     gioHoangDao, gioHienTai, icsNgay, analyzeDay, scanRange, tietKhi,
     kinhDoMatTroi: (jd) => kinhDoTietKhi(jd + 0.5 - TZ / 24),

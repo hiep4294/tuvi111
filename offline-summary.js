@@ -31,6 +31,27 @@
     "chuyện tiền bạc với anh em nên viết ra giấy.",
   ]);
 
+  // Lá số trẻ dưới 16 tuổi: lời dặn cho cha mẹ, cùng thứ tự 12 cung ở trên.
+  const NEN_LAM_TRE = Object.freeze([
+    "để ý trẻ vui, giận, sợ vì điều gì; khen chỗ trẻ đã cố gắng, đừng so với bạn.",
+    "cha mẹ nói cùng một ý trước mặt trẻ; mỗi ngày có một lúc ngồi nghe trẻ kể.",
+    "giữ giờ ngủ đều, bớt màn hình, cho trẻ một việc làm trẻ thấy yên lòng.",
+    "cho trẻ một góc riêng để tự giữ gọn; nhà cửa là việc của người lớn.",
+    "cho thử nhiều môn, xem trẻ mê việc gì lâu nhất; chưa cần chọn nghề.",
+    "biết bạn thân của trẻ là ai; dạy trẻ nói không khi bị rủ làm điều sai.",
+    "tập cho trẻ tự chuẩn bị đồ, nhớ số điện thoại người nhà khi ra ngoài.",
+    "theo lịch tiêm và khám định kỳ; có triệu chứng thì đưa đi bác sĩ, không dựa vào lá số.",
+    "tập cho trẻ giữ một khoản nhỏ, chia phần tiêu và phần để dành.",
+    "để sau; lúc này chỉ cần cho trẻ chơi và chăm em nhỏ, vật nuôi cho biết thương người khác.",
+    "để sau; lúc này dạy trẻ tôn trọng bạn và giữ an toàn thân thể.",
+    "chia việc công bằng giữa anh chị em, đừng bắt đứa lớn nhường mãi.",
+  ]);
+  const Y_TRE = { "tai bach": "cách trẻ giữ đồ, tiêu tiền; sau này là chuyện tiền bạc.", "quan loc": "việc học; sau này là nghề nghiệp.", "no boc": "bạn bè, bạn học.", "tu tuc": "chuyện con cái, để sau này.", "phu the": "chuyện vợ chồng, để sau này.", "dien trach": "nhà ở, chỗ học, chỗ ngủ." };
+  const laTre = (chart, nam) => { const t = tuoiAm(chart, nam); return t >= 1 && t < 16; };
+  const nenLam = (chart, index) => (laTre(chart) ? NEN_LAM_TRE : NEN_LAM)[index] || "";
+  const deSau = (chart, cung, nam) => laTre(chart, nam) && ["phu the", "tu tuc"].includes(normalize(cung));
+  const yCung = (chart, cung, nam) => (laTre(chart, nam) && Y_TRE[normalize(cung)]) || thuong(du.cung?.yCung?.(cung) || "");
+
   const du = {
     get sao() { return window.YNghiaSao; },
     get cung() { return window.LuanCung; },
@@ -90,7 +111,7 @@
   const xoay = (id, n) => (((id - 1 + n) % 12) + 12) % 12 + 1;
   const tuanTriet = (palace) => [palace?.has_tuan ? "Tuần" : "", palace?.has_triet ? "Triệt" : ""].filter(Boolean);
   const namXem = (chart) => Number(chart?.annual?.year || chart?.heaven?.annual_year);
-  const tuoiAm = (chart) => namXem(chart) - Number(chart?.normalized?.chart_lunar_year) + 1;
+  const tuoiAm = (chart, nam = namXem(chart)) => nam - Number(chart?.normalized?.chart_lunar_year) + 1;
 
   /* ---------- Một cung ---------- */
   function dongSao(palace) {
@@ -177,7 +198,7 @@
     return { manh, yeu };
   }
 
-  function ketCung(palace, cung, index) {
+  function ketCung(chart, palace, cung, index) {
     const { manh, yeu } = manhYeu(palace, cung), co = new Set((palace?.stars || []).map((s) => normalize(starName(s))));
     const rieng = index === 11 && co.has("thai duong") && co.has("hoa ky")
       ? "Có tình cảm và nhu cầu gắn kết, nhưng tính cạnh tranh/so sánh về vai trò và mức được công nhận cần được giữ chừng mực. " : "";
@@ -185,7 +206,7 @@
       : manh.length ? `Chỗ dựa: ${manh.join(", ")}; vẫn phải bỏ công thì mới thành.`
         : yeu.length ? `Chỗ cần giữ: ${yeu.join(", ")}; biết trước để phòng, không phải việc chắc xảy ra.`
           : "Không có sao nổi bật, tùy nhiều vào cách mình sống.";
-    return `> **Tóm lại:** ${rieng}${chung} Nên làm: ${NEN_LAM[index]}`;
+    return `> **Tóm lại:** ${rieng}${chung} Nên làm: ${nenLam(chart, index)}`;
   }
 
   function buildPalaceSection(chart, palaceName, index) {
@@ -194,6 +215,13 @@
     const cung = caiTen(palace.palace_name), chi = String(palace.branch_name || "?").toLocaleUpperCase("vi");
     const hoa = tuHoa(palace), ts = trangSinh(palace), tt = tuanTriet(palace), dau = du.cung?.yCung?.(cung);
     const than = palace.is_body || normalize(chart?.heaven?.than_cu) === normalize(palace.palace_name);
+    // Chuyện vợ chồng, con cái của trẻ nhỏ: chỉ ghi sao và các cung liên quan, không luận.
+    if (deSau(chart, cung)) return [
+      `## ${ROMAN[index]}. CUNG ${cung.toLocaleUpperCase("vi")} – ${chi}`, `### ${dongSao(palace)}`,
+      `Người xem còn nhỏ nên phần này để sau, chưa luận.${than ? " Thân đóng ở cung này, nhưng Thân nói về nửa đời sau." : ""}`,
+      `**Sao trong cung:** ${(palace.stars || []).map(tenSao).join(", ")}.${tt.length ? ` Có ${tt.join(" và ")}.` : ""}`,
+      phanCungLienQuan(chart, palace), `> **Nên làm:** ${nenLam(chart, index)}`,
+    ].filter(Boolean).join("\n\n");
     return [
       `## ${ROMAN[index]}. CUNG ${cung.toLocaleUpperCase("vi")} – ${chi}`,
       `### ${dongSao(palace)}`,
@@ -205,7 +233,7 @@
       phanSaoPhu(palace, cung),
       ts ? `**Vòng Tràng Sinh – ${starName(ts)}:** ${thuong(nghia(starName(ts))?.y || "")}` : "",
       phanCungLienQuan(chart, palace),
-      ketCung(palace, cung, index),
+      ketCung(chart, palace, cung, index),
     ].filter(Boolean).join("\n\n");
   }
 
@@ -240,9 +268,9 @@
     const nhanh = (nho ? DOC_NHANH_NHO : DOC_NHANH_LON).map(([ten, nhan]) => motCau(chart, ten, nhan)).filter(Boolean);
     const coLich = du.moRong?.daiHan && chart?.normalized, han = coLich ? du.moRong.daiHan(chart, nam).find((x) => x.dangO) : null, dong1 = coLich ? du.moRong.dongHan?.(chart, nam) : null;
     if (han) nhanh.push(`- **Đang đi đại hạn ${han.tu}–${han.den} tuổi** (${han.tuNam}–${han.denNam}) ở cung ${caiTen(han.cung)}: ${thuong(du.cung?.daiHan?.(han.cung) || "")}`);
-    else if (dong1) nhanh.push(`- **Chưa vào đại hạn đầu tiên.** Năm ${nam} (${dong1.tuoi} tuổi) xem theo cung ${caiTen(dong1.cung)}: ${thuong(du.cung?.yCung?.(dong1.cung) || "")}`);
+    else if (dong1) nhanh.push(`- **Chưa vào đại hạn đầu tiên.** Năm ${nam} (${dong1.tuoi} tuổi) xem theo cung ${caiTen(dong1.cung)}: ${yCung(chart, dong1.cung)}`);
     const th = tieuHan(chart);
-    if (th) nhanh.push(`- **Năm ${nam}** tiểu hạn ở cung ${caiTen(th.palace_name)}: ${thuong(du.cung?.yCung?.(th.palace_name) || "")}`);
+    if (th) nhanh.push(`- **Năm ${nam}** tiểu hạn ở cung ${caiTen(th.palace_name)}: ${yCung(chart, th.palace_name)}`);
     return ["# HIEP TUVI – BÁO CÁO CỤC BỘ ĐẦY ĐỦ", "## TỔNG QUAN", dong.join("\n"), nhanh.length ? `### Đọc nhanh trong một phút\n\n${nhanh.join("\n")}` : ""].filter(Boolean).join("\n\n");
   }
 
@@ -295,11 +323,18 @@
       const cung = caiTen(nay.cung), { manh, yeu } = manhYeu(cungTheoChi(chart, nay.branch_id), cung), sau = ds[o + 1];
       phan.push(`### Chặng đang đi: ${nay.tu}–${nay.den} tuổi`, [
         manh.length ? `- Chỗ dựa: ${manh.join(", ")}.` : "", yeu.length ? `- Chỗ cần giữ: ${yeu.join(", ")}.` : "",
-        `- Việc nên làm: ${NEN_LAM[PALACE_ORDER.findIndex((x) => normalize(x) === normalize(cung))]}`,
+        `- Việc nên làm: ${nenLam(chart, PALACE_ORDER.findIndex((x) => normalize(x) === normalize(cung)))}`,
+        hoaDaiHan(chart, nay.branch_id),
         sau ? `- Chặng sau, từ năm ${sau.tuNam}, chuyển sang cung ${caiTen(sau.cung)}: ${thuong(du.cung?.daiHan?.(sau.cung) || "")}` : "",
       ].filter(Boolean).join("\n"));
     }
     return phan.join("\n\n");
+  }
+
+  // Bốn sao Hóa theo can của cung đại hạn, chồng lên lá số gốc trong 10 năm đó.
+  function hoaDaiHan(chart, branchId) {
+    const h = du.moRong?.tuHoaDaiHan?.(chart, branchId);
+    return h?.hoa.length ? `- Bốn sao Hóa của chặng này (theo can ${h.can} của cung đại hạn): ${h.hoa.map((x) => `${x.sao} ${x.hoa} ở ${caiTen(x.cung)}`).join("; ")}. Lộc, Quyền, Khoa là chỗ dễ thuận; Kỵ là chỗ dễ vướng. Có phái không dùng lớp này.` : "";
   }
 
   /* ---------- Năm đang xem ---------- */
@@ -313,23 +348,38 @@
     return (chart?.palaces || []).find((p) => p.minor_limit === chi) || null;
   }
   const THU_TU_LUU = ["hoa loc", "hoa quyen", "hoa khoa", "hoa ky", "thai tue", "loc ton", "kinh duong", "da la", "thien ma", "tang mon", "bach ho", "thien khoc", "thien hu"];
+  // Lời ngắn cho 12 tháng âm: việc của cung, chỗ dựa, chỗ cần giữ, sao của năm đang ở đó.
+  function tungThang(chart, namKhac) {
+    const nam = Number(namKhac) || namXem(chart);
+    if (!du.moRong?.thangTheoThaiTue || !chart?.normalized || !Number.isFinite(nam)) return [];
+    return du.moRong.thangTheoThaiTue(chart, nam).map((t) => {
+      const p = cungTheoChi(chart, t.branch_id);
+      if (!p) return null;
+      const cung = caiTen(p.palace_name), { manh, yeu } = manhYeu(p, cung), luu = nam === namXem(chart) ? (p.annual_stars || []).map(starName) : [];
+      if (deSau(chart, cung, nam)) return { ...t, cung, chi: p.branch_name, loi: "chuyện người lớn, để sau này; trẻ chưa cần xem mục này." };
+      const loi = [`để ý ${boCham(yCung(chart, cung, nam).split(";")[0])}.`, manh.length ? `Chỗ dựa: ${manh.join(", ")}.` : "", yeu.length ? `Cần giữ: ${yeu.join(", ")}.` : "", luu.length ? `Sao của năm ở đây: ${luu.join(", ")}.` : ""].filter(Boolean).join(" ");
+      return { ...t, cung, chi: p.branch_name, loi };
+    }).filter(Boolean);
+  }
   function annualSection(chart) {
     const nam = namXem(chart) || "đang xem", canChi = chart?.annual?.year_can_chi || chart?.heaven?.annual_year_can_chi || "";
     const phan = [`## XV. NĂM ${nam}${canChi ? ` – ${String(canChi).toLocaleUpperCase("vi")}` : ""}`], th = tieuHan(chart);
     if (th) {
       const cung = caiTen(th.palace_name), { manh, yeu } = manhYeu(th, cung);
-      phan.push(`**Tiểu hạn ở cung ${cung} (${th.branch_name}):** năm này để ý ${thuong(du.cung?.yCung?.(cung) || "")}${manh.length ? ` Chỗ dựa: ${manh.join(", ")}.` : ""}${yeu.length ? ` Chỗ cần giữ: ${yeu.join(", ")}.` : ""}`);
+      phan.push(`**Tiểu hạn ở cung ${cung} (${th.branch_name}):** ${deSau(chart, cung) ? "chuyện người lớn, để sau này; trẻ chưa cần xem mục này." : `năm này để ý ${yCung(chart, cung)}${manh.length ? ` Chỗ dựa: ${manh.join(", ")}.` : ""}${yeu.length ? ` Chỗ cần giữ: ${yeu.join(", ")}.` : ""}`}`);
     }
     const luu = (chart?.palaces || []).flatMap((p) => (p.annual_stars || []).map((s) => ({ s, p })));
     const hang = (s) => { const i = THU_TU_LUU.indexOf(normalize(saoGoc(s))); return i < 0 ? 99 : i; };
     luu.sort((a, b) => hang(a.s) - hang(b.s));
     const hoa = luu.filter(({ s }) => /hóa\s/i.test(starName(s))), khac = luu.filter(({ s }) => !/hóa\s/i.test(starName(s)));
-    if (hoa.length) phan.push(["**Bốn sao Hóa của năm**", ...hoa.map(({ s, p }) => `- **${starName(s)} ở ${caiTen(p.palace_name)}:** ${loiSaoLuu(s, caiTen(p.palace_name))}`)].join("\n"));
+    if (hoa.length) phan.push(["**Bốn sao Hóa của năm**", ...hoa.map(({ s, p }) => `- **${starName(s)} ở ${caiTen(p.palace_name)}:** ${deSau(chart, p.palace_name) ? "chuyện người lớn, để sau này." : loiSaoLuu(s, caiTen(p.palace_name))}`)].join("\n"));
     if (khac.length) phan.push(["**Sao lưu khác**", ...khac.map(({ s, p }) => `- **${starName(s)} ở ${caiTen(p.palace_name)}:** ${thuong(loiSaoLuu(s, caiTen(p.palace_name)))}`)].join("\n"));
     const x = du.batTu?.moRong?.(chart?.bazi, namXem(chart))?.namXem;
     if (x) phan.push(`**Theo Bát Tự:** năm ${x.text} là ${x.thapThan} (${du.batTu.THAP_THAN[x.thapThan]}).${x.quanHe.length ? ` Với bốn trụ: ${x.quanHe.map((q) => `${q.loai} ${q.chu} với trụ ${q.tru.filter((t) => t !== "năm xem").join(", ")} (${q.y})`).join("; ")}.` : " Không xung, không hợp rõ với bốn trụ."}`);
     if (!luu.length && !th) phan.push("Chưa có dữ liệu sao lưu của năm này.");
-    phan.push("> **Tóm lại:** lá số gốc là nền, sao của năm chỉ làm một việc nổi lên trong năm đó. Từng tháng xem ở mục Vận hạn.");
+    const thang = tungThang(chart);
+    if (thang.length) phan.push([`**Từng tháng âm lịch của năm ${nam}** (tháng Giêng khởi từ lưu Thái Tuế; cách khởi từ tiểu hạn có ở tab Vận hạn năm)`, ...thang.map((t) => `- **Tháng ${t.thang} ${t.canChi}, cung ${t.cung}:** ${t.loi}`)].join("\n"));
+    phan.push("> **Tóm lại:** lá số gốc là nền, sao của năm chỉ làm một việc nổi lên trong năm đó; tháng thì nhẹ hơn năm.");
     return phan.join("\n\n");
   }
 
@@ -358,8 +408,12 @@
         "4. Đời thật khác lời luận thì tin đời thật.",
         "5. Người cùng lá số vẫn sống khác nhau vì gia đình, việc học và lựa chọn khác nhau.",
       ].join("\n"),
-      `### Nên đọc theo thứ tự nào\n\nMệnh, rồi Tài bạch, Quan lộc, Thiên di, tới cung an Thân (${caiTen(h.than_cu || h.than_palace) || "chưa rõ"}). Sau đó mới tới Phúc đức, Phu thê, Điền trạch.`,
-      ["### 3 hành động thực tế", "",
+      laTre(chart) ? "### Nên đọc theo thứ tự nào\n\nMệnh, Phụ mẫu, Phúc đức, Tật ách. Các cung khác để khi trẻ lớn." : `### Nên đọc theo thứ tự nào\n\nMệnh, rồi Tài bạch, Quan lộc, Thiên di, tới cung an Thân (${caiTen(h.than_cu || h.than_palace) || "chưa rõ"}). Sau đó mới tới Phúc đức, Phu thê, Điền trạch.`,
+      laTre(chart) ? ["### 3 hành động thực tế", "",
+        "1. Chọn một hai điều về tính trẻ ở mục Đọc nhanh, để ý trong 90 ngày. Điều nào không khớp thì bỏ.",
+        "2. Đừng nói trước mặt trẻ rằng số trẻ tốt hay xấu; trẻ dễ tin và sống theo lời đó.",
+        "3. Sức khỏe hỏi bác sĩ, việc học hỏi thầy cô, lá số chỉ để tham khảo.",
+      ].join("\n") : ["### 3 hành động thực tế", "",
         "1. Chọn một hai điều ở mục Đọc nhanh, ghi lại việc thật trong 90 ngày rồi so. Điều nào không khớp thì bỏ.",
         "2. Việc tiền bạc, công việc: quyết theo con số và giới hạn rủi ro; lá số chỉ gợi ý câu nên hỏi.",
         "3. Sức khỏe hỏi bác sĩ, giấy tờ hỏi luật sư, chuyện hai người thì nói trực tiếp với nhau.",
@@ -419,7 +473,7 @@
     const palace = cungTheoChi(chart, Number(branchId));
     if (!palace) return null;
     const cung = caiTen(palace.palace_name), index = PALACE_ORDER.findIndex((x) => normalize(x) === normalize(cung));
-    const luu = (palace.annual_stars || []).map((s) => `- **${starName(s)}:** ${loiSaoLuu(s, cung)}`);
+    const luu = (palace.annual_stars || []).map((s) => `- **${starName(s)}:** ${deSau(chart, cung) && /hóa\s/i.test(starName(s)) ? "chuyện người lớn, để sau này." : loiSaoLuu(s, cung)}`);
     return { palace, index, ten: cung, md: thanBai(buildPalaceSection(chart, PALACE_ORDER[index] || cung, Math.max(0, index))).replace(/^### .*\n+/, ""), luu: luu.length ? [`**Sao lưu năm ${namXem(chart)}**`, ...luu].join("\n") : "" };
   }
 
@@ -429,7 +483,7 @@
     if (!palace) return null;
     const cung = caiTen(palace.palace_name), index = PALACE_ORDER.findIndex((x) => normalize(x) === normalize(cung)), ds = chinhTinh(palace);
     const chinh = ds.length ? ds.map((s) => ({ ten: tenSao(s), y: theoGioi(chart, du.cung?.chinhTinh?.(starName(s), cung) || nghia(starName(s))?.y) })) : [{ ten: "Không có sao chính", y: du.cung?.voChinhDieu?.(cung) || "" }];
-    return { branchId: palace.branch_id, chi: palace.branch_name, cung, chinh, ...manhYeu(palace, cung), nenLam: NEN_LAM[index] || "" };
+    return { branchId: palace.branch_id, chi: palace.branch_name, cung, chinh, ...manhYeu(palace, cung), nenLam: nenLam(chart, index) };
   }
 
   // Mở đúng phần rồi cuộn tới; dùng cho mục lục và cho nút đọc luận cung trên lá số.
@@ -492,6 +546,6 @@
     }
   }
 
-  window.OfflineReading = Object.freeze({ VERSION, PALACE_ORDER, buildOfflineReading, readingToText, normalize, luanCung, tomLuocCung, moPhan, moCung });
+  window.OfflineReading = Object.freeze({ VERSION, PALACE_ORDER, buildOfflineReading, readingToText, normalize, luanCung, tomLuocCung, tungThang, moPhan, moCung });
   window.renderOfflineSummary = renderOfflineSummary;
 })();
