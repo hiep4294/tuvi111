@@ -72,8 +72,13 @@
   function phiHoaHtml(chart, branchId) {
     const f = root.LaSoMoRong?.phiHoa?.(chart, branchId);
     if (!f) return "";
-    const dong = f.ds.filter((x) => x.sao).map((x) => `<li><b>Hóa ${x.hoa}</b>: ${esc(x.sao)} ở cung ${esc(tenC(x.cung))}${x.tuHoa ? " (tự hóa)" : ""}</li>`).join("");
-    return `<div class="hop-phi"><h4>Tứ Hóa phi tinh (can ${esc(f.can)})</h4><ul>${dong}</ul>`
+    const M = root.LaSoMoRong;
+    const dong = f.ds.filter((x) => x.sao).map((x) => `<li><b>Hóa ${x.hoa}</b>: ${esc(x.sao)} ở cung ${esc(tenC(x.cung))}${x.tuHoa ? " (tự hóa)" : ""}${x.xung ? `, xung cung ${esc(tenC(x.xung))}` : ""}</li>`).join("");
+    const vao = (M.nhapCung?.(chart, branchId) || []).filter((x) => !x.tuHoa);
+    const vaoHtml = vao.length ? `<p><b>Phi hóa vào cung này:</b> ${vao.map((x) => `từ ${esc(tenC(x.tu))} Hóa ${x.hoa}${x.huongTam ? " (hướng tâm)" : ""}`).join("; ")}.</p>` : "";
+    const xung = M.biKyXung?.(chart, branchId) || [];
+    const xungHtml = xung.length ? `<p><b>Bị Kỵ xung:</b> ${xung.map((x) => `Kỵ từ ${esc(tenC(x.tu))} vào cung đối diện`).join("; ")}. Việc của cung dễ bị động, nên dè chừng.</p>` : "";
+    return `<div class="hop-phi"><h4>Tứ Hóa phi tinh (can ${esc(f.can)})</h4><ul>${dong}</ul>${vaoHtml}${xungHtml}`
       + `<p class="phu">${f.tuHoa.length ? `Cung này tự hóa ${f.tuHoa.join(", ")}: việc của cung tự sinh ra rồi tự tiêu, khó giữ lâu. ` : ""}Phép phi hóa theo phái phi tinh, dùng bảng Tứ Hóa đang chọn; Nam phái truyền thống ít dùng, nên xem để tham khảo.</p></div>`;
   }
 

@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.46: Kỵ xung và phi hóa vào cung
+
+- Mục Tứ Hóa phi tinh khi bấm vào một cung: Hóa Kỵ ghi thêm cung bị xung (cung đối diện của nơi Kỵ rơi vào); liệt kê các cung khác phi hóa vào cung này, ghi rõ hướng tâm khi đến từ cung đối diện; báo cung bị Kỵ xung từ đâu.
+- Vẫn theo phái phi tinh, xem để tham khảo.
+
 ## v1.45: rà soát toàn bộ
 
 **Sửa lỗi làm đổi kết quả**

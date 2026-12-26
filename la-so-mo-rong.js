@@ -4,7 +4,7 @@
  * Bảng cân lượng: đối chiếu hai bảng độc lập; ba chỗ hai bảng ghi khác nhau thì hiện cả hai kết quả. */
 (function (root) {
   "use strict";
-  const VERSION = "1.1.0";
+  const VERSION = "1.2.0";
   const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
   const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
   const mod = (n, m) => ((n % m) + m) % m;
@@ -172,11 +172,27 @@
       return o ? { hoa: HOA[i], ...o, tuHoa: tuCung != null && o.branch_id === tuCung } : { hoa: HOA[i], sao: "", branch_id: null, cung: "", tuHoa: false };
     });
   }
+  // Kỵ nhập cung nào thì xung cung đối diện của cung đó.
+  const cungDoi = (chart, b) => chart.palaces.find((p) => p.branch_id === mod(b + 5, 12) + 1);
   function phiHoa(chart, branchId) {
     const can = canCung(chart)[branchId];
     if (!can) return null;
-    const ds = hoaTheoCan(chart, can, branchId);
+    const ds = hoaTheoCan(chart, can, branchId).map((x) => (x.hoa === "Kỵ" && x.branch_id ? { ...x, xung: cungDoi(chart, x.branch_id)?.palace_name || "" } : x));
     return { can, ds, tuHoa: ds.filter((x) => x.tuHoa).map((x) => x.hoa) };
+  }
+  // Các cung phi hóa vào cung này (kể cả chính nó, tức tự hóa); cung đối diện phi vào gọi là hướng tâm.
+  function nhapCung(chart, branchId) {
+    const doi = cungDoi(chart, branchId)?.branch_id, ra = [];
+    for (const p of chart.palaces) {
+      const f = phiHoa(chart, p.branch_id);
+      for (const x of f?.ds || []) if (x.branch_id === branchId) ra.push({ tu: p.palace_name, tuBranch: p.branch_id, can: f.can, hoa: x.hoa, sao: x.sao, tuHoa: p.branch_id === branchId, huongTam: p.branch_id === doi });
+    }
+    return ra;
+  }
+  // Cung bị Kỵ xung: cung nào phi Kỵ vào cung đối diện của cung này.
+  function biKyXung(chart, branchId) {
+    const doi = cungDoi(chart, branchId)?.branch_id;
+    return doi ? nhapCung(chart, doi).filter((x) => x.hoa === "Kỵ") : [];
   }
   function tuHoaDaiHan(chart, namXem) {
     const dh = daiHan(chart, namXem).find((x) => x.dangO);
@@ -197,7 +213,7 @@
     };
   }
 
-  const api = Object.freeze({ VERSION, CAN, CHI, NAP_AM, nghiaNapAm, hoaTen, canCung, laiNhan, canLuong, docLuong, thaiTue, cucMenh, daiHan, dongHan, thangTheoTieuHan, thangTheoThaiTue, tuoiHop, moRong, phiHoa, tuHoaDaiHan, saoHoa });
+  const api = Object.freeze({ VERSION, CAN, CHI, NAP_AM, nghiaNapAm, hoaTen, canCung, laiNhan, canLuong, docLuong, thaiTue, cucMenh, daiHan, dongHan, thangTheoTieuHan, thangTheoThaiTue, tuoiHop, moRong, phiHoa, nhapCung, biKyXung, tuHoaDaiHan, saoHoa });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.LaSoMoRong = api;
 })(typeof window !== "undefined" ? window : globalThis);

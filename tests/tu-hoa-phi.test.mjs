@@ -54,3 +54,25 @@ test("600 lá số, ba bảng Tứ Hóa: can cung theo Ngũ hổ độn, sao hó
   }
   assert.deepEqual(sai.slice(0, 5), []);
 });
+
+test("Kỵ xung cung đối, phi hóa vào cung, hướng tâm, bị Kỵ xung: so với cách đếm viết riêng trên 200 lá số", () => {
+  let s = 19; const r = (n) => { s = (s * 1103515245 + 12345) % 2147483648; return s % n; };
+  const sai = [];
+  for (let i = 0; i < 200 && sai.length < 5; i++) {
+    const y = 1930 + r(100), c = CH.generateChart({ name: "", gender: r(2) ? 1 : -1, calendar_type: "solar", day: 1 + r(28), month: 1 + r(12), year: y, hour: r(24), minute: 0, annual_year: 2026 });
+    const canNam = CAN[(c.normalized.chart_lunar_year - 4 + 6000) % 10], dan = CAN.indexOf(canDan[canNam]);
+    const canCua = (b) => CAN[(dan + ((b - 3 + 12) % 12)) % 10], doi = (b) => ((b + 5) % 12) + 1, noi = (ten) => c.palaces.find((q) => q.stars.some((x) => x.saoTen === ten)).branch_id;
+    // Tính tay: mọi mũi tên (cung gửi → cung nhận) của 12 cung.
+    const mui = c.palaces.flatMap((p) => SACH[canCua(p.branch_id)].map((ten, k) => ({ tu: p.branch_id, hoa: ["Lộc", "Quyền", "Khoa", "Kỵ"][k], den: noi(ten) })));
+    for (const p of c.palaces) {
+      const b = p.branch_id, ky = M.phiHoa(c, b).ds[3];
+      if (c.palaces.find((q) => q.palace_name === ky.xung)?.branch_id !== doi(ky.branch_id)) sai.push(`xung ${y} ${b}`);
+      const vao = M.nhapCung(c, b).map((x) => `${x.tuBranch}${x.hoa}${x.huongTam ? "h" : ""}`).sort().join(",");
+      const mong = mui.filter((m) => m.den === b).map((m) => `${m.tu}${m.hoa}${m.tu === doi(b) ? "h" : ""}`).sort().join(",");
+      if (vao !== mong) sai.push(`vào ${y} ${b}: ${vao} ≠ ${mong}`);
+      const xung = M.biKyXung(c, b).map((x) => x.tuBranch).sort().join(","), mongX = mui.filter((m) => m.hoa === "Kỵ" && m.den === doi(b)).map((m) => m.tu).sort().join(",");
+      if (xung !== mongX) sai.push(`bị xung ${y} ${b}`);
+    }
+  }
+  assert.deepEqual(sai, []);
+});

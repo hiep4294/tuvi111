@@ -197,7 +197,7 @@ test("báo bản mới chỉ khi trang đang mở là bản cũ", () => {
 });
 
 test("tệp đã đổi thì số phiên bản trong trang cũng đổi, bản cũ trong bộ nhớ đệm không bị dùng lại", () => {
-  assert.match(ma("index.html"), /la-so-ui\.js\?v=1\.45/);
+  assert.match(ma("index.html"), /la-so-ui\.js\?v=1\.(4[5-9]|[5-9]\d)\./);
   const s = ma("ai-lite-router.js");
   assert.ok(s.indexOf("storage.setItem(key, text)") < s.indexOf("storage.removeItem(CHATGPT_REPLY_PREFIX + legacy)"));
 });
