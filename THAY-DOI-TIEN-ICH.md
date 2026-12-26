@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.57 — Xăm Giang Đông Vương 100 thẻ (Đạo Tạng)
+
+- Tab Giải xăm có thêm bộ "Giang Đông Vương (100 thẻ, Đạo Tạng)": thơ chữ Hán, âm Hán Việt, ý thơ và lời khuyên theo từng việc.
+- Thơ chép đúng từng chữ bản 護國嘉濟江東王靈籤 trong Chính Thống Đạo Tạng (Wikisource), kể cả vài chữ in sai của bản gốc. Âm, ý thơ, lời khuyên do ứng dụng viết, dựa vào phần thánh ý của bản gốc.
+
 ## v1.56 — Văn Ngôn quẻ Càn, Khôn
 
 - Quẻ Càn và Khôn có thêm mục mở ra "Văn Ngôn": lời bàn của Khổng Tử, Càn 28 đoạn, Khôn 7 đoạn, gồm nghĩa, âm Hán Việt và chữ Hán.
