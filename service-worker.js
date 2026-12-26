@@ -1,4 +1,4 @@
-const CACHE = "tuvi-battu-web-v1.38-bridge-lich47-lazy-enginejs-phutinh";
+const CACHE = "tuvi-battu-web-v1.39-bridge-lich47-lazy-enginejs-mocdoi";
 const CORE_ASSETS = [
   "./",
   "./index.html",
