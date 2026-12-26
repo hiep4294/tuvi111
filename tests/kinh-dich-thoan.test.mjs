@@ -40,7 +40,7 @@ test("vài câu đối chiếu với bản Chu Dịch (Wikisource)", () => {
 });
 
 test("tab Kinh Dịch tải tệp lời quẻ và hiện ra ở kết quả lẫn danh sách", () => {
-  assert.match(readFileSync(new URL("../tab-lazy.js", import.meta.url), "utf8"), /kinh-dich-thoan\.js\?v=1\.0\.0", "kinh-dich\.js/);
+  assert.match(readFileSync(new URL("../tab-lazy.js", import.meta.url), "utf8"), /kinh-dich-thoan\.js\?v=1\.0\.0", ("kinh-dich-tuong\.js\?v=[\d.]+", )?"kinh-dich\.js/);
   const kd = readFileSync(new URL("../kinh-dich.js", import.meta.url), "utf8");
   assert.match(kd, /thoanHtml\(r\.chu, "Quẻ chủ"\)/);
   assert.match(kd, /thoanHtml\(h, "Lời quẻ"\)/);

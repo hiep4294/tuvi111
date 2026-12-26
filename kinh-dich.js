@@ -338,7 +338,12 @@
   function lapQue(r) { themLichSu(kho, r); renderResult(r); renderHistory(); }
 
   const H = () => root.KinhDichHao || null;
-  const haoHtml = (l) => (l ? `<p class="kd-hao"><strong>Hào ${l.hao <= 6 ? l.hao : "dùng riêng"} · ${esc(l.ten)}:</strong> ${esc(l.y)}<br><em lang="vi">${esc(l.han)}</em></p>` : "");
+  const TT = () => root.KinhDichTuong || null;
+  const tuongHtml = (so, i) => {
+    const t = so ? TT()?.tieuTuong(so, i) : null;
+    return t ? `<br><small class="kd-tieu-tuong"><strong>Tiểu Tượng:</strong> ${esc(t.y)} <em lang="vi">${esc(t.am)}</em> <span lang="zh-Hant">${esc(t.han)}</span></small>` : "";
+  };
+  const haoHtml = (l, so) => (l ? `<p class="kd-hao"><strong>Hào ${l.hao <= 6 ? l.hao : "dùng riêng"} · ${esc(l.ten)}:</strong> ${esc(l.y)}<br><em lang="vi">${esc(l.han)}</em>${tuongHtml(so, l.hao)}</p>` : "");
   const T = () => root.KinhDichThoan || null;
   const thoanHtml = (h, nhan) => {
     const l = T()?.loiQue(h.so);
@@ -381,7 +386,7 @@
         ${thoanHtml(r.chu, "Quẻ chủ")}${r.bien ? thoanHtml(r.bien, "Quẻ biến") : ""}
         <h3>Lời nên đọc</h3>
         <p>${esc(doc.ghi)}</p>
-        ${doc.muc.map((m) => haoHtml(H()?.loiHao(m.so, m.hao, m.duong))).join("")}
+        ${doc.muc.map((m) => haoHtml(H()?.loiHao(m.so, m.hao, m.duong), m.so)).join("")}
         <h3>Gợi ý theo việc</h3>
         ${viecHtml(r.chu.so)}
         ${ng ? `<details class="kd-nap in-mo"><summary>Xem kỹ hơn theo lục hào</summary>
@@ -413,7 +418,7 @@
     const d = e.target;
     if (!d.open || !d.dataset?.so || d.querySelector(".kd-item-body")) return;
     const { h } = khoTim[Number(d.dataset.so) - 1], x = H();
-    const hao = x ? x.HAO[h.so - 1].map((_, i) => haoHtml(x.loiHao(h.so, i + 1, h.lines[i]))).join("") : "";
+    const hao = x ? x.HAO[h.so - 1].map((_, i) => haoHtml(x.loiHao(h.so, i + 1, h.lines[i]), h.so)).join("") : "";
     d.insertAdjacentHTML("beforeend", `<div class="kd-item-body">${drawHex(h)}<p>${esc(h.trenTen)} trên, ${esc(h.duoiTen)} dưới. ${esc(h.loiGiai)}</p></div>${thoanHtml(h, "Lời quẻ").replace(/<h4>.*?<\/h4>/, "")}${viecHtml(h.so)}${hao}`);
   }
 

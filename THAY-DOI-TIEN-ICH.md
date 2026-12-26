@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.54 — Tiểu Tượng 384 hào Kinh Dịch
+
+- Dưới lời mỗi hào (kết quả lập quẻ và danh sách 64 quẻ) có thêm dòng Tiểu Tượng: lời giải hào của Tượng truyện, gồm nghĩa, âm Hán Việt và chữ Hán. Đủ 386 mục (cả Dụng cửu, Dụng lục).
+- Chữ Hán theo bản Chu Dịch trên Wikisource tiếng Trung, so từng câu với trang 小象 cùng nơi. Âm Hán Việt và lời giải do ứng dụng viết, chỉ để tham khảo.
+
 ## v1.53 — Chọn ngày theo Đổng Công
 
 - Bấm vào một ngày trong lịch Ngày tốt sẽ thấy dòng Đổng Công: mức tốt xấu của ngày theo tháng tiết khí, trực và can chi, kèm lời tóm tắt.
