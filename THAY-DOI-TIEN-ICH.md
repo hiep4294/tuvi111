@@ -2,6 +2,12 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.41: giờ mặt trời thật theo nơi sinh (tùy chọn)
+
+- Dưới ô giờ sinh có mục "Giờ mặt trời thật theo nơi sinh", mặc định tắt. Bật và chọn tỉnh nơi sinh thì lá số lập theo giờ mặt trời thật: giờ đồng hồ cộng trừ 4 phút mỗi độ kinh lệch khỏi 105°, cộng phương trình thời gian theo mùa (−14 đến +16 phút). Có thể sang ngày khác.
+- Ô nhập và dữ liệu lưu vẫn giữ giờ đồng hồ; dòng ghi chú cho biết lá số đang lập theo mấy giờ và lệch bao nhiêu phút.
+- 63 tỉnh, thành cũ, kinh độ tỉnh lỵ. Không tự tính các thời kỳ đồng hồ theo múi khác (miền Nam 1959–1975 dùng UTC+8).
+
 ## v1.40: lời quẻ (Thoán) và Đại Tượng 64 quẻ
 
 - Tab Kinh Dịch: kết quả gieo quẻ hiện lời quẻ (Thoán) và lời Đại Tượng của quẻ chủ và quẻ biến, có âm Hán Việt và lời giải nghĩa ngắn. Danh sách 64 quẻ cũng có hai lời này, ô tìm kiếm tìm được theo chữ trong đó.
