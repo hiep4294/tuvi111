@@ -2,6 +2,13 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.37: Tứ Hóa phi tinh, Tứ Hóa đại hạn
+
+- Bấm vào một cung: thêm mục Tứ Hóa phi tinh. Lấy can của cung (Ngũ hổ độn), xem bốn sao Lộc, Quyền, Khoa, Kỵ đang nằm ở cung nào; sao hóa nằm ngay trong cung thì ghi "tự hóa".
+- Dải đại hạn: thêm dòng Tứ Hóa đại hạn, lấy can của cung đại hạn đang đi.
+- Dùng đúng bảng Tứ Hóa đang chọn (Nam phái, Toàn thư, Toàn tập). Đây là phép của phái phi tinh, màn hình ghi rõ là để tham khảo.
+- Kiểm thử: so với bảng Tứ Hóa viết theo tên sao và Ngũ hổ độn tính riêng, 600 lá số, đủ ba bảng.
+
 ## v1.36: la bàn 24 sơn
 
 **Tính năng mới**
