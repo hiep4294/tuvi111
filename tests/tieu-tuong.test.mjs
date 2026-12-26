@@ -54,7 +54,7 @@ test("Tiểu Tượng nhắc lại lời hào cùng vị trí (hai âm đầu c�
 });
 
 test("tab Kinh Dịch tải tệp Tiểu Tượng và hiện dưới từng hào", () => {
-  assert.match(readFileSync(new URL("../tab-lazy.js", import.meta.url), "utf8"), /"kinh-dich-tuong\.js\?v=1\.1\.0", "kinh-dich\.js\?v=1\.5\.0"/);
+  assert.match(readFileSync(new URL("../tab-lazy.js", import.meta.url), "utf8"), /"kinh-dich-tuong\.js\?v=1\.2\.0", "kinh-dich\.js\?v=1\.6\.0"/);
   const kd = readFileSync(new URL("../kinh-dich.js", import.meta.url), "utf8");
   assert.match(kd, /tieuTuong\(so, i\)/);
   assert.match(kd, /haoHtml\(H\(\)\?\.loiHao\(m\.so, m\.hao, m\.duong\), m\.so\)/);

@@ -4,10 +4,11 @@
  * Vài chữ giản thể hoặc chữ chú dị bản trong bản gốc đã đổi về cách chép phổ biến (xem tests/tieu-tuong.test.mjs).
  * Âm Hán Việt và lời giải nghĩa do ứng dụng viết, ngắn gọn, chỉ để tham khảo.
  * Thoán truyện (彖傳) 64 quẻ lấy cùng trang, đã so với trang 周易/彖: 36 quẻ y hệt, số còn lại lệch 1–5 chữ dị thể.
- * Mỗi hào và mỗi lời Thoán truyện: "chữ Hán|âm Hán Việt|nghĩa". Thứ tự từ hào 1 lên hào 6; Càn và Khôn có thêm mục thứ 7 (Dụng cửu, Dụng lục). */
+ * Văn Ngôn (文言) của Càn, Khôn lấy từ trang 周易/乾, 周易/坤, đã so với trang 周易/文言: Càn lệch 9 chữ, Khôn 1 chữ (chữ dị thể).
+ * Mỗi hào, mỗi lời Thoán truyện và mỗi đoạn Văn Ngôn: "chữ Hán|âm Hán Việt|nghĩa". Thứ tự từ hào 1 lên hào 6; Càn và Khôn có thêm mục thứ 7 (Dụng cửu, Dụng lục). */
 (function (root) {
   "use strict";
-  const VERSION = "1.1.0";
+  const VERSION = "1.2.0";
 
   const TUONG = [
     // 1 乾
@@ -601,6 +602,52 @@
     return { han, am, y };
   }
 
+  // Văn Ngôn: chỉ quẻ Càn (1) và Khôn (2), mỗi phần tử là một đoạn.
+  const VAN_NGON = [
+    [
+      "元者，善之長也。亨者，嘉之會也。利者，義之和也。貞者，事之幹也。君子體仁足以長人，嘉會足以合禮，利物足以和義，貞固足以幹事。君子行此四德者，故曰：「乾，元、亨、利、貞。」|Nguyên giả, thiện chi trưởng dã. Hanh giả, gia chi hội dã. Lợi giả, nghĩa chi hòa dã. Trinh giả, sự chi cán dã. Quân tử thể nhân túc dĩ trưởng nhân, gia hội túc dĩ hợp lễ, lợi vật túc dĩ hòa nghĩa, trinh cố túc dĩ cán sự. Quân tử hành thử tứ đức giả, cố viết: \"Càn, nguyên, hanh, lợi, trinh.\"|Nguyên là đầu của điều thiện, hanh là chỗ hội của cái đẹp, lợi là sự hòa của lẽ phải, trinh là cốt của mọi việc. Người khôn lấy nhân làm gốc thì đủ để dẫn người, hội cái đẹp thì hợp lễ, làm lợi cho vật thì hòa với nghĩa, giữ chính bền thì làm nên việc. Làm được bốn đức ấy nên gọi là Càn: nguyên, hanh, lợi, trinh.",
+      "初九曰：「潛龍，勿用。」何謂也？子曰：「龍德而隱者也。不易乎世，不成乎名，遯世无悶，不見是而无悶，樂則行之，憂則違之，確乎其不可拔，潛龍也。」|Sơ cửu viết: \"Tiềm long, vật dụng.\" Hà vị dã? Tử viết: \"Long đức nhi ẩn giả dã. Bất dịch hồ thế, bất thành hồ danh, độn thế vô muộn, bất kiến thị nhi vô muộn, lạc tắc hành chi, ưu tắc vi chi, xác hồ kỳ bất khả bạt, tiềm long dã.\"|Hào 1 nói \"rồng ẩn, chưa dùng\" là sao? Khổng Tử đáp: người có đức như rồng mà ẩn mình. Không đổi theo đời, không cầu danh, lánh đời không buồn, không ai biết đến cũng không buồn; vui thì làm, lo thì tránh; vững không lay được. Đó là rồng ẩn.",
+      "九二曰：「見龍在田，利見大人。」何謂也？子曰：「龍德而正中者也。庸言之信，庸行之謹；閑邪存其誠，善世而不伐，德博而化。易曰：『見龍在田，利見大人。』君德也。」|Cửu nhị viết: \"Hiện long tại điền, lợi kiến đại nhân.\" Hà vị dã? Tử viết: \"Long đức nhi chính trung giả dã. Dung ngôn chi tín, dung hành chi cẩn, nhàn tà tồn kỳ thành, thiện thế nhi bất phạt, đức bác nhi hóa. Dịch viết: 'Hiện long tại điền, lợi kiến đại nhân.' Quân đức dã.\"|Hào 2 nói \"rồng hiện trên ruộng\" là sao? Người có đức mà ngay giữa. Lời thường cũng giữ chữ tín, việc thường cũng cẩn thận; ngăn điều tà để giữ lòng thành; làm tốt cho đời mà không khoe; đức rộng nên cảm hóa được người. Đó là đức của bậc làm vua.",
+      "九三曰：「君子終日乾乾，夕惕若，厲，无咎。」何謂也？子曰：「君子進德脩業。忠信，所以進德也；脩辭立其誠，所以居業也。知至至之，可與言幾也。知終終之，可與存義也。是故居上位而不驕，在下位而不憂，故乾乾因其時而惕，雖危无咎矣。」|Cửu tam viết: \"Quân tử chung nhật càn càn, tịch dịch nhược, lệ, vô cữu.\" Hà vị dã? Tử viết: \"Quân tử tiến đức tu nghiệp. Trung tín, sở dĩ tiến đức dã; tu từ lập kỳ thành, sở dĩ cư nghiệp dã. Tri chí chí chi, khả dữ ngôn cơ dã. Tri chung chung chi, khả dữ tồn nghĩa dã. Thị cố cư thượng vị nhi bất kiêu, tại hạ vị nhi bất ưu, cố càn càn nhân kỳ thời nhi dịch, tuy nguy vô cữu hĩ.\"|Hào 3 nói \"suốt ngày chăm chỉ, tối vẫn lo\" là sao? Người khôn trau đức, sửa nghiệp. Trung thực, giữ tín là để tiến đức; lời nói đúng với lòng thành là để giữ nghiệp. Biết chỗ cần đến mà đến thì bàn được việc sắp xảy ra; biết lúc phải dừng mà dừng thì giữ được nghĩa. Nên ở trên không kiêu, ở dưới không lo; chăm chỉ và cẩn thận đúng lúc thì dù nguy cũng không lỗi.",
+      "九四曰：「或躍在淵，无咎。」何謂也？子曰：「上下无常，非為邪也。進退无恒，非離羣也。君子進德脩業，欲及時也。故无咎。」|Cửu tứ viết: \"Hoặc dược tại uyên, vô cữu.\" Hà vị dã? Tử viết: \"Thượng hạ vô thường, phi vi tà dã. Tiến thoái vô hằng, phi ly quần dã. Quân tử tiến đức tu nghiệp, dục cập thời dã. Cố vô cữu.\"|Hào 4 nói \"có lúc nhảy ở vực\" là sao? Lên xuống không cố định nhưng không phải làm điều tà; tiến lui không nhất định nhưng không phải bỏ bạn. Người khôn trau đức, sửa nghiệp để kịp thời, nên không lỗi.",
+      "九五曰：「飛龍在天，利見大人。」何謂也？子曰：「同聲相應，同氣相求；水流濕，火就燥，雲從龍，風從虎；聖人作而萬物覩；本乎天者親上，本乎地者親下，則各從其類也。」|Cửu ngũ viết: \"Phi long tại thiên, lợi kiến đại nhân.\" Hà vị dã? Tử viết: \"Đồng thanh tương ứng, đồng khí tương cầu; thủy lưu thấp, hỏa tựu táo, vân tòng long, phong tòng hổ; thánh nhân tác nhi vạn vật đổ; bản hồ thiên giả thân thượng, bản hồ địa giả thân hạ, tắc các tòng kỳ loại dã.\"|Hào 5 nói \"rồng bay trên trời\" là sao? Cùng tiếng thì ứng nhau, cùng khí thì tìm nhau: nước chảy chỗ ướt, lửa bén chỗ khô, mây theo rồng, gió theo hổ. Thánh nhân xuất hiện thì muôn vật đều trông thấy. Gốc ở trời thì gần trên, gốc ở đất thì gần dưới, mỗi thứ theo loài của nó.",
+      "上九曰：「亢龍，有悔。」何謂也？子曰：「貴而无位，高而无民，賢人在下位而无輔，是以動而有悔也。」|Thượng cửu viết: \"Kháng long, hữu hối.\" Hà vị dã? Tử viết: \"Quý nhi vô vị, cao nhi vô dân, hiền nhân tại hạ vị nhi vô phụ, thị dĩ động nhi hữu hối dã.\"|Hào 6 nói \"rồng lên quá cao thì ân hận\" là sao? Sang mà không có ngôi, cao mà không có dân, người hiền ở dưới không ai giúp, nên động là ân hận.",
+      "「潛龍勿用」，下也。|\"Tiềm long vật dụng\", hạ dã.|\"Rồng ẩn chưa dùng\" vì còn ở dưới.",
+      "「見龍在田」，時舍也。|\"Hiện long tại điền\", thời xả dã.|\"Rồng hiện trên ruộng\" là tạm dừng chờ thời.",
+      "「終日乾乾」，行事也。|\"Chung nhật càn càn\", hành sự dã.|\"Suốt ngày chăm chỉ\" là đang làm việc.",
+      "「或躍在淵」，自試也。|\"Hoặc dược tại uyên\", tự thí dã.|\"Có lúc nhảy ở vực\" là tự thử sức.",
+      "「飛龍在天」，上治也。|\"Phi long tại thiên\", thượng trị dã.|\"Rồng bay trên trời\" là ở trên mà cai trị.",
+      "「亢龍有悔」，窮之災也。|\"Kháng long hữu hối\", cùng chi tai dã.|\"Rồng lên quá cao thì ân hận\" là cái họa của lúc cùng.",
+      "「乾元用九」，天下治也。|\"Càn nguyên dụng cửu\", thiên hạ trị dã.|Dùng đức của Càn mà không tranh đầu thì thiên hạ yên.",
+      "「潛龍勿用」，陽氣潛藏。|\"Tiềm long vật dụng\", dương khí tiềm tàng.|\"Rồng ẩn\" là khí dương còn nằm sâu.",
+      "「見龍在田」，天下文明。|\"Hiện long tại điền\", thiên hạ văn minh.|\"Rồng hiện\" là thiên hạ bắt đầu sáng sủa.",
+      "「終日乾乾」，與時偕行。|\"Chung nhật càn càn\", dữ thời giai hành.|\"Suốt ngày chăm chỉ\" là đi cùng thời.",
+      "「或躍在淵」，乾道乃革。|\"Hoặc dược tại uyên\", Càn đạo nãi cách.|\"Nhảy ở vực\" là lúc đạo trời bắt đầu đổi.",
+      "「飛龍在天」，乃位乎天德。|\"Phi long tại thiên\", nãi vị hồ thiên đức.|\"Rồng bay\" là ở đúng ngôi đức của trời.",
+      "「亢龍有悔」，與時偕極。|\"Kháng long hữu hối\", dữ thời giai cực.|\"Lên quá cao\" là cùng thời đến chỗ tận.",
+      "「乾元用九」，乃見天則。|\"Càn nguyên dụng cửu\", nãi kiến thiên tắc.|Dùng đức Càn mà không tranh đầu thì thấy phép tắc của trời.",
+      "乾元者，始而亨者也。利貞者，性情也。乾始能以美利利天下，不言所利，大矣哉！大哉乾元，剛健中正，純粹精也。六爻發揮，旁通情也。時乘六龍，以御天也。雲行雨施，天下平也。|Càn nguyên giả, thủy nhi hanh giả dã. Lợi trinh giả, tính tình dã. Càn thủy năng dĩ mỹ lợi lợi thiên hạ, bất ngôn sở lợi, đại hĩ tai! Đại tai Càn nguyên, cương kiện trung chính, thuần túy tinh dã. Lục hào phát huy, bàng thông tình dã. Thời thừa lục long, dĩ ngự thiên dã. Vân hành vũ thi, thiên hạ bình dã.|Nguyên của Càn là khởi đầu mà thông suốt; lợi và trinh là tính tình của nó. Càn làm lợi đẹp cho thiên hạ mà không nói mình làm lợi gì, thật lớn. Cứng mạnh, ngay giữa, thuần khiết tinh túy. Sáu hào bày ra để thông hết mọi tình. Theo thời như cưỡi sáu rồng mà đi khắp trời; mây đi mưa rải, thiên hạ yên.",
+      "君子以成德為行，日可見之行也。潛之為言也，隱而未見，行而未成，是以君子弗用也。|Quân tử dĩ thành đức vi hành, nhật khả kiến chi hành dã. Tiềm chi vi ngôn dã, ẩn nhi vị hiện, hành nhi vị thành, thị dĩ quân tử phất dụng dã.|Người khôn lấy đức đã thành làm việc làm, ngày nào cũng thấy được. \"Ẩn\" là còn giấu chưa hiện, làm chưa thành, nên chưa dùng.",
+      "君子學以聚之，問以辯之，寬以居之，仁以行之，易曰：「見龍在田，利見大人。」君德也。|Quân tử học dĩ tụ chi, vấn dĩ biện chi, khoan dĩ cư chi, nhân dĩ hành chi. Dịch viết: \"Hiện long tại điền, lợi kiến đại nhân.\" Quân đức dã.|Người khôn học để gom góp, hỏi để phân biệt, rộng lượng để sống, lấy nhân mà làm. Đó là đức của bậc làm vua mà hào 2 nói đến.",
+      "九三，重剛而不中，上不在天，下不在田；故乾乾因其時而惕，雖危，无咎矣。|Cửu tam, trùng cương nhi bất trung, thượng bất tại thiên, hạ bất tại điền; cố càn càn nhân kỳ thời nhi dịch, tuy nguy vô cữu hĩ.|Hào 3 cứng chồng cứng mà không ở giữa, trên chưa tới trời, dưới không còn ở ruộng, nên phải chăm chỉ và cẩn thận theo thời; dù nguy cũng không lỗi.",
+      "九四，重剛而不中，上不在天，下不在田，中不在人，故或之。或之者，疑之也，故无咎。|Cửu tứ, trùng cương nhi bất trung, thượng bất tại thiên, hạ bất tại điền, trung bất tại nhân, cố hoặc chi. Hoặc chi giả, nghi chi dã, cố vô cữu.|Hào 4 cũng cứng chồng cứng, không ở giữa, trên chưa tới trời, dưới không ở ruộng, giữa không ở chỗ người, nên còn phân vân. Phân vân là biết cân nhắc, nên không lỗi.",
+      "夫大人者，與天地合其德，與日月合其明，與四時合其序，與鬼神合其吉凶；先天而天弗違，後天而奉天時，天且弗違，而況於人乎？況於鬼神乎？|Phù đại nhân giả, dữ thiên địa hợp kỳ đức, dữ nhật nguyệt hợp kỳ minh, dữ tứ thời hợp kỳ tự, dữ quỷ thần hợp kỳ cát hung; tiên thiên nhi thiên phất vi, hậu thiên nhi phụng thiên thời. Thiên thả phất vi, nhi huống ư nhân hồ? Huống ư quỷ thần hồ?|Người lớn hợp đức với trời đất, hợp sáng với mặt trời mặt trăng, hợp thứ tự với bốn mùa, hợp lành dữ với quỷ thần. Làm trước trời mà trời không trái, làm sau trời thì theo thời của trời. Trời còn không trái, huống gì người và quỷ thần.",
+      "亢之為言也，知進而不知退，知存而不知亡，知得而不知喪；其唯聖人乎？知進退存亡而不失其正者，其唯聖人乎！|Kháng chi vi ngôn dã, tri tiến nhi bất tri thoái, tri tồn nhi bất tri vong, tri đắc nhi bất tri táng; kỳ duy thánh nhân hồ? Tri tiến thoái tồn vong nhi bất thất kỳ chính giả, kỳ duy thánh nhân hồ!|\"Lên quá cao\" là chỉ biết tiến mà không biết lui, biết còn mà không biết mất, biết được mà không biết mất. Biết cả tiến lui, còn mất mà không lạc lẽ ngay, chỉ có thánh nhân."],
+    [
+      "坤至柔而動也剛，至靜而德方。後得主而有常，含萬物而化光。坤道其順乎！承天而時行。|Khôn chí nhu nhi động dã cương, chí tĩnh nhi đức phương. Hậu đắc chủ nhi hữu thường, hàm vạn vật nhi hóa quang. Khôn đạo kỳ thuận hồ! Thừa thiên nhi thời hành.|Khôn rất mềm mà động thì cứng, rất tĩnh mà đức vuông vức. Đi sau thì có chủ, giữ được nếp thường; chứa muôn vật mà sinh hóa rực rỡ. Đạo Khôn là thuận: theo trời mà làm đúng thời.",
+      "積善之家，必有餘慶；積不善之家，必有餘殃。臣弒其君，子弒其父，非一朝一夕之故，其所由來者漸矣。由辨之不早辨也。易曰：「履霜，堅冰至。」蓋言順也。|Tích thiện chi gia, tất hữu dư khánh; tích bất thiện chi gia, tất hữu dư ương. Thần thí kỳ quân, tử thí kỳ phụ, phi nhất triêu nhất tịch chi cố, kỳ sở do lai giả tiệm hĩ, do biện chi bất tảo biện dã. Dịch viết: \"Lý sương, kiên băng chí.\" Cái ngôn thuận dã.|Nhà làm điều thiện ắt có phúc dư; nhà làm điều ác ắt có họa dư. Tôi giết vua, con giết cha không phải chuyện một sớm một chiều, mà tích dần từ lâu, vì không biết phân biệt sớm. \"Đạp sương thì băng cứng sắp đến\" là nói về cái thế cứ thuận đà mà lớn.",
+      "直其正也，方其義也。君子敬以直內，義以方外，敬義立而德不孤。「直方大，不習无不利。」則不疑其所行也。|Trực kỳ chính dã, phương kỳ nghĩa dã. Quân tử kính dĩ trực nội, nghĩa dĩ phương ngoại, kính nghĩa lập nhi đức bất cô. \"Trực phương đại, bất tập vô bất lợi\", tắc bất nghi kỳ sở hành dã.|Thẳng là ngay, vuông là đúng nghĩa. Người khôn lấy kính giữ lòng ngay, lấy nghĩa giữ việc ngoài cho vuông; kính và nghĩa đứng vững thì đức không lẻ loi. Thẳng, vuông, lớn, không cần tập mà vẫn lợi, vì không nghi ngờ việc mình làm.",
+      "陰雖有美，含之。以從王事，弗敢成也。地道也，妻道也，臣道也。地道无成，而代有終也。|Âm tuy hữu mỹ, hàm chi. Dĩ tòng vương sự, phất cảm thành dã. Địa đạo dã, thê đạo dã, thần đạo dã. Địa đạo vô thành, nhi đại hữu chung dã.|Âm dù có cái đẹp cũng giữ kín. Theo việc của vua mà không dám nhận công thành. Đó là đạo của đất, của vợ, của bề tôi: không nhận phần thành công mà làm thay cho đến cuối.",
+      "天地變化，草木蕃；天地閉，賢人隱。易曰：「括囊，无咎，无譽。」蓋言謹也。|Thiên địa biến hóa, thảo mộc phồn; thiên địa bế, hiền nhân ẩn. Dịch viết: \"Quát nang, vô cữu, vô dự.\" Cái ngôn cẩn dã.|Trời đất giao hóa thì cây cỏ tốt tươi; trời đất bế tắc thì người hiền ẩn đi. \"Thắt miệng túi, không lỗi, không khen\" là nói về sự cẩn trọng.",
+      "君子黃中通理，正位居體，美在其中，而暢於四支，發於事業，美之至也。|Quân tử hoàng trung thông lý, chính vị cư thể, mỹ tại kỳ trung, nhi sướng ư tứ chi, phát ư sự nghiệp, mỹ chi chí dã.|Người khôn giữ mực giữa mà thông lẽ, ở đúng chỗ của mình; cái đẹp ở bên trong lan ra tay chân, hiện ra ở việc làm, đó là đẹp nhất.",
+      "陰疑於陽必戰，為其嫌於无陽也，故稱龍焉。猶未離其類也，故稱血焉。夫玄黃者，天地之雜也。天玄而地黃。|Âm nghi ư dương tất chiến, vi kỳ hiềm ư vô dương dã, cố xưng long yên. Do vị ly kỳ loại dã, cố xưng huyết yên. Phù huyền hoàng giả, thiên địa chi tạp dã. Thiên huyền nhi địa hoàng.|Âm lớn ngang dương thì ắt đánh nhau; sợ người ta tưởng không còn dương nên gọi là rồng. Vẫn chưa rời loài mình nên nói là máu. Đen vàng là màu trời đất lẫn nhau: trời đen, đất vàng."]
+  ];
+  /** Các đoạn Văn Ngôn của quẻ số `so` (chỉ có ở Càn, Khôn). */
+  function vanNgon(so) {
+    const ds = VAN_NGON[so - 1];
+    return ds ? ds.map((s) => { const [han, am, y] = s.split("|"); return { han, am, y }; }) : null;
+  }
+
   /** Tiểu Tượng hào i (1…7) của quẻ số `so` (thứ tự Văn Vương). */
   function tieuTuong(so, i) {
     const s = TUONG[so - 1]?.[i - 1];
@@ -609,7 +656,7 @@
     return { han, am, y };
   }
 
-  const api = { VERSION, TUONG, tieuTuong, THOAN_TRUYEN, thoanTruyen };
+  const api = { VERSION, TUONG, tieuTuong, THOAN_TRUYEN, thoanTruyen, VAN_NGON, vanNgon };
   root.KinhDichTuong = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
