@@ -16,6 +16,7 @@
     { ma: "lu-to", ten: "Lữ Tổ (60 thẻ Giáp Tý)", soThe: 60, src: "xam-lu-to.js?v=1.0.0", file: "./xam-lu-to.js" },
     { ma: "nguyet-lao", ten: "Nguyệt Lão (100 thẻ cầu duyên)", soThe: 100, src: "xam-nguyet-lao.js?v=1.0.0", file: "./xam-nguyet-lao.js" },
     { ma: "giang-dong-vuong", ten: "Giang Đông Vương (100 thẻ, Đạo Tạng)", soThe: 100, src: "xam-giang-dong-vuong.js?v=1.0.0", file: "./xam-giang-dong-vuong.js" },
+    { ma: "hong-an", ten: "Hồng Ân Chân Quân (53 thẻ, Đạo Tạng)", soThe: 53, src: "xam-hong-an.js?v=1.0.0", file: "./xam-hong-an.js" },
   ];
 
   const HANG = {
