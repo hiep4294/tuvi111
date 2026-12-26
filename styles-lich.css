@@ -365,3 +365,9 @@ button.lich-badge { border: 0; font-family: inherit; line-height: 1.4; cursor: p
 .sl-tep:focus-within { outline: 3px solid #0f766e; outline-offset: 2px; }
 .sl-chon { padding: 4px 12px; border-left: 4px solid #c9822b; background: #fff7e6; }
 @media (max-width: 680px) { .tc-muc .lich-facts { grid-template-columns: 1fr; } }
+.lban summary h3 { display: inline; }
+.lban-o { margin: 8px 0; padding: 8px 12px; border-left: 4px solid var(--muted); }
+.lban-o.tot { border-left-color: #15803d; }
+.lban-o.xau { border-left-color: #b91c1c; }
+.lban-o small { display: block; color: var(--muted); }
+.lban-o p { margin: 4px 0 0; }
