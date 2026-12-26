@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.51 — Xăm Thiên Hậu 100 thẻ
+
+- Thẻ Giải xăm có thêm bộ Thiên Hậu 100 thẻ (天后宮一百籤), bộ của các miếu Thiên Hậu lớn ở Đài Loan.
+- Thơ chữ Hán đối chiếu từng chữ giữa trang đền Đại Thiên Hậu Đài Nam và temples.tw; 81 thẻ hai nguồn chép khác vài chữ, ứng dụng chọn chữ hợp nghĩa và hợp vần. Âm Hán Việt, ý thơ, lời khuyên do ứng dụng viết.
+
 ## v1.50 — Hát văn (văn chầu) cổ truyền
 
 - Thẻ Văn khấn có thêm mục Hát văn: lời văn chầu khuyết danh, đối chiếu từng câu giữa hai nguồn công khai (daomautuphu.vn và Wikia Đạo Mẫu).
