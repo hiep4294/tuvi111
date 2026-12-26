@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.58 — Xăm Hồng Ân Linh Tế Chân Quân 53 thẻ (Đạo Tạng)
+
+- Tab Giải xăm có thêm bộ "Hồng Ân Chân Quân (53 thẻ, Đạo Tạng)": thơ chữ Hán, hạng thẻ, âm Hán Việt, ý thơ và lời khuyên.
+- Thơ và hạng chép đúng bản 洪恩靈濟真君靈籤 trong Chính Thống Đạo Tạng (Wikisource), chỉ có một nguồn. Âm, ý thơ, lời khuyên do ứng dụng viết.
+
 ## v1.57 — Xăm Giang Đông Vương 100 thẻ (Đạo Tạng)
 
 - Tab Giải xăm có thêm bộ "Giang Đông Vương (100 thẻ, Đạo Tạng)": thơ chữ Hán, âm Hán Việt, ý thơ và lời khuyên theo từng việc.
