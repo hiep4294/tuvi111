@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.44: nền tối
+
+- Nút "Nền" trên đầu trang đổi vòng Sáng, Tối, Theo máy (theo nền sáng tối của điện thoại, máy tính); lựa chọn lưu trên máy. Mặc định vẫn Sáng cho tới khi nền tối được xem thử trên mọi tab.
+- Bàn lá số giữ nền giấy sáng để màu ngũ hành của sao vẫn đọc rõ.
+
 ## v1.43: cách cục Bát Tự
 
 - Tab Bát Tự, thẻ Nhật chủ có thêm Cách cục: lấy theo tháng sinh như Tử Bình Chân Thuyên (tàng can của chi tháng lộ ra ở can năm, tháng, giờ thì lấy thập thần của can đó; không lộ thì lấy bản khí; Tỷ Kiếp ở tháng thành Kiến lộc, Dương nhận hoặc Nguyệt kiếp).

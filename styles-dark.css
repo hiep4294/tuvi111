@@ -1,0 +1,63 @@
+/* Nền tối: chỉ có hiệu lực khi <html> có lớp "toi" (giao-dien.js gắn theo cài đặt của máy hoặc lựa chọn của người dùng).
+ * Bàn lá số giữ nền giấy sáng để màu ngũ hành của sao vẫn đọc rõ. */
+.topbar-phai { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.nut-giao-dien { min-height:40px; padding:8px 14px; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(0,0,0,.18); color:#fff; font:inherit; font-size:14px; cursor:pointer; }
+
+html.toi {
+  color-scheme: dark;
+  --ink:#ece3da; --muted:#b9aca2; --paper:#211c1a; --paper-2:#2a2421; --line:#4d423b;
+  --accent:#e49a7f; --accent-2:#e2aa72; --good:#4ade80; --bad:#f87171; --panel:#2a2421;
+  --shadow:0 12px 35px rgba(0,0,0,.35);
+}
+html.toi body { background:#171311; color:var(--ink); }
+html.toi .topbar { background:linear-gradient(125deg,#2a1210,#4b201d 60%,#5e3220); }
+
+/* Mặt nền sáng đổi sang nền tối */
+html.toi .card, html.toi .info-block, html.toi .relation-item, html.toi .system-column, html.toi .gemini-output, html.toi .inline-gemini-result,
+html.toi .time-24-field, html.toi .pillar, html.toi .star-chip, html.toi .gp-person, html.toi .kd-card, html.toi .kd-item, html.toi .luan-phan,
+html.toi .dh-o, html.toi .nhap-am-o:not([hidden]), html.toi .gp-gio li, html.toi .hk-cell, html.toi .ai-lite-enhancement, html.toi dialog {
+  background:#2a2421; color:var(--ink); border-color:#4d423b;
+}
+html.toi .tabs, html.toi .fixed-rules, html.toi .luck-cycle, html.toi .vh-table th, html.toi .th-ket, html.toi .gio-cu, html.toi .hop-luu,
+html.toi .gemini-output blockquote, html.toi .gemini-output code, html.toi .ai-meta, html.toi .ai-report-part > h2, html.toi .gp-mat,
+html.toi .element-bar, html.toi .progress-track, html.toi .tag, html.toi .lich-binh, html.toi .dh-o:hover, html.toi .thanh-muc:not([hidden]) {
+  background:#332b27; color:var(--ink); border-color:#4d423b;
+}
+html.toi input, html.toi select, html.toi textarea { background:#1d1816; color:var(--ink); border-color:#5a4d45; }
+
+/* Nút phụ */
+html.toi .secondary-button, html.toi .toolbar-actions button, html.toi .selector-bar button, html.toi .prompt-controls button,
+html.toi .gemini-settings button, html.toi .gemini-actions button, html.toi .update-notice button, html.toi .hop-nut button, html.toi .hop-dong,
+html.toi .thanh-muc button, html.toi .lich-form button, html.toi .gp-actions button, html.toi .lb-nut button, html.toi .lt-head button,
+html.toi .luan-mucluc button, html.toi .luan-nut button, html.toi .hoi-goi-y button {
+  background:#3a302b; color:var(--ink); border-color:#5a4d45;
+}
+html.toi .lich-form .primary-button, html.toi .lb-nut .primary-button, html.toi .gemini-actions .primary-button, html.toi .inline-gemini-actions .primary-button, html.toi .primary-button { background:#a1442f; color:#fff; }
+html.toi .secondary-button:hover, html.toi .luan-mucluc button:hover { background:#463a34; }
+html.toi .tab-button { color:var(--muted); }
+html.toi .tab-button.active { color:#fff; }
+
+/* Chữ màu nâu đậm đổi sang chữ sáng */
+html.toi label, html.toi .pillar-label, html.toi .pillar-meta, html.toi .detail-label, html.toi .time-24-field legend, html.toi .center-note,
+html.toi .lich-facts dt, html.toi .sl-tho > summary, html.toi .lt-head h2 small, html.toi .lt-thu, html.toi .lich-giai-thich summary,
+html.toi .sao-ngay-gio summary, html.toi .gs-o summary small, html.toi .thu-gon .tom-tat-sinh, html.toi footer, html.toi .minor-limit,
+html.toi .offline-section h3, html.toi .offline-actions h3 { color:var(--ink); }
+html.toi .nut-chu { color:var(--accent); }
+
+/* Ô có màu trạng thái: giữ sắc, hạ độ sáng */
+html.toi .lich-tot, html.toi .huong-tot, html.toi .gemini-status.ready, html.toi .offline-meta, html.toi .offline-actions, html.toi .ai-lite-fallback-note { background:#173322; color:#bbf7d0; border-color:#22543a; }
+html.toi .lich-xau, html.toi .huong-xau, html.toi .gemini-status.error, html.toi .ai-error { background:#3b1717; color:#fecaca; border-color:#7f1d1d; }
+html.toi .lich-kha { background:#0f2d3d; color:#bae6fd; }
+html.toi .gemini-status.busy, html.toi .update-notice, html.toi .sl-chon, html.toi .ai-lite-status, html.toi .ai-result-location-note,
+html.toi .hop-chon, html.toi .dh-o.dang, html.toi .kd-bang tr.dong { background:#3a2c17; color:#fde7c0; }
+html.toi .kd-line span { background:#e6d8c8; }
+html.toi .lich-xau-note, html.toi .lban-o.xau { color:#fca5a5; }
+html.toi .lban-o.tot { color:#86efac; }
+html.toi .lt-gio { color:#fbbf24; }
+html.toi .local-report-source > summary, html.toi .offline-ready, html.toi .ai-lite-enhancement .ai-meta { color:#5eead4; }
+html.toi a { color:#f0b48f; }
+html.toi .json-output { background:#110e0d; }
+
+/* Bàn lá số: giữ nền giấy để đọc màu sao */
+html.toi .tuvi-board { color-scheme: light; color:#2b211d; --ink:#2b211d; --muted:#6b5e57; --paper:#fffdf7; --paper-2:#f7f0e4; --line:#d9c9b3; --accent:#7a3026; --accent-2:#9a5826; --good:#166534; --bad:#b91c1c; }
+html.toi .tuvi-board .palace, html.toi .tuvi-board .center-info { color:#2b211d; }
