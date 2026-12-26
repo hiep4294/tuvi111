@@ -1,11 +1,11 @@
-/* Nền sáng, nền tối. Mặc định Sáng (chưa có ảnh chụp kiểm tra nền tối trên mọi tab); người dùng chọn Tối hoặc Theo máy, lựa chọn lưu trên máy.
+/* Nền sáng, nền tối. Mặc định theo cài đặt của máy (đã đo độ tương phản nền tối trên mọi tab ngày 26/12); người dùng chọn hẳn Sáng hoặc Tối, lựa chọn lưu trên máy.
  * Chạy sớm trong <head> (không defer) để trang không nháy nền sáng trước khi tối. */
 (function (root) {
   "use strict";
-  const VERSION = "1.0.0", KHOA = "tuvi-giao-dien", CHE_DO = ["sang", "toi", "may"], TEN = { may: "Theo máy", sang: "Sáng", toi: "Tối" };
+  const VERSION = "1.1.0", KHOA = "tuvi-giao-dien", CHE_DO = ["may", "sang", "toi"], TEN = { may: "Theo máy", sang: "Sáng", toi: "Tối" };
   const doc = () => { try { return root.localStorage.getItem(KHOA); } catch (_) { return null; } };
   const mq = root.matchMedia ? root.matchMedia("(prefers-color-scheme: dark)") : null;
-  const cheDo = () => (CHE_DO.includes(doc()) ? doc() : "sang");
+  const cheDo = () => (CHE_DO.includes(doc()) ? doc() : "may");
   const laToi = (c = cheDo()) => c === "toi" || (c === "may" && Boolean(mq?.matches));
   function ap() {
     const toi = laToi(), html = root.document?.documentElement;

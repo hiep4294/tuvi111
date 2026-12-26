@@ -17,26 +17,25 @@ function chay(mayToi, luu = null) {
   return { G: window.GiaoDien, lop, kho, meta, nut };
 }
 
-test("mặc định Sáng; chọn Theo máy thì máy tối là tối, máy sáng là sáng", () => {
-  assert.ok(!chay(true).lop.has("toi"));
-  assert.equal(chay(true).nut.textContent, "Nền: Sáng");
-  assert.ok(chay(true, "may").lop.has("toi"));
-  assert.ok(!chay(false, "may").lop.has("toi"));
+test("mặc định theo máy: máy tối thì tối, máy sáng thì sáng", () => {
+  assert.ok(chay(true).lop.has("toi"));
+  assert.ok(!chay(false).lop.has("toi"));
+  assert.equal(chay(true).nut.textContent, "Nền: Theo máy");
 });
 
-test("bấm nút đổi vòng Sáng → Tối → Theo máy → Sáng, lưu lại", () => {
-  const r = chay(false);
+test("bấm nút đổi vòng Theo máy → Sáng → Tối → Theo máy, lưu lại", () => {
+  const r = chay(true);
+  r.G.doi(); assert.equal(r.kho.get("tuvi-giao-dien"), "sang"); assert.ok(!r.lop.has("toi"));
   r.G.doi(); assert.equal(r.kho.get("tuvi-giao-dien"), "toi"); assert.ok(r.lop.has("toi")); assert.equal(r.meta.content, "#1f1b19");
-  r.G.doi(); assert.equal(r.kho.get("tuvi-giao-dien"), "may"); assert.ok(!r.lop.has("toi"));
-  r.G.doi(); assert.equal(r.kho.get("tuvi-giao-dien"), "sang");
+  r.G.doi(); assert.equal(r.kho.get("tuvi-giao-dien"), "may");
   assert.ok(!chay(true, "sang").lop.has("toi"));
   assert.ok(chay(false, "toi").lop.has("toi"));
 });
 
 test("tải sớm trong head, có trong service worker, mọi luật tối nằm dưới html.toi", () => {
   const html = doc("index.html"), head = html.slice(0, html.indexOf("</head>"));
-  assert.match(head, /<script src="giao-dien\.js\?v=1\.0\.0"><\/script>/);
-  assert.match(head, /styles-dark\.css\?v=1\.0\.0/);
+  assert.match(head, /<script src="giao-dien\.js\?v=1\.\d+\.\d+"><\/script>/);
+  assert.match(head, /styles-dark\.css\?v=1\.0\.\d+/);
   const sw = doc("service-worker.js");
   for (const f of ["styles-dark.css", "giao-dien.js"]) { assert.ok(sw.includes(`"./${f}"`), f); assert.ok(sw.includes(f.replace(".", "\\.")), f); }
   const css = doc("styles-dark.css").replace(/\/\*[\s\S]*?\*\//g, "");

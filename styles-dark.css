@@ -61,3 +61,8 @@ html.toi .json-output { background:#110e0d; }
 /* Bàn lá số: giữ nền giấy để đọc màu sao */
 html.toi .tuvi-board { color-scheme: light; color:#2b211d; --ink:#2b211d; --muted:#6b5e57; --paper:#fffdf7; --paper-2:#f7f0e4; --line:#d9c9b3; --accent:#7a3026; --accent-2:#9a5826; --good:#166534; --bad:#b91c1c; }
 html.toi .tuvi-board .palace, html.toi .tuvi-board .center-info { color:#2b211d; }
+
+/* Sửa sau khi đo độ tương phản trên trang thật (26/12): nút tab đang chọn, chip sao và chữ màu ngũ hành */
+html.toi .tab-button.active { background:#a1442f; color:#fff; }
+html.toi .star-chip { background:#f3ebe1; }
+html.toi #dayMasterCard strong { background:#f3ebe1; padding:0 8px; border-radius:6px; }
