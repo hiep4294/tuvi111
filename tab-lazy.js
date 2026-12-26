@@ -12,7 +12,7 @@
     giosinh: ["gio-sinh.js?v=1.2.0"],
     json: ["sao-luu.js?v=1.1.1"],
     laban: [VAN_HAN, "la-ban.js?v=1.0.0", "la-ban-ui.js?v=1.0.0"], // nạp âm, ngũ hành lấy của van-han.js
-    kinhdich: ["kinh-dich-hao.js?v=1.0.0", "kinh-dich.js?v=1.2.0"],
+    kinhdich: ["kinh-dich-hao.js?v=1.0.0", "kinh-dich-thoan.js?v=1.0.0", "kinh-dich.js?v=1.3.0"],
     xinxam: ["giai-xam.js?v=1.7.0"],
     vankhan: [VAN_HAN, "van-khan.js?v=1.12.0"], // bài cúng sao giải hạn cần bảng sao của van-han.js
     vanhan: [VAN_HAN, "van-han-ui.js?v=1.5.0"],
