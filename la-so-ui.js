@@ -60,11 +60,21 @@
     $("hopCungTen").textContent = `Cung ${d.ten}`;
     $("hopCungPhu").textContent = phuDe(chart, d.palace);
     const than = $("hopCungThan");
-    than.innerHTML = root.renderMarkdownSafe(d.md) + (d.luu ? `<div class="hop-luu">${root.renderMarkdownSafe(d.luu)}</div>` : "");
+    than.innerHTML = root.renderMarkdownSafe(d.md) + (d.luu ? `<div class="hop-luu">${root.renderMarkdownSafe(d.luu)}</div>` : "") + phiHoaHtml(chart, d.palace.branch_id);
     if (!hop.open) hop.showModal();
     than.scrollTop = 0;
     toSao(than, sao);
     return true;
+  }
+
+  // Tứ Hóa phi tinh: can của cung làm bốn sao hóa, sao đó nằm ở cung nào.
+  const tenC = (c) => root.LuanCung?.tenCung?.(c) || c;
+  function phiHoaHtml(chart, branchId) {
+    const f = root.LaSoMoRong?.phiHoa?.(chart, branchId);
+    if (!f) return "";
+    const dong = f.ds.filter((x) => x.sao).map((x) => `<li><b>Hóa ${x.hoa}</b>: ${esc(x.sao)} ở cung ${esc(tenC(x.cung))}${x.tuHoa ? " (tự hóa)" : ""}</li>`).join("");
+    return `<div class="hop-phi"><h4>Tứ Hóa phi tinh (can ${esc(f.can)})</h4><ul>${dong}</ul>`
+      + `<p class="phu">${f.tuHoa.length ? `Cung này tự hóa ${f.tuHoa.join(", ")}: việc của cung tự sinh ra rồi tự tiêu, khó giữ lâu. ` : ""}Phép phi hóa theo phái phi tinh, dùng bảng Tứ Hóa đang chọn; Nam phái truyền thống ít dùng, nên xem để tham khảo.</p></div>`;
   }
 
   /* ---------- Dải đại hạn ---------- */
@@ -75,7 +85,9 @@
       const sao = x.chinh.map((s) => `${s.saoTen}${s.saoDacTinh ? ` (${s.saoDacTinh})` : ""}`).join(", ") || "không có sao chính";
       return `<button type="button" data-cung="${x.branch_id}" class="dh-o${x.dangO ? " dang" : ""}"${x.dangO ? ' aria-current="true"' : ""}><b>${x.tu}–${x.den} tuổi</b><span>${esc(root.LuanCung?.tenCung?.(x.cung) || x.cung)}${x.than ? " · Thân" : ""}</span><small>${x.tuNam}–${x.denNam}</small><small>${esc(sao)}${x.tuan ? " · Tuần" : ""}${x.triet ? " · Triệt" : ""}</small></button>`;
     }).join("");
-    o.innerHTML = `<div class="dh-dau"><h3>Đại hạn, mỗi chặng 10 năm</h3><span>Bấm một chặng để xem cung đó</span></div><div class="dh-dai" role="group" aria-label="Các chặng đại hạn">${nut}</div>`;
+    const th = root.LaSoMoRong?.tuHoaDaiHan?.(chart, chart?.annual?.year);
+    const hoaDh = th ? `<p class="dh-hoa">Tứ Hóa đại hạn ${th.tu}–${th.den} tuổi (can ${esc(th.can)} cung ${esc(tenC(th.cung))}): ${th.ds.filter((x) => x.sao).map((x) => `<b>${x.hoa}</b> ${esc(x.sao)} (${esc(tenC(x.cung))})`).join(" · ")}. Phép của phái phi tinh, xem để tham khảo.</p>` : "";
+    o.innerHTML = `<div class="dh-dau"><h3>Đại hạn, mỗi chặng 10 năm</h3><span>Bấm một chặng để xem cung đó</span></div><div class="dh-dai" role="group" aria-label="Các chặng đại hạn">${nut}</div>${hoaDh}`;
     o.hidden = false;
     const dai = o.querySelector(".dh-dai"), nay = o.querySelector(".dang");
     if (nay) dai.scrollLeft = Math.max(0, nay.offsetLeft - dai.offsetLeft - 12);
