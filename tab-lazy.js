@@ -9,7 +9,7 @@
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
     tracuu: ["tra-sao.js?v=1.0.0"],
-    giosinh: ["gio-sinh.js?v=1.1.0"],
+    giosinh: ["gio-sinh.js?v=1.2.0"],
     json: ["sao-luu.js?v=1.1.1"],
     laban: [VAN_HAN, "la-ban.js?v=1.0.0", "la-ban-ui.js?v=1.0.0"], // nạp âm, ngũ hành lấy của van-han.js
     kinhdich: ["kinh-dich-hao.js?v=1.0.0", "kinh-dich.js?v=1.2.0"],

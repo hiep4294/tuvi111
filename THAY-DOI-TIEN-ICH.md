@@ -2,6 +2,12 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.39: so giờ sinh theo mốc đời
+
+- Tab So giờ sinh có thêm phần ghi mốc đời đã xảy ra: cưới, sinh con, đổi việc, tiền lớn, mua nhà, cha mẹ mất, việc của anh chị em, ốm nặng, đi xa (tối đa 8 mốc).
+- Mỗi giờ được chấm điểm: năm có việc, đại hạn, tiểu hạn, lưu Thái Tuế vào đúng cung ứng với việc được 2 điểm, chiếu từ tam hợp hoặc xung được 1 điểm; Tứ Hóa của can năm rơi vào cung được thêm tối đa 2 điểm. Giờ khớp nhiều đứng trước, mỗi mốc ghi rõ vì sao.
+- Màn hình nói rõ đây là gợi ý, các phái định giờ khác nhau.
+
 ## v1.38: lời phụ tinh theo từng cung
 
 - Thêm 12 bộ phụ tinh, mỗi bộ một câu riêng cho từng cung trong 12 cung: Thiên hình; Thiên riêu; Đại hao, Tiểu hao; Tang môn, Bạch hổ; Thiên khốc, Thiên hư; Cô thần, Quả tú; Long trì, Phượng các; Tam thai, Bát tọa; Ân quang, Thiên quý; Thai phụ, Phong cáo; Thiên quan, Thiên phúc; ba sao Giải.
