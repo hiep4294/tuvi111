@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.49: nền tối theo máy
+
+- Đã đo độ tương phản chữ trên nền tối ở cả 18 tab và bảng bấm vào cung trên trang thật. Sửa ba chỗ khó đọc: nút tab đang chọn, chip sao màu ngũ hành ở tab Quan hệ cung, tên Nhật chủ ở phần Bát Tự.
+- Nền nay mặc định theo cài đặt sáng tối của máy; nút "Nền" vẫn chọn được hẳn Sáng hoặc Tối.
+
 ## v1.48: dấu hiệu ngoại cách Bát Tự
 
 - Thẻ Cách cục báo thêm dấu hiệu tòng cách: Tòng nhi, Tòng tài, Tòng sát (can ngày không có gốc, không được Tỷ Kiếp hay Ấn giúp, theo hành mạnh nhất) và Chuyên vượng (cả can lẫn bản khí các chi đều là Tỷ Kiếp, Ấn, không có Quan Sát lộ).
