@@ -2,6 +2,12 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.47: múi giờ cũ trong giờ mặt trời thật
+
+- Khi bật giờ mặt trời thật, app tự trừ múi giờ cũ: đồng hồ Việt Nam từng chạy theo UTC+8 (miền Nam 1960–1975, cả nước 1943–1945 và 1947–1955) và UTC+9 (1945). Ghi chú dưới ô giờ nói rõ đã trừ bao nhiêu phút.
+- Mốc đổi múi giờ theo cơ sở dữ liệu múi giờ IANA; tỉnh từ Quảng Trị trở vào tính là miền Nam, miền Bắc giữ UTC+7 từ 1/7/1955.
+- Tắt giờ mặt trời thật thì không đổi gì.
+
 ## v1.46: Kỵ xung và phi hóa vào cung
 
 - Mục Tứ Hóa phi tinh khi bấm vào một cung: Hóa Kỵ ghi thêm cung bị xung (cung đối diện của nơi Kỵ rơi vào); liệt kê các cung khác phi hóa vào cung này, ghi rõ hướng tâm khi đến từ cung đối diện; báo cung bị Kỵ xung từ đâu.

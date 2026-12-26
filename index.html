@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co https://*.workers.dev https://baohanh.103-161-17-148.sslip.io https://api.anthropic.com https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <!-- Để trống: dùng cầu nối VPS hiện tại. Muốn ẩn IP máy chủ thì điền địa chỉ Cloudflare Worker, ví dụ https://hiep-tuvi-ai.ten-ban.workers.dev. -->
   <meta name="tuvi-bridge-endpoint" content="">
-  <title>Tử Vi + Bát Tự — Web v1.46</title>
+  <title>Tử Vi + Bát Tự — Web v1.47</title>
   <link rel="icon" type="image/svg+xml" href="icons/bieu-tuong.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/bieu-tuong-192.png">
   <link rel="apple-touch-icon" href="icons/bieu-tuong-180.png">
@@ -32,7 +32,7 @@
 <body>
   <header class="topbar">
     <div>
-      <div data-ban="tuvi-battu-web-v1.46-bridge-lich48-lazy-enginejs-kyxung" class="eyebrow">WEB v1.46 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
+      <div data-ban="tuvi-battu-web-v1.47-bridge-lich48-lazy-enginejs-muigio" class="eyebrow">WEB v1.47 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
       <h1>Tử Vi + Bát Tự</h1>
       <p>Lập lá số và luận đủ 12 cung ngay trên máy của bạn. Muốn AI luận thêm thì bật máy tính ở nhà rồi chọn “AI phân tích”.</p>
     </div>
@@ -88,7 +88,7 @@
             <label>Nơi sinh (tỉnh, thành cũ)
               <select id="gioThatTinh"><option value="">Chọn tỉnh</option></select>
             </label>
-            <small id="gioThatGhi" class="field-hint">Đồng hồ Việt Nam theo kinh tuyến 105°. Phái dùng giờ mặt trời thật cộng trừ theo kinh độ nơi sinh và theo mùa; đa số sách Tử Vi Việt Nam dùng giờ đồng hồ, nên để tắt nếu không chắc.</small>
+            <small id="gioThatGhi" class="field-hint">Đồng hồ Việt Nam theo kinh tuyến 105°. Phái dùng giờ mặt trời thật cộng trừ theo kinh độ nơi sinh và theo mùa; đa số sách Tử Vi Việt Nam dùng giờ đồng hồ, nên để tắt nếu không chắc. Khi bật, app tự trừ múi giờ cũ (miền Nam 1960–1975 và vài năm 1943–1955 đồng hồ chạy theo UTC+8 hoặc UTC+9).</small>
           </details>
           <button type="button" class="nut-chu" data-mo-tab="giosinh">Không nhớ rõ giờ sinh?</button>
         </fieldset>
@@ -174,7 +174,7 @@
                   <span class="section-kicker">LUẬN GIẢI</span>
                   <h2>Luận đủ 12 cung</h2>
                 </div>
-                <span class="tag">v1.46 · LOCAL + AI</span>
+                <span class="tag">v1.47 · LOCAL + AI</span>
               </div>
               <div class="inline-gemini-actions">
                 <button id="runGeminiInlineButton" class="primary-button" type="button">AI tổng hợp lại</button>
@@ -976,7 +976,7 @@
 
   <footer>
     <p>Tử Vi và Bát Tự chỉ dùng tham khảo xu hướng; không thay thế tư vấn y tế, tài chính, pháp lý hoặc nghề nghiệp.</p>
-    <p>Web v1.46 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
+    <p>Web v1.47 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -994,8 +994,8 @@
   <script src="cach-cuc.js?v=1.0.0" defer></script>
   <script src="la-so-mo-rong.js?v=1.46.0" defer></script>
   <script src="bat-tu-mo-rong.js?v=1.1.0" defer></script>
-  <script src="gio-mat-troi.js?v=1.0.0" defer></script>
-  <script src="app.js?v=1.45.0" defer></script>
+  <script src="gio-mat-troi.js?v=1.1.0" defer></script>
+  <script src="app.js?v=1.47.0" defer></script>
   <script src="tong-hop.js?v=1.45.0" defer></script>
   <script src="la-so-ui.js?v=1.46.0" defer></script>
   <script src="anh-la-so.js?v=1.0.1" defer></script>
