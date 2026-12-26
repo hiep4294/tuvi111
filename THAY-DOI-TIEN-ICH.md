@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.42: thước Lỗ Ban
+
+- Tab La bàn có thêm mục Thước Lỗ Ban: nhập một kích thước (cm), xem nó rơi vào cung nào trên cả ba thước 52,2 cm (lọt lòng cửa), 42,9 cm (bếp, bệ, giường, khối xây), 38,8 cm (đồ thờ, mộ). Cung xấu thì gợi ý số đẹp gần nhất hai bên.
+- Theo loại thước dây ba hàng bán phổ biến; ghi rõ tên khác ở vài thước (Kiếp/Nạn, Bản/Mạng) và có nơi chỉ dùng một bộ 8 cung.
+
 ## v1.41: giờ mặt trời thật theo nơi sinh (tùy chọn)
 
 - Dưới ô giờ sinh có mục "Giờ mặt trời thật theo nơi sinh", mặc định tắt. Bật và chọn tỉnh nơi sinh thì lá số lập theo giờ mặt trời thật: giờ đồng hồ cộng trừ 4 phút mỗi độ kinh lệch khỏi 105°, cộng phương trình thời gian theo mùa (−14 đến +16 phút). Có thể sang ngày khác.
