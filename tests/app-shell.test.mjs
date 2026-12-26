@@ -16,7 +16,7 @@ const nativeAi = readFileSync(join(root, "browser-native-ai.js"), "utf8");
 const domain06b = readFileSync(join(root, "hiep-tuvi-06b-domain.js"), "utf8");
 const controller06b = readFileSync(join(root, "hiep-tuvi-06b.js"), "utf8");
 
-assert.match(html, /<title>Tử Vi \+ Bát Tự — Web v1\.44<\/title>/);
+assert.match(html, /<title>Tử Vi \+ Bát Tự — Web v1\.45<\/title>/);
 assert.match(html, /AI QUA MÁY TÍNH/);
 // Đã bỏ luận AI miễn phí chạy trên trình duyệt (Qwen 0.6B, WebGPU Lite, CPU, Chrome built-in).
 for (const gone of [/hiep06b/, /0\.6B/, /Qwen/, /geminiModel/, /<script src="hiep-tuvi-06b/, /<script src="browser-cpu-ai\.js/, /<script src="browser-native-ai\.js/]) {
@@ -34,12 +34,12 @@ for (const origin of ["https://*.workers.dev", "https://baohanh.103-161-17-148.s
 }
 assert.doesNotMatch(html, /connect-src[^;]*chatgpt\.com/);
 assert.match(html, /autonomous\.js\?v=1\.31/);
-assert.match(html, /cloud-ai\.js\?v=1\.8\.0" defer><\/script>\s*<script src="analysis-choice\.js\?v=1\.36\.4" defer><\/script>\s*<script src="bai-ai\.js\?v=1\.0\.0" defer><\/script>\s*<script src="ai-lite-router\.js\?v=1\.13\.0" defer/);
+assert.match(html, /cloud-ai\.js\?v=1\.45\.0" defer><\/script>\s*<script src="analysis-choice\.js\?v=1\.45\.0" defer><\/script>\s*<script src="bai-ai\.js\?v=1\.45\.0" defer><\/script>\s*<script src="ai-lite-router\.js\?v=1\.45\.0" defer/);
 
 // Deterministic engine remains the FACT/CALC authority and always renders Local Rules first.
 assert.match(app, /renderOfflineSummary\(state\.chart\)/);
 assert.match(worker, /vendor\/pyodide/);
-assert.match(serviceWorker, /tuvi-battu-web-v1\.44-bridge/);
+assert.match(serviceWorker, /tuvi-battu-web-v1\.45-bridge/);
 // Trang chính không còn dùng model trên trình duyệt nên không cache sẵn các file này.
 for (const f of ["hiep-tuvi-06b", "hiep-tuvi-06b-worker", "hiep-tuvi-06b-domain", "browser-native-ai", "browser-cpu-ai", "browser-cpu-ai-worker", "browser-ai", "browser-ai-worker"]) {
   assert.ok(!serviceWorker.includes(`"./${f}.js"`), f);
@@ -63,4 +63,4 @@ assert.match(nativeAi, /Translator\.create/);
 assert.match(autonomousStyles, /\[hidden\]\s*\{\s*display:\s*none\s*!important/);
 assert.match(autonomousStyles, /overflow-x:\s*hidden/);
 
-console.log("PASS: v1.44 loads the analysis choice before the router and keeps AI only through the home-computer bridge");
+console.log("PASS: v1.45 loads the analysis choice before the router and keeps AI only through the home-computer bridge");

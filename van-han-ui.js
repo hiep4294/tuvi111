@@ -16,7 +16,7 @@
     if (!v) return null;
     const [y, m, d] = v.split("-").map(Number);
     if (![y, m, d].every(Number.isFinite)) return null;
-    return { lunarYear: L.solarToLunar(d, m, y).year, gender: Number(el("gender")?.value || 1) };
+    return { lunarYear: L.amLichLucSinh(d, m, y, el("birthHour")?.value).year, gender: Number(el("gender")?.value || 1) };
   }
 
   function currentChart() {
@@ -62,10 +62,16 @@
       <h3>Lưu nguyệt năm ${year}</h3>
       <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Tháng âm</th><th>Khởi từ lưu Thái Tuế</th><th>Khởi từ tiểu hạn</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="lich-note">Ở Việt Nam đang dùng cả hai cách khởi tháng Giêng này. Nên chọn một cách rồi theo suốt năm, đừng trộn hai cột.</p>
+      ${loiThang(c, year)}
       <h3>Lưu nhật 7 ngày tới</h3>
       <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Dương lịch</th><th>Âm lịch</th><th>Cung</th></tr></thead><tbody>${ngay}</tbody></table></div>
       <p class="lich-note">Lưu nhật lấy cung lưu nguyệt (khởi từ lưu Thái Tuế) làm mồng 1 rồi đếm thuận; tháng nhuận tính như tháng chính. Các phái có thể khác nhau.</p>
       ${batTuPart(c, year)}`;
+  }
+
+  function loiThang(c, year) {
+    const ds = window.OfflineReading?.tungThang?.(c, year) || [];
+    return ds.length ? `<details class="lich-giai-thich in-mo" open><summary>Lời cho từng tháng (khởi từ lưu Thái Tuế)</summary><ul>${ds.map((t) => `<li><b>Tháng ${t.thang} ${esc(t.canChi)}, cung ${esc(t.cung)} (${esc(t.chi)}):</b> ${esc(t.loi)}</li>`).join("")}</ul></details>` : "";
   }
 
   // 10 năm theo Bát Tự: thập thần của can năm so với nhật chủ, chỗ gặp với tứ trụ, sao, và đại vận đang đi lúc giữa năm.
@@ -175,6 +181,36 @@
       </section>`;
   }
 
+  /* ---------- Xông đất, năm sinh con ---------- */
+  const mucDiem = (d) => (d >= 6 ? badge(true, String(d).replace(".", ",")) : `<span class="lich-badge ${d >= 4 ? "lich-binh" : "lich-xau"}">${String(d).replace(".", ",")}</span>`);
+  const oSo = (items) => items.map((x) => `${esc(x.ten)}: ${esc(x.ket)}`).join("<br>");
+  // Từ tháng Mười âm lịch trở đi thì mặc định xem cho Tết sắp tới.
+  function namTetSapToi() { const d = new Date(), l = L.solarToLunar(d.getDate(), d.getMonth() + 1, d.getFullYear()); return l.year + (l.month >= 10 ? 1 : 0); }
+  function renderXongDat() {
+    const chu = Number(el("xdChuNha").value), year = Number(el("xdYear").value);
+    if (!validYear(chu) || !validYear(year) || year <= chu) { notify("Năm chưa hợp lệ"); return; }
+    const r = V.xongDat(chu, year), tet = L.lunarToSolar(1, 1, year, false);
+    const rows = r.hop.slice(0, 12).map((x) => `<tr><td>${x.birthYear} ${esc(x.canChi)}</td><td>${x.tuoi}</td><td>${esc(x.menh)}</td><td>${mucDiem(x.thang10)}</td><td><small>${oSo(x.chu)}</small></td><td><small>${oSo(x.nam)}</small></td></tr>`).join("");
+    el("xdResult").innerHTML = `
+      <section class="card lich-block">
+        <h2>Tuổi xông đất Tết ${esc(r.canChi)} ${year}, chủ nhà sinh năm ${chu} ${esc(V.canChiNam(chu))}</h2>
+        ${tet ? `<p>Mùng Một Tết là ngày ${tet[0]}/${tet[1]}/${tet[2]}. Nên tránh tuổi ${esc(r.tranh.join(", "))} (xung với chủ nhà hoặc với năm mới).</p>` : ""}
+        ${rows ? `<div class="vh-scroll"><table class="vh-table"><thead><tr><th>Năm sinh</th><th>Tuổi mụ</th><th>Mệnh</th><th>Điểm</th><th>Với chủ nhà</th><th>Với năm mới</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="lich-empty">Không có tuổi nào hợp cả hai bên; chọn người vui vẻ, nhà đang yên ấm là được.</p>'}
+        <p class="lich-note">Điểm cộng mệnh nạp âm, thiên can, địa chi với chủ nhà và với năm mới, quy về thang 10. Tục lệ còn coi trọng người xởi lởi, nhà không có tang; mỗi nơi tính một khác.</p>
+      </section>`;
+  }
+  function renderSinhCon() {
+    const bo = Number(el("scBo").value), me = Number(el("scMe").value), tu = Number(el("scTu").value);
+    if (![bo, me, tu].every(validYear)) { notify("Năm chưa hợp lệ"); return; }
+    const rows = V.namSinhCon(bo, me, tu).map((x) => `<tr><td>${x.year} ${esc(x.canChi)}</td><td>${esc(x.menh)}</td><td>${mucDiem(x.thang10)}</td><td><small>${oSo(x.bo)}</small></td><td><small>${oSo(x.me)}</small></td></tr>`).join("");
+    el("scResult").innerHTML = `
+      <section class="card lich-block">
+        <h2>Năm sinh con: bố ${bo} ${esc(V.canChiNam(bo))}, mẹ ${me} ${esc(V.canChiNam(me))}</h2>
+        <div class="vh-scroll"><table class="vh-table"><thead><tr><th>Năm âm lịch</th><th>Mệnh của con</th><th>Điểm</th><th>Với bố</th><th>Với mẹ</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <p class="lich-note">Năm tính theo âm lịch, bé sinh trước Tết thuộc năm trước. Đây chỉ là cách so tuổi theo tục lệ; sức khỏe của mẹ và lời khuyên của bác sĩ quan trọng hơn.</p>
+      </section>`;
+  }
+
   /* ---------- Ngũ hành ứng dụng ---------- */
   function renderNguHanh() {
     const nguon = el("nhNguon").value;
@@ -244,10 +280,12 @@
     const ly = thisLunarYear();
     setIfFree("vhYear", Number(el("annualYear")?.value) || ly);
     setIfFree("lnYear", ly);
+    setIfFree("xdYear", namTetSapToi()); setIfFree("scTu", namTetSapToi());
     if (b) {
       setIfFree("vhBirthYear", b.lunarYear); setIfFree("vhGender", b.gender);
       setIfFree("thYear1", b.lunarYear); setIfFree("thGender1", b.gender); setIfFree("thGender2", -b.gender);
       setIfFree("lnBirthYear", b.lunarYear);
+      setIfFree("xdChuNha", b.lunarYear); setIfFree(b.gender === -1 ? "scMe" : "scBo", b.lunarYear);
       setIfFree("nhBirthYear", b.lunarYear);
     }
   }
@@ -267,8 +305,10 @@
     });
     el("thForm").addEventListener("submit", (e) => { e.preventDefault(); renderTuoiHop(); });
     el("lnForm").addEventListener("submit", (e) => { e.preventDefault(); renderLamNha(); });
+    el("xdForm")?.addEventListener("submit", (e) => { e.preventDefault(); renderXongDat(); });
+    el("scForm")?.addEventListener("submit", (e) => { e.preventDefault(); renderSinhCon(); });
     el("nhForm").addEventListener("submit", (e) => { e.preventDefault(); renderNguHanh(); });
-    ["vhYear", "vhBirthYear", "vhGender", "thYear1", "thGender1", "thGender2", "lnYear", "lnBirthYear", "nhBirthYear"].forEach((id) => {
+    ["vhYear", "vhBirthYear", "vhGender", "thYear1", "thGender1", "thGender2", "lnYear", "lnBirthYear", "nhBirthYear", "xdChuNha", "xdYear", "scBo", "scMe", "scTu"].forEach((id) => {
       el(id)?.addEventListener("input", () => edited.add(id));
       el(id)?.addEventListener("change", (e) => { if (e.isTrusted) edited.add(id); });
     });
@@ -280,5 +320,5 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
-  window.VanHanUI = { renderVanHan, renderTuoiHop, renderLamNha, renderNguHanh };
+  window.VanHanUI = { renderVanHan, renderTuoiHop, renderLamNha, renderXongDat, renderSinhCon, renderNguHanh };
 })();

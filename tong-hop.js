@@ -37,9 +37,12 @@
   // Thứ tự đúng với danh sách chủ đề của bộ máy (combined_analysis.topics). tre = việc nên làm khi lá số là của trẻ nhỏ.
   const CHU_DE = [
     { ma: "ban-than", tre: "để ý trẻ vui, giận, sợ vì điều gì; khen chỗ trẻ đã cố gắng, đừng so với bạn." },
-    { ma: "su-nghiep", nhom: ["quan", "an", "thuc"], sao: ["Văn Xương"], saoY: "Năm có Văn Xương (hợp học, thi)", tre: "cho thử nhiều môn, xem trẻ mê việc gì lâu nhất; chưa cần chọn nghề." },
-    { ma: "tai-chinh", nhom: ["tai", "thuc"], sao: ["Lộc thần"], saoY: "Năm có Lộc thần (dễ có thêm nguồn thu)", tre: "tập cho trẻ giữ một khoản nhỏ, chia phần tiêu và phần để dành." },
+    { ma: "su-nghiep", nhom: ["quan", "an", "thuc"], sao: ["Văn Xương"], saoY: "Năm có Văn Xương (hợp học, thi)", tre: "cho thử nhiều môn, xem trẻ mê việc gì lâu nhất; chưa cần chọn nghề.",
+      gia: "truyền nghề, kể lại kinh nghiệm cho con cháu; việc nặng và việc phải gánh trách nhiệm thì giao bớt." },
+    { ma: "tai-chinh", nhom: ["tai", "thuc"], sao: ["Lộc thần"], saoY: "Năm có Lộc thần (dễ có thêm nguồn thu)", tre: "tập cho trẻ giữ một khoản nhỏ, chia phần tiêu và phần để dành.",
+      gia: "giữ sẵn một khoản chữa bệnh, giấy tờ nhà đất và tiền gửi để một chỗ, nói cho người nhà tin cậy biết; cẩn thận với lời mời đầu tư, trúng thưởng." },
     { ma: "hon-nhan", sao: ["Hồng Loan", "Thiên Hỷ", "Đào Hoa"], saoY: "Năm có sao duyên",
+      gia: "chăm nhau lúc ốm, nói chuyện mỗi ngày; ở một mình thì giữ liên lạc đều với con cháu, bạn cũ.",
       loi: { tot: "Duyên có chỗ dựa tốt, nên giữ gìn.", vuong: "duyên có sẵn nhưng dễ vướng ở những chỗ cần giữ đã nêu", ca: "duyên có sẵn, miễn là giữ kỹ những chỗ đã nêu", cham: "Nên tìm hiểu kỹ và", thieu: "phải chủ động, đừng chờ", thua: "cần rõ ràng để khỏi rối" } },
     { ma: "gia-dinh", nhom: ["an"], tre: "giữ bữa cơm chung và giờ ngủ đều; cha mẹ nói cùng một ý trước mặt trẻ.",
       loi: { tot: "Gia đình là chỗ dựa tốt, nên giữ gìn.", vuong: "có người đỡ nhưng dễ vướng ở những chỗ cần giữ đã nêu", ca: "nhờ được người nhà, miễn là giữ kỹ những chỗ đã nêu", cham: "Nên nói chuyện sớm và", thieu: "phải tự lo nhiều hơn người khác", thua: "đừng ỷ vào người nhà", xung: "cần giữ hòa khí trong nhà" } },
@@ -47,6 +50,15 @@
       loi: { tot: "Chưa thấy chỗ lệch lớn; vẫn khám định kỳ như thường.", vuong: "ngũ hành khá đều, chỉ cần để ý những chỗ cần giữ đã nêu và khám định kỳ", ca: "sinh hoạt điều độ là được, nhớ để ý những chỗ cần giữ đã nêu", cham: "Vì vậy", thua: "phải giữ điều độ ăn, ngủ, vận động" } },
     { ma: "xa-hoi", nhom: ["ty", "thuc"], sao: ["Dịch Mã"], saoY: "Năm có Dịch Mã (hay đi, hay đổi chỗ)", tre: "cho trẻ chơi với bạn cùng tuổi, tập tự chuẩn bị đồ khi ra ngoài." },
   ];
+  const TUOI_GIA = 70;
+  // Kết luận cho người từ 70 tuổi: không giục làm thêm, không giục tìm duyên.
+  const LOI_GIA = {
+    "su-nghiep": { tot: "Nghề nghiệp cả đời có chỗ dựa tốt; nay giữ sức, truyền lại kinh nghiệm.", vuong: "làm được việc nhưng từng dễ vướng ở những chỗ cần giữ đã nêu", ca: "việc làm nên nhờ giữ kỹ những chỗ đã nêu", cham: "Nay cứ thong thả và", thieu: "không cần gánh thêm việc", thua: "nên để người khác đỡ bớt việc" },
+    "tai-chinh": { tot: "Tiền bạc có chỗ dựa tốt, nên giữ cho yên.", vuong: "có của nhưng dễ vướng ở những chỗ cần giữ đã nêu", ca: "đủ dùng, miễn là giữ kỹ những chỗ đã nêu", cham: "Nay cứ thong thả và", thieu: "cần chi tiêu vừa phải", thua: "cần bàn với người nhà trước khi xuất khoản lớn" },
+    "xa-hoi": { tot: "Bạn bè, họ hàng là chỗ dựa tốt, nên giữ qua lại.", vuong: "nhiều người quen nhưng dễ vướng ở những chỗ cần giữ đã nêu", ca: "đi lại, gặp gỡ được, miễn là giữ kỹ những chỗ đã nêu", cham: "Nay cứ thong thả và", thieu: "cần có người đi cùng, trò chuyện cùng", thua: "cần giữ sức, bớt việc chung" },
+    "hon-nhan": { cham: "Nên sống chậm rãi và", thieu: "cần có người thân ở gần", thua: "cần nói năng nhẹ nhàng với nhau" },
+  };
+  const DUYEN_GIA = "Nhóm này lúc trẻ nói về duyên; nay đọc là tình nghĩa và cách chăm sóc nhau.";
   const THIEN_HUONG = new Set(["su-nghiep", "tai-chinh", "xa-hoi"]);
 
   const phay = (n) => String(Math.round(Number(n) * 10) / 10).replace(".", ",");
@@ -83,7 +95,7 @@
   const dongQuanHe = (q) => ({ ten: `${q.loai}${q.chu ? ` ${q.chu}` : ""} (trụ ${q.tru.join(", ")})`, y: `${q.y.charAt(0).toLocaleUpperCase("vi")}${boCham(q.y.slice(1))}.` });
 
   // Phần Bát Tự của từng chủ đề: các dòng để đọc và một thế chung để so với Tử Vi.
-  function phanBatTu(cd, chart, r, nhom) {
+  function phanBatTu(cd, chart, r, nhom, gia) {
     const b = chart.bazi || {}, dm = b.day_master || {}, dong = [], nam = chart.heaven?.gender !== "Nữ", tru = (ten) => (b.pillars || []).find((p) => p.label === ten);
     const nhomDong = (cd.nhom || []).map((m) => dongNhom(nhom[m]));
     if (cd.ma === "ban-than") {
@@ -95,7 +107,7 @@
     }
     if (cd.ma === "hon-nhan") {
       const g = nhom[nam ? "tai" : "quan"], qh = r.quanHe.filter((q) => coTru(q, "Ngày"));
-      dong.push(dongNhom({ ...g, la: `sách xem duyên của ${nam ? "nam" : "nữ"} ở nhóm này` }, DUYEN[g.muc]));
+      dong.push(dongNhom({ ...g, la: `sách xem duyên của ${nam ? "nam" : "nữ"} ở nhóm này` }, gia ? DUYEN_GIA : DUYEN[g.muc]));
       dong.push({ ten: `Chi ngày ${tru("Ngày")?.branch || ""}, chỗ của bạn đời`, y: qh.length ? "Có gặp trụ khác, xem dòng dưới." : "Yên, không xung, không hợp với trụ nào." }, ...qh.map(dongQuanHe));
       return { dong, the: qh.some((q) => NANG.has(q.loai)) && ["du", "binh"].includes(g.the) ? "xung" : g.the };
     }
@@ -116,7 +128,7 @@
     return { dong: nhomDong, the: nhom[cd.nhom[0]].the };
   }
 
-  function phanThoiDiem(cd, chart, r, cung, nhom) {
+  function phanThoiDiem(cd, chart, r, cung, nhom, gia) {
     const nam = Number(chart.annual?.year), dong = [], muoi = r.muoiNam || [], ke = (ds, kem) => ds.map((x) => `${x.nam}${kem ? ` (${kem(x)})` : ""}`).join(", ");
     for (const c of cung) {
       const h = root.LaSoMoRong.daiHan(chart, nam).find((x) => x.branch_id === c.branchId);
@@ -124,7 +136,7 @@
     }
     const g = cd.ma === "hon-nhan" ? nhom[chart.heaven?.gender !== "Nữ" ? "tai" : "quan"] : nhom[cd.nhom?.[0]];
     if (g) { const ds = muoi.filter((x) => g.co.includes(x.thapThan)); if (ds.length) dong.push({ ten: `Năm chạm tới ${g.ten}`, y: `${ke(ds, (x) => x.thapThan)}.` }); }
-    if (cd.sao) { const ds = muoi.filter((x) => x.sao.some((s) => cd.sao.includes(s))); if (ds.length) dong.push({ ten: cd.saoY, y: `${ke(ds, cd.sao.length > 1 ? (x) => x.sao.filter((s) => cd.sao.includes(s)).join(", ") : null)}.` }); }
+    if (cd.sao && !(gia && ["su-nghiep", "hon-nhan"].includes(cd.ma))) { const ds = muoi.filter((x) => x.sao.some((s) => cd.sao.includes(s))); if (ds.length) dong.push({ ten: cd.saoY, y: `${ke(ds, cd.sao.length > 1 ? (x) => x.sao.filter((s) => cd.sao.includes(s)).join(", ") : null)}.` }); }
     const gap = (loai, ...tru) => muoi.filter((x) => x.quanHe.some((q) => q.loai === loai && coTru(q, ...tru)));
     const them = (nhan, ds) => { if (ds.length) dong.push({ ten: nhan, y: `${ke(ds)}.` }); };
     if (cd.ma === "hon-nhan") { them("Năm hợp với chi ngày (dễ gắn bó)", gap("Lục hợp", "Ngày")); them("Năm xung chi ngày (dễ xáo trộn, nên nhường nhau)", gap("Lục xung", "Ngày")); }
@@ -142,17 +154,17 @@
   function doc(chart, i) {
     const cd = CHU_DE[i], t = chart?.combined_analysis?.topics?.[i];
     if (!cd || !t || !chart.bazi) return null;
-    const nam = Number(chart.annual?.year), tuoi = nam - Number(chart.normalized?.chart_lunar_year) + 1, nho = tuoi >= 1 && tuoi < 16;
+    const nam = Number(chart.annual?.year), tuoi = nam - Number(chart.normalized?.chart_lunar_year) + 1, nho = tuoi >= 1 && tuoi < 16, gia = tuoi >= TUOI_GIA;
     const cung = (t.tu_vi_palaces || []).map((x) => root.OfflineReading.tomLuocCung(chart, x)).filter(Boolean);
     if (nho && cd.ma === "hon-nhan") return { ma: cd.ma, ten: t.topic, boQua: `Người xem mới ${tuoi} tuổi âm. Chuyện hôn nhân để sau, chưa nên đọc mục này.` };
-    const r = root.BatTuMoRong.moRong(chart.bazi, nam), nhom = nhomSao(chart.bazi), bt = phanBatTu(cd, chart, r, nhom);
+    const r = root.BatTuMoRong.moRong(chart.bazi, nam), nhom = nhomSao(chart.bazi), bt = phanBatTu(cd, chart, r, nhom, gia);
     const ket = cd.ma === "ban-than"
       ? ["binh", `Tử Vi tả nét tính, Bát Tự đo sức. Ghép lại: ${thuong(cauDau(cung[0]?.chinh[0]?.y))}; ${SUC[chart.bazi.day_master?.preliminary_strength]?.[1] || "sức chưa rõ"}.`]
-      : doiChieu(theTuVi(cung[0]), bt.the, cd.loi);
+      : doiChieu(theTuVi(cung[0]), bt.the, gia ? { ...cd.loi, ...LOI_GIA[cd.ma] } : cd.loi);
     return {
-      ma: cd.ma, ten: t.topic, ghiChu: nho && THIEN_HUONG.has(cd.ma) ? "Lá số của trẻ nhỏ: đọc như thiên hướng khi lớn lên, chưa phải chuyện bây giờ." : "",
-      cung, batTu: bt.dong, ket: { loai: ket[0], y: ket[1] }, thoiDiem: phanThoiDiem(cd, chart, r, cung, nhom),
-      nenLam: nho ? [cd.tre] : [...new Set(cung.filter((c, k) => k === 0 || c.cung !== "Mệnh").map((c) => c.nenLam).filter(Boolean))], nhom: Object.values(nhom),
+      ma: cd.ma, ten: t.topic, ghiChu: nho && THIEN_HUONG.has(cd.ma) ? "Lá số của trẻ nhỏ: đọc như thiên hướng khi lớn lên, chưa phải chuyện bây giờ." : gia && ["su-nghiep", "hon-nhan"].includes(cd.ma) ? "Người xem đã lớn tuổi: đọc để nhìn lại quãng đời đã qua, không phải lời giục làm thêm." : "",
+      cung, batTu: bt.dong, ket: { loai: ket[0], y: ket[1] }, thoiDiem: phanThoiDiem(cd, chart, r, cung, nhom, gia),
+      nenLam: nho ? [cd.tre] : gia && cd.gia ? [cd.gia] : [...new Set(cung.filter((c, k) => k === 0 || c.cung !== "Mệnh").map((c) => c.nenLam).filter(Boolean))], nhom: Object.values(nhom),
     };
   }
 

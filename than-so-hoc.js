@@ -29,7 +29,9 @@
     const c = chu[i];
     if (NGUYEN_AM.includes(c)) return true;
     if (c !== "Y") return false;
-    return !NGUYEN_AM.includes(chu[i - 1] || "") && !NGUYEN_AM.includes(chu[i + 1] || "");
+    // "AEIOU".includes("") là true, nên phải xét riêng khi Y đứng đầu hoặc cuối chữ (My, Vy, Ly, Yên).
+    const canh = (x) => Boolean(x) && NGUYEN_AM.includes(x);
+    return !canh(chu[i - 1]) && !canh(chu[i + 1]);
   }
 
   function soTen(hoTen) {

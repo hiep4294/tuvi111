@@ -14,7 +14,7 @@
     if (!v) return null;
     const [y, m, d] = v.split("-").map(Number);
     if (![y, m, d].every(Number.isFinite)) return null;
-    const lunar = L.solarToLunar(d, m, y);
+    const lunar = L.amLichLucSinh(d, m, y, el("birthHour")?.value);
     return { lunarYear: lunar.year, namLapXuan: L.namLapXuan(d, m, y), gender: Number(el("gender")?.value || 1), name: el("name")?.value || "" };
   }
 
