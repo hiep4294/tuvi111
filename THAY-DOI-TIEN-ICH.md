@@ -59,7 +59,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 ## v1.40: lời quẻ (Thoán) và Đại Tượng 64 quẻ
 
 - Tab Kinh Dịch: kết quả gieo quẻ hiện lời quẻ (Thoán) và lời Đại Tượng của quẻ chủ và quẻ biến, có âm Hán Việt và lời giải nghĩa ngắn. Danh sách 64 quẻ cũng có hai lời này, ô tìm kiếm tìm được theo chữ trong đó.
-- Âm Hán Việt theo Chu Dịch; lời quẻ cả 64 quẻ và Đại Tượng quẻ 1–32 đã đối chiếu với bản trên Wikisource. Lời giải nghĩa do ứng dụng viết.
+- Âm Hán Việt theo Chu Dịch; lời quẻ cả 64 quẻ và Đại Tượng quẻ 1–54 đã đối chiếu với bản trên Wikisource và sách tham khảo trên wikidocs.net. Lời giải nghĩa do ứng dụng viết.
 
 ## v1.39: so giờ sinh theo mốc đời
 
