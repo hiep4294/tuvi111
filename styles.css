@@ -314,3 +314,7 @@ footer { max-width:1600px; margin:12px auto 28px; padding:0 22px; color:#6b5e57;
   .dh-dai { flex-wrap:wrap; overflow:visible; }
   .tuvi-board, .tuvi-board.gon { grid-template-rows:repeat(4,minmax(250px,auto)); overflow:visible; }
 }
+.gio-that { margin-top: 8px; }
+.gio-that summary { cursor: pointer; min-height: 32px; }
+.gio-that label { display: block; margin: 6px 0; }
+.gio-that-bat input { width: auto; margin-right: 6px; }

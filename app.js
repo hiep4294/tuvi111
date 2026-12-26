@@ -22,7 +22,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.40";
+const WEB_VERSION = "1.41";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -534,6 +534,30 @@ function parseForm() {
   };
 }
 
+// Giờ mặt trời thật: chỉ đổi giờ gửi cho bộ máy; ô nhập và dữ liệu lưu vẫn giữ giờ đồng hồ.
+const KHOA_GIO_THAT = "tuvi-gio-that";
+function apGioThat(f) {
+  const G = window.GioMatTroi, bat = $("gioThat")?.checked, tinh = $("gioThatTinh")?.value, kd = G?.kinhDoTinh?.(tinh);
+  const ghi = $("gioThatGhi");
+  if (ghi && !ghi.dataset.goc) ghi.dataset.goc = ghi.textContent;
+  if (!G || !bat || kd == null) { if (ghi) ghi.textContent = ghi.dataset.goc; return f; }
+  const h = G.hieuChinh(f, kd), p2 = (n) => String(n).padStart(2, "0");
+  if (ghi) ghi.textContent = `Lá số lập theo ${p2(h.hour)}:${p2(h.minute)} ngày ${h.day}/${h.month}/${h.year}, giờ mặt trời thật ở ${tinh}: kinh độ ${h.kinhDo >= 0 ? "+" : ""}${String(h.kinhDo).replace(".", ",")} phút, theo mùa ${h.eot >= 0 ? "+" : ""}${String(h.eot).replace(".", ",")} phút, tổng ${h.lech >= 0 ? "+" : ""}${h.lech} phút.`;
+  return { ...f, year: h.year, month: h.month, day: h.day, hour: h.hour, minute: h.minute };
+}
+function ganGioThat() {
+  const chon = $("gioThatTinh"), bat = $("gioThat");
+  if (!chon || !bat || !window.GioMatTroi || chon.dataset.daGan) return;
+  chon.dataset.daGan = "1";
+  chon.insertAdjacentHTML("beforeend", window.GioMatTroi.TINH.map(([t]) => `<option>${t}</option>`).join(""));
+  let luu = {};
+  try { luu = JSON.parse(localStorage.getItem(KHOA_GIO_THAT) || "{}"); } catch (_) {}
+  bat.checked = Boolean(luu.bat); if (luu.tinh) chon.value = luu.tinh;
+  if (bat.checked) bat.closest("details").open = true;
+  const ghiLai = () => { try { localStorage.setItem(KHOA_GIO_THAT, JSON.stringify({ bat: bat.checked, tinh: chon.value })); } catch (_) {} };
+  bat.addEventListener("change", ghiLai); chon.addEventListener("change", ghiLai);
+}
+
 async function generate(event, { auto = false } = {}) {
   event?.preventDefault();
   if (!state.workerReady) return;
@@ -543,7 +567,7 @@ async function generate(event, { auto = false } = {}) {
   button.disabled = true;
   button.textContent = "Đang lập lá số...";
   try {
-    const result = await callWorker("generate", parseForm());
+    const result = await callWorker("generate", apGioThat(parseForm()));
     state.chart = result.chart;
     validateFixedBranchFrame(state.chart);
     $("geminiOutput").dataset.raw = "";
@@ -918,11 +942,12 @@ function bindEvents() {
 
 window.addEventListener("DOMContentLoaded", () => {
   populateTime24Selects();
+  ganGioThat();
   $("annualYear").value = String(namHienTaiVN());
   restoreProfile();
   restoreGeminiSettings();
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.40").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.41").catch(()=>{});
 });
