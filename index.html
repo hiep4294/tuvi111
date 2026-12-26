@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co https://*.workers.dev https://baohanh.103-161-17-148.sslip.io https://api.anthropic.com https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <!-- Để trống: dùng cầu nối VPS hiện tại. Muốn ẩn IP máy chủ thì điền địa chỉ Cloudflare Worker, ví dụ https://hiep-tuvi-ai.ten-ban.workers.dev. -->
   <meta name="tuvi-bridge-endpoint" content="">
-  <title>Tử Vi + Bát Tự — Web v1.49</title>
+  <title>Tử Vi + Bát Tự — Web v1.50</title>
   <link rel="icon" type="image/svg+xml" href="icons/bieu-tuong.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/bieu-tuong-192.png">
   <link rel="apple-touch-icon" href="icons/bieu-tuong-180.png">
@@ -32,7 +32,7 @@
 <body>
   <header class="topbar">
     <div>
-      <div data-ban="tuvi-battu-web-v1.49-bridge-lich48-lazy-enginejs-tuongphan" class="eyebrow">WEB v1.49 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
+      <div data-ban="tuvi-battu-web-v1.50-bridge-lich48-lazy-enginejs-tuongphan" class="eyebrow">WEB v1.50 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
       <h1>Tử Vi + Bát Tự</h1>
       <p>Lập lá số và luận đủ 12 cung ngay trên máy của bạn. Muốn AI luận thêm thì bật máy tính ở nhà rồi chọn “AI phân tích”.</p>
     </div>
@@ -174,7 +174,7 @@
                   <span class="section-kicker">LUẬN GIẢI</span>
                   <h2>Luận đủ 12 cung</h2>
                 </div>
-                <span class="tag">v1.49 · LOCAL + AI</span>
+                <span class="tag">v1.50 · LOCAL + AI</span>
               </div>
               <div class="inline-gemini-actions">
                 <button id="runGeminiInlineButton" class="primary-button" type="button">AI tổng hợp lại</button>
@@ -744,6 +744,14 @@
           <p id="vkThongBao" class="lich-note" aria-live="polite"></p>
         </div>
         <article id="vkVanBan" class="card lich-block vk-van-ban"></article>
+        <div class="card selector-bar lich-form vk-no-print" id="hvKhung">
+          <label>Hát văn (văn chầu cổ truyền)
+            <select id="hvBai"></select>
+          </label>
+          <div class="vk-nut"><button id="hvChep" type="button">Sao chép lời văn</button></div>
+          <p class="lich-note">Lời văn chầu khuyết danh, đối chiếu hai nguồn công khai. Lời bài hát mới có tác giả không đưa vào.</p>
+        </div>
+        <article id="hvVanBan" class="card lich-block vk-van-ban"></article>
         <p class="lich-note vk-no-print">Bài khấn do ứng dụng soạn theo lối khấn truyền thống phổ biến; mỗi vùng, mỗi nhà có thể khác. Chỗ để trống (……) là chỗ tự điền. Đọc với lòng thành là chính.</p>
       </section>
 
@@ -976,7 +984,7 @@
 
   <footer>
     <p>Tử Vi và Bát Tự chỉ dùng tham khảo xu hướng; không thay thế tư vấn y tế, tài chính, pháp lý hoặc nghề nghiệp.</p>
-    <p>Web v1.49 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
+    <p>Web v1.50 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
