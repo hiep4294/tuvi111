@@ -345,9 +345,13 @@
   };
   const haoHtml = (l, so) => (l ? `<p class="kd-hao"><strong>Hào ${l.hao <= 6 ? l.hao : "dùng riêng"} · ${esc(l.ten)}:</strong> ${esc(l.y)}<br><em lang="vi">${esc(l.han)}</em>${tuongHtml(so, l.hao)}</p>` : "");
   const T = () => root.KinhDichThoan || null;
+  const thoanTruyenHtml = (so) => {
+    const t = TT()?.thoanTruyen(so);
+    return t ? `<details class="kd-thoan-truyen"><summary>Thoán truyện (lời giải quẻ)</summary><p>${esc(t.y)}</p><p><em lang="vi">${esc(t.am)}</em></p><p lang="zh-Hant">${esc(t.han)}</p></details>` : "";
+  };
   const thoanHtml = (h, nhan) => {
     const l = T()?.loiQue(h.so);
-    return l ? `<div class="kd-thoan"><h4>${esc(nhan)}: quẻ ${h.so} ${esc(h.tenDay)}</h4><p><strong>Lời quẻ (Thoán):</strong> ${esc(l.yThoan)}<br><em lang="vi">${esc(l.thoan)}</em></p><p><strong>Đại Tượng:</strong> ${esc(l.yTuong)}<br><em lang="vi">${esc(l.tuong)}</em></p></div>` : "";
+    return l ? `<div class="kd-thoan"><h4>${esc(nhan)}: quẻ ${h.so} ${esc(h.tenDay)}</h4><p><strong>Lời quẻ (Thoán):</strong> ${esc(l.yThoan)}<br><em lang="vi">${esc(l.thoan)}</em></p><p><strong>Đại Tượng:</strong> ${esc(l.yTuong)}<br><em lang="vi">${esc(l.tuong)}</em></p>${thoanTruyenHtml(h.so)}</div>` : "";
   };
   const viecHtml = (so) => {
     const v = H()?.viec(so);

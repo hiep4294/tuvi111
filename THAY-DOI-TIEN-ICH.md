@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.55 — Thoán truyện 64 quẻ
+
+- Dưới lời quẻ và Đại Tượng có mục mở ra "Thoán truyện (lời giải quẻ)": nghĩa, âm Hán Việt và chữ Hán, đủ 64 quẻ.
+- Chữ Hán theo Chu Dịch trên Wikisource tiếng Trung, so với trang 周易/彖: 36 quẻ y hệt, số còn lại lệch 1–5 chữ dị thể. Âm và lời giải do ứng dụng viết, chỉ để tham khảo.
+
 ## v1.54 — Tiểu Tượng 384 hào Kinh Dịch
 
 - Dưới lời mỗi hào (kết quả lập quẻ và danh sách 64 quẻ) có thêm dòng Tiểu Tượng: lời giải hào của Tượng truyện, gồm nghĩa, âm Hán Việt và chữ Hán. Đủ 386 mục (cả Dụng cửu, Dụng lục).
