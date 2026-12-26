@@ -10,7 +10,7 @@
     ten: "Giang Đông Vương linh xăm (100 thẻ)",
     soThe: 100,
     thuongDung: "Bộ 100 thẻ thờ thần Giang Đông Vương, chép trong Đạo Tạng đời Minh; thẻ nào cũng có lời đoán riêng cho công danh, kiện tụng, bệnh, hôn nhân, người đi xa.",
-    nguon: "護國嘉濟江東王靈籤, Chính Thống Đạo Tạng (bản Wikisource)",
+    nguon: "護國嘉濟江東王靈籤 trong Chính Thống Đạo Tạng (bản Wikisource), chỉ có một nguồn này; âm Hán Việt cũng do ứng dụng viết",
     the: [
     "1|||巍巍獨步向雲間 / 玉殿千官第一班 / 冨貴榮華天付汝 / 福如東海壽如山|Nguy nguy độc bộ hướng vân gian / Ngọc điện thiên quan đệ nhất ban / Phú quý vinh hoa thiên phó nhữ / Phúc như Đông Hải thọ như sơn|Một mình bước cao giữa mây, đứng hàng đầu trong nghìn quan nơi điện ngọc. Giàu sang trời ban, phúc như biển Đông, thọ như núi.|Thẻ rất tốt: công danh thành, phúc lộc đủ, kiện được lý, bệnh khỏi, mùa màng tốt, hôn nhân tròn, có thai sinh con, người đi xa về.",
     "2|||盈虛消息總天時 / 自此君當百事宜 / 若問前程歸縮地 / 更須方寸好修為|Doanh hư tiêu tức tổng thiên thời / Tự thử quân đương bách sự nghi / Nhược vấn tiền trình quy súc địa / Cánh tu phương thốn hảo tu vi|Đầy vơi, thịnh suy đều theo thời trời; từ nay trăm việc thuận. Muốn hỏi đường trước thì phải sửa lòng cho tốt.|Kiện nên hòa, bệnh nên cầu cúng, công danh có nhưng chậm, chớ nóng vội. Cầu tài vừa phải, hôn nhân tốt. Làm bậy thì lời nói cũng không giữ được.",
