@@ -51,3 +51,17 @@ test("tra ngày: tháng Dần, ngày Mậu Ngọ là trực Định, rất tốt
   assert.equal(b.truc, "Mãn"); assert.equal(b.muc, -2); assert.ok(b.rieng);
   assert.equal(D.sanSang(), D.CHO_DOI_CHIEU.length === 0);
 });
+
+test("lịch ngày tốt hiện Đổng Công cùng trực với lịch, đủ 144 mục đã đối chiếu", () => {
+  const L = require("../lich-ngay-tot.js");
+  assert.equal(D.CHO_DOI_CHIEU.length, 0);
+  let n = 0;
+  for (let d = 1; d <= 28; d++) for (const m of [1, 4, 7, 10]) {
+    const a = L.analyzeDay(d, m, 2027);
+    assert.ok(a.dongCong, `${d}/${m}`);
+    assert.equal(a.dongCong.truc, a.truc.ten, `${d}/${m}`);
+    assert.ok(a.dongCong.canChi.length === 2);
+    n++;
+  }
+  assert.equal(n, 112);
+});

@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.53 — Chọn ngày theo Đổng Công
+
+- Bấm vào một ngày trong lịch Ngày tốt sẽ thấy dòng Đổng Công: mức tốt xấu của ngày theo tháng tiết khí, trực và can chi, kèm lời tóm tắt.
+- Đủ 144 mục (12 tháng × 12 trực), nguyên văn 董公選擇日要覽 trên Wikisource, đối chiếu laiboyee.com và bowiesite.wordpress.com. Chỉ để tham khảo, không cộng vào điểm ngày.
+
 ## v1.52 — Ghi chú dị bản xăm Thiên Hậu 100
 
 - 81 thẻ Thiên Hậu 100 mà hai nguồn chép khác chữ nay hiện dòng "Dị bản" dưới thẻ, ghi chữ của nguồn còn lại.
