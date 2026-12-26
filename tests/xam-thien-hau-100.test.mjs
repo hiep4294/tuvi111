@@ -41,3 +41,15 @@ test("thẻ 1 và thẻ 100 đúng nguyên văn", () => {
   assert.equal(GX.docThe(bo, 100).tho.join(""), "此籤一百最難逢氣象巍峨實不同識得謙沖持滿意萬人頭上逞英雄");
   assert.ok(GX.timBo("thien-hau-100"));
 });
+
+test("81 thẻ hai nguồn chép khác chữ đều hiện ghi chú dị bản, thẻ khớp hoàn toàn thì không", () => {
+  let lech = 0;
+  for (let n = 1; n <= 100; n++) {
+    const khac = G[n - 1] !== T[n - 1];
+    if (khac) lech++;
+    const h = GX.htmlThe(bo, GX.docThe(bo, n));
+    assert.equal(h.includes("Dị bản:"), khac, `thẻ ${n}`);
+  }
+  assert.equal(lech, 81);
+  assert.ok(GX.htmlThe(bo, GX.docThe(bo, 7)).includes("滿日風雲咫尺遠"));
+});
