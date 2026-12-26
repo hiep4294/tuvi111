@@ -22,7 +22,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.37";
+const WEB_VERSION = "1.45";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -534,6 +534,30 @@ function parseForm() {
   };
 }
 
+// Giờ mặt trời thật: chỉ đổi giờ gửi cho bộ máy; ô nhập và dữ liệu lưu vẫn giữ giờ đồng hồ.
+const KHOA_GIO_THAT = "tuvi-gio-that";
+function apGioThat(f) {
+  const G = window.GioMatTroi, bat = $("gioThat")?.checked, tinh = $("gioThatTinh")?.value, kd = G?.kinhDoTinh?.(tinh);
+  const ghi = $("gioThatGhi");
+  if (ghi && !ghi.dataset.goc) ghi.dataset.goc = ghi.textContent;
+  if (!G || !bat || kd == null) { if (ghi) ghi.textContent = ghi.dataset.goc; return f; }
+  const h = G.hieuChinh(f, kd), p2 = (n) => String(n).padStart(2, "0");
+  if (ghi) ghi.textContent = `Lá số lập theo ${p2(h.hour)}:${p2(h.minute)} ngày ${h.day}/${h.month}/${h.year}, giờ mặt trời thật ở ${tinh}: kinh độ ${h.kinhDo >= 0 ? "+" : ""}${String(h.kinhDo).replace(".", ",")} phút, theo mùa ${h.eot >= 0 ? "+" : ""}${String(h.eot).replace(".", ",")} phút, tổng ${h.lech >= 0 ? "+" : ""}${h.lech} phút.`;
+  return { ...f, year: h.year, month: h.month, day: h.day, hour: h.hour, minute: h.minute };
+}
+function ganGioThat() {
+  const chon = $("gioThatTinh"), bat = $("gioThat");
+  if (!chon || !bat || !window.GioMatTroi || chon.dataset.daGan) return;
+  chon.dataset.daGan = "1";
+  chon.insertAdjacentHTML("beforeend", window.GioMatTroi.TINH.map(([t]) => `<option>${t}</option>`).join(""));
+  let luu = {};
+  try { luu = JSON.parse(localStorage.getItem(KHOA_GIO_THAT) || "{}"); } catch (_) {}
+  bat.checked = Boolean(luu.bat); if (luu.tinh) chon.value = luu.tinh;
+  if (bat.checked) bat.closest("details").open = true;
+  const ghiLai = () => { try { localStorage.setItem(KHOA_GIO_THAT, JSON.stringify({ bat: bat.checked, tinh: chon.value })); } catch (_) {} };
+  bat.addEventListener("change", ghiLai); chon.addEventListener("change", ghiLai);
+}
+
 async function generate(event, { auto = false } = {}) {
   event?.preventDefault();
   if (!state.workerReady) return;
@@ -545,7 +569,7 @@ async function generate(event, { auto = false } = {}) {
   button.disabled = true;
   button.textContent = "Đang lập lá số...";
   try {
-    const result = await callWorker("generate", parseForm());
+    const result = await callWorker("generate", apGioThat(parseForm()));
     state.chart = result.chart;
     validateFixedBranchFrame(state.chart);
     $("geminiOutput").dataset.raw = "";
@@ -677,6 +701,12 @@ function onBoardClick(event) {
 }
 
 const elementColors = {"Kim":"#6B7280","Mộc":"#15803D","Thủy":"#1D4ED8","Hỏa":"#DC2626","Thổ":"#A16207"};
+function cachCucHtml(bt) {
+  const c = bt?.cachCuc;
+  if (!c) return "";
+  return `<div class="cach-cuc-bt"><h4>Cách cục: ${html(c.ten)}</h4><p>${html(c.y)}</p>${c.xet ? `<p>${html(c.xet)}</p>` : ""}<p class="muted">Lấy theo tháng sinh (Tử Bình Chân Thuyên)${c.lo ? `, can ${html(c.can)} tàng trong chi tháng lộ ra` : ""}. Chỉ xét chính cách, chưa xét ngoại cách (tòng, hóa khí); phái xét theo vượng suy có thể ra kết quả khác.</p></div>`;
+}
+
 function renderBazi() {
   const b = state.chart.bazi;
   $("baziBasis").textContent = `${b.month_method_name} · ${b.month_basis_label}`;
@@ -687,7 +717,7 @@ function renderBazi() {
     <div class="pillar-meta">${html(p.ten_god)}<br>Can ${html(p.stem_element)} · Chi ${html(p.branch_element)}<br>Nạp âm: ${html(window.LaSoMoRong?.hoaTen?.(p.nap_am) || p.nap_am)}<br>Tàng can: ${p.hidden_stems.map(x=>html(x.stem)+' ('+html(x.ten_god)+')').join(', ')}${bt ? `<br>Vòng trường sinh: ${html(bt.tru[i].truongSinh)}${bt.tru[i].khong ? " · Tuần không" : ""}${bt.tru[i].sao.length ? `<br>Sao: ${html(bt.tru[i].sao.join(", "))}` : ""}` : ""}</div>
   </article>`).join("");
   const dm = b.day_master;
-  $("dayMasterCard").innerHTML = `<h3>Nhật chủ</h3><strong style="font-size:22px;color:${elementColors[dm.element] || '#333'}">${html(dm.stem)} ${html(dm.element)}</strong><p>${html(dm.yin_yang)} · ${html(dm.preliminary_strength)} · tỷ lệ trợ lực ${html(dm.support_ratio_percent)}%</p><p><b>Cân bằng sơ bộ:</b> ${html(dm.balancing_elements_preliminary.join(', '))}</p><small>${html(dm.warning)}</small>`;
+  $("dayMasterCard").innerHTML = `<h3>Nhật chủ</h3><strong style="font-size:22px;color:${elementColors[dm.element] || '#333'}">${html(dm.stem)} ${html(dm.element)}</strong><p>${html(dm.yin_yang)} · ${html(dm.preliminary_strength)} · tỷ lệ trợ lực ${html(dm.support_ratio_percent)}%</p><p><b>Cân bằng sơ bộ:</b> ${html(dm.balancing_elements_preliminary.join(', '))}</p><small>${html(dm.warning)}</small>` + cachCucHtml(bt);
   const percentages = b.element_balance.percentages;
   $("elementBalance").innerHTML = Object.entries(percentages).map(([el,val]) => `<div class="element-row"><b>${html(el)}</b><div class="element-bar"><div class="element-fill" style="width:${val}%;background:${elementColors[el]}"></div></div><span>${soVN(val)}%</span></div>`).join("") + `<small>Vượng: ${html(b.element_balance.dominant)} · Yếu: ${html(b.element_balance.weakest)}</small>`;
   const luck = b.luck_cycles;
@@ -929,11 +959,12 @@ function bindEvents() {
 
 window.addEventListener("DOMContentLoaded", () => {
   populateTime24Selects();
+  ganGioThat();
   $("annualYear").value = String(namHienTaiVN());
   restoreProfile();
   restoreGeminiSettings();
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.37").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.45").catch(()=>{});
 });

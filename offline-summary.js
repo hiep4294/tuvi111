@@ -333,8 +333,8 @@
 
   // Bốn sao Hóa theo can của cung đại hạn, chồng lên lá số gốc trong 10 năm đó.
   function hoaDaiHan(chart, branchId) {
-    const h = du.moRong?.tuHoaDaiHan?.(chart, branchId);
-    return h?.hoa.length ? `- Bốn sao Hóa của chặng này (theo can ${h.can} của cung đại hạn): ${h.hoa.map((x) => `${x.sao} ${x.hoa} ở ${caiTen(x.cung)}`).join("; ")}. Lộc, Quyền, Khoa là chỗ dễ thuận; Kỵ là chỗ dễ vướng. Có phái không dùng lớp này.` : "";
+    const h = du.moRong?.phiHoa?.(chart, branchId), ds = (h?.ds || []).filter((x) => x.sao);
+    return ds.length ? `- Bốn sao Hóa của chặng này (theo can ${h.can} của cung đại hạn): ${ds.map((x) => `${x.sao} Hóa ${x.hoa.toLowerCase()} ở ${caiTen(x.cung)}`).join("; ")}. Lộc, Quyền, Khoa là chỗ dễ thuận; Kỵ là chỗ dễ vướng. Có phái không dùng lớp này.` : "";
   }
 
   /* ---------- Năm đang xem ---------- */

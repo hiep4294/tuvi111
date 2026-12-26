@@ -29,7 +29,7 @@
     }
     return false;
   }
-  // Bài lưu trước bản 1.37 dùng mã ngắn; chỉ nhận lại khi lá số dùng cách an Tứ Hóa mặc định.
+  // Bài lưu trước bản 1.45 dùng mã ngắn; chỉ nhận lại khi lá số dùng cách an Tứ Hóa mặc định.
   function lay(chart) {
     const id = maBai(chart);
     if (!id) return null;

@@ -267,6 +267,10 @@ footer { max-width:1600px; margin:12px auto 28px; padding:0 22px; color:#6b5e57;
 .hop-than p { margin:.55em 0; }
 .hop-chon { margin-left:-8px; padding:4px 8px; border-radius:6px; background:#ffe9c7; }
 .hop-luu { margin-top:12px; padding:2px 12px; border-left:4px solid var(--accent-2); background:#f7efe3; }
+.hop-phi { margin-top:12px; padding:2px 12px; border-left:4px solid var(--accent, #8a5a2b); }
+.hop-phi h4 { margin:8px 0 4px; }
+.hop-phi .phu, .dh-hoa { font-size:.9em; color:var(--muted, #5b4a3a); }
+.dh-hoa { margin:8px 0 0; }
 .hop-nut { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:10px 16px; border-top:1px solid var(--line); }
 .hop-nut button { padding:8px 6px; border:1px solid #cdbda7; border-radius:8px; background:#fffaf2; color:#5a4236; font-size:14px; font-weight:700; }
 
@@ -310,3 +314,8 @@ footer { max-width:1600px; margin:12px auto 28px; padding:0 22px; color:#6b5e57;
   .dh-dai { flex-wrap:wrap; overflow:visible; }
   .tuvi-board, .tuvi-board.gon { grid-template-rows:repeat(4,minmax(250px,auto)); overflow:visible; }
 }
+.gio-that { margin-top: 8px; }
+.gio-that summary { cursor: pointer; min-height: 32px; }
+.gio-that label { display: block; margin: 6px 0; }
+.gio-that-bat input { width: auto; margin-right: 6px; }
+.cach-cuc-bt { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line, #e5ddd0); }

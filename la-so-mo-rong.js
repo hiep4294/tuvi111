@@ -1,10 +1,10 @@
 /* Thông tin mở rộng của lá số, tính từ kết quả bộ máy đã an sao (không sửa bộ máy):
  * can của 12 cung, cung Lai nhân, nghĩa nạp âm, cân lượng, nhóm sao Thái Tuế, thuận nghịch lý, Cục với Mệnh,
- * dòng 12 đại hạn, tháng khởi theo tiểu hạn.
+ * dòng 12 đại hạn, tháng khởi theo tiểu hạn, Tứ Hóa phi tinh theo can cung và Tứ Hóa đại hạn.
  * Bảng cân lượng: đối chiếu hai bảng độc lập; ba chỗ hai bảng ghi khác nhau thì hiện cả hai kết quả. */
 (function (root) {
   "use strict";
-  const VERSION = "1.0.0";
+  const VERSION = "1.1.0";
   const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
   const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
   const mod = (n, m) => ((n % m) + m) % m;
@@ -137,30 +137,52 @@
   }
 
   /* ---------- Tứ Hóa của đại hạn ---------- */
-  // Mã sao hóa Lộc, Quyền, Khoa, Kỵ theo từng can; cùng bảng với bộ máy (engine-js/chart-core.js), có test giữ khớp.
-  const HOA_CAN = [[2, 14, 4, 5], [6, 12, 1, 8], [3, 6, 57, 2], [8, 3, 6, 10], [9, 8, 62, 6], [4, 9, 12, 58], [5, 4, 3, 8], [10, 5, 58, 57], [12, 1, 61, 4], [14, 10, 8, 9]];
-  function maHoa(can, cach) {
-    let [loc, quyen, khoa, ky] = HOA_CAN[can];
-    if (can === 6 && cach === "toan_tap") [khoa, ky] = [8, 3];
-    if (can === 8 && cach === "toan_thu") khoa = 7;
-    return [loc, quyen, khoa, ky];
-  }
-  // Lấy can của cung đại hạn rồi tra sao nào hóa; mỗi mục cho biết sao đó đang ở cung nào của lá số gốc.
-  function tuHoaDaiHan(chart, branchId) {
-    const can = canCung(chart)[branchId];
-    if (!can) return null;
-    const hoa = maHoa(CAN.indexOf(can), chart.input?.tu_hoa_method).map((ma, i) => {
-      for (const p of chart.palaces) { const s = p.stars.find((x) => x.saoID === ma); if (s) return { hoa: ["Hóa lộc", "Hóa quyền", "Hóa khoa", "Hóa kỵ"][i], sao: s.saoTen, cung: p.palace_name, branch_id: p.branch_id }; }
-      return null;
-    }).filter(Boolean);
-    return { can, hoa };
-  }
-
   const TAM_HOP = [["Thân", "Tý", "Thìn"], ["Dần", "Ngọ", "Tuất"], ["Tỵ", "Dậu", "Sửu"], ["Hợi", "Mão", "Mùi"]];
   const LUC_HOP = { Tý: "Sửu", Sửu: "Tý", Dần: "Hợi", Hợi: "Dần", Mão: "Tuất", Tuất: "Mão", Thìn: "Dậu", Dậu: "Thìn", Tỵ: "Thân", Thân: "Tỵ", Ngọ: "Mùi", Mùi: "Ngọ" };
   function tuoiHop(chart) {
     const chi = CHI[chiOf(chart.normalized.chart_lunar_year)];
     return { chi, tamHop: TAM_HOP.find((n) => n.includes(chi)).filter((c) => c !== chi), lucHop: LUC_HOP[chi], xung: CHI[mod(CHI.indexOf(chi) + 6, 12)] };
+  }
+
+
+  /* ---------- Tứ Hóa phi tinh (theo can cung) và Tứ Hóa đại hạn ----------
+   * Bảng can → Lộc, Quyền, Khoa, Kỵ giống hệt bảng bộ máy dùng cho Tứ Hóa năm sinh (theo mã sao, đúng phái đã chọn).
+   * Phi hóa: lấy can của một cung, xem bốn sao được hóa đang nằm ở cung nào. Sao hóa nằm ngay trong cung đó gọi là tự hóa.
+   * Tứ Hóa đại hạn: lấy can của cung đại hạn đang đi. Phép này thuộc phái phi tinh; Nam phái truyền thống ít dùng. */
+  const TU_HOA_CAN = { 1: [2, 14, 4, 5], 2: [6, 12, 1, 8], 3: [3, 6, 57, 2], 4: [8, 3, 6, 10], 5: [9, 8, 62, 6], 6: [4, 9, 12, 58], 7: [5, 4, 3, 8], 8: [10, 5, 58, 57], 9: [12, 1, 61, 4], 10: [14, 10, 8, 9] };
+  const HOA = ["Lộc", "Quyền", "Khoa", "Kỵ"];
+  function saoHoa(canIdx, method) {
+    const can = canIdx + 1;
+    let [loc, quyen, khoa, ky] = TU_HOA_CAN[can];
+    if (can === 7 && method === "toan_tap") [khoa, ky] = [8, 3];
+    if (can === 9 && method === "toan_thu") khoa = 7;
+    return [loc, quyen, khoa, ky];
+  }
+  function timSao(chart, id) {
+    for (const p of chart.palaces) {
+      const s = p.stars.find((x) => x.saoID === id);
+      if (s) return { sao: s.saoTen, branch_id: p.branch_id, cung: p.palace_name };
+    }
+    return null;
+  }
+  function hoaTheoCan(chart, canTen, tuCung) {
+    const method = chart.input?.tu_hoa_method || chart.heaven?.tu_hoa_method || "nam_phai_viet";
+    return saoHoa(CAN.indexOf(canTen), method).map((id, i) => {
+      const o = timSao(chart, id);
+      return o ? { hoa: HOA[i], ...o, tuHoa: tuCung != null && o.branch_id === tuCung } : { hoa: HOA[i], sao: "", branch_id: null, cung: "", tuHoa: false };
+    });
+  }
+  function phiHoa(chart, branchId) {
+    const can = canCung(chart)[branchId];
+    if (!can) return null;
+    const ds = hoaTheoCan(chart, can, branchId);
+    return { can, ds, tuHoa: ds.filter((x) => x.tuHoa).map((x) => x.hoa) };
+  }
+  function tuHoaDaiHan(chart, namXem) {
+    const dh = daiHan(chart, namXem).find((x) => x.dangO);
+    if (!dh) return null;
+    const can = canCung(chart)[dh.branch_id];
+    return { ...dh, can, ds: hoaTheoCan(chart, can, null) };
   }
 
   function moRong(chart) {
@@ -175,7 +197,7 @@
     };
   }
 
-  const api = Object.freeze({ VERSION, CAN, CHI, NAP_AM, nghiaNapAm, hoaTen, canCung, laiNhan, canLuong, docLuong, thaiTue, cucMenh, daiHan, dongHan, thangTheoTieuHan, thangTheoThaiTue, maHoa, tuHoaDaiHan, tuoiHop, moRong });
+  const api = Object.freeze({ VERSION, CAN, CHI, NAP_AM, nghiaNapAm, hoaTen, canCung, laiNhan, canLuong, docLuong, thaiTue, cucMenh, daiHan, dongHan, thangTheoTieuHan, thangTheoThaiTue, tuoiHop, moRong, phiHoa, tuHoaDaiHan, saoHoa });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.LaSoMoRong = api;
 })(typeof window !== "undefined" ? window : globalThis);

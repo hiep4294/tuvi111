@@ -1,4 +1,4 @@
-// Giữ chỗ cho các lỗi và phần bổ sung của bản 1.37. Ngày sinh trong tệp đều là ngày đặt ra để thử.
+// Giữ chỗ cho các lỗi và phần bổ sung của bản 1.45. Ngày sinh trong tệp đều là ngày đặt ra để thử.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -134,9 +134,9 @@ test("lời từng tháng và Tứ Hóa đại hạn khớp bộ máy", () => {
     }
     const ds = ctx.OfflineReading.tungThang(c, 2026);
     assert.equal(ds.length, 12); assert.equal(new Set(ds.map((t) => t.branch_id)).size, 12);
-    for (const p of c.palaces) assert.equal(M.tuHoaDaiHan(c, p.branch_id).hoa.length, 4);
+    for (const p of c.palaces) assert.equal(M.phiHoa(c, p.branch_id).ds.filter((q) => q.sao).length, 4);
   }
-  for (let can = 1; can <= 10; can++) for (const cach of ["nam_phai_viet", "toan_thu", "toan_tap"]) assert.deepEqual(M.maHoa(can - 1, cach), CC.tuHoaTargets(can, cach), `${can} ${cach}`);
+  for (let can = 1; can <= 10; can++) for (const cach of ["nam_phai_viet", "toan_thu", "toan_tap"]) assert.deepEqual(M.saoHoa(can - 1, cach), CC.tuHoaTargets(can, cach), `${can} ${cach}`);
 });
 
 test("xông đất: không chọn tuổi xung với chủ nhà hoặc năm mới; năm sinh con đủ 10 năm", () => {
@@ -197,7 +197,7 @@ test("báo bản mới chỉ khi trang đang mở là bản cũ", () => {
 });
 
 test("tệp đã đổi thì số phiên bản trong trang cũng đổi, bản cũ trong bộ nhớ đệm không bị dùng lại", () => {
-  assert.match(ma("index.html"), /la-so-ui\.js\?v=1\.37/);
+  assert.match(ma("index.html"), /la-so-ui\.js\?v=1\.45/);
   const s = ma("ai-lite-router.js");
   assert.ok(s.indexOf("storage.setItem(key, text)") < s.indexOf("storage.removeItem(CHATGPT_REPLY_PREFIX + legacy)"));
 });

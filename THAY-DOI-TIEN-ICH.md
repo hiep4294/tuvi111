@@ -2,7 +2,7 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v1.37: rà soát toàn bộ
+## v1.45: rà soát toàn bộ
 
 **Sửa lỗi làm đổi kết quả**
 - Người mệnh Thủy, Hỏa lục cục: dòng Mệnh – Cục nay ghi “Bản Mệnh khắc Cục”. Sao không đổi vị trí.
@@ -20,8 +20,53 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 
 **Tính năng mới**
 - Tab Tuổi hợp: tuổi xông đất đầu năm, chọn năm sinh con.
-- Tab Vận hạn và báo cáo: lời cho từng tháng. Báo cáo thêm Tứ Hóa của đại hạn.
+- Tab Vận hạn và báo cáo: lời cho từng tháng. Báo cáo thêm Tứ Hóa của đại hạn (cùng cách tính với bản 1.37).
 - Nhắc sao lưu sau 30 ngày có thay đổi, báo khi có bản mới, ô tìm trong sổ lá số.
+
+## v1.44: nền tối
+
+- Nút "Nền" trên đầu trang đổi vòng Sáng, Tối, Theo máy (theo nền sáng tối của điện thoại, máy tính); lựa chọn lưu trên máy. Mặc định vẫn Sáng cho tới khi nền tối được xem thử trên mọi tab.
+- Bàn lá số giữ nền giấy sáng để màu ngũ hành của sao vẫn đọc rõ.
+
+## v1.43: cách cục Bát Tự
+
+- Tab Bát Tự, thẻ Nhật chủ có thêm Cách cục: lấy theo tháng sinh như Tử Bình Chân Thuyên (tàng can của chi tháng lộ ra ở can năm, tháng, giờ thì lấy thập thần của can đó; không lộ thì lấy bản khí; Tỷ Kiếp ở tháng thành Kiến lộc, Dương nhận hoặc Nguyệt kiếp).
+- Mỗi cách có lời giải ngắn, kèm xét nhanh các can lộ: có thần phá cách không, có thần cứu hay chế hóa không.
+- Ghi rõ chỉ xét chính cách, chưa xét ngoại cách (tòng, hóa khí).
+
+## v1.42: thước Lỗ Ban
+
+- Tab La bàn có thêm mục Thước Lỗ Ban: nhập một kích thước (cm), xem nó rơi vào cung nào trên cả ba thước 52,2 cm (lọt lòng cửa), 42,9 cm (bếp, bệ, giường, khối xây), 38,8 cm (đồ thờ, mộ). Cung xấu thì gợi ý số đẹp gần nhất hai bên.
+- Theo loại thước dây ba hàng bán phổ biến; ghi rõ tên khác ở vài thước (Kiếp/Nạn, Bản/Mạng) và có nơi chỉ dùng một bộ 8 cung.
+
+## v1.41: giờ mặt trời thật theo nơi sinh (tùy chọn)
+
+- Dưới ô giờ sinh có mục "Giờ mặt trời thật theo nơi sinh", mặc định tắt. Bật và chọn tỉnh nơi sinh thì lá số lập theo giờ mặt trời thật: giờ đồng hồ cộng trừ 4 phút mỗi độ kinh lệch khỏi 105°, cộng phương trình thời gian theo mùa (−14 đến +16 phút). Có thể sang ngày khác.
+- Ô nhập và dữ liệu lưu vẫn giữ giờ đồng hồ; dòng ghi chú cho biết lá số đang lập theo mấy giờ và lệch bao nhiêu phút.
+- 63 tỉnh, thành cũ, kinh độ tỉnh lỵ. Không tự tính các thời kỳ đồng hồ theo múi khác (miền Nam 1959–1975 dùng UTC+8).
+
+## v1.40: lời quẻ (Thoán) và Đại Tượng 64 quẻ
+
+- Tab Kinh Dịch: kết quả gieo quẻ hiện lời quẻ (Thoán) và lời Đại Tượng của quẻ chủ và quẻ biến, có âm Hán Việt và lời giải nghĩa ngắn. Danh sách 64 quẻ cũng có hai lời này, ô tìm kiếm tìm được theo chữ trong đó.
+- Âm Hán Việt theo Chu Dịch; lời quẻ cả 64 quẻ và Đại Tượng quẻ 1–32 đã đối chiếu với bản trên Wikisource. Lời giải nghĩa do ứng dụng viết.
+
+## v1.39: so giờ sinh theo mốc đời
+
+- Tab So giờ sinh có thêm phần ghi mốc đời đã xảy ra: cưới, sinh con, đổi việc, tiền lớn, mua nhà, cha mẹ mất, việc của anh chị em, ốm nặng, đi xa (tối đa 8 mốc).
+- Mỗi giờ được chấm điểm: năm có việc, đại hạn, tiểu hạn, lưu Thái Tuế vào đúng cung ứng với việc được 2 điểm, chiếu từ tam hợp hoặc xung được 1 điểm; Tứ Hóa của can năm rơi vào cung được thêm tối đa 2 điểm. Giờ khớp nhiều đứng trước, mỗi mốc ghi rõ vì sao.
+- Màn hình nói rõ đây là gợi ý, các phái định giờ khác nhau.
+
+## v1.38: lời phụ tinh theo từng cung
+
+- Thêm 12 bộ phụ tinh, mỗi bộ một câu riêng cho từng cung trong 12 cung: Thiên hình; Thiên riêu; Đại hao, Tiểu hao; Tang môn, Bạch hổ; Thiên khốc, Thiên hư; Cô thần, Quả tú; Long trì, Phượng các; Tam thai, Bát tọa; Ân quang, Thiên quý; Thai phụ, Phong cáo; Thiên quan, Thiên phúc; ba sao Giải.
+- Trước đây các sao này chỉ có nghĩa chung. Nay luận cung, bảng bấm vào cung và tab Tổng hợp đều dùng câu đúng cung. Tổng cộng 20 bộ phụ tinh có lời theo cung.
+
+## v1.37: Tứ Hóa phi tinh, Tứ Hóa đại hạn
+
+- Bấm vào một cung: thêm mục Tứ Hóa phi tinh. Lấy can của cung (Ngũ hổ độn), xem bốn sao Lộc, Quyền, Khoa, Kỵ đang nằm ở cung nào; sao hóa nằm ngay trong cung thì ghi "tự hóa".
+- Dải đại hạn: thêm dòng Tứ Hóa đại hạn, lấy can của cung đại hạn đang đi.
+- Dùng đúng bảng Tứ Hóa đang chọn (Nam phái, Toàn thư, Toàn tập). Đây là phép của phái phi tinh, màn hình ghi rõ là để tham khảo.
+- Kiểm thử: so với bảng Tứ Hóa viết theo tên sao và Ngũ hổ độn tính riêng, 600 lá số, đủ ba bảng.
 
 ## v1.36: la bàn 24 sơn
 

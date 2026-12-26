@@ -201,7 +201,7 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
 
   // Bài dán đi theo năm xem và cách an Tứ Hóa, cùng mã với bài AI.
   const replyId = (chart) => root.HiepBaiAI?.maBai?.(chart) || String(chart.chart_id);
-  // Trước bản 1.37 bài dán chỉ ghi theo chart_id. Các bài đó đều dán trong năm 2026 nên chỉ nhận lại cho năm xem 2026, cách an mặc định.
+  // Trước bản 1.45 bài dán chỉ ghi theo chart_id. Các bài đó đều dán trong năm 2026 nên chỉ nhận lại cho năm xem 2026, cách an mặc định.
   function legacyReplyId(chart) {
     const year = chart.annual?.year ?? chart.input?.annual_year;
     const usual = (year == null || Number(year) === 2026) && (chart.input?.tu_hoa_method || "nam_phai_viet") === "nam_phai_viet";
