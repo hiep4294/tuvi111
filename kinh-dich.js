@@ -3,7 +3,7 @@
  * Lời giải là tóm tắt ngắn tự biên soạn, chỉ để tham khảo. */
 (function (root) {
   "use strict";
-  const VERSION = "1.2.0";
+  const VERSION = "1.3.0";
 
   // Bát quái theo số Tiên thiên. lines: hào 1 (dưới) → hào 3 (trên), 1 = dương.
   const QUAI = {
@@ -339,6 +339,11 @@
 
   const H = () => root.KinhDichHao || null;
   const haoHtml = (l) => (l ? `<p class="kd-hao"><strong>Hào ${l.hao <= 6 ? l.hao : "dùng riêng"} · ${esc(l.ten)}:</strong> ${esc(l.y)}<br><em lang="vi">${esc(l.han)}</em></p>` : "");
+  const T = () => root.KinhDichThoan || null;
+  const thoanHtml = (h, nhan) => {
+    const l = T()?.loiQue(h.so);
+    return l ? `<div class="kd-thoan"><h4>${esc(nhan)}: quẻ ${h.so} ${esc(h.tenDay)}</h4><p><strong>Lời quẻ (Thoán):</strong> ${esc(l.yThoan)}<br><em lang="vi">${esc(l.thoan)}</em></p><p><strong>Đại Tượng:</strong> ${esc(l.yTuong)}<br><em lang="vi">${esc(l.tuong)}</em></p></div>` : "";
+  };
   const viecHtml = (so) => {
     const v = H()?.viec(so);
     return v ? `<dl class="kd-viec"><div><dt>Công việc</dt><dd>${esc(v.congViec)}</dd></div><div><dt>Tiền bạc</dt><dd>${esc(v.tienBac)}</dd></div><div><dt>Tình cảm</dt><dd>${esc(v.tinhCam)}</dd></div></dl>` : "";
@@ -372,6 +377,8 @@
           ${r.bien ? hexCard("Quẻ biến (kết quả)", r.bien, []) : ""}
         </div>
         ${r.theDung ? `<p><strong>Thể ${esc(r.theDung.the)} (${esc(r.theDung.theHanh)}), Dụng ${esc(r.theDung.dung)} (${esc(r.theDung.dungHanh)}):</strong> ${esc(r.theDung.ketLuan.text)}</p>` : ""}
+        <h3>Lời quẻ và Đại Tượng</h3>
+        ${thoanHtml(r.chu, "Quẻ chủ")}${r.bien ? thoanHtml(r.bien, "Quẻ biến") : ""}
         <h3>Lời nên đọc</h3>
         <p>${esc(doc.ghi)}</p>
         ${doc.muc.map((m) => haoHtml(H()?.loiHao(m.so, m.hao, m.duong))).join("")}
@@ -390,7 +397,7 @@
   }
 
   const boDau = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
-  const chuTim = (h) => { const x = H(); return boDau([h.so, h.ten, h.tenDay, h.loiGiai, x ? x.VIEC[h.so - 1] : "", x ? x.HAO[h.so - 1].join(" ") : ""].join(" ")); };
+  const chuTim = (h) => { const x = H(); return boDau([h.so, h.ten, h.tenDay, h.loiGiai, x ? x.VIEC[h.so - 1] : "", x ? x.HAO[h.so - 1].join(" ") : "", T()?.THOAN[h.so - 1] || ""].join(" ")); };
   let khoTim = null; // 64 quẻ kèm chữ không dấu để tìm
   function renderList() {
     khoTim ||= QUE.map((x) => { const h = fromTrigrams(x[2], x[3]); return { h, chu: chuTim(h) }; });
@@ -407,7 +414,7 @@
     if (!d.open || !d.dataset?.so || d.querySelector(".kd-item-body")) return;
     const { h } = khoTim[Number(d.dataset.so) - 1], x = H();
     const hao = x ? x.HAO[h.so - 1].map((_, i) => haoHtml(x.loiHao(h.so, i + 1, h.lines[i]))).join("") : "";
-    d.insertAdjacentHTML("beforeend", `<div class="kd-item-body">${drawHex(h)}<p>${esc(h.trenTen)} trên, ${esc(h.duoiTen)} dưới. ${esc(h.loiGiai)}</p></div>${viecHtml(h.so)}${hao}`);
+    d.insertAdjacentHTML("beforeend", `<div class="kd-item-body">${drawHex(h)}<p>${esc(h.trenTen)} trên, ${esc(h.duoiTen)} dưới. ${esc(h.loiGiai)}</p></div>${thoanHtml(h, "Lời quẻ").replace(/<h4>.*?<\/h4>/, "")}${viecHtml(h.so)}${hao}`);
   }
 
   function init() {

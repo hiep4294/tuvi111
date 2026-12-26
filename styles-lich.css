@@ -82,6 +82,9 @@
 .kd-item-body p { margin: 0; font-size: 14px; }
 .kd-hao { margin: 8px 0; font-size: 14.5px; line-height: 1.5; }
 .kd-hao em { color: var(--muted); font-size: 13px; }
+.kd-thoan { margin: 8px 0; font-size: 14.5px; line-height: 1.5; }
+.kd-thoan h4 { margin: 10px 0 4px; }
+.kd-thoan em { color: var(--muted); font-size: 13px; }
 .kd-viec { display: grid; gap: 6px; margin: 8px 0; font-size: 14.5px; line-height: 1.45; }
 .kd-viec > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; }
 .kd-viec dt { font-weight: 700; }
