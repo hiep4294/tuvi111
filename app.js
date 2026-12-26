@@ -22,7 +22,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.47";
+const WEB_VERSION = "1.48";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -705,7 +705,7 @@ const elementColors = {"Kim":"#6B7280","Mộc":"#15803D","Thủy":"#1D4ED8","H�
 function cachCucHtml(bt) {
   const c = bt?.cachCuc;
   if (!c) return "";
-  return `<div class="cach-cuc-bt"><h4>Cách cục: ${html(c.ten)}</h4><p>${html(c.y)}</p>${c.xet ? `<p>${html(c.xet)}</p>` : ""}<p class="muted">Lấy theo tháng sinh (Tử Bình Chân Thuyên)${c.lo ? `, can ${html(c.can)} tàng trong chi tháng lộ ra` : ""}. Chỉ xét chính cách, chưa xét ngoại cách (tòng, hóa khí); phái xét theo vượng suy có thể ra kết quả khác.</p></div>`;
+  return `<div class="cach-cuc-bt"><h4>Cách cục: ${html(c.ten)}</h4><p>${html(c.y)}</p>${c.xet ? `<p>${html(c.xet)}</p>` : ""}<p class="muted">Lấy theo tháng sinh (Tử Bình Chân Thuyên)${c.lo ? `, can ${html(c.can)} tàng trong chi tháng lộ ra` : ""}. ${bt.ngoaiCach ? "" : " Không thấy dấu hiệu tòng cách, chưa xét hóa khí cách."} Phái xét theo vượng suy có thể ra kết quả khác.</p>${bt.ngoaiCach ? `<p><b>Dấu hiệu ngoại cách: ${html(bt.ngoaiCach.ten)}.</b> ${html(bt.ngoaiCach.y)} Các phái định tòng cách khác nhau nhiều, nên xem để tham khảo.</p>` : ""}</div>`;
 }
 
 function renderBazi() {
@@ -967,5 +967,5 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.47").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.48").catch(()=>{});
 });

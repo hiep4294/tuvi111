@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.48: dấu hiệu ngoại cách Bát Tự
+
+- Thẻ Cách cục báo thêm dấu hiệu tòng cách: Tòng nhi, Tòng tài, Tòng sát (can ngày không có gốc, không được Tỷ Kiếp hay Ấn giúp, theo hành mạnh nhất) và Chuyên vượng (cả can lẫn bản khí các chi đều là Tỷ Kiếp, Ấn, không có Quan Sát lộ).
+- Ghi rõ đây chỉ là dấu hiệu vì các phái định tòng cách khác nhau; chưa xét hóa khí cách.
+
 ## v1.47: múi giờ cũ trong giờ mặt trời thật
 
 - Khi bật giờ mặt trời thật, app tự trừ múi giờ cũ: đồng hồ Việt Nam từng chạy theo UTC+8 (miền Nam 1960–1975, cả nước 1943–1945 và 1947–1955) và UTC+9 (1945). Ghi chú dưới ô giờ nói rõ đã trừ bao nhiêu phút.

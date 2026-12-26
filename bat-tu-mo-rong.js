@@ -4,7 +4,7 @@
  * Chỉ để tham khảo, không tự chọn Dụng thần. */
 (function (root) {
   "use strict";
-  const VERSION = "1.1.0";
+  const VERSION = "1.2.0";
   const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
   const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
   const HANH = ["Mộc", "Hỏa", "Thổ", "Kim", "Thủy"];
@@ -224,6 +224,30 @@
     return { cach, ten, loai, y, xet, can: CAN[goc], lo: lo.includes(goc) && !["Kiến lộc", "Dương nhận", "Nguyệt kiếp"].includes(cach) };
   }
 
+
+  /* ---------- Dấu hiệu ngoại cách (tòng cách) ----------
+   * Tòng nhược: can ngày không có gốc (không chi nào tàng can cùng hành), can năm, tháng, giờ không có Tỷ Kiếp, Ấn,
+   * bản khí các chi cũng không có Ấn; khi đó theo hành mạnh nhất trong Thực Thương, Tài, Quan Sát: Tòng nhi, Tòng tài, Tòng sát.
+   * Chuyên vượng: ba can và bản khí bốn chi đều là Tỷ Kiếp hoặc Ấn, không có Quan Sát. Chưa xét hóa khí cách.
+   * Các phái định tòng cách khác nhau nhiều (có phái chấp nhận gốc yếu, có phái không), nên chỉ ghi là "dấu hiệu". */
+  const NHOM_TT = { "Tỷ Kiên": "ty", "Kiếp Tài": "ty", "Chính Ấn": "an", "Thiên Ấn": "an", "Thực Thần": "thuc", "Thương Quan": "thuc", "Chính Tài": "tai", "Thiên Tài": "tai", "Chính Quan": "sat", "Thất Sát": "sat" };
+  const TEN_TONG = { thuc: ["Tòng nhi", "Thực Thương"], tai: ["Tòng tài", "Tài"], sat: ["Tòng sát", "Quan Sát"] };
+  function ngoaiCach(tru) {
+    const ngay = tru[2].can, nhom = (c) => NHOM_TT[thapThan(ngay, c)];
+    const can3 = [tru[0].can, tru[1].can, tru[3].can], ban = tru.map((t) => TANG_CAN[t.chi][0]);
+    const coGoc = tru.some((t) => TANG_CAN[t.chi].some((c) => hanhCan(c) === hanhCan(ngay)));
+    const nhomCan = can3.map(nhom), nhomBan = ban.map(nhom);
+    if (!coGoc && !nhomCan.some((n) => n === "ty" || n === "an") && !nhomBan.includes("an")) {
+      const diem = { thuc: 0, tai: 0, sat: 0 };
+      nhomCan.forEach((n) => { if (n in diem) diem[n] += 1; });
+      tru.forEach((t, i) => TANG_CAN[t.chi].forEach((c, k) => { const n = nhom(c); if (n in diem) diem[n] += (k === 0 ? 1 : 0.3) * (i === 1 ? 1.5 : 1); }));
+      const theo = Object.entries(diem).sort((a, b) => b[1] - a[1])[0][0];
+      return { loai: "tong", ten: TEN_TONG[theo][0], theo: TEN_TONG[theo][1], y: `Can ngày không có gốc, không được Tỷ Kiếp hay Ấn giúp; thế ${TEN_TONG[theo][1]} mạnh nhất nên có thể theo cách ${TEN_TONG[theo][0]}: thuận theo ${TEN_TONG[theo][1]} thì tốt, gặp Tỷ Kiếp, Ấn lại không hợp.` };
+    }
+    if ([...nhomCan, ...nhomBan].every((n) => n === "ty" || n === "an")) return { loai: "vuong", ten: "Chuyên vượng", theo: "Tỷ Kiếp, Ấn", y: "Cả ba can và bản khí bốn chi đều là Tỷ Kiếp hoặc Ấn, không có Quan Sát lộ ra: thế một hành rất mạnh, nên thuận theo hành đó, kỵ gặp Quan Sát khắc mạnh." };
+    return null;
+  }
+
   function moRong(bazi, namXem) {
     if (!bazi?.pillars || bazi.pillars.length !== 4) return null;
     const tru = bazi.pillars.map((p) => ({ can: p.stem_id, chi: p.branch_id }));
@@ -231,14 +255,14 @@
     const sao = saoTrongTru(tru), khong = tuanKhong(tru[2].can, tru[2].chi), ky = tamKy(tru), nam = Number(namXem);
     return {
       tru: tru.map((t, i) => ({ ten: TRU[i], text: ten(t), truongSinh: truongSinh(tru[2].can, t.chi), sao: sao[i], khong: khong.includes(t.chi) })),
-      quanHe: quanHe(tru), tuanKhong: khong.map((c) => CHI[c]), tamKy: ky, cachCuc: cachCuc(tru),
+      quanHe: quanHe(tru), tuanKhong: khong.map((c) => CHI[c]), tamKy: ky, cachCuc: cachCuc(tru), ngoaiCach: ngoaiCach(tru),
       thaiNguyen: ten(thaiNguyen(tru[1])), menhCung: ten(menhCung(tru[0], tru[1], tru[3])),
       namXem: Number.isFinite(nam) ? xetNam(tru, nam) : null,
       muoiNam: Number.isFinite(nam) ? Array.from({ length: 10 }, (_, i) => xetNam(tru, nam + i)) : [],
     };
   }
 
-  const api = Object.freeze({ VERSION, CAN, CHI, HANH, CAN_Y, THAP_THAN, TS_Y, SAO_Y, QH_Y, thapThan, truongSinh, saoTrongTru, tamKy, quanHe, tuanKhong, thaiNguyen, menhCung, truNam, ten, xetNam, moRong, cachCuc, TANG_CAN });
+  const api = Object.freeze({ VERSION, CAN, CHI, HANH, CAN_Y, THAP_THAN, TS_Y, SAO_Y, QH_Y, thapThan, truongSinh, saoTrongTru, tamKy, quanHe, tuanKhong, thaiNguyen, menhCung, truNam, ten, xetNam, moRong, cachCuc, ngoaiCach, TANG_CAN });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.BatTuMoRong = api;
 })(typeof window !== "undefined" ? window : globalThis);
