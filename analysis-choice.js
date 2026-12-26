@@ -84,6 +84,7 @@
       if (result !== "ok") {
         status.textContent = result === "wrong" ? "Mã không đúng"
           : result === "accented" ? "Mã có chữ có dấu hoặc khoảng trắng — hãy tắt bộ gõ tiếng Việt rồi nhập lại"
+          : result === "blocked" ? "Đã có quá nhiều lần nhập sai mã — đợi 10 phút rồi thử lại, hoặc chọn Lá số cục bộ"
           : result === "unconfigured" ? "Chưa cài địa chỉ cầu nối AI — hãy chọn Lá số cục bộ"
           : "Máy ở nhà đang tắt — hãy chọn Lá số cục bộ";
         (result === "wrong" || result === "accented" ? tokenInput : localButton).focus();

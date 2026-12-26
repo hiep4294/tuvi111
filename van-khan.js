@@ -93,7 +93,9 @@
       ma: "gio", ten: "Ngày giỗ",
       goiY: (i) => {
         const n = i.nguoiMat?.ngayAm;
-        return n && (n.day !== i.lunar.day || n.month !== i.lunar.month) ? `Ngày chọn không trùng ngày giỗ ${n.day}/${n.month} âm lịch.` : "";
+        if (!n || trungNgayGio(n, i.lunar)) return "";
+        if (i.lunar.leap && n.month === i.lunar.month) return `Ngày giỗ ${n.day}/${n.month} âm lịch tính theo tháng ${n.month} thường, không lặp lại ở tháng nhuận.`;
+        return `Ngày chọn không trùng ngày giỗ ${n.day}/${n.month} âm lịch.`;
       },
       soan: (i) => {
         const n = i.nguoiMat || {};
@@ -391,7 +393,6 @@
         const be = (i.tenBe || "").trim() || TRONG;
         const le = i.leBe === "thoi-noi" ? "lễ thôi nôi tròn một năm" : "lễ đầy tháng";
         return [...MO,
-          "Con kính lạy chín phương Trời, mười phương Chư Phật, chư Phật mười phương.",
           "Con kính lạy Đức Ông, mười hai Bà Mụ cùng chư vị Tiên bà đã nặn hình, giữ vóc cho cháu.",
           "Con kính lạy Ngài Bản gia Thổ công, Táo quân cùng chư vị Tôn thần.",
           "Con kính lạy các cụ Tổ tiên nội ngoại.",
@@ -494,7 +495,7 @@
       return ds.filter((p) => p && p.deceased && String(p.name || "").trim()).map((p) => {
         const dl = p.deathLunar || {};
         const day = so(dl.day, 1, 30), month = so(dl.month, 1, 12);
-        return { id: String(p.id || ""), ten: String(p.name).trim().slice(0, 120), ngayAm: day && month ? { day, month, year: so(dl.year, 1600, 2600) } : null };
+        return { id: String(p.id || ""), ten: String(p.name).trim().slice(0, 120), ngayAm: day && month ? { day, month, year: so(dl.year, 1600, 2600), ...(dl.leap ? { leap: true } : {}) } : null };
       });
     } catch (_) { return []; }
   }
@@ -509,14 +510,22 @@
   function baiTheoNgay(lunar, ngayMai) {
     if (!lunar) return [];
     if (ngayMai && ngayMai.day === 1 && ngayMai.month === 1 && !lunar.leap) return ["tat-nien", "giao-thua-ngoai", "giao-thua-trong"];
-    const ds = LE_CO_DINH[`${lunar.day}/${lunar.month}`] || [];
+    const ds = (!lunar.leap && LE_CO_DINH[`${lunar.day}/${lunar.month}`]) || []; // lễ và ngày giỗ chỉ tính ở tháng thường, không lặp lại ở tháng nhuận
     if (ds.length) return ds.slice();
     return lunar.day === 1 || lunar.day === 15 ? ["mung1-ram"] : [];
   }
   // Người trong gia phả có ngày giỗ (âm lịch) trùng ngày đang chọn.
+  // Mất ngày 30 mà năm nay tháng đó chỉ có 29 ngày thì giỗ vào ngày 29, giống tab Gia phả.
+  function trungNgayGio(ngayAm, lunar) {
+    if (!ngayAm || !lunar || lunar.leap || ngayAm.month !== lunar.month) return false;
+    let L = root.LichNgayTot;
+    if (!L && typeof require === "function") { try { L = require("./lich-ngay-tot.js"); } catch (_) { /* so khớp đúng ngày */ } }
+    const dai = ngayAm.day === 30 && lunar.year && L ? L.lunarMonthLength(lunar.month, lunar.year, false) || 29 : 30;
+    return Math.min(ngayAm.day, dai) === lunar.day;
+  }
   function gioTrongNgay(ds, lunar) {
     if (!lunar || !Array.isArray(ds)) return [];
-    return ds.filter((p) => p && p.ngayAm && p.ngayAm.day === lunar.day && p.ngayAm.month === lunar.month);
+    return ds.filter((p) => p && trungNgayGio(p.ngayAm, lunar));
   }
   // Đường link mở thẳng một bài: #vankhan=<mã bài>.
   function maLink(ma) { return `#vankhan=${ma}`; }
@@ -555,8 +564,15 @@
       const d = new Date(); const p = (n) => String(n).padStart(2, "0");
       $("vkNgay").value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
     }
-    const dsMat = nguoiMatGiaPha(kho);
-    $("vkNguoiMat").innerHTML = `<option value="">Tự nhập tên</option>` + dsMat.map((p) => `<option value="${esc(p.id)}">${esc(p.ten)}${p.ngayAm ? ` (giỗ ${p.ngayAm.day}/${p.ngayAm.month} âm)` : ""}</option>`).join("");
+    let dsMat = [];
+    const napNguoiMat = () => {
+      const o = $("vkNguoiMat"), dangChon = o.value;
+      dsMat = nguoiMatGiaPha(kho);
+      o.innerHTML = `<option value="">Tự nhập tên</option>` + dsMat.map((p) => `<option value="${esc(p.id)}">${esc(p.ten)}${p.ngayAm ? ` (giỗ ${p.ngayAm.day}/${p.ngayAm.month} âm)` : ""}</option>`).join("");
+      o.value = dsMat.some((p) => p.id === dangChon) ? dangChon : "";
+    };
+    napNguoiMat();
+    document.addEventListener("giapha:changed", () => { napNguoiMat(); ve(); });
     let hienTai = null;
     const ve = () => {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($("vkNgay").value);

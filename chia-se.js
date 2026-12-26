@@ -102,17 +102,19 @@
       else win.prompt("Sao chép link này:", url);
     });
 
-    const info = giaiMa(win.location.hash);
-    if (!info) return;
-    dienForm(doc, info);
-    thongBao("Đã điền thông tin từ link, đang lập lá số...");
-    const nut = doc.getElementById("generateButton");
-    let lan = 0;
-    const cho = win.setInterval(() => {
-      lan += 1;
-      if (nut && !nut.disabled) { win.clearInterval(cho); nut.click(); }
-      else if (lan > 200) win.clearInterval(cho);
-    }, 300);
+    // Link chỉ mở một lần: xóa khỏi thanh địa chỉ để tải lại trang không hiện lại lá số của người khác.
+    // app.js lập lá số cục bộ ngay khi bộ máy sẵn sàng, không hỏi mã AI và không ghi đè lá số lần trước của máy này.
+    const moLink = () => {
+      const info = giaiMa(win.location.hash);
+      if (!info) return;
+      dienForm(doc, info);
+      win.history?.replaceState?.(null, "", win.location.pathname + win.location.search);
+      win.__TUVI_TU_LINK__ = true;
+      thongBao("Đã điền thông tin từ link, đang lập lá số...");
+      win.generate?.(null, { auto: true });
+    };
+    moLink();
+    win.addEventListener("hashchange", moLink);
   }
 
   if (typeof window !== "undefined" && typeof document !== "undefined") {

@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co https://*.workers.dev https://baohanh.103-161-17-148.sslip.io https://api.anthropic.com https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <!-- Để trống: dùng cầu nối VPS hiện tại. Muốn ẩn IP máy chủ thì điền địa chỉ Cloudflare Worker, ví dụ https://hiep-tuvi-ai.ten-ban.workers.dev. -->
   <meta name="tuvi-bridge-endpoint" content="">
-  <title>Tử Vi + Bát Tự — Web v1.45</title>
+  <title>Tử Vi + Bát Tự — Web v1.46</title>
   <link rel="icon" type="image/svg+xml" href="icons/bieu-tuong.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/bieu-tuong-192.png">
   <link rel="apple-touch-icon" href="icons/bieu-tuong-180.png">
@@ -32,7 +32,7 @@
 <body>
   <header class="topbar">
     <div>
-      <div class="eyebrow">WEB v1.45 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
+      <div data-ban="tuvi-battu-web-v1.46-bridge-lich48-lazy-enginejs-kyxung" class="eyebrow">WEB v1.46 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
       <h1>Tử Vi + Bát Tự</h1>
       <p>Lập lá số và luận đủ 12 cung ngay trên máy của bạn. Muốn AI luận thêm thì bật máy tính ở nhà rồi chọn “AI phân tích”.</p>
     </div>
@@ -145,7 +145,7 @@
           <p>Chờ bộ máy sẵn sàng, sau đó nhập ngày giờ sinh và chọn “Lập lá số”.</p>
         </div>
         <div id="chartContent" hidden>
-          <p class="update-notice card" id="thongBaoSua" role="note"><span><b>Mới: tab La bàn</b>, đo hướng nhà bằng điện thoại và xem theo tuổi. <b>Người sinh ở miền Nam 1960–1975</b>: đồng hồ khi đó nhanh hơn 1 giờ, trang nay nhắc trừ giờ ngay dưới ô giờ sinh. Bản cập nhật 12/2026 đã sửa: vị trí Hỏa tinh, Linh tinh (tuổi Tỵ, Dậu, Sửu); Thiên Khôi, Thiên Việt (can Đinh, Mậu, Canh, Nhâm); dòng “Âm dương thuận lý, nghịch lý”; sao Quan phủ (trước ghi nhầm là Quan phù); tên một số nạp âm. Lá số của bạn có thể khác bản cũ ở những chỗ này.</span><button type="button">Đã hiểu</button></p>
+          <p class="update-notice card" id="thongBaoSua" role="note"><span><b>Mới</b>: tuổi xông đất và năm sinh con (tab Tuổi hợp), lời cho từng tháng (tab Vận hạn). <b>Vừa sửa</b>: người mệnh Thủy, Hỏa lục cục nay ghi đúng “Bản Mệnh khắc Cục”. <b>Người sinh ở miền Nam 1960–1975</b>: đồng hồ khi đó nhanh hơn 1 giờ, trang nay nhắc trừ giờ ngay dưới ô giờ sinh. Bản cập nhật 12/2026 đã sửa: vị trí Hỏa tinh, Linh tinh (tuổi Tỵ, Dậu, Sửu); Thiên Khôi, Thiên Việt (can Đinh, Mậu, Canh, Nhâm); dòng “Âm dương thuận lý, nghịch lý”; sao Quan phủ (trước ghi nhầm là Quan phù); tên một số nạp âm. Lá số của bạn có thể khác bản cũ ở những chỗ này.</span><button type="button">Đã hiểu</button></p>
           <div class="chart-toolbar card">
             <div>
               <strong id="chartTitle">Lá số</strong>
@@ -174,7 +174,7 @@
                   <span class="section-kicker">LUẬN GIẢI</span>
                   <h2>Luận đủ 12 cung</h2>
                 </div>
-                <span class="tag">v1.45 · LOCAL + AI</span>
+                <span class="tag">v1.46 · LOCAL + AI</span>
               </div>
               <div class="inline-gemini-actions">
                 <button id="runGeminiInlineButton" class="primary-button" type="button">AI tổng hợp lại</button>
@@ -838,6 +838,33 @@
         </form>
         <div id="lnResult"></div>
 
+        <form id="xdForm" class="card selector-bar lich-form">
+          <p class="muted hh-note">Tuổi xông đất đầu năm</p>
+          <label>Năm sinh chủ nhà (âm lịch)
+            <input id="xdChuNha" type="number" inputmode="numeric" min="1600" max="2600" required>
+          </label>
+          <label>Tết năm
+            <input id="xdYear" type="number" inputmode="numeric" min="1600" max="2600" required>
+          </label>
+          <button class="primary-button" type="submit">Xem tuổi xông đất</button>
+        </form>
+        <div id="xdResult"></div>
+
+        <form id="scForm" class="card selector-bar lich-form">
+          <p class="muted hh-note">Năm sinh con hợp tuổi bố mẹ</p>
+          <label>Năm sinh bố (âm lịch)
+            <input id="scBo" type="number" inputmode="numeric" min="1600" max="2600" required>
+          </label>
+          <label>Năm sinh mẹ (âm lịch)
+            <input id="scMe" type="number" inputmode="numeric" min="1600" max="2600" required>
+          </label>
+          <label>Xem 10 năm, từ năm
+            <input id="scTu" type="number" inputmode="numeric" min="1600" max="2600" required>
+          </label>
+          <button class="primary-button" type="submit">Xem năm sinh con</button>
+        </form>
+        <div id="scResult"></div>
+
         <form id="nhForm" class="card selector-bar lich-form">
           <label>Lấy hành theo
             <select id="nhNguon">
@@ -949,7 +976,7 @@
 
   <footer>
     <p>Tử Vi và Bát Tự chỉ dùng tham khảo xu hướng; không thay thế tư vấn y tế, tài chính, pháp lý hoặc nghề nghiệp.</p>
-    <p>Web v1.45 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
+    <p>Web v1.46 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -965,30 +992,31 @@
   <script src="knowledge/y-nghia-sao.js?v=1.0.0" defer></script>
   <script src="knowledge/luan-cung.js?v=1.1.0" defer></script>
   <script src="cach-cuc.js?v=1.0.0" defer></script>
-  <script src="la-so-mo-rong.js?v=1.2.0" defer></script>
+  <script src="la-so-mo-rong.js?v=1.46.0" defer></script>
   <script src="bat-tu-mo-rong.js?v=1.1.0" defer></script>
   <script src="gio-mat-troi.js?v=1.0.0" defer></script>
-  <script src="app.js?v=1.43.0" defer></script>
-  <script src="tong-hop.js?v=1.0.0" defer></script>
-  <script src="la-so-ui.js?v=1.3.0" defer></script>
+  <script src="app.js?v=1.45.0" defer></script>
+  <script src="tong-hop.js?v=1.45.0" defer></script>
+  <script src="la-so-ui.js?v=1.46.0" defer></script>
   <script src="anh-la-so.js?v=1.0.1" defer></script>
   <script src="sao-ngay.js?v=1.0.0" defer></script>
-  <script src="lich-ngay-tot.js?v=1.5.0" defer></script>
+  <script src="lich-ngay-tot.js?v=1.45.0" defer></script>
   <script src="nhap-am-lich.js?v=1.1.0" defer></script>
   <script src="gio-cu.js?v=1.0.0" defer></script>
   <script src="phat-giao.js?v=1.0.0" defer></script>
-  <script src="lich-ui.js?v=1.13.0" defer></script>
-  <script src="gia-pha.js?v=1.2.0" defer></script>
-  <script src="chia-se.js?v=1.34.0" defer></script>
-  <script src="so-la-so.js?v=1.34.0" defer></script>
+  <script src="lich-ui.js?v=1.45.0" defer></script>
+  <script src="gia-pha.js?v=1.45.0" defer></script>
+  <script src="chia-se.js?v=1.45.0" defer></script>
+  <script src="so-la-so.js?v=1.45.0" defer></script>
+  <script src="nhac-nho.js?v=1.0.0" defer></script>
   <script src="tab-a11y.js?v=1.0.0" defer></script>
-  <script src="tab-lazy.js?v=1.36.1" defer></script>
+  <script src="tab-lazy.js?v=1.45.0" defer></script>
   <script src="autonomous.js?v=1.31" defer></script>
   <script src="webgpu-failure-guard.js?v=1.25" defer></script>
-  <script src="offline-summary.js?v=3.0.0" defer></script>
-  <script src="cloud-ai.js?v=1.8.0" defer></script>
-  <script src="analysis-choice.js?v=1.36.4" defer></script>
-  <script src="bai-ai.js?v=1.0.0" defer></script>
-  <script src="ai-lite-router.js?v=1.13.0" defer></script>
+  <script src="offline-summary.js?v=1.45.0" defer></script>
+  <script src="cloud-ai.js?v=1.45.0" defer></script>
+  <script src="analysis-choice.js?v=1.45.0" defer></script>
+  <script src="bai-ai.js?v=1.45.0" defer></script>
+  <script src="ai-lite-router.js?v=1.45.0" defer></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.45";
+const WEB_VERSION = "1.46";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -370,7 +370,7 @@ function rejectPendingRequests(error) {
 
 // Bộ máy JavaScript (nhanh, ~156 KB) là mặc định. Bộ máy Python (Pyodide) giữ làm dự phòng:
 // tự chuyển sang nếu bản JS lỗi khi khởi động, hoặc ép dùng bằng ?engine=python / localStorage tuvi-engine=python.
-const ENGINE_WORKERS = { js: "engine-js-worker.js?v=1.1.0", python: "engine-worker.js?v=1.24" };
+const ENGINE_WORKERS = { js: "engine-js-worker.js?v=1.2.0", python: "engine-worker.js?v=1.24" };
 function engineChoice() {
   try {
     const q = new URLSearchParams(location.search).get("engine");
@@ -406,7 +406,7 @@ function initWorker(kind = engineChoice()) {
       $("generateButton").disabled = false;
       setTimeout(() => $("progressWrap").style.display = "none", 700);
       // Người dùng quay lại: tự vẽ lại lá số lần trước ngay khi bộ máy sẵn sàng, khỏi bấm thêm.
-      if (!state.chart && localStorage.getItem("tuvi-web-last-input")) generate(null, { auto: true });
+      if (window.__TUVI_TU_LINK__ || (!state.chart && docMay("tuvi-web-last-input"))) generate(null, { auto: true });
     } else if (msg.type === "fatal") {
       if (chuyenDuPhong(msg.error)) return;
       setEngineState("error", "Không tải được bộ máy");
@@ -562,6 +562,8 @@ async function generate(event, { auto = false } = {}) {
   event?.preventDefault();
   if (!state.workerReady) return;
   if (auto && state.generating) return;
+  const tuLink = auto && Boolean(window.__TUVI_TU_LINK__);
+  window.__TUVI_TU_LINK__ = false;
   state.generating = true;
   const button = $("generateButton");
   button.disabled = true;
@@ -580,11 +582,14 @@ async function generate(event, { auto = false } = {}) {
     renderAll();
     renderOfflineSummary(state.chart);
     window.LaSoUI?.sauKhiLap?.(state.chart, { auto });
-    localStorage.setItem("tuvi-web-last-input", JSON.stringify(parseForm()));
-    toast(auto ? "Đã mở lại lá số lần trước" : "Đã lập lá số trên thiết bị");
+    // Tự mở lại (lần trước, hồ sơ đã lưu, link người khác gửi) thì không ghi đè lá số người dùng tự lập gần nhất.
+    const daNho = auto || ghiMay("tuvi-web-last-input", JSON.stringify({ ...parseForm(), nam_luu: namHienTaiVN() }));
+    toast(tuLink ? "Đã mở lá số từ link" : auto ? (state.tuHoSo ? "Đã mở hồ sơ đã lưu" : "Đã mở lại lá số lần trước")
+      : daNho ? "Đã lập lá số trên thiết bị" : "Đã lập lá số, nhưng máy không cho lưu nên lần sau phải nhập lại");
   } catch (error) {
     // Tự mở lại mà lỗi thì im lặng: người dùng vẫn bấm "Lập lá số" như thường.
-    if (!auto) alert("Không thể lập lá số:\n" + error.message);
+    if (tuLink) toast("Chưa lập được lá số từ link, hãy bấm Lập lá số.");
+    else if (!auto) alert("Không thể lập lá số:\n" + error.message);
   } finally {
     state.generating = false;
     button.disabled = false;
@@ -843,15 +848,19 @@ function downloadJson() {
 function saveProfile() {
   try {
     const parsed = parseForm();
-    const profile = { ...parsed, date: $("birthDate").value, time: `${String(parsed.hour).padStart(2,"0")}:${String(parsed.minute).padStart(2,"0")}` };
+    const profile = { ...parsed, date: $("birthDate").value, time: `${String(parsed.hour).padStart(2,"0")}:${String(parsed.minute).padStart(2,"0")}`, nam_luu: namHienTaiVN() };
     localStorage.setItem("tuvi-web-profile", JSON.stringify(profile));
     toast("Đã lưu hồ sơ trên trình duyệt");
   } catch (error) {
     toast(`Chưa lưu được hồ sơ: ${error?.message || error}`);
   }
 }
+// Trình duyệt chặn lưu trữ (chế độ riêng tư, chặn cookie) thì trang vẫn phải chạy.
+function docMay(khoa) { try { return localStorage.getItem(khoa); } catch (_) { return null; } }
+function ghiMay(khoa, chu) { try { localStorage.setItem(khoa, chu); return true; } catch (_) { return false; } }
 function restoreProfile() {
-  const raw = localStorage.getItem("tuvi-web-profile") || localStorage.getItem("tuvi-web-last-input");
+  const hoSo = docMay("tuvi-web-profile"), raw = hoSo || docMay("tuvi-web-last-input");
+  state.tuHoSo = Boolean(hoSo);
   if (!raw) return;
   try {
     const p = JSON.parse(raw);
@@ -867,7 +876,9 @@ function restoreProfile() {
     }
     if (restoredHour != null && restoredHour !== "") $("birthHour").value = String(Math.min(23, Math.max(0, Number(restoredHour))));
     if (restoredMinute != null && restoredMinute !== "") $("birthMinute").value = String(Math.min(59, Math.max(0, Number(restoredMinute))));
-    if (p.annual_year) $("annualYear").value = p.annual_year;
+    // Năm xem lúc lưu là năm đang sống thì sang năm mới phải xem năm mới; chỉ giữ năm người dùng tự chọn khác đi.
+    // Bản ghi cũ chưa có nam_luu đều lưu trong 2026.
+    if (p.annual_year && Number(p.annual_year) !== (Number(p.nam_luu) || 2026)) $("annualYear").value = p.annual_year;
     if (p.tu_hoa_method) $("tuHoaMethod").value = p.tu_hoa_method;
   } catch (_) {}
 }
@@ -955,5 +966,5 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.45").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.46").catch(()=>{});
 });

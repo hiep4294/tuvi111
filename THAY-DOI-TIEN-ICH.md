@@ -2,10 +2,31 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v1.45: Kỵ xung và phi hóa vào cung
+## v1.46: Kỵ xung và phi hóa vào cung
 
 - Mục Tứ Hóa phi tinh khi bấm vào một cung: Hóa Kỵ ghi thêm cung bị xung (cung đối diện của nơi Kỵ rơi vào); liệt kê các cung khác phi hóa vào cung này, ghi rõ hướng tâm khi đến từ cung đối diện; báo cung bị Kỵ xung từ đâu.
 - Vẫn theo phái phi tinh, xem để tham khảo.
+
+## v1.45: rà soát toàn bộ
+
+**Sửa lỗi làm đổi kết quả**
+- Người mệnh Thủy, Hỏa lục cục: dòng Mệnh – Cục nay ghi “Bản Mệnh khắc Cục”. Sao không đổi vị trí.
+- Thần số học: chữ Y ở đầu, cuối từ tính là nguyên âm.
+- Sinh từ 23 giờ: phần xem ngày, vận hạn lấy ngày âm hôm sau, khớp với lá số.
+- Văn khấn: xử lý đúng tháng nhuận và giỗ ngày 30 khi tháng chỉ có 29 ngày.
+- Báo cáo cho trẻ dưới 16 tuổi không luận hôn nhân, con cái; từ 70 tuổi không thúc sự nghiệp, thi cử.
+
+**Sửa lỗi dữ liệu**
+- Mở link chia sẻ không còn ghi đè lá số của mình, không hỏi lại mỗi lần tải trang.
+- Mở gia phả ở hai tab không còn ghi đè nhau. Bộ nhớ đầy thì báo “CHƯA lưu được”.
+- Sổ lá số giữ tối đa 500 và báo khi đầy, không tự xóa lá số cũ.
+- Bài AI lưu riêng theo năm sinh âm và cách an Tứ Hóa, không lấy nhầm bài.
+- Mạng chậm hoặc máy chủ lỗi: trang mở bằng bản đã lưu sau 3,5 giây.
+
+**Tính năng mới**
+- Tab Tuổi hợp: tuổi xông đất đầu năm, chọn năm sinh con.
+- Tab Vận hạn và báo cáo: lời cho từng tháng. Báo cáo thêm Tứ Hóa của đại hạn (cùng cách tính với bản 1.37).
+- Nhắc sao lưu sau 30 ngày có thay đổi, báo khi có bản mới, ô tìm trong sổ lá số.
 
 ## v1.44: nền tối
 

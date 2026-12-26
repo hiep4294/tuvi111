@@ -61,9 +61,11 @@
     return { taoLuc: typeof o.taoLuc === "string" ? o.taoLuc : "", duLieu };
   }
 
-  // Gộp hai danh sách: giữ mục đang có, thêm mục chưa có. Mục có id thì so theo id, không thì so cả nội dung.
-  function gopDs(cu, moi) {
-    const dau = (x) => (x && typeof x === "object" && x.id ? `id:${x.id}` : JSON.stringify(x));
+  // Gộp hai danh sách: giữ mục đang có, thêm mục chưa có. Mục có id thì so theo id; sổ lá số so theo tên,
+  // ngày giờ sinh, giới tính (như khi bấm Lưu vào sổ); còn lại so cả nội dung.
+  function gopDs(cu, moi, khoa) {
+    const nguoi = (x) => JSON.stringify([String(x.name || "").trim().toLowerCase(), x.birthDate, Number(x.hour), Number(x.minute), Number(x.gender)]);
+    const dau = (x) => (x && typeof x === "object" && x.id ? `id:${x.id}` : khoa === "tuvi-so-la-so" && x && typeof x === "object" ? nguoi(x) : JSON.stringify(x));
     const co = new Set(cu.map(dau));
     return [...cu, ...moi.filter((x) => { const d = dau(x); if (co.has(d)) return false; co.add(d); return true; })];
   }
@@ -71,7 +73,7 @@
     const kq = { ...dangCo };
     for (const [k, v] of Object.entries(tep)) {
       if (!(k in kq)) kq[k] = v;
-      else if (loaiKhoa(k).kieu === "ds") kq[k] = JSON.stringify(gopDs(docJson(kq[k]), docJson(v)));
+      else if (loaiKhoa(k).kieu === "ds") kq[k] = JSON.stringify(gopDs(docJson(kq[k]), docJson(v), k));
     }
     return kq;
   }
@@ -105,6 +107,7 @@
     const a = Object.assign(document.createElement("a"), { href: url, download: `tuvi-sao-luu-${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}.json` });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
+    root.NhacSaoLuu?.daSaoLuu?.();
     bao("Đã tạo tệp sao lưu. Tệp có họ tên, ngày sinh, gia phả nên hãy cất ở nơi riêng tư.");
   }
   async function chonTep(e) {

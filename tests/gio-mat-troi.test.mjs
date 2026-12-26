@@ -45,5 +45,5 @@ test("mặc định tắt: ô chọn không đánh dấu sẵn, ô nhập và d�
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8"), app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
   assert.match(html, /<input type="checkbox" id="gioThat">/);
   assert.match(app, /callWorker\("generate", apGioThat\(parseForm\(\)\)\)/);
-  assert.match(app, /localStorage\.setItem\("tuvi-web-last-input", JSON\.stringify\(parseForm\(\)\)\)/);
+  assert.match(app, /ghiMay\("tuvi-web-last-input", JSON\.stringify\(\{ \.\.\.parseForm\(\), nam_luu: namHienTaiVN\(\) \}\)\)/);
 });

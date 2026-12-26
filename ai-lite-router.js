@@ -199,19 +199,31 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
     showClearChatGptButton(true);
   }
 
+  // Bài dán đi theo năm xem và cách an Tứ Hóa, cùng mã với bài AI.
+  const replyId = (chart) => root.HiepBaiAI?.maBai?.(chart) || String(chart.chart_id);
+  // Trước bản 1.45 bài dán chỉ ghi theo chart_id. Các bài đó đều dán trong năm 2026 nên chỉ nhận lại cho năm xem 2026, cách an mặc định.
+  function legacyReplyId(chart) {
+    const year = chart.annual?.year ?? chart.input?.annual_year;
+    const usual = (year == null || Number(year) === 2026) && (chart.input?.tu_hoa_method || "nam_phai_viet") === "nam_phai_viet";
+    return usual ? String(chart.chart_id) : "";
+  }
+
   function savedChatGptReply(chart) {
     if (chart.chart_id == null) return "";
-    try { return root.localStorage.getItem(CHATGPT_REPLY_PREFIX + chart.chart_id) || ""; }
-    catch (_) { return ""; }
+    try {
+      const legacy = legacyReplyId(chart);
+      return root.localStorage.getItem(CHATGPT_REPLY_PREFIX + replyId(chart))
+        || (legacy && root.localStorage.getItem(CHATGPT_REPLY_PREFIX + legacy)) || "";
+    } catch (_) { return ""; }
   }
 
   function storeChatGptReply(chart, text) {
     if (chart.chart_id == null) return false;
     try {
       const storage = root.localStorage;
-      const id = String(chart.chart_id);
+      const id = replyId(chart), legacy = legacyReplyId(chart);
       const key = CHATGPT_REPLY_PREFIX + id;
-      const recent = JSON.parse(storage.getItem(CHATGPT_RECENT_KEY) || "[]").filter((entry) => entry !== id);
+      const recent = JSON.parse(storage.getItem(CHATGPT_RECENT_KEY) || "[]").filter((entry) => entry !== id && entry !== legacy);
       if (text) {
         recent.unshift(id);
         for (const entry of recent.splice(CHATGPT_REPLY_LIMIT)) storage.removeItem(CHATGPT_REPLY_PREFIX + entry);
@@ -219,6 +231,8 @@ ${localReportText || root.OfflineReading.readingToText(root.OfflineReading.build
       } else {
         storage.removeItem(key);
       }
+      // Bỏ bản khóa cũ sau khi bản mới đã ghi được, để hết chỗ chứa cũng không mất bài.
+      if (legacy && legacy !== id) storage.removeItem(CHATGPT_REPLY_PREFIX + legacy);
       storage.setItem(CHATGPT_RECENT_KEY, JSON.stringify(recent));
       return true;
     } catch (_) {

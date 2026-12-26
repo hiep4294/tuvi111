@@ -5,7 +5,7 @@
   if (typeof window !== "undefined") window.SoLaSo = api;
 })(this, function () {
   const KHOA = "tuvi-so-la-so";
-  const TOI_DA = 100;
+  const TOI_DA = 500;
   const p2 = n => String(n).padStart(2, "0");
 
   function chuan(info) {
@@ -15,6 +15,7 @@
       hour: info.hour == null || info.hour === "" ? null : Number(info.hour),
       minute: info.minute == null || info.minute === "" ? null : Number(info.minute),
       annualYear: Number(info.annualYear), tuHoaMethod: String(info.tuHoaMethod || "nam_phai_viet"),
+      ...(Number(info.namLuu) ? { namLuu: Number(info.namLuu) } : {}),
     };
   }
 
@@ -29,7 +30,8 @@
     const h = chuan(info);
     if (!hopLe(h)) throw new Error("Ngày giờ sinh chưa hợp lệ");
     const con = (ds || []).filter(x => khoaTrung(x) !== khoaTrung(h));
-    return [h, ...con].slice(0, TOI_DA);
+    if (con.length === (ds || []).length && con.length >= TOI_DA) throw new Error(`Sổ đã đủ ${TOI_DA} hồ sơ. Hãy xóa bớt trước khi lưu người mới.`);
+    return [h, ...con];
   }
 
   const xoa = (ds, i) => (ds || []).filter((_, j) => j !== i);
@@ -45,7 +47,16 @@
       return Array.isArray(ds) ? ds.map(chuan).filter(hopLe) : [];
     } catch { return []; }
   }
-  const ghi = (storage, ds) => storage.setItem(KHOA, JSON.stringify(ds));
+  const ghi = (storage, ds) => {
+    try { storage.setItem(KHOA, JSON.stringify(ds)); } catch { throw new Error("Máy hết chỗ nên chưa lưu được vào sổ."); }
+  };
+
+  // Năm xem lúc lưu là năm đang sống thì sang năm mới mở lại phải xem năm mới. Hồ sơ cũ chưa ghi năm lưu đều lưu trong 2026.
+  const namKhiMo = (h, namNay) => (h.annualYear === (h.namLuu || 2026) ? namNay : h.annualYear);
+
+  // Lọc không phân biệt hoa thường và dấu.
+  const boDau = s => String(s).replace(/[đĐ]/g, "d").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const loc = (ds, chu) => { const t = boDau(chu || "").trim(); return ds.map((h, i) => ({ h, i })).filter(({ h }) => !t || boDau(nhan(h)).includes(t)); };
 
   function thongBao(msg) { if (typeof toast === "function") toast(msg); } // eslint-disable-line no-undef
 
@@ -57,6 +68,7 @@
     khung.className = "so-la-so";
     khung.id = "soLaSo";
     khung.innerHTML =
+      '<label id="soLaSoTimO" hidden>Tìm trong sổ <input id="soLaSoTim" type="search" autocomplete="off" placeholder="Tên hoặc ngày sinh"></label>' +
       '<label>Sổ lá số đã lưu <select id="soLaSoChon"></select></label>' +
       '<div class="so-la-so-nut">' +
       '<button class="secondary-button" type="button" id="soLaSoLuu">Lưu vào sổ</button>' +
@@ -66,22 +78,28 @@
     const chon = doc_.getElementById("soLaSoChon");
     const ve = () => {
       const ds = doc(win.localStorage);
-      chon.innerHTML = ds.length
-        ? ds.map((h, i) => `<option value="${i}"></option>`).join("")
-        : '<option value="">Chưa có hồ sơ nào</option>';
-      ds.forEach((h, i) => { chon.options[i].textContent = nhan(h); });
-      chon.disabled = !ds.length;
+      const o = doc_.getElementById("soLaSoTimO"), hien = ds.length > 8;
+      o.hidden = !hien;
+      const thay = loc(ds, hien ? doc_.getElementById("soLaSoTim").value : "");
+      chon.innerHTML = thay.length
+        ? thay.map(({ i }) => `<option value="${i}"></option>`).join("")
+        : `<option value="">${ds.length ? "Không có ai khớp" : "Chưa có hồ sơ nào"}</option>`;
+      thay.forEach(({ h }, k) => { chon.options[k].textContent = nhan(h); });
+      chon.disabled = !thay.length;
     };
+    doc_.getElementById("soLaSoTim").addEventListener("input", ve);
     doc_.getElementById("soLaSoLuu").addEventListener("click", () => {
       try {
-        ghi(win.localStorage, them(doc(win.localStorage), CS.docForm(doc_)));
+        ghi(win.localStorage, them(doc(win.localStorage), { ...CS.docForm(doc_), namLuu: win.namHienTaiVN?.() }));
+        doc_.getElementById("soLaSoTim").value = "";
         ve(); chon.value = "0"; thongBao("Đã lưu vào sổ lá số trên máy");
+        win.NhacSaoLuu?.daGhi?.();
       } catch (e) { thongBao(e.message); }
     });
     doc_.getElementById("soLaSoMo").addEventListener("click", () => {
       const h = doc(win.localStorage)[Number(chon.value)];
       if (!h || chon.value === "") return;
-      CS.dienForm(doc_, h);
+      CS.dienForm(doc_, { ...h, annualYear: namKhiMo(h, win.namHienTaiVN?.() || h.annualYear) });
       const nut = doc_.getElementById("generateButton");
       if (nut && !nut.disabled) nut.click();
       else thongBao("Đã điền hồ sơ, bấm Lập lá số khi sẵn sàng");
@@ -100,5 +118,5 @@
     window.addEventListener("DOMContentLoaded", () => gan(document, window));
   }
 
-  return { KHOA, TOI_DA, them, xoa, nhan, doc, chuan, hopLe, gan };
+  return { KHOA, TOI_DA, them, xoa, nhan, namKhiMo, loc, doc, chuan, hopLe, gan };
 });

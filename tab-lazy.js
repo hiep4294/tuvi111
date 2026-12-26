@@ -4,19 +4,19 @@
    gia-pha.js không nằm ở đây: thẻ "Hôm nay", lịch tháng và ô chọn người trong lich-ui.js dùng nó ngay khi mở trang. */
 (function (root) {
   "use strict";
-  const VAN_HAN = "van-han.js?v=1.3.0";
-  const TIEN_ICH_3 = ["huyen-khong.js?v=1.2.0", "than-so-hoc.js?v=1.0.0", "tien-ich-3-ui.js?v=1.36.0"];
+  const VAN_HAN = "van-han.js?v=1.45.0";
+  const TIEN_ICH_3 = ["huyen-khong.js?v=1.2.0", "than-so-hoc.js?v=1.45.0", "tien-ich-3-ui.js?v=1.36.0"];
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
     tracuu: ["tra-sao.js?v=1.0.0"],
     giosinh: ["gio-sinh.js?v=1.2.0"],
-    json: ["sao-luu.js?v=1.1.1"],
+    json: ["sao-luu.js?v=1.45.0"],
     laban: [VAN_HAN, "la-ban.js?v=1.0.0", "la-ban-ui.js?v=1.0.0", "lo-ban.js?v=1.0.0"], // nạp âm, ngũ hành lấy của van-han.js
     kinhdich: ["kinh-dich-hao.js?v=1.0.0", "kinh-dich-thoan.js?v=1.0.0", "kinh-dich.js?v=1.3.0"],
     xinxam: ["giai-xam.js?v=1.7.0"],
-    vankhan: [VAN_HAN, "van-khan.js?v=1.12.0"], // bài cúng sao giải hạn cần bảng sao của van-han.js
-    vanhan: [VAN_HAN, "van-han-ui.js?v=1.5.0"],
-    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.5.0", "hop-hon.js?v=1.36.0"],
+    vankhan: [VAN_HAN, "van-khan.js?v=1.45.0"], // bài cúng sao giải hạn cần bảng sao của van-han.js
+    vanhan: [VAN_HAN, "van-han-ui.js?v=1.45.0"],
+    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.45.0", "hop-hon.js?v=1.36.0"],
     huyenkhong: TIEN_ICH_3,
     thanso: TIEN_ICH_3,
   };

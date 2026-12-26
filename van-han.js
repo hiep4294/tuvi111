@@ -331,11 +331,39 @@
     return out;
   }
 
+  /* ---------- Xông đất, năm sinh con ---------- */
+  const XAU_CHI = /xung|hại|hình/i;
+  // So một năm sinh với một tuổi khác bằng đúng ba yếu tố của mục Tuổi hợp: mệnh, can, chi.
+  function soBaYeuTo(a, b, nhanA, nhanB) {
+    const r = xemTuoi({ year: a, label: nhanA }, { year: b, label: nhanB }, "lam_an");
+    return { diem: r.diem, items: r.items, chiXau: XAU_CHI.test(r.items[2].ket) };
+  }
+  /** Tuổi xông đất: so tuổi khách với tuổi chủ nhà và với năm mới. Khách từ 18 đến 75 tuổi mụ.
+   *  Chi xung, hại, hình với chủ nhà hoặc với năm mới thì loại. */
+  function xongDat(namSinhChu, year, minTuoi = 18, maxTuoi = 75) {
+    const ds = [];
+    for (let t = minTuoi; t <= maxTuoi; t++) {
+      const by = year - t + 1;
+      const chu = soBaYeuTo(by, namSinhChu, "khách", "chủ nhà"), nam = soBaYeuTo(by, year, "khách", "năm mới");
+      ds.push({ birthYear: by, canChi: canChiNam(by), tuoi: t, menh: napAm(by).ten, thang10: Math.round(((chu.diem + nam.diem) / 12) * 100) / 10, loai: chu.chiXau || nam.chiXau, chu: chu.items, nam: nam.items });
+    }
+    const hop = ds.filter((x) => !x.loai && x.thang10 >= 6).sort((a, b) => b.thang10 - a.thang10 || b.birthYear - a.birthYear);
+    const xung = (c) => mod(chiIdx(c) + 6, 12);
+    return { year, canChi: canChiNam(year), hop, tranh: [...new Set([CHI[xung(namSinhChu)], CHI[xung(year)]])] };
+  }
+  /** Năm sinh con: so tuổi con với tuổi bố và tuổi mẹ, mỗi bên ba yếu tố. */
+  function namSinhCon(namBo, namMe, fromYear, count = 10) {
+    return Array.from({ length: count }, (_, i) => {
+      const y = fromYear + i, bo = soBaYeuTo(y, namBo, "con", "bố"), me = soBaYeuTo(y, namMe, "con", "mẹ");
+      return { year: y, canChi: canChiNam(y), menh: napAm(y).ten, thang10: Math.round(((bo.diem + me.diem) / 12) * 100) / 10, bo: bo.items, me: me.items };
+    });
+  }
+
   const api = {
     VERSION, HANH, CAN, CHI, NAP_AM, CUU_DIEU, BAT_HAN,
     tuoiMu, canChiNam, napAm, quanHeHanh, hanhSinh, hanhDuocSinh, hanhKhac, hanhBiKhac,
     saoCuuDieu, CUNG_SAO, thaiTue, tamNguyen, batHan, tamTai, kimLau, hoangOc, vanHanNam, dauQuan, luuNhat,
-    soCan, soChi, soHanh, xemTuoi, namCuoi, xemLamNha, namLamNhaTot, muonTuoi,
+    soCan, soChi, soHanh, xemTuoi, namCuoi, xemLamNha, namLamNhaTot, muonTuoi, xongDat, namSinhCon,
     mauSoHop, goiYTen, phanHanhTen,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
