@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.60 (28/12/2026)
+
+- Giải xăm: thêm bộ Linh Tế Chân Quân Chú Sinh Đường 64 thẻ, chuyên hỏi việc cầu con và sinh nở, chép từ Chính Thống Đạo Tạng (bản Wikisource). Có thơ chữ Hán, hạng thẻ, âm Hán Việt, ý thơ và lời khuyên.
+- Chỉ có một nguồn; vài chữ bản nguồn chép nhầm rõ được ghi lại và đọc âm theo chữ đúng. Âm, ý thơ và lời khuyên do ứng dụng viết, chỉ để tham khảo.
+
 ## v1.59 (27/12/2026)
 
 - Giải xăm: thẻ hạng "Cát" và "Đại cát" (bộ Hồng Ân, 4 thẻ) nay có lời nhận xét như các thẻ tốt khác; trước đó bị trống.

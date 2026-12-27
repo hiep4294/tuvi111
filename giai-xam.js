@@ -17,12 +17,14 @@
     { ma: "nguyet-lao", ten: "Nguyệt Lão (100 thẻ cầu duyên)", soThe: 100, src: "xam-nguyet-lao.js?v=1.0.0", file: "./xam-nguyet-lao.js" },
     { ma: "giang-dong-vuong", ten: "Giang Đông Vương (100 thẻ, Đạo Tạng)", soThe: 100, src: "xam-giang-dong-vuong.js?v=1.0.0", file: "./xam-giang-dong-vuong.js" },
     { ma: "hong-an", ten: "Hồng Ân Chân Quân (53 thẻ, Đạo Tạng)", soThe: 53, src: "xam-hong-an.js?v=1.0.0", file: "./xam-hong-an.js" },
+    { ma: "chu-sinh-duong", ten: "Chú Sinh Đường (64 thẻ cầu con, Đạo Tạng)", soThe: 64, src: "xam-chu-sinh-duong.js?v=1.0.0", file: "./xam-chu-sinh-duong.js" },
   ];
 
   const HANG = {
     "Thượng": "Thẻ tốt: việc cầu dễ thuận, vẫn nên giữ lòng ngay và làm đến nơi đến chốn.",
     "Đại": "Thẻ tốt: việc cầu dễ thuận, vẫn nên giữ lòng ngay và làm đến nơi đến chốn.",
     "Cát": "Thẻ tốt: việc cầu dễ thuận, vẫn nên giữ lòng ngay và làm đến nơi đến chốn.",
+    "Bình": "Thẻ trung bình: được mất xen nhau, làm từ từ và cẩn thận thì ổn.",
     "Trung": "Thẻ trung bình: được mất xen nhau, làm từ từ và cẩn thận thì ổn.",
     "Hạ": "Thẻ chưa tốt: nên chậm lại, giữ mình, tránh việc lớn; xăm chỉ để tham khảo, đừng quá lo.",
   };
