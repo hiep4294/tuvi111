@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.59 (27/12/2026)
+
+- Giải xăm: thẻ hạng "Cát" và "Đại cát" (bộ Hồng Ân, 4 thẻ) nay có lời nhận xét như các thẻ tốt khác; trước đó bị trống.
+- Danh sách bộ xăm chia hai nhóm: bộ phổ biến ở đình, đền, chùa và bộ chép từ Chính Thống Đạo Tạng, dễ chọn trên điện thoại.
+
 ## v1.58 — Xăm Hồng Ân Linh Tế Chân Quân 53 thẻ (Đạo Tạng)
 
 - Tab Giải xăm có thêm bộ "Hồng Ân Chân Quân (53 thẻ, Đạo Tạng)": thơ chữ Hán, hạng thẻ, âm Hán Việt, ý thơ và lời khuyên.

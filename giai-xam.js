@@ -21,6 +21,8 @@
 
   const HANG = {
     "Thượng": "Thẻ tốt: việc cầu dễ thuận, vẫn nên giữ lòng ngay và làm đến nơi đến chốn.",
+    "Đại": "Thẻ tốt: việc cầu dễ thuận, vẫn nên giữ lòng ngay và làm đến nơi đến chốn.",
+    "Cát": "Thẻ tốt: việc cầu dễ thuận, vẫn nên giữ lòng ngay và làm đến nơi đến chốn.",
     "Trung": "Thẻ trung bình: được mất xen nhau, làm từ từ và cẩn thận thì ổn.",
     "Hạ": "Thẻ chưa tốt: nên chậm lại, giữ mình, tránh việc lớn; xăm chỉ để tham khảo, đừng quá lo.",
   };
