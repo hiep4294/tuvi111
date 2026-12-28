@@ -3,7 +3,7 @@ const CORE_ASSETS = [
   "./",
   "./index.html",
   "./goi-trang.css?v=1.0.43682348",
-  "./goi-trang.js?v=1.0.168517434",
+  "./goi-trang.js?v=1.0.216062726",
   "./goi-bo-may.js?v=1.0.77657256",
   "./giao-dien.js?v=1.0.71573027",
   "./tra-sao.js?v=1.0.91237749",
