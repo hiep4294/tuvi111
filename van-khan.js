@@ -40,6 +40,23 @@
   };
   const tinChu = (i) => `Tín chủ con là ${ten(i)}, ngụ tại ${noi(i)}.`;
 
+  const XAC_MINH = "Chưa xác minh: lời khấn do ứng dụng soạn theo lối khấn phổ biến, chưa đối chiếu với sách nghi lễ. Lệ mỗi vùng, mỗi chùa có thể khác.";
+  const diaChiLe = (i) => (i.noiMoi || "").trim() || TRONG;
+  const tenNguoiMat = (i) => {
+    const n = i.nguoiMat || {};
+    return [(n.quanHe || "").trim(), (n.ten || "").trim() || TRONG].filter(Boolean).join(" ");
+  };
+  const bienSoXe = (i) => (i.bienSo || "").trim();
+  const baiMoi = (ma, ten, goiY, loiLe, loiThua, loiNguyen) => ({
+    ma, ten,
+    goiY: () => goiY,
+    soan: (i) => [...MO, ...loiLe(i), `Hôm nay là ${ngayAm(i)}.`, tinChu(i),
+      loiThua(i), ...loiNguyen(i), ...KET],
+  });
+  const linh = () => THAN_LINH;
+  const tho = (i) => [...THAN_LINH, giaTien(i)];
+  const kinhLay = (vi) => () => [`Con kính lạy ${vi}.`];
+
   const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
   const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
   const canChi = (y) => `${CAN[(((y + 6) % 10) + 10) % 10]} ${CHI[(((y + 8) % 12) + 12) % 12]}`;
@@ -460,6 +477,122 @@
           ...KET];
       },
     })),
+    baiMoi("ram-thang-tu", "Lễ Phật Đản (Rằm tháng Tư)",
+      "Lễ thường vào Rằm tháng Tư âm lịch. Có thể dâng hoa tươi, quả và nước sạch theo hướng dẫn của chùa.", kinhLay("Đức Bổn Sư Thích Ca Mâu Ni Phật"),
+      (i) => `Nhân mùa Phật Đản, con đến ${noiLe(i)} dâng hoa và tưởng nhớ ngày Đức Phật đản sinh.`,
+      (i) => cauXin(i, "Nguyện học theo hạnh từ bi, biết lắng nghe, giữ lời chân thật và làm việc có ích.")),
+    baiMoi("ha-nguyen", "Rằm tháng Mười (Hạ nguyên, cơm mới)",
+      "Lễ Hạ nguyên thường vào Rằm tháng Mười âm lịch. Có thể dâng cơm mới, hương hoa và quả theo lệ nhà.", tho,
+      () => "Nhân tiết Hạ nguyên, con kính dâng cơm mới để tạ ơn trời đất và tưởng nhớ công sức người vun trồng.",
+      () => ["Kính mời gia tiên thụ hưởng. Con cháu xin quý trọng hạt gạo và biết sẻ chia khi được mùa no đủ."]),
+    baiMoi("ruoc-ong-ba", "Rước ông bà (30 Tết)",
+      "Thường làm vào chiều cuối năm âm lịch, ngày 30 hoặc 29 tháng Chạp. Có thể sửa mâm cơm và trà quả.", tho,
+      () => "Chiều cuối năm, con cháu sửa soạn mâm cơm, thắp hương kính mời ông bà, tổ tiên về sum họp đón Tết cùng gia đình.",
+      () => ["Cúi xin các cụ chứng giám tấm lòng con cháu. Chúng con nguyện giữ nếp hiếu thuận, thương yêu và đùm bọc nhau."]),
+    baiMoi("hoa-vang", "Hóa vàng, tiễn ông bà (mùng 3 Tết)",
+      "Nhiều nhà làm vào mùng 3 Tết, có nơi chọn ngày khác. Mâm cơm, hương hoa và trà quả tùy nếp nhà.", tho,
+      () => "Những ngày Tết vừa qua, con cháu đã kính mời các cụ về sum họp. Nay chúng con dâng mâm cơm, kính lễ tiễn ông bà, tổ tiên.",
+      () => ["Xin các cụ chứng giám lòng hiếu kính. Con cháu xin tiếp nối nề nếp gia đình trong năm mới."]),
+    baiMoi("don-tao", "Đón ông Táo về (đêm 30 Tết)",
+      "Thường làm vào đêm cuối năm âm lịch, tháng thiếu là đêm 29. Có thể dâng hương hoa, trà và quả.", linh,
+      () => "Đêm cuối năm, con thành tâm dâng hương hoa, kính đón Ngài Táo quân về coi sóc gian bếp.",
+      () => ["Cúi xin Ngài chứng giám. Con nguyện giữ bếp sạch sẽ, chăm lo bữa cơm và hòa khí trong nhà."]),
+    baiMoi("khai-xuan", "Khai xuân, mở hàng đầu năm",
+      "Làm vào buổi mở hàng đầu năm. Có thể bày hoa, quả và trà sạch ở nơi làm việc.", linh,
+      (i) => `Đầu xuân, con mở hàng tại ${diaChiLe(i)}, kính dâng trà quả trước án.`,
+      () => ["Cúi xin việc buôn bán thuận hòa. Con nguyện giữ chữ tín, đối đãi tử tế với khách hàng và bạn hàng."]),
+    baiMoi("cung-xe", "Cúng xe (mới mua hoặc đầu tháng)",
+      "Có thể làm khi nhận xe hoặc vào đầu tháng theo lệ nhà. Hương hoa, trà quả tùy điều kiện.", linh,
+      (i) => `Con dâng hương hoa, thành tâm thưa về chiếc xe${bienSoXe(i) ? ` biển số ${bienSoXe(i)}` : ""} dùng để đi lại và làm việc.`,
+      () => ["Cúi xin cho những chuyến đi được bình an. Con nguyện giữ xe cẩn thận, đi đúng luật và nhường nhịn người cùng đường."]),
+    baiMoi("ta-dat", "Tạ đất (cuối năm)",
+      "Có thể làm dịp cuối năm. Trà, quả và mâm cơm tùy nếp gia đình.", linh,
+      (i) => `Cuối năm, con sửa mâm lễ tại ${diaChiLe(i)}, kính tạ chư vị Thổ địa đã coi sóc nơi gia đình con cư ngụ.`,
+      () => ["Con nguyện chăm nom nhà đất sạch sẽ, sống hòa thuận với xóm giềng và gìn giữ nơi ở."]),
+    baiMoi("do-mai", "Cất nóc, đổ mái",
+      "Làm vào dịp cất nóc hoặc đổ mái. Có thể chuẩn bị hương hoa, nước sạch và quả.", linh,
+      (i) => `Nay đến việc cất nóc, đổ mái công trình tại ${diaChiLe(i)}, con dâng hương kính cáo chư vị Tôn thần.`,
+      () => ["Cúi xin cho thợ thầy làm việc cẩn trọng, người và vật liệu được an toàn, mái nhà bền vững."]),
+    baiMoi("sua-nha", "Sửa nhà, sửa bếp",
+      "Có thể làm trước buổi bắt đầu sửa. Lễ tùy nhà, thường có hoa, nước hoặc trà và quả.", linh,
+      (i) => `Nay con xin phép sửa sang nhà cửa hoặc gian bếp tại ${diaChiLe(i)} để việc ăn ở được gọn gàng, thuận tiện.`,
+      () => ["Cúi xin việc sửa chữa an toàn. Con xin thu xếp chu đáo và giữ gìn yên tĩnh cho xóm giềng."]),
+    baiMoi("chuyen-ban-tho", "Chuyển hoặc lập bàn thờ gia tiên",
+      "Làm khi bàn thờ đã được thu xếp trang nghiêm. Có thể dâng hoa tươi, nước sạch và quả.", tho,
+      (i) => `Con kính cáo việc chuyển hoặc lập bàn thờ gia tiên tại ${diaChiLe(i)}, xin được tiếp tục hương khói nơi đã dọn sẵn.`,
+      () => ["Kính mời các cụ chứng giám. Con cháu nguyện thường nhớ ơn nguồn cội và giữ nơi thờ tự sạch sẽ."]),
+    baiMoi("boc-bat-huong", "Bốc bát hương mới",
+      "Làm khi thu xếp bàn thờ. Hoa tươi, nước sạch và quả tùy nếp nhà.", tho,
+      (i) => `Tại ${diaChiLe(i)}, con thành tâm kính cáo việc đặt bát hương mới lên bàn thờ.`,
+      () => ["Kính xin chư vị Tôn thần và gia tiên chứng giám. Con xin chăm nom nơi thờ tự trang nghiêm và giữ gìn nếp kính lễ."]),
+    baiMoi("tra-nha", "Trả nhà, dời khỏi chỗ ở cũ",
+      "Có thể làm trước khi bàn giao nhà hoặc dọn đi. Trà và quả là đủ nếu gia đình muốn dâng lễ.", linh,
+      (i) => `Nay con sắp rời chỗ ở cũ tại ${diaChiLe(i)}, xin dâng trà quả kính cáo và tạ ơn chư vị Tôn thần nơi đây.`,
+      () => ["Con xin thu xếp nhà cửa gọn gàng, trả lại chỗ ở chu đáo và kính chúc người đến sau được an cư."]),
+    baiMoi("an-tang", "An táng (khấn thổ thần tại mộ)",
+      "Làm lúc an táng theo hướng dẫn của nơi quản trang. Có thể dùng hoa và nước sạch.", kinhLay("chư vị Sơn thần, Thổ địa cai quản khu mộ"),
+      (i) => `Tại ${noiLe(i)}, con kính cáo chư vị việc an táng ${tenNguoiMat(i)}, xin cho phần mộ được yên ổn.`,
+      (i) => cauXin(i, "Gia đình con xin giữ gìn phần mộ sạch sẽ, tôn trọng nơi an nghỉ của những người chung quanh.")),
+    baiMoi("cai-tang", "Sang cát, cải táng",
+      "Làm theo lịch và quy định của nghĩa trang. Có thể dâng hương hoa, trà hoặc nước sạch.", kinhLay("chư vị Sơn thần, Thổ địa cai quản khu mộ"),
+      (i) => `Tại ${noiLe(i)}, con dâng hương kính cáo việc sang cát cho ${tenNguoiMat(i)}, xin phép thu xếp nơi an nghỉ sau cùng.`,
+      (i) => cauXin(i, "Nguyện cho mọi việc được chu toàn, con cháu trên dưới đồng lòng và gìn giữ phần mộ về sau.")),
+    baiMoi("man-tang", "Mãn tang (hết tang)",
+      "Làm khi gia đình làm lễ hết tang theo nếp nhà. Có thể dâng cơm, hoa và nước sạch.", tho,
+      (i) => `Đến dịp mãn tang của ${tenNguoiMat(i)}, con cháu dâng hương kính cáo cùng gia tiên, tưởng nhớ những điều người đã dạy.`,
+      () => ["Nguyện người được an nghỉ. Con cháu xin tiếp tục thăm nom, đỡ đần nhau và giữ lòng tưởng nhớ."]),
+    baiMoi("cung-com", "Cúng cơm hằng ngày người mới mất",
+      "Có thể làm vào bữa cơm hằng ngày theo lệ gia đình. Một phần cơm và nước sạch là đủ.", tho,
+      (i) => `Đến bữa cơm hôm nay, con dâng một phần cơm, kính mời hương linh ${tenNguoiMat(i)} về thụ hưởng.`,
+      () => ["Con xin gửi lòng thương nhớ qua bữa cơm này và nguyện sống hòa thuận, chăm sóc những người còn ở bên mình."]),
+    baiMoi("thi-cu", "Cầu thi cử (Văn Miếu, đền thờ Văn Xương)",
+      "Có thể làm trước kỳ thi, theo lệ nơi thờ. Lễ tùy nơi, có thể dâng hoa hoặc quả.", kinhLay("chư vị được phụng thờ nơi đây và các bậc tiên hiền"),
+      (i) => `Trước kỳ thi, con đến ${noiLe(i)} dâng hương, tưởng nhớ người đã mở mang việc học.`,
+      (i) => cauXin(i, "Cúi xin cho con giữ lòng bình tĩnh, đọc kỹ đề và làm bài bằng sức học của mình. Con nguyện chăm chỉ ôn luyện, giữ lòng trung thực.")),
+    baiMoi("cau-con", "Cầu con",
+      "Có thể lễ tùy dịp và theo lệ nơi thờ. Hoa, quả và nước sạch là đủ nếu nơi lễ cho phép.", kinhLay("chư vị được phụng thờ nơi đây"),
+      (i) => `Con đến ${noiLe(i)}, dâng hương hoa, thành tâm thưa niềm mong mỏi có con của gia đình.`,
+      (i) => cauXin(i, "Cúi xin chứng giám lòng thành. Con nguyện cùng người thân chăm lo sức khỏe, kiên nhẫn và nâng đỡ nhau.")),
+    baiMoi("cau-an", "Cầu an đầu năm ở chùa",
+      "Thường làm đầu xuân hoặc theo lịch lễ của chùa. Có thể dâng hoa tươi, quả và nước sạch.", kinhLay("chư Phật, chư vị Bồ Tát"),
+      (i) => `Đầu năm, con đến ${noiLe(i)} lễ Phật, thành tâm cầu bình an cho gia đình và mọi người.`,
+      (i) => cauXin(i, "Nguyện giữ tâm bình thản, bớt nóng giận, biết chăm sóc người thân và giúp người khi có thể.")),
+    baiMoi("cau-sieu", "Cầu siêu cho người đã mất",
+      "Làm theo lịch của chùa hoặc dịp tưởng niệm. Có thể dâng hoa và phẩm vật chay.", kinhLay("Đức Phật A Di Đà, chư Phật và chư vị Bồ Tát"),
+      (i) => `Con đến ${noiLe(i)} dâng hoa, tụng niệm và tưởng nhớ ${tenNguoiMat(i)}.`,
+      (i) => cauXin(i, "Nguyện đem việc lành hồi hướng cho người đã khuất, cầu cho hương linh được an lành và người còn sống biết nâng đỡ nhau.")),
+    baiMoi("le-ta", "Lễ tạ cuối năm ở đền, chùa",
+      "Thường làm dịp cuối năm, theo giờ và lệ nơi lễ. Có thể dâng hoa, trà hoặc quả.", kinhLay("chư vị được phụng thờ nơi đây"),
+      (i) => `Cuối năm, con đến ${noiLe(i)} dâng lễ tạ, kính ghi nhớ những điều lành đã nhận được trong năm qua.`,
+      (i) => cauXin(i, "Con nguyện mang lòng biết ơn ấy vào việc chăm lo gia đình và giúp đỡ người khác.")),
+    baiMoi("phong-sinh", "Phóng sinh",
+      "Có thể làm tùy dịp. Hỏi nơi tổ chức về cách bảo vệ sinh cảnh, tránh mua con vật bị bắt để thả theo lễ.", kinhLay("chư Phật, chư vị Bồ Tát"),
+      (i) => `Tại ${noiLe(i)}, con thành tâm tưởng đến sự sống của muôn loài và xin nuôi dưỡng lòng từ.`,
+      (i) => cauXin(i, "Con nguyện tránh làm hại sinh vật, chăm gìn giữ môi trường sống và chỉ thả khi phù hợp với loài và nơi thả.")),
+    baiMoi("dia-tang", "Lễ Đức Địa Tạng",
+      "Có thể lễ theo lịch chùa, nhiều nơi làm vào cuối tháng Bảy âm lịch. Có thể dâng hoa và nước sạch.", kinhLay("Đức Địa Tạng Vương Bồ Tát"),
+      (i) => `Con đến ${noiLe(i)} lễ Đức Địa Tạng, tưởng nhớ hạnh nguyện cứu giúp những người đang chịu khổ.`,
+      (i) => cauXin(i, "Nguyện học hạnh kiên trì, biết an ủi người gặp mất mát và giúp đỡ người neo đơn.")),
+    baiMoi("quan-am", "Lễ Quán Thế Âm Bồ Tát",
+      "Nhiều chùa làm lễ vào ngày 19 tháng Hai, tháng Sáu và tháng Chín âm lịch. Có thể dâng hoa tươi hoặc quả.", kinhLay("Đức Đại Bi Quán Thế Âm Bồ Tát"),
+      (i) => `Con đến ${noiLe(i)} dâng hoa kính lễ, tưởng nhớ hạnh lắng nghe tiếng khổ của chúng sinh.`,
+      (i) => cauXin(i, "Nguyện tập lắng nghe, nói lời hòa nhã và giúp người trong lúc khó khăn.")),
+    baiMoi("ngoc-hoang", "Vía Ngọc Hoàng (mùng 9 tháng Giêng)",
+      "Lễ thường vào mùng 9 tháng Giêng âm lịch. Có thể dâng hương hoa, trà quả theo lệ nơi thờ.", kinhLay("Đức Ngọc Hoàng Thượng Đế cùng chư vị Tôn thần"),
+      (i) => `Nhân dịp vía Ngọc Hoàng, con đến ${noiLe(i)} kính dâng trà quả, cầu cho gia đình và xóm làng an hòa.`,
+      (i) => cauXin(i, "Con nguyện giữ lòng ngay thẳng, làm ăn lương thiện và biết san sẻ những gì mình có.")),
+    baiMoi("ca-ong", "Lễ Nghinh Ông (lăng Ông Nam Hải)",
+      "Ngày Nghinh Ông tùy làng biển. Nên theo lịch của lăng và dâng lễ theo lệ địa phương.", kinhLay("Đức Ông Nam Hải cùng chư vị được thờ tại lăng"),
+      (i) => `Nhân dịp Nghinh Ông, con đến ${noiLe(i)} dâng hương, tưởng nhớ ơn cứu giúp người gặp nạn ngoài khơi theo lời truyền của làng biển.`,
+      (i) => cauXin(i, "Cầu cho người đi biển được bình an. Con nguyện để tâm đến thời tiết, giữ gìn biển sạch và cùng nhau giúp người gặp nạn.")),
+    baiMoi("hai-ba-trung", "Lễ đền Hai Bà Trưng",
+      "Ngày hội tùy từng đền. Có thể dâng hoa và hương theo hướng dẫn của nơi thờ.", kinhLay("Hai Bà Trưng, Trưng Trắc và Trưng Nhị, cùng các bậc tiền nhân"),
+      (i) => `Con đến ${noiLe(i)} dâng hương, kính tưởng nhớ công đức Hai Bà Trưng cùng những người theo Hai Bà dựng nghĩa.`,
+      (i) => cauXin(i, "Con nguyện ghi nhớ lịch sử quê hương, sống có trách nhiệm và vun đắp tình nghĩa với đồng bào.")),
+    baiMoi("hung-vuong", "Lễ Giỗ Tổ Hùng Vương (mùng 10 tháng Ba)",
+      "Giỗ Tổ vào mùng 10 tháng Ba âm lịch. Có thể dâng hương, hoa hoặc lễ vật theo hướng dẫn của nơi thờ.", kinhLay("các Vua Hùng và chư vị Tiên tổ"),
+      (i) => `Nhân ngày Giỗ Tổ, con đến ${noiLe(i)} dâng hương, tưởng nhớ công lao dựng nước của các bậc Tiên tổ.`,
+      (i) => cauXin(i, "Con nguyện giữ lòng biết ơn nguồn cội, sống hòa thuận và góp sức gìn giữ quê hương.")),
   ];
 
   function timBai(ma) { return BAI.find((b) => b.ma === ma) || null; }
@@ -467,7 +600,7 @@
   function soan(ma, info) {
     const b = timBai(ma);
     if (!b) return null;
-    return { tieuDe: `Văn khấn ${b.ten}`, dong: b.soan(info), goiY: b.goiY ? b.goiY(info) : "" };
+    return { tieuDe: `Văn khấn ${b.ten}`, dong: b.soan(info), goiY: b.goiY ? b.goiY(info) : "", xacMinh: XAC_MINH };
   }
   function vanBan(bai) { return [bai.tieuDe.toUpperCase(), "", ...bai.dong].join("\n"); }
 
@@ -505,11 +638,15 @@
   /* ---------- Giao diện ---------- */
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // Bài văn khấn hợp với ngày âm lịch (chỉ các ngày lễ cố định).
-  const LE_CO_DINH = { "1/1": ["mung1-tet"], "10/1": ["via-than-tai"], "15/1": ["ram-gieng"], "3/3": ["han-thuc"], "5/5": ["doan-ngo"], "15/7": ["vu-lan", "co-hon"], "15/8": ["trung-thu"], "23/12": ["tien-tao"] };
+  const LE_CO_DINH = {
+    "1/1": ["mung1-tet"], "3/1": ["hoa-vang"], "9/1": ["ngoc-hoang"], "10/1": ["via-than-tai"], "15/1": ["ram-gieng"],
+    "3/3": ["han-thuc"], "10/3": ["hung-vuong"], "15/4": ["ram-thang-tu"], "5/5": ["doan-ngo"],
+    "15/7": ["vu-lan", "co-hon"], "15/8": ["trung-thu"], "15/10": ["ha-nguyen"], "23/12": ["tien-tao"],
+  };
   // ngayMai: âm lịch của hôm sau, để biết ngày cuối năm (29 hay 30 Tết).
   function baiTheoNgay(lunar, ngayMai) {
     if (!lunar) return [];
-    if (ngayMai && ngayMai.day === 1 && ngayMai.month === 1 && !lunar.leap) return ["tat-nien", "giao-thua-ngoai", "giao-thua-trong"];
+    if (ngayMai && ngayMai.day === 1 && ngayMai.month === 1 && lunar.month === 12 && !lunar.leap) return ["tat-nien", "giao-thua-ngoai", "giao-thua-trong", "ruoc-ong-ba", "don-tao"];
     const ds = (!lunar.leap && LE_CO_DINH[`${lunar.day}/${lunar.month}`]) || []; // lễ và ngày giỗ chỉ tính ở tháng thường, không lặp lại ở tháng nhuận
     if (ds.length) return ds.slice();
     return lunar.day === 1 || lunar.day === 15 ? ["mung1-ram"] : [];
@@ -535,18 +672,14 @@
   }
   const NHOM = [
     ["Ngày thường, mùng Một, ngày Rằm", ["mung1-ram", "gia-tien", "tho-cong", "sao-giai-han"]],
-    ["Tết và lễ trong năm", ["tien-tao", "tat-nien", "giao-thua-ngoai", "giao-thua-trong", "mung1-tet", "via-than-tai", "ram-gieng", "han-thuc", "doan-ngo", "vu-lan", "co-hon", "trung-thu"]],
-    ["Người đã mất, dòng họ", ["gio", "chung-that", "thanh-minh", "gio-to", "bao-to"]],
-    ["Việc trong nhà", ["cung-mu", "nhap-trach", "dong-tho", "khai-truong"]],
-    ["Đi lễ đình, đền, chùa", ["le-phat", "duc-ong", "thanh-hoang", "thanh-mau", "thanh-tran", "quan-thanh", "thien-hau", "ba-chua-xu", "ba-chua-kho", "mieu-tho-dia"]],
+    ["Tết và lễ trong năm", ["tien-tao", "ta-dat", "tat-nien", "ruoc-ong-ba", "don-tao", "giao-thua-ngoai", "giao-thua-trong", "mung1-tet", "hoa-vang", "ngoc-hoang", "via-than-tai", "ram-gieng", "han-thuc", "hung-vuong", "ram-thang-tu", "doan-ngo", "vu-lan", "co-hon", "trung-thu", "ha-nguyen"]],
+    ["Người đã mất, dòng họ", ["gio", "chung-that", "cung-com", "an-tang", "cai-tang", "man-tang", "thanh-minh", "gio-to", "bao-to"]],
+    ["Việc trong nhà", ["cung-mu", "nhap-trach", "dong-tho", "do-mai", "sua-nha", "chuyen-ban-tho", "boc-bat-huong", "tra-nha", "khai-truong", "khai-xuan", "cung-xe"]],
+    ["Đi lễ đình, đền, chùa", ["le-phat", "duc-ong", "thanh-hoang", "thanh-mau", "thanh-tran", "quan-thanh", "thien-hau", "ba-chua-xu", "ba-chua-kho", "mieu-tho-dia", "thi-cu", "cau-con", "cau-an", "cau-sieu", "le-ta", "phong-sinh", "dia-tang", "quan-am", "ca-ong", "hai-ba-trung"]],
   ];
   function nhomBai() {
     const theoMa = new Map(BAI.map((b) => [b.ma, b]));
-    const daXep = new Set();
-    const ra = NHOM.map(([ten, ds]) => ({ ten, bai: ds.filter((ma) => theoMa.has(ma)).map((ma) => { daXep.add(ma); return theoMa.get(ma); }) })).filter((g) => g.bai.length);
-    const con = BAI.filter((b) => !daXep.has(b.ma));
-    if (con.length) ra.push({ ten: "Khác", bai: con });
-    return ra;
+    return NHOM.map(([ten, ds]) => ({ ten, bai: ds.map((ma) => theoMa.get(ma)) }));
   }
 
   function ganGiaoDien() {
@@ -576,14 +709,20 @@
     let hienTai = null;
     const ve = () => {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($("vkNgay").value);
-      if (!m || !L) { $("vkVanBan").innerHTML = ""; return; }
       document.querySelectorAll("#vkForm [data-bai]").forEach((x) => { x.hidden = !x.dataset.bai.split(" ").includes(chon.value); });
       if ($("vkViecBao")?.value !== "khac") { const o = $("vkViecKhac")?.closest("label"); if (o) o.hidden = true; }
+      if (!m || !L) {
+        hienTai = null;
+        $("vkVanBan").innerHTML = "";
+        $("vkXacMinh").hidden = true;
+        $("vkGoiY").textContent = "";
+        return;
+      }
       const lunar = L.solarToLunar(Number(m[3]), Number(m[2]), Number(m[1]));
       const info = { hoTen: $("vkTen").value, diaChi: $("vkDiaChi").value, viec: $("vkViec")?.value || "", lunar, canChiNam: L.canChiName(L.canChiYear(lunar.year)),
         dongHo: $("vkDongHo")?.value || "", thuyTo: $("vkThuyTo")?.value || "", nhaTho: $("vkNhaTho")?.value || "", viecBao: $("vkViecBao")?.value || "", tuan: $("vkTuan")?.value || "49", tenBe: $("vkTenBe")?.value || "", leBe: $("vkLeBe")?.value || "" };
       if (chon.value === "bao-to" && info.viecBao === "khac") info.viecBao = $("vkViecKhac")?.value || "";
-      if (["gio", "thanh-minh", "chung-that"].includes(chon.value)) {
+      if (["gio", "thanh-minh", "chung-that", "an-tang", "cai-tang", "man-tang", "cung-com", "cau-sieu"].includes(chon.value)) {
         const p = dsMat.find((x) => x.id === $("vkNguoiMat").value);
         info.nguoiMat = { ten: p ? p.ten : $("vkTenMat").value, quanHe: $("vkQuanHe").value, ngayAm: p ? p.ngayAm : null, lan: p && p.ngayAm ? lanGio(p.ngayAm.year, lunar.year) : null };
         $("vkTenMatWrap").hidden = Boolean(p);
@@ -597,8 +736,10 @@
         }
       }
       info.noiLe = $("vkNoiLe")?.value || ""; info.cau = $("vkCau")?.value || "";
+      if (["nhap-trach", "khai-truong", "dong-tho", "khai-xuan", "ta-dat", "do-mai", "sua-nha", "chuyen-ban-tho", "boc-bat-huong", "tra-nha"].includes(chon.value)) info.noiMoi = $("vkNoiMoi").value;
+      if (chon.value === "cung-xe") info.bienSo = $("vkBienSo").value;
       if (["nhap-trach", "khai-truong", "dong-tho"].includes(chon.value)) {
-        info.noiMoi = $("vkNoiMoi").value; info.tenCoSo = $("vkTenCoSo").value; info.congViec = $("vkCongViec").value;
+        info.tenCoSo = $("vkTenCoSo").value; info.congViec = $("vkCongViec").value;
         try { info.danhGiaNgay = L.analyzeDay(Number(m[3]), Number(m[2]), Number(m[1])).ratingText; } catch (_) { /* bỏ qua */ }
       }
       const V = root.VanHan;
@@ -612,6 +753,8 @@
       }
       const bai = soan(chon.value, info);
       hienTai = bai;
+      $("vkXacMinh").textContent = bai.xacMinh;
+      $("vkXacMinh").hidden = false;
       $("vkVanBan").innerHTML = `<h2>${esc(bai.tieuDe)}</h2>${bai.dong.map((d) => `<p>${esc(d)}</p>`).join("")}`;
       const mai = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + 1);
       const leNgay = baiTheoNgay(lunar, L.solarToLunar(mai.getDate(), mai.getMonth() + 1, mai.getFullYear())).filter((ma) => ma !== chon.value).map((ma) => timBai(ma)).filter(Boolean);

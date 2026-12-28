@@ -2,6 +2,15 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.72 (28/12/2026)
+
+**Nhãn xác minh:** mỗi thẻ xăm, bài khấn, di tích, vị thần và điển tích ghi rõ "Chưa xác minh" kèm lý do, hoặc "Đã đối chiếu hai nguồn".
+
+- Giải xăm: thêm 4 bộ, 177 thẻ: Chú Sinh Nương Nương (30), Huyền Thiên Thượng Đế (49), Thổ Địa Phúc Đức Chính Thần (32), Bảo Sinh Đại Đế (66). Thơ chép đúng goodfate.tw, chỉ có một nguồn; chữ nghi chép sai ghi ở dòng Dị bản.
+- Văn khấn: thêm 29 bài do ứng dụng soạn (Phật Đản, Hạ nguyên, rước ông bà, hóa vàng, tạ đất, cất nóc, bốc bát hương, an táng, cải táng, mãn tang, cầu an, cầu siêu, vía Ngọc Hoàng, Nghinh Ông, Giỗ Tổ Hùng Vương…).
+- Văn cúng cổ: 5 bài mẫu và trình tự làm lễ trong "Gia lễ giản yếu" của Dương Bá Trạc, kèm cách xưng hô; "Văn tế thập loại chúng sinh" của Nguyễn Du đủ 184 câu. Lời theo bản Wikisource.
+- Tab mới **Đình đền chùa**: di tích, thần Phật được thờ, điển tích; tìm không cần dấu, có link nguồn và nút mở bài khấn. Nội dung viết lại từ Wikipedia tiếng Việt.
+
 ## v1.71 (28/12/2026)
 
 **Mở trang nhanh hơn**

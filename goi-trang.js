@@ -2616,7 +2616,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.71";
+const WEB_VERSION = "1.72";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3561,7 +3561,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.71").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.72").catch(()=>{});
 });
 
 
@@ -6626,7 +6626,7 @@ try { (function () {
 
 /* tab-lazy.js */
 try { (function () {
-/* Tải mô-đun của từng tab khi người dùng mở tab đó (hoặc mở đường link #xam=, #vankhan=),
+/* Tải mô-đun của từng tab khi người dùng mở tab đó (hoặc mở đường link #xam=, #vankhan=, #ditich=),
    để trang đầu vào nhanh hơn. Sau khi trang tải xong và máy rảnh, các mô-đun còn lại được nạp nền,
    nên mở tab về sau vẫn tức thì. Khi đổi phiên bản một mô-đun dưới đây, sửa luôn số ?v= ở đây.
    gia-pha.js không nằm ở đây: thẻ "Hôm nay", lịch tháng và ô chọn người trong lich-ui.js dùng nó ngay khi mở trang. */
@@ -6641,14 +6641,15 @@ try { (function () {
     json: ["sao-luu.js?v=1.0.180049269"],
     laban: [VAN_HAN, "la-ban.js?v=1.0.39446734", "la-ban-ui.js?v=1.0.77058147", "lo-ban.js?v=1.0.218562832"], // nạp âm, ngũ hành lấy của van-han.js
     kinhdich: ["kinh-dich-hao.js?v=1.0.16482237", "kinh-dich-thoan.js?v=1.0.32048938", "kinh-dich-tuong.js?v=1.0.70094602", "kinh-dich.js?v=1.0.158228214"],
-    xinxam: ["giai-xam.js?v=1.0.197295071"],
-    vankhan: [VAN_HAN, "van-khan.js?v=1.0.205587772", "hat-van.js?v=1.0.32301426"], // bài cúng sao giải hạn cần bảng sao của van-han.js
+    xinxam: ["giai-xam.js?v=1.0.168102829"],
+    vankhan: [VAN_HAN, "van-khan.js?v=1.0.128585232", "hat-van.js?v=1.0.32301426", "van-co.js?v=1.0.187851461"], // bài cúng sao giải hạn cần bảng sao của van-han.js
+    ditich: ["dinh-den-chua-data.js?v=1.0.171520031", "dinh-den-chua.js?v=1.0.257351977"],
     vanhan: [VAN_HAN, "van-han-ui.js?v=1.0.168491634"],
     tuoihop: [VAN_HAN, "van-han-ui.js?v=1.0.168491634", "hop-hon.js?v=1.0.126362861"],
     huyenkhong: TIEN_ICH_3,
     thanso: TIEN_ICH_3,
   };
-  const THEO_HASH = [[/^#xam=/, "xinxam"], [/^#vankhan=/, "vankhan"], [/^#laban$/, "laban"]];
+  const THEO_HASH = [[/^#xam=/, "xinxam"], [/^#vankhan=/, "vankhan"], [/^#ditich=/, "ditich"], [/^#laban$/, "laban"]];
   const dangTai = {}, daNap = {};
 
   // Mô-đun dùng chung nhiều tab chỉ gắn thẻ <script> một lần; tải lỗi thì lần mở sau được thử lại.

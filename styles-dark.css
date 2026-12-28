@@ -10,6 +10,8 @@ html.toi {
   --shadow:0 12px 35px rgba(0,0,0,.35);
 }
 html.toi body { background:#171311; color:var(--ink); }
+html.toi .xac-minh.chua { color: #f0c67a; }
+html.toi .xac-minh.du { color: #86efac; }
 html.toi .topbar { background:linear-gradient(125deg,#2a1210,#4b201d 60%,#5e3220); }
 
 /* Mặt nền sáng đổi sang nền tối */
