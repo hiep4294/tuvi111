@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.77 (29/12/2026)
+
+- Sao ngày: thêm sao tốt **Ngũ hợp** (ngày Dần, Mão: tốt cho cưới hỏi, gặp gỡ, ký kết, giao dịch) và sao xấu **Ngũ ly (Trừ thần)** (ngày Thân, Dậu: kỵ cưới hỏi, ký kết; riêng tẩy uế, giải trừ thì hợp). Theo 欽定協紀辨方書 quyển 5, 9 và 選擇要略; hai bản khớp.
+
 ## v1.76 (29/12/2026)
 
 - Lịch ngày tốt: thêm dòng **Tốt khác** với ngày **Mẫu thương** (tốt cho chăn nuôi, trồng trọt): xuân Hợi Tý, hạ Dần Mão, thu Thìn Tuất Sửu Mùi, đông Thân Dậu; trong 18 ngày thổ vượng trước bốn lập thì là Tỵ Ngọ. Theo 欽定協紀辨方書 quyển 1, 5 và 選擇要略, hai bản khớp. Không cộng vào điểm ngày.
