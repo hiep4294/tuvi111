@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.64 (28/12/2026)
+
+- Giải xăm: thêm bộ **Huyền Chân Linh Ứng 365 thẻ** (玄真靈應寶籤, Chính Thống Đạo Tạng), bộ Đạo Tạng cuối cùng còn thiếu. Thẻ chia theo 12 giờ (mỗi giờ 30 thẻ) và 5 thẻ Ngũ hành; mỗi thẻ có tên, hạng, bài thơ năm chữ, âm Hán Việt, ý thẻ và lời khuyên. Lời thẻ chép đúng bản Wikisource, có kiểm thử khớp từng chữ; chỉ có một nguồn nên ghi rõ trong ứng dụng. Lời giải văn xuôi của bản gốc chưa đưa vào.
+
 ## v1.63 (28/12/2026)
 
 - Giải xăm: thêm bộ **Tứ Thánh Chân Quân 49 thẻ** (四聖真君靈籤, Chính Thống Đạo Tạng). Mỗi thẻ có ba bài thơ bảy chữ, hạng (thượng thượng, đại cát, trung bình, hạ hạ), tên thẻ, âm Hán Việt, ý thẻ và ý lời Thánh ý. Lời thẻ chép đúng bản Wikisource, có kiểm thử khớp từng chữ; chỉ có một nguồn nên ghi rõ trong ứng dụng.
