@@ -3,7 +3,7 @@
  * Lời giải là tóm tắt ngắn tự biên soạn, chỉ để tham khảo. */
 (function (root) {
   "use strict";
-  const VERSION = "1.7.0";
+  const VERSION = "1.8.0";
 
   // Bát quái theo số Tiên thiên. lines: hào 1 (dưới) → hào 3 (trên), 1 = dương.
   const QUAI = {
@@ -445,7 +445,7 @@
   }
 
   // Thuyết quái truyện: một mục gập dưới danh sách 64 quẻ, nội dung chỉ dựng khi mở.
-  // Hệ từ thượng: cùng cách hiện như Thuyết quái.
+  // Hệ từ thượng, hạ: cùng cách hiện như Thuyết quái.
   function moHeTu(e) {
     const d = e.target;
     if (!d.open || d.querySelector(".kd-tq-body")) return;
@@ -463,6 +463,7 @@
     if (!el("tab-kinhdich")) return;
     el("kdThuyetQuai")?.addEventListener("toggle", moThuyetQuai);
     el("kdHeTuThuong")?.addEventListener("toggle", moHeTu);
+    el("kdHeTuHa")?.addEventListener("toggle", moHeTu);
     el("kdTimeButton").addEventListener("click", () => {
       const p = ngayGio(new Date());
       lapQue(maiHoaThoiGian(p.yearChi, p.lunar.month, p.lunar.day, p.hourChi));

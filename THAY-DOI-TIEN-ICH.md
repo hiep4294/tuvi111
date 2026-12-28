@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.69 (28/12/2026)
+
+- Kinh Dịch: thêm mục **Hệ từ hạ truyện** (繫辭下傳, 9 chương) dưới Hệ từ thượng: các thánh nhân lấy ý quẻ làm lưới, cày, chợ, thuyền, nhà, chữ viết; chín quẻ bàn về đức; lời Khổng Tử bàn các hào. Có chữ Hán, âm Hán Việt và nghĩa; chữ Hán khớp từng dòng bản Wikisource. Đến đây đủ Thập Dực.
+
 ## v1.68 (28/12/2026)
 
 - Kinh Dịch: thêm mục **Hệ từ thượng truyện** (繫辭上傳, 12 chương) dưới Thuyết quái, gồm Thái cực sinh Lưỡng nghi, phép bói cỏ thi (số Đại diễn), lời Khổng Tử bàn các hào; có chữ Hán, âm Hán Việt và nghĩa. Chữ Hán khớp từng dòng bản Wikisource, nội dung chỉ dựng khi mở.
