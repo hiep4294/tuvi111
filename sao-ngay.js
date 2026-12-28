@@ -20,6 +20,8 @@
     ["thien-duc", "Thiên đức", "Tốt mọi việc, giảm bớt sao xấu", co(bang("Đinh Thân Nhâm Tân Hợi Giáp Quý Dần Bính Ất Tỵ Canh")), "rat"],
     ["nguyet-duc", "Nguyệt đức", "Tốt mọi việc, nhất là cầu phúc, sửa nhà", co(bang("Bính Giáp Nhâm Canh")), "rat"],
     ["thien-xa", "Thiên xá", "Ngày xá tội: tốt cho cúng lễ, giải oan, hòa giải", mua(["Mậu Dần", "Giáp Ngọ", "Mậu Thân", "Giáp Tý"]), "rat"],
+    // Nguyệt không: can ngày đối với Nguyệt đức; theo 欽定協紀辨方書 (quyển 5) và 選擇要略; tests/fixtures/nguyet-khong-nguon.txt.
+    ["nguyet-khong", "Nguyệt không", "Tốt cho bàn mưu tính kế, dâng thư trình bày", co(bang("Nhâm Canh Bính Giáp"))],
     ["thien-duc-hop", "Thiên đức hợp", "Tốt mọi việc", co(bang("Nhâm Tỵ Đinh Bính Dần Kỷ Mậu Hợi Tân Canh Thân Ất"))],
     ["nguyet-duc-hop", "Nguyệt đức hợp", "Tốt mọi việc, tránh kiện tụng", co(bang("Tân Kỷ Đinh Ất"))],
     ["nguyet-an", "Nguyệt ân", "Tốt mọi việc", co(bang("Bính Đinh Canh Kỷ Mậu Tân Nhâm Quý Canh Ất Giáp Tân"))],
@@ -111,7 +113,7 @@
     return CHI.map((chi, i) => ({ chi, gio: GIO[i], ...LTP[mod(ngayAm + thangAm + (i % 6) + 1 - 2, 6)] }));
   }
 
-  const api = { VERSION: "1.2.0", CAN, CHI, TOT, XAU, saoNgay, banhTo, gioLyThuanPhong, LTP };
+  const api = { VERSION: "1.3.0", CAN, CHI, TOT, XAU, saoNgay, banhTo, gioLyThuanPhong, LTP };
   root.SaoNgay = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof self !== "undefined" ? self : this);
