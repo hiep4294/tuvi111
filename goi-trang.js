@@ -2616,7 +2616,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.75";
+const WEB_VERSION = "1.76";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3561,7 +3561,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.75").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.76").catch(()=>{});
 });
 
 
@@ -4431,7 +4431,7 @@ try { (function () {
 (function (root) {
   "use strict";
 
-  const VERSION = "1.7.0";
+  const VERSION = "1.8.0";
   // Sao trong ngày nằm ở sao-ngay.js (nạp trước); thiếu tệp đó thì vẫn xem được ngày, chỉ không có phần sao.
   const SN = root.SaoNgay || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./sao-ngay.js") : null);
   const DC = root.DongCong || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./dong-cong.js") : null);
@@ -4827,6 +4827,18 @@ try { (function () {
     return { so: k, ...q, cung: q.ten, huongTot: huong.filter((x) => x.tot), huongXau: huong.filter((x) => !x.tot) };
   }
 
+  /* Mẫu thương (母倉) theo Hiệp kỷ biện phương thư (協紀辨方書, quyển 5) và Tuyển trạch yếu lược (選擇要略), hai bản khớp:
+     xuân Hợi Tý, hạ Dần Mão, thu Thìn Tuất Sửu Mùi, đông Thân Dậu; trong 18 ngày thổ vượng trước bốn lập (quyển 1) thì dùng Tỵ Ngọ.
+     Mùa tính theo tiết khí (từ Lập xuân, Lập hạ, Lập thu, Lập đông). Chỉ để tham khảo, không cộng vào điểm ngày. */
+  const MAU_THUONG = [[11, 0], [2, 3], [4, 10, 1, 7], [8, 9]];
+  const muaTiet = (jd) => Math.floor(((TIET_KHI.indexOf(tietKhi(jd)) - 21 + 24) % 24) / 6); // 0 xuân … 3 đông
+  const thoVuong = (jd) => muaTiet(jd + 18) !== muaTiet(jd); // một trong bốn lập rơi vào 18 ngày tới
+  function catKhac(jd, day) {
+    const tv = thoVuong(jd);
+    const chi = tv ? [5, 6] : MAU_THUONG[muaTiet(jd)];
+    return chi.includes(day.chi) ? [{ ten: "Mẫu thương", y: `Tốt cho chăn nuôi, trồng trọt${tv ? " (đang trong 18 ngày thổ vượng)" : ""}.` }] : [];
+  }
+
   /* ---------- Phân tích một ngày ---------- */
   // Ngày kỵ khác theo Ngọc Hạp Ký (玉匣記, bản Wikisource), chỉ lấy mục có nguồn thứ hai khớp:
   // Thập ác (vô lộc) và Thượng sóc khớp Hiệp kỷ biện phương thư (協紀辨方書, quyển 9); Tứ ly, Tứ tuyệt khớp cùng quyển;
@@ -4944,6 +4956,7 @@ try { (function () {
       sao: { ten: tu[0], day: `${tu[0]} ${tu[1]}`, cat: tu[2] > 0, tho: thoTu(tuIndex(jd)) },
       ky,
       kyKhac: kyNgocHap(jd, day, year, lunar),
+      catKhac: catKhac(jd, day),
       saoNgay,
       banhTo: SN ? SN.banhTo(day.can, day.chi) : [],
       gioXuatHanh: SN ? SN.gioLyThuanPhong(lunar.day, lunar.month) : [],
@@ -5018,7 +5031,7 @@ try { (function () {
   }
 
   const api = {
-    VERSION, CAN, CHI, TRUC, MUC_DICH, THO_TU, thoTu, kyNgocHap,
+    VERSION, CAN, CHI, TRUC, MUC_DICH, THO_TU, thoTu, kyNgocHap, catKhac, thoVuong,
     jdFromDate, jdToDate, solarToLunar, amLichLucSinh, lunarToSolar, lunarMonthLength,
     canChiDay, canChiMonth, canChiYear, canChiName: name,
     gioHoangDao, gioHienTai, icsNgay, analyzeDay, scanRange, tietKhi,
@@ -5375,6 +5388,7 @@ ${a.dongCong ? `        <dt>Đổng Công</dt><dd>${esc(a.dongCong.nhan)}${a.don
         <dt>Tiết khí</dt><dd>${esc(a.tietKhi)}</dd>
         <dt>Ngày kỵ</dt><dd>${esc(ky)}</dd>
 ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${esc(k.ten)}: ${esc(k.y)}`).join("<br>")} <span class="lich-note">Theo Ngọc Hạp Ký; tham khảo, không cộng vào điểm ngày.</span></dd>
+` : ""}${a.catKhac?.length ? `        <dt>Tốt khác</dt><dd>${a.catKhac.map((k) => `${esc(k.ten)}: ${esc(k.y)}`).join("<br>")} <span class="lich-note">Theo Hiệp kỷ biện phương thư; tham khảo, không cộng vào điểm ngày.</span></dd>
 ` : ""}        <dt>Tuổi</dt><dd>${esc(tuoi)}</dd>
         <dt>Giờ hoàng đạo</dt><dd>${esc(gio)}</dd>
         <dt>Xuất hành</dt><dd>Hỷ thần hướng ${esc(a.xuatHanh.hyThan)}, Tài thần hướng ${esc(a.xuatHanh.taiThan)}</dd>
