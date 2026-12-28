@@ -2,6 +2,12 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.73
+
+- Đình đền chùa: thêm 45 truyện cổ theo "Nam Hải dị nhân liệt truyện" và "Lĩnh Nam chích quái"; 5 truyện khớp ở cả hai sách ghi "Đã đối chiếu hai nguồn".
+- Mục mới **Tục lệ**: 46 tục đầu thế kỷ 20 theo "Việt Nam phong tục" của Phan Kế Bính, lọc theo gia đình, lễ tết, đình chùa, tín ngưỡng.
+- Bộ lọc "Đã đối chiếu / Chưa xác minh" cho mọi mục; link mở thẳng được cả vị thần, điển tích và tục lệ.
+
 ## v1.72 (28/12/2026)
 
 **Nhãn xác minh:** mỗi thẻ xăm, bài khấn, di tích, vị thần và điển tích ghi rõ "Chưa xác minh" kèm lý do, hoặc "Đã đối chiếu hai nguồn".

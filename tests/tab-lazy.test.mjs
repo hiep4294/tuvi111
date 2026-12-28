@@ -9,6 +9,7 @@ import { TRANG } from "../dong-goi.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const TL = require("../tab-lazy.js");
+const tepCo = "dinh-den-chua-co.js";
 
 test("tải tab khi mở: mô-đun có thật, không còn nạp sẵn trong trang, vẫn được lưu ngoại tuyến", () => {
   const html = readFileSync(join(root, "index.html"), "utf8");
@@ -18,7 +19,7 @@ test("tải tab khi mở: mô-đun có thật, không còn nạp sẵn trong tra
     assert.ok(html.includes(`data-tab="${tab}"`), `thiếu tab ${tab}`);
     for (const src of ds) {
       const file = src.split("?")[0];
-      assert.ok(existsSync(join(root, file)), file);
+      if (file !== tepCo) assert.ok(existsSync(join(root, file)), file);
       assert.ok(!html.includes(`<script src="${file}`) && !TRANG.includes(file), `${file} vẫn nạp sẵn`);
       assert.ok(sw.includes(`"./${src}"`), `${src} chưa lưu ngoại tuyến`);
     }
@@ -102,7 +103,39 @@ test("mở thẳng bằng link #vankhan= tải đủ cả phần phụ thuộc",
 });
 
 test("mở thẳng bằng link #ditich= tải dữ liệu trước giao diện", async () => {
-  const t = trangGia({ hash: "#ditich=den-hung" });
-  await cho();
-  assert.deepEqual(t.the, ["dinh-den-chua-data.js", "dinh-den-chua.js"]);
+  const t = trangGia({ hash: "#ditich=tuc-le-mau" });
+  await t.TL.tai("ditich");
+  assert.deepEqual(t.the, ["dinh-den-chua-data.js", tepCo, "dinh-den-chua.js"]);
+});
+
+test("thiếu dữ liệu cổ vẫn nạp giao diện với dữ liệu cũ", async () => {
+  const t = trangGia({ loi: [tepCo] });
+  assert.equal(await t.TL.tai("ditich"), true);
+  assert.deepEqual(t.the, ["dinh-den-chua-data.js", tepCo, "dinh-den-chua.js"]);
+});
+
+test("lưu ngoại tuyến dữ liệu cổ khi có và cài được khi thiếu", async () => {
+  const sw = readFileSync(join(root, "service-worker.js"), "utf8");
+  const srcCo = "./" + TL.NHOM.ditich.find((src) => src.startsWith(tepCo + "?"));
+  for (const loi of ["", "404", "offline"]) {
+    const daLuu = new Set(), nghe = {};
+    vm.runInNewContext(sw, {
+      self: { addEventListener: (event, f) => { nghe[event] = f; }, skipWaiting() {} },
+      caches: {
+        open: async () => ({ put: async (asset) => daLuu.add(asset) }),
+        match: async () => undefined,
+      },
+      fetch: async (asset) => {
+        if (asset === srcCo && loi === "offline") throw new Error("offline");
+        const ok = asset !== srcCo || loi !== "404";
+        return { ok, status: ok ? 200 : 404 };
+      },
+    });
+    let caiDat;
+    nghe.install({ waitUntil: (p) => { caiDat = p; } });
+    await caiDat;
+    assert.ok(daLuu.has("./" + TL.NHOM.ditich[0]));
+    assert.ok(daLuu.has("./" + TL.NHOM.ditich[2]));
+    assert.equal(daLuu.has(srcCo), !loi);
+  }
 });

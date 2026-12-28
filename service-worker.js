@@ -1,9 +1,9 @@
-const CACHE = "tuvi-battu-web-v1.72-bridge-lich48-lazy-enginejs-tuongphan";
+const CACHE = "tuvi-battu-web-v1.73-bridge-lich48-lazy-enginejs-tuongphan";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./goi-trang.css?v=1.0.134677406",
-  "./goi-trang.js?v=1.0.92469795",
+  "./goi-trang.css?v=1.0.43682348",
+  "./goi-trang.js?v=1.0.168517434",
   "./goi-bo-may.js?v=1.0.77657256",
   "./giao-dien.js?v=1.0.71573027",
   "./tra-sao.js?v=1.0.91237749",
@@ -34,7 +34,7 @@ const CORE_ASSETS = [
   "./xam-huyen-chan.js?v=1.0.87070477",
   "./van-khan.js?v=1.0.128585232",
   "./dinh-den-chua-data.js?v=1.0.171520031",
-  "./dinh-den-chua.js?v=1.0.257351977",
+  "./dinh-den-chua.js?v=1.0.153518783",
   "./hat-van.js?v=1.0.32301426",
   "./van-co.js?v=1.0.187851461",
   "./van-han.js?v=1.0.133593874",
@@ -55,6 +55,9 @@ const CORE_ASSETS = [
   "./icons/bieu-tuong-192.png",
   "./icons/bieu-tuong-512.png",
   "./icons/bieu-tuong-512-day.png",
+];
+const OPTIONAL_ASSETS = [
+  "./dinh-den-chua-co.js?v=1.0.94963783",
 ];
 // Pyodide (~13 MB) nằm trong cache riêng theo phiên bản Pyodide, nên mỗi lần
 // cập nhật app không phải tải lại 13 MB này.
@@ -157,6 +160,7 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(Promise.all([
     precache(CACHE, CORE_ASSETS, false),
+    precache(CACHE, OPTIONAL_ASSETS, false).catch(() => {}),
     // Bộ máy lá số chạy bằng JavaScript nên không tải trước Pyodide (~13 MB) nữa. Nếu app phải dùng
     // bộ máy Python dự phòng, các file Pyodide được lưu vào VENDOR_CACHE ngay lần tải đầu (xem putInCache).
   ]));

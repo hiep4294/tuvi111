@@ -519,6 +519,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 #vkXacMinh { margin: 0 0 12px; }
 .ditich-form label { min-width: 0; }
 .ditich-form input, .ditich-form select { max-width: 100%; min-width: 0; }
+#tab-ditich :is(input, select, summary, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #dtDanhSach { overflow-wrap: anywhere; }
 #dtDanhSach summary { cursor: pointer; font-weight: 700; }
 #dtDanhSach a:not(.ditich-khan) { color: var(--accent); }

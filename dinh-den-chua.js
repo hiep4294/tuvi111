@@ -7,6 +7,7 @@
   "use strict";
 
   const LOAI = { chua: "Chùa", den: "Đền", dinh: "Đình", phu: "Phủ", mieu: "Miếu", khac: "Khác" };
+  const NHOM = { "gia-dinh": "Gia đình", "le-tet": "Lễ tết", "dinh-chua": "Đình chùa", "tin-nguong": "Tín ngưỡng" };
   const MA = /^[a-z0-9-]+$/;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -14,14 +15,27 @@
     return String(s ?? "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d");
   }
 
-  function loc(data, { loaiMuc = "diTich", loai = "", tim = "" } = {}) {
+  function gopDuLieu(data, co) {
+    return {
+      ...data,
+      dienTich: [...(data.dienTich || []), ...(co?.dienTich || [])],
+      tucLe: co?.tucLe || [],
+    };
+  }
+
+  const trangThai = (chu) => /^da doi chieu\b/.test(boDau(chu).trim()) ? "du" : "chua";
+
+  function loc(data, { loaiMuc = "diTich", loai = "", nhom = "", xacMinh = "", tim = "" } = {}) {
     const ds = Object.prototype.hasOwnProperty.call(VE_MUC, loaiMuc) ? data?.[loaiMuc] || [] : [];
     const tuKhoa = boDau(tim).trim().split(/\s+/).filter(Boolean);
     return ds.filter((muc) => {
       if (loaiMuc === "diTich" && loai && loai !== "tat-ca" && muc.loai !== loai) return false;
+      if (loaiMuc === "tucLe" && nhom && muc.nhom !== nhom) return false;
+      if (xacMinh && trangThai(muc.xacMinh) !== xacMinh) return false;
       const noiTho = loaiMuc === "than" ? (data.diTich || []).filter((d) => muc.thoO?.includes(d.ma)) : [];
       const chu = boDau([muc.ten, muc.noi, ...(muc.tho || []), muc.truyenThuyet, muc.hieu, muc.suTich,
-        ...noiTho.flatMap((d) => [d.ten, d.noi]), muc.chuHan, muc.ke, muc.yNghia].filter(Boolean).join(" "));
+        ...noiTho.flatMap((d) => [d.ten, d.noi]), muc.chuHan, muc.ke, muc.yNghia,
+        muc.luuY, NHOM[muc.nhom]].filter(Boolean).join(" "));
       return tuKhoa.every((tu) => chu.includes(tu));
     });
   }
@@ -31,7 +45,7 @@
   }
 
   function linkNguon({ ten, url }) {
-    if (typeof url !== "string" || !url.startsWith("https://")) return "";
+    if (typeof url !== "string" || !/^https:\/\//i.test(url)) return "";
     try {
       new URL(url);
     } catch {
@@ -43,7 +57,7 @@
   const dong = (nhan, chu) => chu ? `<p><strong>${nhan}:</strong> ${esc(chu)}</p>` : "";
   function khoi(muc, noiDung) {
     const xacMinh = muc.xacMinh || "";
-    const lop = xacMinh.startsWith("Chưa xác minh") ? "chua" : "du";
+    const lop = trangThai(xacMinh);
     const nguon = (muc.nguon || []).map(linkNguon).join("");
     return `<details class="card lich-block"${muc.ma ? ` data-ma="${esc(muc.ma)}"` : ""}>
   <summary>${esc(muc.ten || "")}</summary>
@@ -75,38 +89,47 @@
     return khoi(muc, dong("Chữ Hán", muc.chuHan) + dong("Điển tích", muc.ke) + dong("Ý nghĩa", muc.yNghia));
   }
 
-  const VE_MUC = { diTich: htmlDiTich, than: htmlThan, dienTich: htmlDienTich };
+  function htmlTucLe(muc) {
+    const nhom = Object.prototype.hasOwnProperty.call(NHOM, muc.nhom) ? NHOM[muc.nhom] : muc.nhom;
+    return khoi(muc, dong("Nhóm", nhom) + dong("Tục lệ", muc.ke) + dong("Lưu ý", muc.luuY));
+  }
+
+  const VE_MUC = { diTich: htmlDiTich, than: htmlThan, dienTich: htmlDienTich, tucLe: htmlTucLe };
 
   function ganGiaoDien() {
     const $ = (id) => document.getElementById(id);
     const khung = $("tab-ditich");
-    const data = root.DinhDenChuaData;
-    if (!khung || !data || khung.dataset.bound) return;
+    if (!khung || !root.DinhDenChuaData || khung.dataset.bound) return;
     khung.dataset.bound = "1";
+    const co = typeof DINH_DEN_CHUA_CO === "undefined" ? undefined : DINH_DEN_CHUA_CO;
+    const data = gopDuLieu(root.DinhDenChuaData, co);
 
     const muc = $("dtMuc"), loai = $("dtLoai"), tim = $("dtTim"), ds = $("dtDanhSach");
+    const nhom = $("dtNhom"), xacMinh = $("dtXacMinh");
     const ve = () => {
       const loaiMuc = muc.value;
       $("dtLoaiWrap").hidden = loaiMuc !== "diTich";
-      const ketQua = loc(data, { loaiMuc, loai: loai.value, tim: tim.value });
+      $("dtNhomWrap").hidden = loaiMuc !== "tucLe";
+      const ketQua = loc(data, { loaiMuc, loai: loai.value, nhom: nhom.value, xacMinh: xacMinh.value, tim: tim.value });
       $("dtDem").textContent = `${ketQua.length} mục`;
       ds.innerHTML = ketQua.map((x) => VE_MUC[loaiMuc](x, data.diTich)).join("");
     };
-    muc.addEventListener("change", ve);
-    loai.addEventListener("change", ve);
+    for (const chon of [muc, loai, nhom, xacMinh]) chon.addEventListener("change", ve);
     tim.addEventListener("input", ve);
 
     const moTuLink = () => {
       const ma = giaiMaLink(location.hash);
-      if (!ma || !data.diTich.some((d) => d.ma === ma)) return;
-      muc.value = "diTich";
-      loai.value = "";
-      tim.value = "";
+      if (!ma) return;
+      const loaiMuc = Object.keys(VE_MUC).find((k) => (data[k] || []).some((d) => d.ma === ma));
+      if (!loaiMuc) return;
+      muc.value = loaiMuc;
+      for (const boLoc of [loai, nhom, xacMinh, tim]) boLoc.value = "";
       ve();
       document.querySelector('.tab-button[data-tab="ditich"]')?.click();
       const the = Array.from(ds.children).find((x) => x.dataset.ma === ma);
       if (the) {
         the.open = true;
+        the.querySelector("summary")?.focus({ preventScroll: true });
         the.scrollIntoView({ block: "nearest" });
       }
     };
@@ -129,5 +152,5 @@
     else ganGiaoDien();
   }
 
-  return { boDau, loc, htmlDiTich, htmlThan, htmlDienTich, giaiMaLink, ganGiaoDien };
+  return { boDau, gopDuLieu, loc, htmlDiTich, htmlThan, htmlDienTich, htmlTucLe, giaiMaLink, ganGiaoDien };
 });
