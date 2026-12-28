@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.66 (28/12/2026)
+
+- Kinh Dịch: thêm mục **Thuyết quái truyện** (說卦傳, 11 chương) dưới danh sách 64 quẻ: tính, phương hướng (Tiên thiên, Hậu thiên), vật tượng, thân người, gia đình của tám quẻ đơn, có chữ Hán, âm Hán Việt và nghĩa. Chữ Hán khớp từng dòng bản Wikisource, nội dung chỉ dựng khi mở.
+
 ## v1.65 (28/12/2026)
 
 - Kinh Dịch: mỗi quẻ có thêm mục **Tự quái và Tạp quái** (序卦傳, 雜卦傳 trong Thập Dực): câu Tự quái nói vì sao quẻ đứng sau quẻ trước, câu Tạp quái tóm ý quẻ đi cặp, có chữ Hán, âm Hán Việt và nghĩa. Chữ Hán chép đúng bản Wikisource, có kiểm thử khớp từng chữ; ghi các chỗ bản hiệu đính chép khác.

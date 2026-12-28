@@ -7,11 +7,12 @@
  * Văn Ngôn (文言) của Càn, Khôn lấy từ trang 周易/乾, 周易/坤, đã so với trang 周易/文言: Càn lệch 9 chữ, Khôn 1 chữ (chữ dị thể).
  * Tự quái truyện (序卦) và Tạp quái truyện (雜卦) lấy từ trang 易傳/序卦, 易傳/雜卦 (Wikisource tiếng Trung) ngày 28/12/2026, chép đúng từng chữ;
  * Tạp quái có ghi các chỗ bản hiệu đính (校詁版) trên cùng trang chép khác. Tự quái: mỗi quẻ một câu (Càn, Khôn chung câu mở đầu).
+ * Thuyết quái truyện (說卦, 11 chương) lấy từ trang 易傳/說卦 cùng nơi ngày 28/12/2026, khớp từng dòng; mỗi đoạn "chương|chữ Hán|âm Hán Việt|nghĩa".
  * Tạp quái: mỗi câu "các quẻ|chữ Hán|âm Hán Việt|nghĩa|ghi chú dị bản".
  * Mỗi hào, mỗi lời Thoán truyện và mỗi đoạn Văn Ngôn: "chữ Hán|âm Hán Việt|nghĩa". Thứ tự từ hào 1 lên hào 6; Càn và Khôn có thêm mục thứ 7 (Dụng cửu, Dụng lục). */
 (function (root) {
   "use strict";
-  const VERSION = "1.3.0";
+  const VERSION = "1.4.0";
 
   const TUONG = [
     // 1 乾
@@ -768,6 +769,71 @@
     return { que: que.split(",").map(Number), han, am, y, diBan };
   }
 
+  // Thuyết quái truyện: bàn về tám quẻ đơn (tính, phương hướng, vật tượng), 11 chương.
+  const THUYET_QUAI = [
+    "1|昔者，聖人之作《易》也，幽贊於神明而生蓍。參天兩地而倚數，觀變於陰陽而立卦；發揮於剛柔而生爻；和順於道德而理於義；窮理盡性以至於命。|Tích giả, thánh nhân chi tác Dịch dã, u tán ư thần minh nhi sinh thi. Tham thiên lưỡng địa nhi ỷ số, quan biến ư âm dương nhi lập quái; phát huy ư cương nhu nhi sinh hào; hòa thuận ư đạo đức nhi lý ư nghĩa; cùng lý tận tính dĩ chí ư mệnh.|Xưa thánh nhân làm Kinh Dịch, được thần minh ngầm giúp mà dùng cỏ thi để bói. Lấy trời là số lẻ, đất là số chẵn làm gốc của số; xem âm dương biến đổi mà lập quẻ, phát huy cứng mềm mà sinh hào; thuận theo đạo đức, hợp với lẽ phải; xét cùng lẽ, hiểu hết tính mà đạt đến mệnh.",
+    "2|昔者，聖人之作《易》也，將以順性命之理。是以立天之道，曰陰與陽；立地之道，曰柔與剛；立人之道，曰仁與義。兼三才而兩之，故易六畫而成卦。分陰分陽，迭用柔剛，故易六位而成章。|Tích giả, thánh nhân chi tác Dịch dã, tương dĩ thuận tính mệnh chi lý. Thị dĩ lập thiên chi đạo, viết âm dữ dương; lập địa chi đạo, viết nhu dữ cương; lập nhân chi đạo, viết nhân dữ nghĩa. Kiêm tam tài nhi lưỡng chi, cố Dịch lục hoạch nhi thành quái. Phân âm phân dương, điệt dụng nhu cương, cố Dịch lục vị nhi thành chương.|Thánh nhân làm Kinh Dịch để thuận theo lẽ tính mệnh. Đạo trời là âm và dương, đạo đất là mềm và cứng, đạo người là nhân và nghĩa. Gộp ba ngôi trời, đất, người, mỗi ngôi gấp đôi, nên quẻ có sáu vạch; chia âm chia dương, dùng xen cứng mềm, nên sáu vị trí thành văn vẻ.",
+    "3|天地定位，山澤通氣，雷風相薄，水火不相射。八卦相錯，數往者順，知來者逆。是故易逆數也。|Thiên địa định vị, sơn trạch thông khí, lôi phong tương bạc, thủy hỏa bất tương dịch. Bát quái tương thác, số vãng giả thuận, tri lai giả nghịch. Thị cố Dịch nghịch số dã.|Trời đất định ngôi, núi chằm thông khí, sấm gió xô nhau, nước lửa không chán bỏ nhau: tám quẻ đan xen từng cặp đối nhau (thứ tự Tiên thiên). Đếm việc đã qua là xuôi, biết việc sắp tới là ngược, nên Dịch là phép đếm ngược để biết trước.",
+    "4|雷以動之，風以散之，雨以潤之，日以烜之，艮以止之，兌以說之，乾以君之，坤以藏之。|Lôi dĩ động chi, phong dĩ tán chi, vũ dĩ nhuận chi, nhật dĩ huyên chi, Cấn dĩ chỉ chi, Đoài dĩ duyệt chi, Càn dĩ quân chi, Khôn dĩ tàng chi.|Sấm để làm động, gió để làm tan, mưa để làm thấm, mặt trời để làm khô ấm, Cấn để dừng, Đoài để vui, Càn để làm chủ, Khôn để chứa giữ.",
+    "5|帝出乎震，齊乎巽，相見乎離，致役乎坤，說言乎兌，戰乎乾，勞乎坎，成言乎艮。|Đế xuất hồ Chấn, tề hồ Tốn, tương kiến hồ Ly, trí dịch hồ Khôn, duyệt ngôn hồ Đoài, chiến hồ Càn, lao hồ Khảm, thành ngôn hồ Cấn.|Chủ tể muôn vật ra ở Chấn, ngay ngắn ở Tốn, gặp nhau ở Ly, nhận việc nuôi dưỡng ở Khôn, vui ở Đoài, giao tranh ở Càn, nghỉ nhọc ở Khảm, thành tựu ở Cấn. Đây là thứ tự Hậu thiên (Văn Vương) của tám quẻ theo phương hướng và bốn mùa.",
+    "5|萬物出乎震，震，東方也。|Vạn vật xuất hồ Chấn, Chấn, đông phương dã.|Muôn vật ra ở Chấn; Chấn là phương đông.",
+    "5|齊乎巽，巽，東南也，齊也者，言萬物之潔齊也。|Tề hồ Tốn, Tốn, đông nam dã, tề dã giả, ngôn vạn vật chi khiết tề dã.|Ngay ngắn ở Tốn; Tốn là đông nam; ngay ngắn là nói muôn vật sạch sẽ, chỉnh tề.",
+    "5|離也者，明也，萬物皆相見，南方之卦也。聖人南面而聽天下，嚮明而治，蓋取諸此也。|Ly dã giả, minh dã, vạn vật giai tương kiến, nam phương chi quái dã. Thánh nhân nam diện nhi thính thiên hạ, hướng minh nhi trị, cái thủ chư thử dã.|Ly là sáng, muôn vật đều thấy nhau, là quẻ phương nam. Thánh nhân quay mặt về nam mà nghe việc thiên hạ, hướng về chỗ sáng mà trị, là lấy ý ở quẻ này.",
+    "5|坤也者，地也，萬物皆致養焉，故曰致役乎坤。|Khôn dã giả, địa dã, vạn vật giai trí dưỡng yên, cố viết trí dịch hồ Khôn.|Khôn là đất, muôn vật đều được nuôi ở đó, nên nói nhận việc ở Khôn.",
+    "5|兌，正秋也。萬物之所說也。故曰說；言乎兌。|Đoài, chính thu dã. Vạn vật chi sở duyệt dã. Cố viết duyệt; ngôn hồ Đoài.|Đoài là giữa mùa thu, lúc muôn vật vui (được mùa), nên nói vui ở Đoài.",
+    "5|戰乎乾，乾，西北之卦也。言陰陽相薄也。|Chiến hồ Càn, Càn, tây bắc chi quái dã. Ngôn âm dương tương bạc dã.|Giao tranh ở Càn; Càn là quẻ tây bắc, nói âm dương xô xát nhau.",
+    "5|坎者，水也，正北方之卦也，勞卦也，萬物之所歸也，故曰勞乎坎。|Khảm giả, thủy dã, chính bắc phương chi quái dã, lao quái dã, vạn vật chi sở quy dã, cố viết lao hồ Khảm.|Khảm là nước, quẻ chính bắc, là quẻ nhọc mệt, chỗ muôn vật trở về nghỉ, nên nói nhọc ở Khảm.",
+    "5|艮，東北之卦也，萬物之所成，終而所成始也，故曰成言乎艮。|Cấn, đông bắc chi quái dã, vạn vật chi sở thành, chung nhi sở thành thủy dã, cố viết thành ngôn hồ Cấn.|Cấn là quẻ đông bắc, nơi muôn vật làm xong việc cũ và bắt đầu việc mới, nên nói thành tựu ở Cấn.",
+    "6|神也者。妙萬物而為言者也。|Thần dã giả. Diệu vạn vật nhi vi ngôn giả dã.|Thần là nói cái diệu dụng làm nên muôn vật.",
+    "6|動萬物者，莫疾乎雷。|Động vạn vật giả, mạc tật hồ lôi.|Làm động muôn vật không gì nhanh bằng sấm.",
+    "6|橈萬物者，莫疾乎風。|Nạo vạn vật giả, mạc tật hồ phong.|Lay muôn vật không gì nhanh bằng gió.",
+    "6|燥萬物者，莫熯乎火。|Táo vạn vật giả, mạc hán hồ hỏa.|Làm khô muôn vật không gì hơn lửa.",
+    "6|說萬物者，莫說乎澤。|Duyệt vạn vật giả, mạc duyệt hồ trạch.|Làm muôn vật vui không gì bằng chằm nước.",
+    "6|潤萬物者，莫潤乎水。|Nhuận vạn vật giả, mạc nhuận hồ thủy.|Làm muôn vật thấm không gì bằng nước.",
+    "6|終萬物、始萬物者，莫盛乎艮。|Chung vạn vật, thủy vạn vật giả, mạc thịnh hồ Cấn.|Kết thúc và khởi đầu muôn vật không gì thịnh bằng Cấn.",
+    "6|故水火相逮，雷風不相悖，山澤通氣，然後能變化，既成萬物也。|Cố thủy hỏa tương đãi, lôi phong bất tương bội, sơn trạch thông khí, nhiên hậu năng biến hóa, ký thành vạn vật dã.|Cho nên nước lửa cùng tới nhau, sấm gió không trái nhau, núi chằm thông khí, rồi mới biến hóa và làm nên muôn vật.",
+    "7|乾，健也。坤，順也。震，動也。巽，入也。坎，陷也。離，麗也。艮，止也。兌，說也。|Càn, kiện dã. Khôn, thuận dã. Chấn, động dã. Tốn, nhập dã. Khảm, hãm dã. Ly, lệ dã. Cấn, chỉ dã. Đoài, duyệt dã.|Tính của tám quẻ: Càn mạnh, Khôn thuận, Chấn động, Tốn vào, Khảm hãm, Ly bám, Cấn dừng, Đoài vui.",
+    "8|乾為馬，坤為牛，震為龍，巽為雞，坎為豕，離為雉，艮為狗，兌為羊。|Càn vi mã, Khôn vi ngưu, Chấn vi long, Tốn vi kê, Khảm vi thỉ, Ly vi trĩ, Cấn vi cẩu, Đoài vi dương.|Tám quẻ ứng với vật: Càn ngựa, Khôn trâu bò, Chấn rồng, Tốn gà, Khảm lợn, Ly chim trĩ, Cấn chó, Đoài dê.",
+    "9|乾為首，坤為腹，震為足，巽為股，坎為耳，離為目，艮為手，兌為口。|Càn vi thủ, Khôn vi phúc, Chấn vi túc, Tốn vi cổ, Khảm vi nhĩ, Ly vi mục, Cấn vi thủ, Đoài vi khẩu.|Tám quẻ ứng với thân người: Càn đầu, Khôn bụng, Chấn chân, Tốn đùi, Khảm tai, Ly mắt, Cấn tay, Đoài miệng.",
+    "10|乾，天也，故稱乎父；坤，地也，故稱乎母；|Càn, thiên dã, cố xưng hồ phụ; Khôn, địa dã, cố xưng hồ mẫu;|Càn là trời nên gọi là cha; Khôn là đất nên gọi là mẹ.",
+    "10|震一索而得男，故謂之長男；巽一索而得女，故謂之長女；|Chấn nhất sách nhi đắc nam, cố vị chi trưởng nam; Tốn nhất sách nhi đắc nữ, cố vị chi trưởng nữ;|Lần cầu thứ nhất được con trai là Chấn, gọi là trai trưởng; được con gái là Tốn, gọi là gái trưởng (hào khác loại ở dưới cùng).",
+    "10|坎再索而得男，故謂之中男；離再索而得女，故謂之中女；|Khảm tái sách nhi đắc nam, cố vị chi trung nam; Ly tái sách nhi đắc nữ, cố vị chi trung nữ;|Lần cầu thứ hai được trai là Khảm, gọi là trai giữa; được gái là Ly, gọi là gái giữa (hào khác loại ở giữa).",
+    "10|艮三索而得男，故謂之少男；兌三索而得女，故謂之少女。|Cấn tam sách nhi đắc nam, cố vị chi thiếu nam; Đoài tam sách nhi đắc nữ, cố vị chi thiếu nữ.|Lần cầu thứ ba được trai là Cấn, gọi là trai út; được gái là Đoài, gọi là gái út (hào khác loại ở trên cùng).",
+    "11|乾為天、為圜、為君、為父、為玉、為金、為寒、為冰、為大赤、為良馬、為老馬、為瘠馬、為駁馬、為木果。|Càn vi thiên, vi viên, vi quân, vi phụ, vi ngọc, vi kim, vi hàn, vi băng, vi đại xích, vi lương mã, vi lão mã, vi tích mã, vi bác mã, vi mộc quả.|Càn là trời, hình tròn, vua, cha, ngọc, kim loại, lạnh, băng, màu đỏ thẫm, ngựa tốt, ngựa già, ngựa gầy, ngựa lang, quả cây.",
+    "11|坤為地、為母、為布、為釜、為吝嗇、為均、為子母牛、為大輿、為文、為眾、為柄。|Khôn vi địa, vi mẫu, vi bố, vi phủ, vi lận sắc, vi quân, vi tử mẫu ngưu, vi đại dư, vi văn, vi chúng, vi bính.|Khôn là đất, mẹ, vải, nồi, keo kiệt, đều đặn, bò mẹ bò con, xe lớn, văn vẻ, đông người, cán cầm.",
+    "11|其於地也為黑。|Kỳ ư địa dã vi hắc.|Về đất thì là đất đen.",
+    "11|震為雷、為龍、為玄黃、為敷、為大涂、為長子、為決躁、為蒼筤竹、為萑葦。|Chấn vi lôi, vi long, vi huyền hoàng, vi phu, vi đại đồ, vi trưởng tử, vi quyết táo, vi thương lang trúc, vi hoàn vĩ.|Chấn là sấm, rồng, sắc đen vàng, bung nở, đường lớn, con trưởng, quả quyết nóng nảy, tre xanh, lau sậy.",
+    "11|其於馬也，為善鳴、為馵足，為的顙。|Kỳ ư mã dã, vi thiện minh, vi chú túc, vi đích tảng.|Về ngựa là ngựa hay hí, ngựa chân sau trắng, ngựa có đốm trắng trên trán.",
+    "11|其於稼也，為反生。|Kỳ ư giá dã, vi phản sinh.|Về lúa má là cây mọc ngược (mầm đội vỏ lên).",
+    "11|其究為健，為蕃鮮。|Kỳ cứu vi kiện, vi phồn tiên.|Đến cùng thì thành mạnh mẽ, tươi tốt.",
+    "11|巽為木、為風、為長女、為繩直、為工、為白、為長、為高、為進退、為不果、為臭。|Tốn vi mộc, vi phong, vi trưởng nữ, vi thằng trực, vi công, vi bạch, vi trường, vi cao, vi tiến thoái, vi bất quả, vi xú.|Tốn là cây, gió, gái trưởng, dây mực thẳng, thợ, màu trắng, dài, cao, tiến lui, không quả quyết, mùi.",
+    "11|其於人也，為寡髮、為廣顙、為多白眼、為近利市三倍。|Kỳ ư nhân dã, vi quả phát, vi quảng tảng, vi đa bạch nhãn, vi cận lợi thị tam bội.|Về người là người tóc thưa, trán rộng, mắt nhiều lòng trắng, người buôn bán được lời gấp ba.",
+    "11|其究為躁卦。|Kỳ cứu vi táo quái.|Đến cùng thì thành quẻ nóng nảy (Chấn).",
+    "11|坎為水、為溝瀆、為隱伏、為矯輮、為弓輪。|Khảm vi thủy, vi câu độc, vi ẩn phục, vi kiểu nhu, vi cung luân.|Khảm là nước, ngòi rãnh, ẩn nấp, uốn nắn, cung và bánh xe.",
+    "11|其於人也，為加憂、為心病、為耳痛、為血卦、為赤。|Kỳ ư nhân dã, vi gia ưu, vi tâm bệnh, vi nhĩ thống, vi huyết quái, vi xích.|Về người là thêm lo, bệnh ở tim, đau tai, quẻ máu, màu đỏ.",
+    "11|其於馬也，為美脊、為亟心、為下首、為薄蹄、為曳。|Kỳ ư mã dã, vi mỹ tích, vi cức tâm, vi hạ thủ, vi bạc đề, vi duệ.|Về ngựa là ngựa sống lưng đẹp, tính gấp, cúi đầu, móng mỏng, kéo lê chân.",
+    "11|其於輿也，為多眚、為通、為月、為盜。|Kỳ ư dư dã, vi đa sảnh, vi thông, vi nguyệt, vi đạo.|Về xe là xe hay hỏng; lại là thông suốt, mặt trăng, kẻ trộm.",
+    "11|其於木也，為堅多心。|Kỳ ư mộc dã, vi kiên đa tâm.|Về cây là cây cứng, nhiều lõi.",
+    "11|離為火、為日、為電、為中女、為甲冑、為戈兵。|Ly vi hỏa, vi nhật, vi điện, vi trung nữ, vi giáp trụ, vi qua binh.|Ly là lửa, mặt trời, chớp, gái giữa, áo giáp mũ trụ, giáo mác.",
+    "11|其於人也，為大腹、為乾卦、為鱉、為蟹、為蠃、為蚌、為龜。|Kỳ ư nhân dã, vi đại phúc, vi can quái, vi miết, vi giải, vi lỏa, vi bạng, vi quy.|Về người là bụng to; là quẻ khô; là ba ba, cua, ốc, trai, rùa (vật cứng ngoài mềm trong).",
+    "11|其於木也，為科上槁。|Kỳ ư mộc dã, vi khoa thượng cảo.|Về cây là cây rỗng ruột, ngọn khô.",
+    "11|艮為山、為徑路、為小石、為門闕、為果蓏、為閽寺、為指、為狗、為鼠、為黔喙之屬。|Cấn vi sơn, vi kính lộ, vi tiểu thạch, vi môn khuyết, vi quả lỏa, vi hôn tự, vi chỉ, vi cẩu, vi thử, vi kiềm uế chi thuộc.|Cấn là núi, đường tắt, đá nhỏ, cổng, quả cây và quả dây, người giữ cửa, ngón tay, chó, chuột, loài chim mỏ đen.",
+    "11|其於木也，為堅多節。|Kỳ ư mộc dã, vi kiên đa tiết.|Về cây là cây cứng nhiều mắt.",
+    "11|兌為澤、為少女、為巫、為口舌、為毀折、為附決。|Đoài vi trạch, vi thiếu nữ, vi vu, vi khẩu thiệt, vi hủy chiết, vi phụ quyết.|Đoài là chằm, gái út, đồng cốt, miệng lưỡi, gãy đổ, rụng rời.",
+    "11|其於地也，為剛鹵，為妾、為羊。|Kỳ ư địa dã, vi cương lỗ, vi thiếp, vi dương.|Về đất là đất cứng mặn; lại là vợ lẽ, con dê.",
+  ];
+  /** Thuyết quái theo chương: [{ chuong, doan: [{ han, am, y }] }]. */
+  function thuyetQuai() {
+    const ds = [];
+    for (const s of THUYET_QUAI) {
+      const [c, han, am, y] = s.split("|");
+      const n = Number(c);
+      if (!ds[n - 1]) ds[n - 1] = { chuong: n, doan: [] };
+      ds[n - 1].doan.push({ han, am, y });
+    }
+    return ds;
+  }
+
   /** Tiểu Tượng hào i (1…7) của quẻ số `so` (thứ tự Văn Vương). */
   function tieuTuong(so, i) {
     const s = TUONG[so - 1]?.[i - 1];
@@ -776,7 +842,7 @@
     return { han, am, y };
   }
 
-  const api = { VERSION, TUONG, tieuTuong, THOAN_TRUYEN, thoanTruyen, VAN_NGON, vanNgon, TU_QUAI, tuQuai, TAP_QUAI, tapQuai };
+  const api = { VERSION, TUONG, tieuTuong, THOAN_TRUYEN, thoanTruyen, VAN_NGON, vanNgon, TU_QUAI, tuQuai, TAP_QUAI, tapQuai, THUYET_QUAI, thuyetQuai };
   root.KinhDichTuong = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
