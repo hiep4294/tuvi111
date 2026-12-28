@@ -2,6 +2,18 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.70 (28/12/2026)
+
+**Mở trang nhanh hơn**
+- 40 script, 4 tệp kiểu và 9 tệp bộ máy lập lá số được gộp thành 3 tệp. Trước khi tải xong, trang chỉ còn 4 tệp thay vì 45. Đo trên máy chủ thử có trễ 80 ms mỗi lượt: trang dùng được sau khoảng 0,35 giây, trước là 1,56 giây.
+- Số `?v=` tính theo nội dung tệp. Lên bản mới, máy người dùng chỉ tải lại tệp đã đổi, các tệp khác chép từ bộ nhớ sẵn có.
+- Mạng chậm: mở bản đã lưu sau 1,5 giây (trước là 3,5 giây).
+- Sửa tệp nguồn xong phải chạy `node dong-goi.mjs`; `npm test` báo lỗi nếu quên. Không cần tự đổi số `?v=` nữa.
+
+**Thêm lời luận**
+- 49 sao phụ có lời riêng cho từng cung trong 12 cung (588 câu): vòng Thái Tuế, vòng Bác Sỹ, vòng Tràng Sinh, Thiên đức, Nguyệt đức, Hoa cái, Kiếp sát, Thiên không, Quốc ấn, Đường phù, Thiên y, Đẩu quân… Thiên thương, Thiên sứ có lời cho cung cố định của mình. Trước đây các sao này chỉ có nghĩa chung. Nay cả 109 sao bộ máy an đều có lời theo cung.
+- Tab Tra cứu: mỗi sao phụ hiện đủ lời ở 12 cung, trước chỉ có chính tinh và Tứ Hóa.
+
 ## v1.69 (28/12/2026)
 
 - Kinh Dịch: thêm mục **Hệ từ hạ truyện** (繫辭下傳, 9 chương) dưới Hệ từ thượng: các thánh nhân lấy ý quẻ làm lưới, cày, chợ, thuyền, nhà, chữ viết; chín quẻ bàn về đức; lời Khổng Tử bàn các hào. Có chữ Hán, âm Hán Việt và nghĩa; chữ Hán khớp từng dòng bản Wikisource. Đến đây đủ Thập Dực.

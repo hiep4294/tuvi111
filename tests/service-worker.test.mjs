@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { BO_MAY, TRANG } from "../dong-goi.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const source = readFileSync(join(root, "service-worker.js"), "utf8");
@@ -50,20 +51,21 @@ async function runInstall(harness) {
 
 const success = createHarness();
 await runInstall(success);
+const daLuu = (f) => success.stored.some((x) => x.split("?")[0] === `./${f}`);
 assert.ok(success.stored.includes("./engine.zip"));
-assert.ok(success.stored.includes("./offline-summary.js"));
-assert.ok(success.stored.includes("./hiep-tuvi-ai.js"));
-assert.ok(success.stored.includes("./hiep-tuvi-knowledge.js"));
-assert.ok(success.stored.includes("./knowledge/stars.js"));
-assert.ok(success.stored.includes("./knowledge/minor-stars.js"));
-assert.ok(success.stored.includes("./knowledge/all-stars.js"));
-assert.ok(!success.stored.includes("./browser-ai.js"));
-assert.ok(!success.stored.includes("./browser-ai-worker.js"));
-assert.ok(success.stored.includes("./webgpu-failure-guard.js"));
-assert.ok(!success.stored.includes("./browser-native-ai.js"));
-assert.ok(success.stored.includes("./ai-lite-router.js"));
-assert.ok(success.stored.includes("./cloud-ai.js"));
-assert.ok(success.stored.includes("./analysis-choice.js"));
+assert.ok(TRANG.includes("offline-summary.js") && daLuu("goi-trang.js"));
+assert.ok(TRANG.includes("hiep-tuvi-ai.js") && daLuu("goi-trang.js"));
+assert.ok(TRANG.includes("hiep-tuvi-knowledge.js") && daLuu("goi-trang.js"));
+assert.ok(TRANG.includes("knowledge/stars.js") && daLuu("goi-trang.js"));
+assert.ok(TRANG.includes("knowledge/minor-stars.js") && daLuu("goi-trang.js"));
+assert.ok(TRANG.includes("knowledge/all-stars.js") && daLuu("goi-trang.js"));
+assert.ok(!daLuu("browser-ai.js"));
+assert.ok(!daLuu("browser-ai-worker.js"));
+assert.ok(TRANG.includes("webgpu-failure-guard.js") && daLuu("goi-trang.js"));
+assert.ok(!daLuu("browser-native-ai.js"));
+assert.ok(TRANG.includes("ai-lite-router.js") && daLuu("goi-trang.js"));
+assert.ok(TRANG.includes("cloud-ai.js") && daLuu("goi-trang.js"));
+assert.ok(TRANG.includes("analysis-choice.js") && daLuu("goi-trang.js"));
 const choiceRequest = new Request("https://example.test/analysis-choice.js?v=1.32");
 const cachedChoice = new Response("cached choice script");
 success.context.fetch = async () => { throw new TypeError("Offline"); };
@@ -80,14 +82,14 @@ for (const host of ["api.anthropic.com", "api.openai.com", "tuvi.example.workers
     respondWith() { assert.fail("Cloud request intercepted by service worker"); },
   });
 }
-assert.ok(!success.stored.includes("./browser-cpu-ai.js"));
-assert.ok(!success.stored.includes("./browser-cpu-ai-worker.js"));
-assert.ok(!success.stored.includes("./hiep-tuvi-06b.js"));
-assert.ok(!success.stored.includes("./hiep-tuvi-06b-worker.js"));
-assert.ok(!success.stored.includes("./hiep-tuvi-06b-domain.js"));
-assert.ok(!success.stored.includes("./cpu-ai-fallback.js"), "v1.25 must not preload the old full CPU report router");
-assert.ok(!success.stored.includes("./vendor/pyodide/pyodide.asm.wasm"), "Pyodide chỉ tải khi cần bộ máy dự phòng");
-assert.ok(success.stored.includes("./engine-js-worker.js"));
+assert.ok(!daLuu("browser-cpu-ai.js"));
+assert.ok(!daLuu("browser-cpu-ai-worker.js"));
+assert.ok(!daLuu("hiep-tuvi-06b.js"));
+assert.ok(!daLuu("hiep-tuvi-06b-worker.js"));
+assert.ok(!daLuu("hiep-tuvi-06b-domain.js"));
+assert.ok(!daLuu("cpu-ai-fallback.js"), "v1.25 must not preload the old full CPU report router");
+assert.ok(!daLuu("vendor/pyodide/pyodide.asm.wasm"), "Pyodide chỉ tải khi cần bộ máy dự phòng");
+assert.ok(BO_MAY.includes("engine-js-worker.js") && daLuu("goi-bo-may.js"));
 
 // Pyodide (khi đã tải) nằm trong cache riêng, không bị xoá khi đổi phiên bản app
 {
@@ -107,8 +109,8 @@ assert.ok(success.stored.includes("./engine-js-worker.js"));
   assert.deepEqual(deleted, ["tuvi-cu"]);
 }
 // Bản thư viện chuẩn đầy đủ cũ bị xoá khỏi cache Pyodide, bản lược giữ lại
-assert.ok(!success.stored.includes("./vendor/pyodide/python_stdlib_tuvi.zip"));
-assert.ok(!success.stored.includes("./vendor/pyodide/python_stdlib.zip"));
+assert.ok(!daLuu("vendor/pyodide/python_stdlib_tuvi.zip"));
+assert.ok(!daLuu("vendor/pyodide/python_stdlib.zip"));
 {
   const removed = [];
   const h = createHarness();
@@ -131,7 +133,18 @@ assert.ok(!success.stored.includes("./vendor/pyodide/python_stdlib.zip"));
   assert.equal(netCalls, 0);
 }
 
-const failure = createHarness("./cloud-ai.js");
+// Lên bản mới: tệp có ?v= không đổi thì chép từ bộ nhớ cũ, tệp không có ?v= vẫn hỏi lại máy chủ.
+{
+  const h = createHarness(), tai = [];
+  h.context.fetch = async (a) => { tai.push(String(a)); return { ok: true, status: 200 }; };
+  h.context.caches.match = async (a) => (String(a).startsWith("./goi-trang.js") ? undefined : new Response("cũ"));
+  await runInstall(h);
+  assert.deepEqual(tai.filter((a) => a.includes("?v=")).map((a) => a.split("?")[0]), ["./goi-trang.js"]);
+  assert.ok(tai.includes("./index.html") && tai.includes("./engine.zip"));
+  assert.equal(h.stored.length, success.stored.length);
+}
+
+const failure = createHarness(success.stored.find((x) => x.startsWith("./goi-trang.js")));
 await assert.rejects(runInstall(failure), /Cannot cache/);
 
 console.log("PASS: service worker requires deterministic engine plus the computer-bridge AI scripts, without browser models");

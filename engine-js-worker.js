@@ -1,7 +1,7 @@
 /* Tu Vi + Bat Tu Web - bộ máy JavaScript (không cần Pyodide), cùng giao thức với engine-worker.js.
    Kết quả khớp từng chữ bản Python (tests/engine-js.test.mjs). */
 const V = "1.2.0";
-importScripts(...["lich-hnd", "am-duong", "dia-ban", "py", "chart-core", "bazi", "chart", "prompts", "web-api"].map((f) => `engine-js/${f}.js?v=${V}`));
+if (!self.TuViEngineJS?.WebApi) importScripts(...["lich-hnd", "am-duong", "dia-ban", "py", "chart-core", "bazi", "chart", "prompts", "web-api"].map((f) => `engine-js/${f}.js?v=${V}`));
 const W = self.TuViEngineJS.WebApi;
 postMessage({ type: "ready", message: "Bộ máy cục bộ đã sẵn sàng", progress: 100 });
 

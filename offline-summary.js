@@ -55,6 +55,7 @@
   const du = {
     get sao() { return window.YNghiaSao; },
     get cung() { return window.LuanCung; },
+    get phu() { return window.PhuTinhCung; },
     get cach() { return window.CachCuc; },
     get moRong() { return window.LaSoMoRong; },
     get batTu() { return window.BatTuMoRong; },
@@ -161,7 +162,7 @@
     const ghiCap = (c) => `- **${sao.filter((s) => c.co.some((x) => normalize(x) === normalize(starName(s)))).map(tenSao).join(", ")}:** ${c.y}`;
     const ghiSao = (s) => {
       const o = nghia(starName(s)), d = doSang(s), xem = o?.xem || "", hopDoSang = d && ((d.muc >= 1 && /đắc địa|sáng/i.test(xem)) || (d.muc < 0 && /hãm/i.test(xem)));
-      return `- **${tenSao(s)}:** ${o?.y || "chưa có lời giải thích."}${hopDoSang ? ` ${xem}` : ""}`;
+      return `- **${tenSao(s)}:** ${du.phu?.loi?.(starName(s), cung) || o?.y || "chưa có lời giải thích."}${hopDoSang ? ` ${xem}` : ""}`;
     };
     const tot = [...cap.filter((c) => c.tot).map(ghiCap), ...conLai.filter((s) => s?.nature === "good").map(ghiSao)];
     const xau = [...cap.filter((c) => !c.tot).map(ghiCap), ...conLai.filter((s) => s?.nature === "bad").map(ghiSao)];
@@ -231,7 +232,7 @@
       than ? `**Thân đóng ở đây:** ${du.cung?.thanCu?.(cung) || "nửa đời sau nghiêng về việc của cung này."}` : "",
       tt.length ? `**Có ${tt.join(" và ")}:** ${du.cung?.tuanTriet?.(cung) || ""} ${palace.has_tuan ? TUAN_Y : ""} ${palace.has_triet ? TRIET_Y : ""}`.replace(/\s+/g, " ").trim() : "",
       phanSaoPhu(palace, cung),
-      ts ? `**Vòng Tràng Sinh – ${starName(ts)}:** ${thuong(nghia(starName(ts))?.y || "")}` : "",
+      ts ? `**Vòng Tràng Sinh – ${starName(ts)}:** ${thuong(nghia(starName(ts))?.y || "")} ${du.phu?.loi?.(starName(ts), cung) || ""}`.trim() : "",
       phanCungLienQuan(chart, palace),
       ketCung(chart, palace, cung, index),
     ].filter(Boolean).join("\n\n");

@@ -71,11 +71,11 @@ assert.doesNotMatch(cpuAi + cpuWorker, /Qwen2\.5-0\.5B-Instruct/);
 
 // Trang chính không còn dùng model trên trình duyệt nên không cache sẵn các file này.
 for (const f of ["hiep-tuvi-06b", "hiep-tuvi-06b-worker", "hiep-tuvi-06b-domain", "browser-native-ai", "browser-cpu-ai", "browser-cpu-ai-worker", "browser-ai", "browser-ai-worker"]) {
-  assert.ok(!serviceWorker.includes(`"./${f}.js"`), f);
+  assert.ok(!serviceWorker.includes(`"./${f}.js`), f);
 }
-assert.match(serviceWorker, /\.\/ai-lite-router\.js/);
-assert.doesNotMatch(serviceWorker, /"\.\/cpu-ai-fallback\.js"/);
-assert.match(serviceWorker, /tuvi-battu-web-v1\.69-bridge/);
+assert.match(serviceWorker, /"\.\/goi-trang\.js\?v=/);
+assert.doesNotMatch(serviceWorker, /"\.\/cpu-ai-fallback\.js/);
+assert.match(serviceWorker, /tuvi-battu-web-v1\.70-bridge/);
 
 // Core knowledge/report layers remain unchanged.
 assert.match(specialist, /VERSION = "2\.1\.0"/);

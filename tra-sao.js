@@ -53,13 +53,21 @@
 
   // Gom mọi mục về một dạng: { id, nhom, ten, phu, noi, y[[nhãn, lời]] }
   function tatCa(chart) {
-    const Y = root.YNghiaSao, L = root.LuanCung, C = root.CachCuc, B = root.BatTuMoRong, M = root.LaSoMoRong, co = trongLaSo(chart), ds = [];
+    const Y = root.YNghiaSao, L = root.LuanCung, P = root.PhuTinhCung, C = root.CachCuc, B = root.BatTuMoRong, M = root.LaSoMoRong, co = trongLaSo(chart), ds = [];
     const them = (nhom, ten, phu, y, noi = "") => ds.push({ nhom, ten, phu, noi, y: y.filter(([, t]) => t).map(([k, t]) => [k, cau(t)]) });
+    // Lời riêng từng cung: chính tinh, Tứ Hóa, các bộ phụ tinh đi đôi, rồi tới phụ tinh lẻ và vòng Tràng Sinh.
+    const theoCung = (ten, nhom) => {
+      if (P?.CO_DINH?.[ten]) return [[`Ở cung ${P.CO_DINH[ten][0]}`, P.CO_DINH[ten][1]]];
+      const bo = Object.entries(L?.CAP || {}).find(([, c]) => c.sao.includes(ten));
+      const loi = (c, i) => (nhom === "chinh" ? L?.chinhTinh(ten, c) : nhom === "hoa" ? L?.tuHoa(ten, c) : bo ? bo[1].cung[i] : P?.loi?.(ten, c));
+      const ds = (L?.CUNG || []).map((c, i) => [`Ở cung ${c}`, loi(c, i)]).filter(([, t]) => t);
+      return bo && bo[1].sao.length > 1 ? [["Lời theo cung", `dùng chung cho bộ ${bo[0]}`], ...ds] : ds;
+    };
     for (const o of Y?.tatCa?.() || []) {
       const chinh = o.nhom === "chinh";
       them(o.nhom, o.ten, [o.biet, o.hanh ? `hành ${o.hanh}` : "", Y.NHOM[o.nhom].ten].filter(Boolean).join(" · "),
         [["Nghĩa", o.y], ["Khi sáng", o.sang], ["Khi tối", o.toi], ["Hợp việc", o.hop], ["Lưu ý", o.xem],
-          ...(chinh && L ? L.CUNG.map((c) => [`Ở cung ${c}`, L.chinhTinh(o.ten, c)]) : o.nhom === "hoa" && L ? L.CUNG.map((c) => [`Ở cung ${c}`, L.tuHoa(o.ten, c)]) : [])],
+          ...theoCung(o.ten, o.nhom)],
         co.sao.get(o.ten.normalize("NFC").toLowerCase()) || "");
     }
     for (const c of C?.DANH_SACH || []) them("cach", c.ten, LOAI[c.loai], [["Nghĩa", c.y]], co.cach.get(c.ma) || "");

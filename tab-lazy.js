@@ -4,19 +4,19 @@
    gia-pha.js không nằm ở đây: thẻ "Hôm nay", lịch tháng và ô chọn người trong lich-ui.js dùng nó ngay khi mở trang. */
 (function (root) {
   "use strict";
-  const VAN_HAN = "van-han.js?v=1.45.0";
-  const TIEN_ICH_3 = ["huyen-khong.js?v=1.2.0", "than-so-hoc.js?v=1.45.0", "tien-ich-3-ui.js?v=1.36.0"];
+  const VAN_HAN = "van-han.js?v=1.0.133593874";
+  const TIEN_ICH_3 = ["huyen-khong.js?v=1.0.266725316", "than-so-hoc.js?v=1.0.44855350", "tien-ich-3-ui.js?v=1.0.217209310"];
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
-    tracuu: ["tra-sao.js?v=1.0.0"],
-    giosinh: ["gio-sinh.js?v=1.2.0"],
-    json: ["sao-luu.js?v=1.45.0"],
-    laban: [VAN_HAN, "la-ban.js?v=1.0.0", "la-ban-ui.js?v=1.0.0", "lo-ban.js?v=1.0.0"], // nạp âm, ngũ hành lấy của van-han.js
-    kinhdich: ["kinh-dich-hao.js?v=1.0.0", "kinh-dich-thoan.js?v=1.0.0", "kinh-dich-tuong.js?v=1.6.0", "kinh-dich.js?v=1.11.0"],
-    xinxam: ["giai-xam.js?v=1.16.0"],
-    vankhan: [VAN_HAN, "van-khan.js?v=1.45.0", "hat-van.js?v=1.0.0"], // bài cúng sao giải hạn cần bảng sao của van-han.js
-    vanhan: [VAN_HAN, "van-han-ui.js?v=1.45.0"],
-    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.45.0", "hop-hon.js?v=1.36.0"],
+    tracuu: ["tra-sao.js?v=1.0.91237749"],
+    giosinh: ["gio-sinh.js?v=1.0.111260025"],
+    json: ["sao-luu.js?v=1.0.180049269"],
+    laban: [VAN_HAN, "la-ban.js?v=1.0.39446734", "la-ban-ui.js?v=1.0.77058147", "lo-ban.js?v=1.0.218562832"], // nạp âm, ngũ hành lấy của van-han.js
+    kinhdich: ["kinh-dich-hao.js?v=1.0.16482237", "kinh-dich-thoan.js?v=1.0.32048938", "kinh-dich-tuong.js?v=1.0.70094602", "kinh-dich.js?v=1.0.158228214"],
+    xinxam: ["giai-xam.js?v=1.0.197295071"],
+    vankhan: [VAN_HAN, "van-khan.js?v=1.0.205587772", "hat-van.js?v=1.0.32301426"], // bài cúng sao giải hạn cần bảng sao của van-han.js
+    vanhan: [VAN_HAN, "van-han-ui.js?v=1.0.168491634"],
+    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.0.168491634", "hop-hon.js?v=1.0.126362861"],
     huyenkhong: TIEN_ICH_3,
     thanso: TIEN_ICH_3,
   };

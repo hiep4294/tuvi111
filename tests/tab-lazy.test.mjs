@@ -5,6 +5,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import vm from "node:vm";
+import { TRANG } from "../dong-goi.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const TL = require("../tab-lazy.js");
@@ -12,14 +13,14 @@ const TL = require("../tab-lazy.js");
 test("tải tab khi mở: mô-đun có thật, không còn nạp sẵn trong trang, vẫn được lưu ngoại tuyến", () => {
   const html = readFileSync(join(root, "index.html"), "utf8");
   const sw = readFileSync(join(root, "service-worker.js"), "utf8");
-  assert.match(html, /<script src="tab-lazy\.js\?v=[\d.]+" defer><\/script>/);
+  assert.ok(TRANG.includes("tab-lazy.js"));
   for (const [tab, ds] of Object.entries(TL.NHOM)) {
     assert.ok(html.includes(`data-tab="${tab}"`), `thiếu tab ${tab}`);
     for (const src of ds) {
       const file = src.split("?")[0];
       assert.ok(existsSync(join(root, file)), file);
-      assert.ok(!html.includes(`<script src="${file}`), `${file} vẫn nạp sẵn`);
-      assert.ok(sw.includes(`"./${file}"`), `${file} chưa lưu ngoại tuyến`);
+      assert.ok(!html.includes(`<script src="${file}`) && !TRANG.includes(file), `${file} vẫn nạp sẵn`);
+      assert.ok(sw.includes(`"./${src}"`), `${src} chưa lưu ngoại tuyến`);
     }
   }
   assert.equal(TL.tabTheoHash("#xam=quan-am-5"), "xinxam");
@@ -43,8 +44,7 @@ test("nhóm tab: đúng tệp, đúng thứ tự phụ thuộc, gia phả vẫn 
     ban.set(file, v);
   }
   // lich-ui.js dùng GiaPha ngay khi mở trang nên gia-pha.js không được chuyển sang tải trễ.
-  const html = readFileSync(join(root, "index.html"), "utf8");
-  assert.match(html, /<script src="gia-pha\.js\?v=[\d.]+" defer><\/script>/);
+  assert.ok(TRANG.includes("gia-pha.js"));
   assert.ok(!Object.values(TL.NHOM).flat().some((src) => src.startsWith("gia-pha.js")));
 });
 

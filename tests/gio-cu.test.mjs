@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { TRANG } from "../dong-goi.mjs";
 const require = createRequire(import.meta.url), root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const G = require("../gio-cu.js"), doc = (f) => readFileSync(join(root, f), "utf8");
 
@@ -70,8 +71,7 @@ test("giờ lấy từ bảng So giờ sinh đã là giờ hiện nay: không nh
 });
 
 test("nối vào trang: tải ngay khi mở, có trong bộ nhớ ngoại tuyến, trong bản sao lưu; giờ từ bảng So giờ sinh không bị nhắc trừ", () => {
-  assert.match(doc("index.html"), /nhap-am-lich\.js\?v=[\d.]+" defer><\/script>\s*<script src="gio-cu\.js\?v=1\.0\.0" defer>/);
-  assert.match(doc("service-worker.js"), /"\.\/gio-cu\.js"/); assert.match(doc("service-worker.js"), /\|gio-cu\\\.js\|/);
+  assert.equal(TRANG[TRANG.indexOf("nhap-am-lich.js") + 1], "gio-cu.js"); // nằm trong goi-trang.js, tệp này có trong bộ nhớ ngoại tuyến
   assert.ok(require("../sao-luu.js").KHOA.some((x) => x.khoa === G.KHOA && x.kieu === "ds"));
   assert.match(doc("nhap-am-lich.js"), /root\.GioCu\?\.capNhat\?\.\(\)/);
   assert.match(doc("gio-sinh.js"), /root\.GioCu\?\.laGioNay\?\.\(\$\("birthDate"\)\.value, g\.gio, g\.phut\);/);

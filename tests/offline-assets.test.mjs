@@ -10,7 +10,7 @@ const sw = readFileSync(join(root, "service-worker.js"), "utf8");
 test("mọi script và stylesheet của trang đều có trong cache offline", () => {
   const refs = [...html.matchAll(/(?:src|href)="([^"#:]+?)(?:\?[^"]*)?"/g)].map((m) => m[1].replace(/^\.\//, ""));
   const block = sw.slice(sw.indexOf("CORE_ASSETS"), sw.indexOf("];"));
-  const core = [...block.matchAll(/"\.\/([^"]*)"/g)].map((m) => m[1]);
+  const core = [...block.matchAll(/"\.\/([^"]*)"/g)].map((m) => m[1].split("?")[0]);
   for (const r of new Set(refs)) assert.ok(core.includes(r), `${r} chưa có trong CORE_ASSETS`);
   for (const c of core.filter(Boolean)) assert.ok(existsSync(join(root, c)), `${c} không tồn tại`);
 });

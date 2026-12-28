@@ -2,3 +2,6 @@
 *.zip binary
 *.wasm binary
 *.png binary
+# Tệp gộp do dong-goi.mjs sinh ra: không hiện trong so sánh, xung đột thì chạy lại node dong-goi.mjs
+goi-*.js linguist-generated -diff
+goi-*.css linguist-generated -diff
