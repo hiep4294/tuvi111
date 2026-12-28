@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const VK = require("../van-khan.js");
@@ -13,6 +14,8 @@ test("văn khấn: mỗi bài điền đủ tên, địa chỉ, ngày âm lịch
     assert.match(chu, /Số 1 phố X/, b.ma);
     assert.match(chu, /tháng Giêng năm Bính Ngọ/, b.ma);
     assert.ok(!/undefined|NaN|null/.test(chu), b.ma);
+    assert.equal(r.xacMinh, "Chưa xác minh: lời khấn do ứng dụng soạn theo lối khấn phổ biến, chưa đối chiếu với sách nghi lễ. Lệ mỗi vùng, mỗi chùa có thể khác.");
+    assert.ok(!chu.includes(r.xacMinh), b.ma);
   }
 });
 
@@ -79,7 +82,7 @@ test("văn khấn nhập trạch, khai trương, động thổ: điền nơi là
   assert.match(VK.vanBan(VK.soan("dong-tho", i)), /khởi công xây nhà tại Số 9 đường Y\./);
   assert.equal(VK.soan("dong-tho", i).goiY, "Theo tab Ngày tốt, ngày này được xếp loại: Khá.");
   assert.match(VK.vanBan(VK.soan("dong-tho", info())), /khởi công xây dựng tại …+\./);
-  assert.equal(VK.BAI.length, 35);
+  assert.equal(VK.BAI.length, 64);
 });
 
 test("văn khấn Giao thừa: tên năm cũ, năm mới đúng", () => {
@@ -183,6 +186,10 @@ test("văn khấn: gợi ý bài theo ngày lễ âm lịch", () => {
   assert.deepEqual(VK9.baiTheoNgay(L(23, 12)), ["tien-tao"]);
   assert.deepEqual(VK9.baiTheoNgay(L(1, 4)), ["mung1-ram"]);
   assert.deepEqual(VK9.baiTheoNgay(L(9, 4)), []);
+  for (const [d, m, ma] of [[9, 1, "ngoc-hoang"], [10, 3, "hung-vuong"], [15, 4, "ram-thang-tu"], [15, 10, "ha-nguyen"], [3, 1, "hoa-vang"]]) {
+    assert.deepEqual(VK9.baiTheoNgay(L(d, m)), [ma]);
+    assert.ok(!VK9.baiTheoNgay({ ...L(d, m), leap: true }).includes(ma));
+  }
   for (const ds of Object.values({ a: VK9.baiTheoNgay(L(1, 1)), b: VK9.baiTheoNgay(L(10, 1)), c: VK9.baiTheoNgay(L(3, 3)), d: VK9.baiTheoNgay(L(5, 5)) }))
     for (const ma of ds) assert.ok(VK9.timBai(ma), ma);
 });
@@ -196,7 +203,7 @@ test("văn khấn: ngày cuối năm âm (29 hoặc 30) nhắc tất niên, giao
     const [d0, m0, y0] = LN.jdToDate(jd);
     const am = LN.solarToLunar(d0, m0, y0);
     assert.equal(am.month, 12);
-    assert.deepEqual(VK10.baiTheoNgay(am, LN.solarToLunar(d, m, y)), ["tat-nien", "giao-thua-ngoai", "giao-thua-trong"]);
+    assert.deepEqual(VK10.baiTheoNgay(am, LN.solarToLunar(d, m, y)), ["tat-nien", "giao-thua-ngoai", "giao-thua-trong", "ruoc-ong-ba", "don-tao"]);
   }
   assert.deepEqual(VK10.baiTheoNgay({ day: 28, month: 12, year: 2026, leap: false }, { day: 29, month: 12, year: 2026, leap: false }), []);
 });
@@ -224,7 +231,7 @@ test("văn khấn đi lễ đình, đền, chùa: điền nơi lễ, điều c�
   const lunar = { day: 15, month: 1, year: 2027, leap: false };
   const ds = ["le-phat", "duc-ong", "thanh-hoang", "thanh-mau", "thanh-tran", "quan-thanh", "thien-hau", "ba-chua-xu", "ba-chua-kho", "mieu-tho-dia"];
   const g = VK13.nhomBai().find((x) => x.ten === "Đi lễ đình, đền, chùa");
-  assert.deepEqual(g.bai.map((b) => b.ma), ds);
+  assert.deepEqual(g.bai.map((b) => b.ma), [...ds, "thi-cu", "cau-con", "cau-an", "cau-sieu", "le-ta", "phong-sinh", "dia-tang", "quan-am", "ca-ong", "hai-ba-trung"]);
   for (const ma of ds) {
     const r = VK13.soan(ma, { hoTen: "Đoàn Văn Hiệp", diaChi: "Hà Nội", lunar, canChiNam: "Đinh Mùi", noiLe: "chùa Trấn Quốc", cau: "con thi đỗ đại học" });
     const t = VK13.vanBan(r);
@@ -232,4 +239,68 @@ test("văn khấn đi lễ đình, đền, chùa: điền nơi lễ, điều c�
     const k = VK13.vanBan(VK13.soan(ma, { hoTen: "", diaChi: "", lunar, canChiNam: "Đinh Mùi" }));
     assert.match(k, /nơi đây/, ma); assert.ok(!/undefined|cầu: \./.test(k), ma);
   }
+});
+
+test("bài mới có lời riêng, gợi ý và dùng đúng các trường nhập của tab Văn khấn", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const cacBai = [
+    ["ram-thang-tu","Lễ Phật Đản (Rằm tháng Tư)","le"],
+    ["ha-nguyen","Rằm tháng Mười (Hạ nguyên, cơm mới)","nha"],
+    ["ruoc-ong-ba","Rước ông bà (30 Tết)","nha"],
+    ["hoa-vang","Hóa vàng, tiễn ông bà (mùng 3 Tết)","nha"],
+    ["don-tao","Đón ông Táo về (đêm 30 Tết)","linh"],
+    ["khai-xuan","Khai xuân, mở hàng đầu năm","cho"],
+    ["cung-xe","Cúng xe (mới mua hoặc đầu tháng)","xe"],
+    ["ta-dat","Tạ đất (cuối năm)","cho"],
+    ["do-mai","Cất nóc, đổ mái","cho"],
+    ["sua-nha","Sửa nhà, sửa bếp","cho"],
+    ["chuyen-ban-tho","Chuyển hoặc lập bàn thờ gia tiên","tho"],
+    ["boc-bat-huong","Bốc bát hương mới","tho"],
+    ["tra-nha","Trả nhà, dời khỏi chỗ ở cũ","cho"],
+    ["an-tang","An táng (khấn thổ thần tại mộ)","mo"],
+    ["cai-tang","Sang cát, cải táng","mo"],
+    ["man-tang","Mãn tang (hết tang)","mat"],
+    ["cung-com","Cúng cơm hằng ngày người mới mất","mat"],
+    ["thi-cu","Cầu thi cử (Văn Miếu, đền thờ Văn Xương)","le"],
+    ["cau-con","Cầu con","le"],
+    ["cau-an","Cầu an đầu năm ở chùa","le"],
+    ["cau-sieu","Cầu siêu cho người đã mất","mo"],
+    ["le-ta","Lễ tạ cuối năm ở đền, chùa","le"],
+    ["phong-sinh","Phóng sinh","le"],
+    ["dia-tang","Lễ Đức Địa Tạng","le"],
+    ["quan-am","Lễ Quán Thế Âm Bồ Tát","le"],
+    ["ngoc-hoang","Vía Ngọc Hoàng (mùng 9 tháng Giêng)","le"],
+    ["ca-ong","Lễ Nghinh Ông (lăng Ông Nam Hải)","le"],
+    ["hai-ba-trung","Lễ đền Hai Bà Trưng","le"],
+    ["hung-vuong","Lễ Giỗ Tổ Hùng Vương (mùng 10 tháng Ba)","le"],
+  ];
+  const duLieu = info({ noiMoi: "Số 9 đường Y", noiLe: "chùa Trấn Quốc", cau: "gia đình hòa thuận",
+    nguoiMat: { ten: "Đoàn Văn C", quanHe: "ông nội" }, bienSo: "29A-123.45" });
+  const loi = new Set();
+  const truong = (id) => html.match(new RegExp('data-bai="([^"]+)"[^>]*>[^<]*<(?:input|select) id="' + id + '"'))?.[1].split(" ") || [];
+  for (const [ma, ten, nhom] of cacBai) {
+    assert.equal(VK.timBai(ma).ten, ten);
+    const bai = VK.soan(ma, duLieu);
+    const chu = bai.dong.join("\n");
+    assert.ok(bai.goiY && !chu.includes("—"), ma);
+    loi.add(chu);
+    if (["cho", "tho"].includes(nhom)) {
+      assert.match(chu, /Số 9 đường Y/, ma);
+      assert.ok(truong("vkNoiMoi").includes(ma), ma);
+    }
+    if (["mat", "mo"].includes(nhom)) {
+      assert.match(chu, /ông nội Đoàn Văn C/, ma);
+      for (const id of ["vkNguoiMat", "vkTenMat", "vkQuanHe"]) assert.ok(truong(id).includes(ma), id + " " + ma);
+    }
+    if (["le", "mo"].includes(nhom)) {
+      assert.match(chu, /chùa Trấn Quốc/, ma);
+      assert.match(chu, /gia đình hòa thuận/, ma);
+      for (const id of ["vkNoiLe", "vkCau"]) assert.ok(truong(id).includes(ma), id + " " + ma);
+    }
+  }
+  assert.equal(loi.size, cacBai.length);
+  assert.deepEqual(truong("vkBienSo"), ["cung-xe"]);
+  assert.match(VK.vanBan(VK.soan("cung-xe", duLieu)), /biển số 29A-123\.45/);
+  assert.doesNotMatch(VK.vanBan(VK.soan("cung-xe", info())), /biển số/);
+  assert.match(html, /id="vkXacMinh" class="xac-minh chua vk-no-print"/);
 });

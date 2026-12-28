@@ -193,6 +193,20 @@ test("ô chọn bộ xăm trong trang có đủ mọi bộ trong danh sách", ()
   for (const b of GX.DANH_SACH) assert.ok(html.includes(`<option value="${b.ma}">`), `thiếu ${b.ma}`);
 });
 
+test("nhãn xác minh lấy theo mã bộ và có ở cuối văn bản sao chép", () => {
+  const qt = require("../xam-quan-thanh.js");
+  const chua = "Chưa xác minh: thơ chữ Hán chép theo bản lưu truyền, mới đối chiếu âm Hán Việt với một nguồn.";
+  for (const [data, lop, nhan] of [[bo, "chua", chua], [qt, "du", "Đã đối chiếu hai nguồn."]]) {
+    const the = GX.docThe(data, 1);
+    assert.ok(GX.htmlThe(data, the).includes('<p class="xac-minh ' + lop + '">' + nhan + '</p>'));
+    assert.equal(GX.vanBanThe(data, the).split("\n").at(-1), nhan);
+  }
+  const moi = GX.timBo("chu-sinh");
+  assert.equal(moi.ten, "Chú Sinh Nương Nương (30 thẻ cầu con)");
+  assert.equal(moi.xacMinh, "Chưa xác minh: mới có một nguồn (goodfate.tw), chưa so được với bản in ở miếu.");
+  assert.ok(GX.DANH_SACH.every((b) => /^(Chưa xác minh|Đã đối chiếu)/.test(b.xacMinh)));
+});
+
 test("bộ Nguyệt Lão đủ 100 thẻ, mỗi câu thơ khớp số âm Hán Việt", () => {
   const nl = require("../xam-nguyet-lao.js");
   assert.equal(nl.the.length, 100);

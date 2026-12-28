@@ -8,20 +8,24 @@
   "use strict";
 
   const DANH_SACH = [
-    { ma: "quan-am", ten: "Quan Âm (100 thẻ)", soThe: 100, src: "xam-quan-am.js?v=1.0.208420697", file: "./xam-quan-am.js" },
-    { ma: "quan-thanh", ten: "Quan Thánh Đế Quân (100 thẻ)", soThe: 100, src: "xam-quan-thanh.js?v=1.0.218699791", file: "./xam-quan-thanh.js" },
-    { ma: "thien-hau", ten: "Thiên Hậu (60 thẻ Giáp Tý)", soThe: 60, src: "xam-thien-hau.js?v=1.0.52480018", file: "./xam-thien-hau.js" },
-    { ma: "thien-hau-100", ten: "Thiên Hậu (100 thẻ)", soThe: 100, src: "xam-thien-hau-100.js?v=1.0.74395168", file: "./xam-thien-hau-100.js" },
-    { ma: "huynh-dai-tien", ten: "Huỳnh Đại Tiên (100 thẻ)", soThe: 100, src: "xam-huynh-dai-tien.js?v=1.0.38113385", file: "./xam-huynh-dai-tien.js" },
-    { ma: "lu-to", ten: "Lữ Tổ (60 thẻ Giáp Tý)", soThe: 60, src: "xam-lu-to.js?v=1.0.210999773", file: "./xam-lu-to.js" },
-    { ma: "nguyet-lao", ten: "Nguyệt Lão (100 thẻ cầu duyên)", soThe: 100, src: "xam-nguyet-lao.js?v=1.0.85058371", file: "./xam-nguyet-lao.js" },
-    { ma: "giang-dong-vuong", ten: "Giang Đông Vương (100 thẻ, Đạo Tạng)", soThe: 100, src: "xam-giang-dong-vuong.js?v=1.0.169726625", file: "./xam-giang-dong-vuong.js" },
-    { ma: "hong-an", ten: "Hồng Ân Chân Quân (53 thẻ, Đạo Tạng)", soThe: 53, src: "xam-hong-an.js?v=1.0.232629882", file: "./xam-hong-an.js" },
-    { ma: "chu-sinh-duong", ten: "Chú Sinh Đường (64 thẻ cầu con, Đạo Tạng)", soThe: 64, src: "xam-chu-sinh-duong.js?v=1.0.49304544", file: "./xam-chu-sinh-duong.js" },
-    { ma: "ve-phong", ten: "Vệ Phòng Thánh Mẫu (99 thẻ cầu con, Đạo Tạng)", soThe: 99, src: "xam-ve-phong.js?v=1.0.104504399", file: "./xam-ve-phong.js" },
-    { ma: "phu-thien", ten: "Phù Thiên Như Ý (120 thẻ, Đạo Tạng)", soThe: 120, src: "xam-phu-thien.js?v=1.0.93302560", file: "./xam-phu-thien.js" },
-    { ma: "tu-thanh", ten: "Tứ Thánh Chân Quân (49 thẻ, Đạo Tạng)", soThe: 49, src: "xam-tu-thanh.js?v=1.0.197676876", file: "./xam-tu-thanh.js" },
-    { ma: "huyen-chan", ten: "Huyền Chân Linh Ứng (365 thẻ, Đạo Tạng)", soThe: 365, src: "xam-huyen-chan.js?v=1.0.87070477", file: "./xam-huyen-chan.js" },
+    { ma: "quan-am", ten: "Quan Âm (100 thẻ)", soThe: 100, src: "xam-quan-am.js?v=1.0.208420697", file: "./xam-quan-am.js", xacMinh: "Chưa xác minh: thơ chữ Hán chép theo bản lưu truyền, mới đối chiếu âm Hán Việt với một nguồn." },
+    { ma: "quan-thanh", ten: "Quan Thánh Đế Quân (100 thẻ)", soThe: 100, src: "xam-quan-thanh.js?v=1.0.218699791", file: "./xam-quan-thanh.js", xacMinh: "Đã đối chiếu hai nguồn." },
+    { ma: "thien-hau", ten: "Thiên Hậu (60 thẻ Giáp Tý)", soThe: 60, src: "xam-thien-hau.js?v=1.0.52480018", file: "./xam-thien-hau.js", xacMinh: "Chưa xác minh: mới đối chiếu một nguồn (temples.tw)." },
+    { ma: "thien-hau-100", ten: "Thiên Hậu (100 thẻ)", soThe: 100, src: "xam-thien-hau-100.js?v=1.0.74395168", file: "./xam-thien-hau-100.js", xacMinh: "Đã đối chiếu hai nguồn." },
+    { ma: "huynh-dai-tien", ten: "Huỳnh Đại Tiên (100 thẻ)", soThe: 100, src: "xam-huynh-dai-tien.js?v=1.0.38113385", file: "./xam-huynh-dai-tien.js", xacMinh: "Chưa xác minh: mới đối chiếu một nguồn (temples.tw)." },
+    { ma: "lu-to", ten: "Lữ Tổ (60 thẻ Giáp Tý)", soThe: 60, src: "xam-lu-to.js?v=1.0.210999773", file: "./xam-lu-to.js", xacMinh: "Chưa xác minh: mới đối chiếu một nguồn (temples.tw)." },
+    { ma: "nguyet-lao", ten: "Nguyệt Lão (100 thẻ cầu duyên)", soThe: 100, src: "xam-nguyet-lao.js?v=1.0.85058371", file: "./xam-nguyet-lao.js", xacMinh: "Đã đối chiếu hai nguồn." },
+    { ma: "chu-sinh", ten: "Chú Sinh Nương Nương (30 thẻ cầu con)", soThe: 30, src: "xam-chu-sinh.js?v=1.0.56195490", file: "./xam-chu-sinh.js", xacMinh: "Chưa xác minh: mới có một nguồn (goodfate.tw), chưa so được với bản in ở miếu." },
+    { ma: "huyen-thien", ten: "Huyền Thiên Thượng Đế (49 thẻ)", soThe: 49, src: "xam-huyen-thien.js?v=1.0.221128163", file: "./xam-huyen-thien.js", xacMinh: "Chưa xác minh: mới có một nguồn (goodfate.tw), chưa so được với bản in ở miếu." },
+    { ma: "tho-dia", ten: "Thổ Địa, Phúc Đức Chính Thần (32 thẻ)", soThe: 32, src: "xam-tho-dia.js?v=1.0.259354964", file: "./xam-tho-dia.js", xacMinh: "Chưa xác minh: mới có một nguồn (goodfate.tw), chưa so được với bản in ở miếu." },
+    { ma: "bao-sinh", ten: "Bảo Sinh Đại Đế (66 thẻ)", soThe: 66, src: "xam-bao-sinh.js?v=1.0.260792651", file: "./xam-bao-sinh.js", xacMinh: "Chưa xác minh: mới có một nguồn (goodfate.tw), chưa so được với bản in ở miếu." },
+    { ma: "giang-dong-vuong", ten: "Giang Đông Vương (100 thẻ, Đạo Tạng)", soThe: 100, src: "xam-giang-dong-vuong.js?v=1.0.169726625", file: "./xam-giang-dong-vuong.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
+    { ma: "hong-an", ten: "Hồng Ân Chân Quân (53 thẻ, Đạo Tạng)", soThe: 53, src: "xam-hong-an.js?v=1.0.232629882", file: "./xam-hong-an.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
+    { ma: "chu-sinh-duong", ten: "Chú Sinh Đường (64 thẻ cầu con, Đạo Tạng)", soThe: 64, src: "xam-chu-sinh-duong.js?v=1.0.49304544", file: "./xam-chu-sinh-duong.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
+    { ma: "ve-phong", ten: "Vệ Phòng Thánh Mẫu (99 thẻ cầu con, Đạo Tạng)", soThe: 99, src: "xam-ve-phong.js?v=1.0.104504399", file: "./xam-ve-phong.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
+    { ma: "phu-thien", ten: "Phù Thiên Như Ý (120 thẻ, Đạo Tạng)", soThe: 120, src: "xam-phu-thien.js?v=1.0.93302560", file: "./xam-phu-thien.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
+    { ma: "tu-thanh", ten: "Tứ Thánh Chân Quân (49 thẻ, Đạo Tạng)", soThe: 49, src: "xam-tu-thanh.js?v=1.0.197676876", file: "./xam-tu-thanh.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
+    { ma: "huyen-chan", ten: "Huyền Chân Linh Ứng (365 thẻ, Đạo Tạng)", soThe: 365, src: "xam-huyen-chan.js?v=1.0.87070477", file: "./xam-huyen-chan.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
   ];
 
   const HANG = {
@@ -87,6 +91,8 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 
   function htmlThe(bo, t) {
+    const xacMinh = timBo(bo.ma)?.xacMinh;
+    const lop = xacMinh?.startsWith("Chưa xác minh") ? "chua" : "du";
     return `<section class="card lich-block xam-the">
   <h2>${[`Thẻ số ${t.so}`, t.hang, t.tich].filter(Boolean).map(esc).join(" · ")}</h2>
   <div class="xam-tho">
@@ -98,6 +104,7 @@
   <p class="lich-note">${esc(t.nhanHang)}</p>${bo.diBan && bo.diBan[t.so] ? `
   <p class="lich-note"><strong>Dị bản:</strong> ${esc(bo.diBan[t.so])}. Ứng dụng chọn chữ hợp nghĩa, hợp vần.</p>` : ""}
   <p class="lich-note">${esc(bo.ten)}. ${esc(bo.thuongDung)} Nguồn thơ: ${esc(bo.nguon)}. Ý thơ và lời khuyên do ứng dụng tự viết; mỗi nơi có thể giải khác.</p>
+  ${xacMinh ? `<p class="xac-minh ${lop}">${esc(xacMinh)}</p>` : ""}
 </section>`;
   }
 
@@ -109,7 +116,8 @@
       ...t.am,
       `Ý thơ: ${t.y}`,
       `Lời khuyên: ${t.khuyen}`,
-      t.nhanHang
+      t.nhanHang,
+      timBo(bo.ma)?.xacMinh
     ].filter(Boolean).join("\n");
   }
 
