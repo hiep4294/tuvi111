@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.74 (28/12/2026)
+
+- Ngày tốt: dòng **Kỵ khác** thêm Tứ bất tường (ngày âm 4, 7, 16, 19, 28: kỵ nhậm chức, nhận việc mới), theo Ngọc Hạp Ký, khớp Luyện binh thực kỷ và Tân quan đáo nhậm nghi chú. Không cộng vào điểm ngày.
+
 ## v1.73 (28/12/2026)
 
 - Ngày tốt: thêm dòng **Kỵ khác** theo sách Ngọc Hạp Ký: Thập ác đại bại (ngày vô lộc), Phục đoạn, Thượng sóc, Tứ ly, Tứ tuyệt, mỗi loại kèm điều nên tránh. Chỉ lấy loại có nguồn thứ hai khớp (Hiệp kỷ biện phương thư, Tuyển trạch kỷ yếu); không cộng vào điểm ngày.
