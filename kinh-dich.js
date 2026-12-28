@@ -3,7 +3,7 @@
  * Lời giải là tóm tắt ngắn tự biên soạn, chỉ để tham khảo. */
 (function (root) {
   "use strict";
-  const VERSION = "1.6.0";
+  const VERSION = "1.7.0";
 
   // Bát quái theo số Tiên thiên. lines: hào 1 (dưới) → hào 3 (trên), 1 = dương.
   const QUAI = {
@@ -445,6 +445,13 @@
   }
 
   // Thuyết quái truyện: một mục gập dưới danh sách 64 quẻ, nội dung chỉ dựng khi mở.
+  // Hệ từ thượng: cùng cách hiện như Thuyết quái.
+  function moHeTu(e) {
+    const d = e.target;
+    if (!d.open || d.querySelector(".kd-tq-body")) return;
+    const ds = TT()?.heTu?.(d.dataset.thien || "thuong") || [];
+    d.insertAdjacentHTML("beforeend", `<div class="kd-tq-body">${ds.map((c) => `<h4>Chương ${c.chuong}</h4>${c.doan.map((p) => `<p>${esc(p.y)}<br><em lang="vi">${esc(p.am)}</em><br><span lang="zh-Hant">${esc(p.han)}</span></p>`).join("")}`).join("")}</div>`);
+  }
   function moThuyetQuai(e) {
     const d = e.target;
     if (!d.open || d.querySelector(".kd-tq-body")) return;
@@ -455,6 +462,7 @@
   function init() {
     if (!el("tab-kinhdich")) return;
     el("kdThuyetQuai")?.addEventListener("toggle", moThuyetQuai);
+    el("kdHeTuThuong")?.addEventListener("toggle", moHeTu);
     el("kdTimeButton").addEventListener("click", () => {
       const p = ngayGio(new Date());
       lapQue(maiHoaThoiGian(p.yearChi, p.lunar.month, p.lunar.day, p.hourChi));

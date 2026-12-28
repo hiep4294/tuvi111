@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.68 (28/12/2026)
+
+- Kinh Dịch: thêm mục **Hệ từ thượng truyện** (繫辭上傳, 12 chương) dưới Thuyết quái, gồm Thái cực sinh Lưỡng nghi, phép bói cỏ thi (số Đại diễn), lời Khổng Tử bàn các hào; có chữ Hán, âm Hán Việt và nghĩa. Chữ Hán khớp từng dòng bản Wikisource, nội dung chỉ dựng khi mở.
+
 ## v1.67 (28/12/2026)
 
 - Kinh Dịch: ô **Tìm quẻ** tìm thêm trong nghĩa của Thoán truyện, Tự quái, Tạp quái và Tiểu Tượng từng hào (gõ "giếng", "lui", "vợ chồng"… là ra quẻ có nói tới).
