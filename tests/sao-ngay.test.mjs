@@ -50,7 +50,8 @@ const cua = (iso) => { const [y, m, d] = iso.split("-").map(Number); const jd = 
 test("sao ngày: khớp lịch vạn niên công khai ở 36 ngày rải đều 12 tháng âm", () => {
   for (const [iso, ds] of Object.entries(MAU)) {
     const s = S.saoNgay(cua(iso));
-    assert.equal([...s.tot, ...s.xau].map((x) => x.ma).filter((x) => x !== "thien-xa").sort().join(" "), ds, iso);
+    // thiên ân: lịch mẫu không ghi, đối chiếu riêng ở thien-an.test.mjs
+    assert.equal([...s.tot, ...s.xau].map((x) => x.ma).filter((x) => x !== "thien-xa" && x !== "thien-an").sort().join(" "), ds, iso);
   }
 });
 
