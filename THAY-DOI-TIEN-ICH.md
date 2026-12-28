@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.73 (28/12/2026)
+
+- Ngày tốt: thêm dòng **Kỵ khác** theo sách Ngọc Hạp Ký: Thập ác đại bại (ngày vô lộc), Phục đoạn, Thượng sóc, Tứ ly, Tứ tuyệt, mỗi loại kèm điều nên tránh. Chỉ lấy loại có nguồn thứ hai khớp (Hiệp kỷ biện phương thư, Tuyển trạch kỷ yếu); không cộng vào điểm ngày.
+
 ## v1.72 (28/12/2026)
 
 **Nhãn xác minh:** mỗi thẻ xăm, bài khấn, di tích, vị thần và điển tích ghi rõ "Chưa xác minh" kèm lý do, hoặc "Đã đối chiếu hai nguồn".
