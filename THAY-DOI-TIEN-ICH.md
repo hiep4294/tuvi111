@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.62 (28/12/2026)
+
+- Giải xăm: thêm bộ Phù Thiên Quảng Thánh Như Ý 120 thẻ, chép từ Chính Thống Đạo Tạng (bản Wikisource). Lời thẻ bốn chữ, hạng thẻ, âm Hán Việt, ý nghĩa, kèm câu đoán gốc (tốt xấu trước sau, số ứng, năm tháng ngày giờ, hướng) và lời khuyên.
+- Bảng đoán từng việc của bản gốc chưa đưa vào. Chỉ có một nguồn; âm, ý và lời khuyên do ứng dụng viết.
+
 ## v1.61 (28/12/2026)
 
 - Giải xăm: thêm bộ Cửu Thiên Vệ Phòng Thánh Mẫu 99 thẻ, chuyên hỏi việc cầu con và sinh nở, chép từ Chính Thống Đạo Tạng (bản Wikisource). Có thơ chữ Hán, âm Hán Việt, ý thơ kèm nghĩa lời giải gốc (解曰) và lời khuyên. Bản gốc không ghi hạng thẻ.
