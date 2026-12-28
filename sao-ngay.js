@@ -41,6 +41,8 @@
     ["man-duc-tinh", "Mãn đức tinh", "Tốt mọi việc", co(bang("Dần Mùi Thìn Dậu Ngọ Hợi Thân Sửu Tuất Mão Tý Tỵ"))],
     // Thiên ân: 15 ngày cố định theo 欽定協紀辨方書 (quyển 5, 9) và 選擇要略; tests/fixtures/thien-an-nguon.txt.
     ["thien-an", "Thiên ân", "Tốt cho làm ơn, giúp người khó, tiệc mừng, nhậm chức, cưới hỏi", TRONG_60("Giáp Tý, Ất Sửu, Bính Dần, Đinh Mão, Mậu Thìn, Kỷ Mão, Canh Thìn, Tân Tỵ, Nhâm Ngọ, Quý Mùi, Kỷ Dậu, Canh Tuất, Tân Hợi, Nhâm Tý, Quý Sửu")],
+    // Ngũ hợp: ngày Dần, Mão; theo 欽定協紀辨方書 (quyển 5, 9) và 選擇要略; tests/fixtures/ngu-hop-nguon.txt.
+    ["ngu-hop", "Ngũ hợp", "Tốt cho cưới hỏi, gặp gỡ họ hàng bạn bè, ký giấy tờ, giao dịch", co(bang("Dần/Mão"))],
     ["cat-khanh", "Cát khánh", "Tốt mọi việc", co(bang("Dậu Dần Hợi Thìn Sửu Ngọ Mão Thân Tỵ Tuất Mùi Tý"))],
   ];
   const XAU = [
@@ -63,6 +65,8 @@
     ["hong-sa", "Tiểu hồng sa", "Tránh việc lớn", co(bang("Tỵ Dậu Sửu"))],
     ["thien-tac", "Thiên tặc", "Tránh khởi công, nhập trạch, khai trương; giữ của", co(bang("Thìn Dậu Dần Mùi Tý Tỵ Tuất Mão Thân Sửu Ngọ Hợi"))],
     ["bang-tieu", "Băng tiêu ngọa hãm", "Tránh khởi công, việc cần chắc chắn", co(bang("Tỵ Tý Sửu Dần Mão Tuất Hợi Ngọ Mùi Thân Dậu Thìn"))],
+    // Ngũ ly (còn gọi Trừ thần): ngày Thân, Dậu; cùng nguồn với Ngũ hợp.
+    ["ngu-ly", "Ngũ ly (Trừ thần)", "Kỵ cưới hỏi, gặp gỡ, ký kết giao dịch; riêng việc tắm gội tẩy uế, giải trừ thì hợp", co(bang("Thân/Dậu"))],
   ];
 
   const lap = (ds, x) => ds.filter((s) => s[3](x)).map(([ma, ten, y, , rat]) => ({ ma, ten, y, manh: rat === "rat" }));
@@ -107,7 +111,7 @@
     return CHI.map((chi, i) => ({ chi, gio: GIO[i], ...LTP[mod(ngayAm + thangAm + (i % 6) + 1 - 2, 6)] }));
   }
 
-  const api = { VERSION: "1.1.0", CAN, CHI, TOT, XAU, saoNgay, banhTo, gioLyThuanPhong, LTP };
+  const api = { VERSION: "1.2.0", CAN, CHI, TOT, XAU, saoNgay, banhTo, gioLyThuanPhong, LTP };
   root.SaoNgay = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof self !== "undefined" ? self : this);
