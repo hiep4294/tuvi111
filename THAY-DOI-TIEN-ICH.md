@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.70 (28/12/2026)
+
+- Ngày tốt: dưới dòng **Sao** (nhị thập bát tú) có thêm mục gập **Lời thơ sao** theo sách Ngọc Hạp Ký (二十八宿值日吉凶歌): 8 câu nói ngày sao đó nên hay kỵ xây dựng, chôn cất, cưới hỏi, mở cửa tháo nước, có chữ Hán, âm Hán Việt và nghĩa. Chữ Hán khớp bản Wikisource, đã so với bản Vạn niên lịch; tốt xấu của 28 sao khớp bảng có sẵn. Điểm ngày không đổi.
+
 ## v1.69 (28/12/2026)
 
 - Kinh Dịch: thêm mục **Hệ từ hạ truyện** (繫辭下傳, 9 chương) dưới Hệ từ thượng: các thánh nhân lấy ý quẻ làm lưới, cày, chợ, thuyền, nhà, chữ viết; chín quẻ bàn về đức; lời Khổng Tử bàn các hào. Có chữ Hán, âm Hán Việt và nghĩa; chữ Hán khớp từng dòng bản Wikisource. Đến đây đủ Thập Dực.
