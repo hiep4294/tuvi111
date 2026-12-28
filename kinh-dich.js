@@ -3,7 +3,7 @@
  * Lời giải là tóm tắt ngắn tự biên soạn, chỉ để tham khảo. */
 (function (root) {
   "use strict";
-  const VERSION = "1.5.0";
+  const VERSION = "1.6.0";
 
   // Bát quái theo số Tiên thiên. lines: hào 1 (dưới) → hào 3 (trên), 1 = dương.
   const QUAI = {
@@ -418,7 +418,13 @@
   }
 
   const boDau = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
-  const chuTim = (h) => { const x = H(); return boDau([h.so, h.ten, h.tenDay, h.loiGiai, x ? x.VIEC[h.so - 1] : "", x ? x.HAO[h.so - 1].join(" ") : "", T()?.THOAN[h.so - 1] || ""].join(" ")); };
+  // Chữ để tìm: tên, lời giải, việc nên làm, lời hào, Thoán, cùng nghĩa của Thoán truyện, Tự quái, Tạp quái và Tiểu Tượng.
+  const chuTim = (h) => {
+    const x = H(), t = TT();
+    const them = t ? [t.thoanTruyen?.(h.so)?.y, t.tuQuai?.(h.so)?.y, t.tapQuai?.(h.so)?.y,
+      ...[1, 2, 3, 4, 5, 6].map((i) => t.tieuTuong?.(h.so, i)?.y)] : [];
+    return boDau([h.so, h.ten, h.tenDay, h.loiGiai, x ? x.VIEC[h.so - 1] : "", x ? x.HAO[h.so - 1].join(" ") : "", T()?.THOAN[h.so - 1] || "", ...them].filter(Boolean).join(" "));
+  };
   let khoTim = null; // 64 quẻ kèm chữ không dấu để tìm
   function renderList() {
     khoTim ||= QUE.map((x) => { const h = fromTrigrams(x[2], x[3]); return { h, chu: chuTim(h) }; });
