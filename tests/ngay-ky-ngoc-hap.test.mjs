@@ -55,3 +55,14 @@ test("không đổi điểm ngày và giao diện hiện mục Kỵ khác", () =
   assert.doesNotMatch(readFileSync(new URL("../lich-ngay-tot.js", import.meta.url), "utf8").match(/function kyNgocHap[\s\S]*?\n  }/)[0], /score/);
   assert.match(readFileSync(new URL("../lich-ui.js", import.meta.url), "utf8"), /<dt>Kỵ khác<\/dt>/);
 });
+
+test("Tứ bất tường: đúng các ngày âm 4, 7, 16, 19, 28 như câu thơ trong nguồn", () => {
+  const cau = NGUON.match(/上官初四不為祥，初七十六最堪傷，十九更嫌二十八/)[0];
+  assert.ok(cau);
+  const src = readFileSync(new URL("../lich-ngay-tot.js", import.meta.url), "utf8");
+  assert.deepEqual(JSON.parse(src.match(/const TU_BAT_TUONG = (\[[^\]]*\]);/)[1]), [4, 7, 16, 19, 28]);
+  for (const { a } of NAM) {
+    const co = a.kyKhac.some((k) => k.ten === "Tứ bất tường");
+    assert.equal(co, [4, 7, 16, 19, 28].includes(a.lunar.day), `${a.lunar.day}/${a.lunar.month}`);
+  }
+});

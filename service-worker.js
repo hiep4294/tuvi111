@@ -1,9 +1,9 @@
-const CACHE = "tuvi-battu-web-v1.73-bridge-lich48-lazy-enginejs-tuongphan";
+const CACHE = "tuvi-battu-web-v1.74-bridge-lich48-lazy-enginejs-tuongphan";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./goi-trang.css?v=1.0.134677406",
-  "./goi-trang.js?v=1.0.90826495",
+  "./goi-trang.js?v=1.0.49420793",
   "./goi-bo-may.js?v=1.0.77657256",
   "./giao-dien.js?v=1.0.71573027",
   "./tra-sao.js?v=1.0.91237749",
