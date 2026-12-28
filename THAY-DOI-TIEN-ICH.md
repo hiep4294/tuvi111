@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.63 (28/12/2026)
+
+- Giải xăm: thêm bộ **Tứ Thánh Chân Quân 49 thẻ** (四聖真君靈籤, Chính Thống Đạo Tạng). Mỗi thẻ có ba bài thơ bảy chữ, hạng (thượng thượng, đại cát, trung bình, hạ hạ), tên thẻ, âm Hán Việt, ý thẻ và ý lời Thánh ý. Lời thẻ chép đúng bản Wikisource, có kiểm thử khớp từng chữ; chỉ có một nguồn nên ghi rõ trong ứng dụng.
+
 ## v1.62 (28/12/2026)
 
 - Giải xăm: thêm bộ Phù Thiên Quảng Thánh Như Ý 120 thẻ, chép từ Chính Thống Đạo Tạng (bản Wikisource). Lời thẻ bốn chữ, hạng thẻ, âm Hán Việt, ý nghĩa, kèm câu đoán gốc (tốt xấu trước sau, số ứng, năm tháng ngày giờ, hướng) và lời khuyên.
