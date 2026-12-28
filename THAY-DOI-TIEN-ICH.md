@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.78 (29/12/2026)
+
+- Lịch ngày tốt, dòng **Tốt khác**: thêm **Tứ tướng** (can ngày: xuân Bính Đinh, hạ Mậu Kỷ, thu Nhâm Quý, đông Giáp Ất; tốt cho xây sửa, động thổ, dời nhà, đi xa, trồng trọt, chăn nuôi) và **Thời đức** (chi ngày: xuân Ngọ, hạ Thìn, thu Tý, đông Dần; tốt cho nhậm chức, mừng thưởng, tiệc tùng). Theo 欽定協紀辨方書 quyển 5 và 選擇要略, hai bản khớp. Không cộng vào điểm ngày.
+
 ## v1.77 (29/12/2026)
 
 - Sao ngày: thêm sao tốt **Ngũ hợp** (ngày Dần, Mão: tốt cho cưới hỏi, gặp gỡ, ký kết, giao dịch) và sao xấu **Ngũ ly (Trừ thần)** (ngày Thân, Dậu: kỵ cưới hỏi, ký kết; riêng tẩy uế, giải trừ thì hợp). Theo 欽定協紀辨方書 quyển 5, 9 và 選擇要略; hai bản khớp.

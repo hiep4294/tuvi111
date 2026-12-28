@@ -6,7 +6,7 @@
 (function (root) {
   "use strict";
 
-  const VERSION = "1.8.0";
+  const VERSION = "1.9.0";
   // Sao trong ngày nằm ở sao-ngay.js (nạp trước); thiếu tệp đó thì vẫn xem được ngày, chỉ không có phần sao.
   const SN = root.SaoNgay || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./sao-ngay.js") : null);
   const DC = root.DongCong || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./dong-cong.js") : null);
@@ -408,10 +408,17 @@
   const MAU_THUONG = [[11, 0], [2, 3], [4, 10, 1, 7], [8, 9]];
   const muaTiet = (jd) => Math.floor(((TIET_KHI.indexOf(tietKhi(jd)) - 21 + 24) % 24) / 6); // 0 xuân … 3 đông
   const thoVuong = (jd) => muaTiet(jd + 18) !== muaTiet(jd); // một trong bốn lập rơi vào 18 ngày tới
+  // Tứ tướng (四相, theo can ngày) và Thời đức (時徳, theo chi ngày): cùng quyển 5 và cùng bảng 選擇要略; mùa tính như trên.
+  const TU_TUONG = [[2, 3], [4, 5], [8, 9], [0, 1]];
+  const THOI_DUC = [6, 4, 0, 2];
   function catKhac(jd, day) {
-    const tv = thoVuong(jd);
-    const chi = tv ? [5, 6] : MAU_THUONG[muaTiet(jd)];
-    return chi.includes(day.chi) ? [{ ten: "Mẫu thương", y: `Tốt cho chăn nuôi, trồng trọt${tv ? " (đang trong 18 ngày thổ vượng)" : ""}.` }] : [];
+    const ds = [];
+    const tv = thoVuong(jd), mua = muaTiet(jd);
+    const chi = tv ? [5, 6] : MAU_THUONG[mua];
+    if (chi.includes(day.chi)) ds.push({ ten: "Mẫu thương", y: `Tốt cho chăn nuôi, trồng trọt${tv ? " (đang trong 18 ngày thổ vượng)" : ""}.` });
+    if (TU_TUONG[mua].includes(day.can)) ds.push({ ten: "Tứ tướng", y: "Tốt cho xây sửa, động thổ, dời nhà, đi xa, trồng trọt, chăn nuôi." });
+    if (THOI_DUC[mua] === day.chi) ds.push({ ten: "Thời đức", y: "Tốt cho nhậm chức, mừng thưởng, tiệc tùng." });
+    return ds;
   }
 
   /* ---------- Phân tích một ngày ---------- */
