@@ -1,4 +1,4 @@
-// v1.70: lời phụ tinh theo cung phải ra tới báo cáo, tab Tra cứu, và cầu nối AI vẫn đọc được báo cáo.
+// v1.71: lời phụ tinh theo cung phải ra tới báo cáo, tab Tra cứu, và cầu nối AI vẫn đọc được báo cáo.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

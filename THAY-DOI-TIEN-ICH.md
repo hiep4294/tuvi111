@@ -2,7 +2,7 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v1.70 (28/12/2026)
+## v1.71 (28/12/2026)
 
 **Mở trang nhanh hơn**
 - 40 script, 4 tệp kiểu và 9 tệp bộ máy lập lá số được gộp thành 3 tệp. Trước khi tải xong, trang chỉ còn 4 tệp thay vì 45. Đo trên máy chủ thử có trễ 80 ms mỗi lượt: trang dùng được sau khoảng 0,35 giây, trước là 1,56 giây.
@@ -13,6 +13,10 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 **Thêm lời luận**
 - 49 sao phụ có lời riêng cho từng cung trong 12 cung (588 câu): vòng Thái Tuế, vòng Bác Sỹ, vòng Tràng Sinh, Thiên đức, Nguyệt đức, Hoa cái, Kiếp sát, Thiên không, Quốc ấn, Đường phù, Thiên y, Đẩu quân… Thiên thương, Thiên sứ có lời cho cung cố định của mình. Trước đây các sao này chỉ có nghĩa chung. Nay cả 109 sao bộ máy an đều có lời theo cung.
 - Tab Tra cứu: mỗi sao phụ hiện đủ lời ở 12 cung, trước chỉ có chính tinh và Tứ Hóa.
+
+## v1.70 (28/12/2026)
+
+- Ngày tốt: dưới dòng **Sao** (nhị thập bát tú) có thêm mục gập **Lời thơ sao** theo sách Ngọc Hạp Ký (二十八宿值日吉凶歌): 8 câu nói ngày sao đó nên hay kỵ xây dựng, chôn cất, cưới hỏi, mở cửa tháo nước, có chữ Hán, âm Hán Việt và nghĩa. Chữ Hán khớp bản Wikisource, đã so với bản Vạn niên lịch; tốt xấu của 28 sao khớp bảng có sẵn. Điểm ngày không đổi.
 
 ## v1.69 (28/12/2026)
 
