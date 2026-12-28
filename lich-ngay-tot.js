@@ -6,7 +6,7 @@
 (function (root) {
   "use strict";
 
-  const VERSION = "1.5.0";
+  const VERSION = "1.6.0";
   // Sao trong ngày nằm ở sao-ngay.js (nạp trước); thiếu tệp đó thì vẫn xem được ngày, chỉ không có phần sao.
   const SN = root.SaoNgay || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./sao-ngay.js") : null);
   const DC = root.DongCong || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./dong-cong.js") : null);
@@ -403,6 +403,28 @@
   }
 
   /* ---------- Phân tích một ngày ---------- */
+  // Ngày kỵ khác theo Ngọc Hạp Ký (玉匣記, bản Wikisource), chỉ lấy mục có nguồn thứ hai khớp:
+  // Thập ác (vô lộc) và Thượng sóc khớp Hiệp kỷ biện phương thư (協紀辨方書, quyển 9); Tứ ly, Tứ tuyệt khớp cùng quyển;
+  // Phục đoạn khớp Tuyển trạch kỷ yếu (選擇紀要). Chỉ để tham khảo, không cộng vào điểm ngày.
+  const THAP_AC = [[0, 4], [1, 5], [2, 8], [3, 11], [4, 10], [5, 1], [6, 4], [7, 5], [8, 8], [9, 11]]; // [can, chi] ngày
+  const PHUC_DOAN = [10, 7, 12, 9, 6, 3, 0, 25, 22, 19, 16, 13]; // chi ngày Tý..Hợi → chỉ số sao (Hư, Đẩu, Thất, Nữ, Cơ, Phòng, Giác, Trương, Quỷ, Chủy, Vị, Bích)
+  const THUONG_SOC = [[9, 11], [5, 5], [1, 11], [7, 5], [3, 11], [9, 5], [5, 11], [1, 5], [7, 11], [3, 5]]; // can năm Giáp..Quý → [can, chi] ngày
+  const TU_LY = ["Xuân phân", "Hạ chí", "Thu phân", "Đông chí"];
+  const TU_TUYET = ["Lập xuân", "Lập hạ", "Lập thu", "Lập đông"];
+  function kyNgocHap(jd, day, year) {
+    const ds = [];
+    if (THAP_AC.some(([c, h]) => c === day.can && h === day.chi)) ds.push({ ten: "Thập ác đại bại (vô lộc)", y: "Ngày can không có lộc; sách ghi kỵ mọi việc." });
+    if (PHUC_DOAN[day.chi] === tuIndex(jd)) ds.push({ ten: "Phục đoạn", y: "Nên cai sữa cho trẻ, bịt hang chuột, trừ mối; việc khác nên tránh." });
+    const ts = THUONG_SOC[year.can];
+    if (ts && ts[0] === day.can && ts[1] === day.chi) ds.push({ ten: "Thượng sóc", y: "Kỵ yến tiệc, vui chơi." });
+    const mai = tietKhi(jd + 1);
+    if (mai !== tietKhi(jd)) {
+      if (TU_LY.includes(mai)) ds.push({ ten: "Tứ ly", y: `Trước ngày ${mai} một ngày; kỵ xuất hành, nhậm chức, cưới hỏi, nhận người, dời nhà.` });
+      if (TU_TUYET.includes(mai)) ds.push({ ten: "Tứ tuyệt", y: `Trước ngày ${mai} một ngày; kỵ xuất hành, nhậm chức, cưới hỏi, nhận người, dời nhà.` });
+    }
+    return ds;
+  }
+
   function analyzeDay(dd, mm, yy, opts = {}) {
     const jd = jdFromDate(dd, mm, yy);
     const lunar = solarToLunar(dd, mm, yy);
@@ -493,6 +515,7 @@
       dongCong: DC && DC.sanSang() ? DC.tra(solarTermMonthChi(jd), day.can, day.chi) : null,
       sao: { ten: tu[0], day: `${tu[0]} ${tu[1]}`, cat: tu[2] > 0, tho: thoTu(tuIndex(jd)) },
       ky,
+      kyKhac: kyNgocHap(jd, day, year),
       saoNgay,
       banhTo: SN ? SN.banhTo(day.can, day.chi) : [],
       gioXuatHanh: SN ? SN.gioLyThuanPhong(lunar.day, lunar.month) : [],
@@ -567,7 +590,7 @@
   }
 
   const api = {
-    VERSION, CAN, CHI, TRUC, MUC_DICH, THO_TU, thoTu,
+    VERSION, CAN, CHI, TRUC, MUC_DICH, THO_TU, thoTu, kyNgocHap,
     jdFromDate, jdToDate, solarToLunar, amLichLucSinh, lunarToSolar, lunarMonthLength,
     canChiDay, canChiMonth, canChiYear, canChiName: name,
     gioHoangDao, gioHienTai, icsNgay, analyzeDay, scanRange, tietKhi,
