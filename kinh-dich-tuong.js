@@ -5,10 +5,13 @@
  * Âm Hán Việt và lời giải nghĩa do ứng dụng viết, ngắn gọn, chỉ để tham khảo.
  * Thoán truyện (彖傳) 64 quẻ lấy cùng trang, đã so với trang 周易/彖: 36 quẻ y hệt, số còn lại lệch 1–5 chữ dị thể.
  * Văn Ngôn (文言) của Càn, Khôn lấy từ trang 周易/乾, 周易/坤, đã so với trang 周易/文言: Càn lệch 9 chữ, Khôn 1 chữ (chữ dị thể).
+ * Tự quái truyện (序卦) và Tạp quái truyện (雜卦) lấy từ trang 易傳/序卦, 易傳/雜卦 (Wikisource tiếng Trung) ngày 28/12/2026, chép đúng từng chữ;
+ * Tạp quái có ghi các chỗ bản hiệu đính (校詁版) trên cùng trang chép khác. Tự quái: mỗi quẻ một câu (Càn, Khôn chung câu mở đầu).
+ * Tạp quái: mỗi câu "các quẻ|chữ Hán|âm Hán Việt|nghĩa|ghi chú dị bản".
  * Mỗi hào, mỗi lời Thoán truyện và mỗi đoạn Văn Ngôn: "chữ Hán|âm Hán Việt|nghĩa". Thứ tự từ hào 1 lên hào 6; Càn và Khôn có thêm mục thứ 7 (Dụng cửu, Dụng lục). */
 (function (root) {
   "use strict";
-  const VERSION = "1.2.0";
+  const VERSION = "1.3.0";
 
   const TUONG = [
     // 1 乾
@@ -648,6 +651,123 @@
     return ds ? ds.map((s) => { const [han, am, y] = s.split("|"); return { han, am, y }; }) : null;
   }
 
+  // Tự quái truyện: vì sao quẻ này đứng sau quẻ trước, mỗi quẻ một câu "chữ Hán|âm Hán Việt|nghĩa".
+  const TU_QUAI = [
+    "有天地，然後萬物生焉。|Hữu thiên địa, nhiên hậu vạn vật sinh yên.|Có trời đất rồi muôn vật mới sinh ra. Vì thế Kinh Dịch mở đầu bằng Càn (trời) và Khôn (đất).",
+    "有天地，然後萬物生焉。|Hữu thiên địa, nhiên hậu vạn vật sinh yên.|Có trời đất rồi muôn vật mới sinh ra. Vì thế Kinh Dịch mở đầu bằng Càn (trời) và Khôn (đất).",
+    "盈天地之間者，唯萬物，故受之以屯；屯者盈也，屯者物之始生也。|Doanh thiên địa chi gian giả, duy vạn vật, cố thụ chi dĩ Truân; Truân giả doanh dã, Truân giả vật chi thủy sinh dã.|Đầy khắp trời đất là muôn vật, nên tiếp theo là Truân; Truân là đầy, là lúc vật mới sinh.",
+    "物生必蒙，故受之以蒙；蒙者蒙也，物之穉也。|Vật sinh tất mông, cố thụ chi dĩ Mông; Mông giả mông dã, vật chi trĩ dã.|Vật mới sinh thì còn mờ tối, nên tiếp là Mông; Mông là non dại.",
+    "物穉不可不養也，故受之以需；需者飲食之道也。|Vật trĩ bất khả bất dưỡng dã, cố thụ chi dĩ Nhu; Nhu giả ẩm thực chi đạo dã.|Vật non phải được nuôi, nên tiếp là Nhu; Nhu là đạo ăn uống.",
+    "飲食必有訟，故受之以訟。|Ẩm thực tất hữu tụng, cố thụ chi dĩ Tụng.|Có ăn uống ắt có tranh chấp, nên tiếp là Tụng.",
+    "訟必有眾起，故受之以師；師者眾也。|Tụng tất hữu chúng khởi, cố thụ chi dĩ Sư; Sư giả chúng dã.|Tranh chấp ắt có đám đông nổi lên, nên tiếp là Sư; Sư là đông người.",
+    "眾必有所比，故受之以比；比者比也。|Chúng tất hữu sở tỷ, cố thụ chi dĩ Tỷ; Tỷ giả tỷ dã.|Đông người ắt phải gần gũi nương nhau, nên tiếp là Tỷ; Tỷ là gần nhau.",
+    "比必有所畜也，故受之以小畜。|Tỷ tất hữu sở súc dã, cố thụ chi dĩ Tiểu Súc.|Gần nhau ắt có chỗ chứa nuôi, nên tiếp là Tiểu Súc.",
+    "物畜然後有禮，故受之以履。|Vật súc nhiên hậu hữu lễ, cố thụ chi dĩ Lý.|Có của chứa rồi mới có lễ, nên tiếp là Lý.",
+    "履而泰，然後安，故受之以泰；泰者通也。|Lý nhi thái, nhiên hậu an, cố thụ chi dĩ Thái; Thái giả thông dã.|Theo lễ mà thông suốt rồi mới yên, nên tiếp là Thái; Thái là thông.",
+    "物不可以終通，故受之以否。|Vật bất khả dĩ chung thông, cố thụ chi dĩ Bĩ.|Không thể thông mãi, nên tiếp là Bĩ.",
+    "物不可以終否，故受之以同人。|Vật bất khả dĩ chung bĩ, cố thụ chi dĩ Đồng Nhân.|Không thể bế tắc mãi, nên tiếp là Đồng Nhân.",
+    "與人同者，物必歸焉，故受之以大有。|Dữ nhân đồng giả, vật tất quy yên, cố thụ chi dĩ Đại Hữu.|Đồng lòng với người thì vật ắt quy về, nên tiếp là Đại Hữu.",
+    "有大者不可以盈，故受之以謙。|Hữu đại giả bất khả dĩ doanh, cố thụ chi dĩ Khiêm.|Có nhiều thì không nên tự mãn, nên tiếp là Khiêm.",
+    "有大而能謙，必豫，故受之以豫。|Hữu đại nhi năng khiêm, tất dự, cố thụ chi dĩ Dự.|Có nhiều mà biết khiêm thì ắt vui, nên tiếp là Dự.",
+    "豫必有隨，故受之以隨。|Dự tất hữu tùy, cố thụ chi dĩ Tùy.|Vui thì ắt có người theo, nên tiếp là Tùy.",
+    "以喜隨人者，必有事，故受之以蠱；蠱者事也。|Dĩ hỉ tùy nhân giả, tất hữu sự, cố thụ chi dĩ Cổ; Cổ giả sự dã.|Vui mà theo người ắt sinh việc, nên tiếp là Cổ; Cổ là việc.",
+    "有事而后可大，故受之以臨；臨者大也。|Hữu sự nhi hậu khả đại, cố thụ chi dĩ Lâm; Lâm giả đại dã.|Có việc rồi mới lớn được, nên tiếp là Lâm; Lâm là lớn.",
+    "物大然後可觀，故受之以觀。|Vật đại nhiên hậu khả quan, cố thụ chi dĩ Quan.|Lớn rồi mới đáng nhìn, nên tiếp là Quan.",
+    "可觀而后有所合，故受之以噬嗑；嗑者合也。|Khả quan nhi hậu hữu sở hợp, cố thụ chi dĩ Phệ Hạp; Hạp giả hợp dã.|Đáng nhìn rồi mới có chỗ hợp, nên tiếp là Phệ Hạp; Hạp là hợp.",
+    "物不可以苟合而已，故受之以賁；賁者飾也。|Vật bất khả dĩ cẩu hợp nhi dĩ, cố thụ chi dĩ Bí; Bí giả sức dã.|Không thể hợp cẩu thả là xong, nên tiếp là Bí; Bí là trang sức.",
+    "致飾然後亨，則盡矣，故受之以剝；剝者剝也。|Trí sức nhiên hậu hanh, tắc tận hĩ, cố thụ chi dĩ Bác; Bác giả bác dã.|Trang sức đến cùng mà thông thì cũng hết, nên tiếp là Bác; Bác là bóc rụng.",
+    "物不可以終盡，剝窮上反下，故受之以復。|Vật bất khả dĩ chung tận, Bác cùng thượng phản hạ, cố thụ chi dĩ Phục.|Không thể hết mãi, bóc tận trên thì quay về dưới, nên tiếp là Phục.",
+    "復則不妄矣，故受之以无妄。|Phục tắc bất vọng hĩ, cố thụ chi dĩ Vô Vọng.|Trở về thì không càn bậy, nên tiếp là Vô Vọng.",
+    "有无妄然後可畜，故受之以大畜。|Hữu Vô Vọng nhiên hậu khả súc, cố thụ chi dĩ Đại Súc.|Có Vô Vọng rồi mới chứa được, nên tiếp là Đại Súc.",
+    "物畜然後可養，故受之以頤；頤者養也。|Vật súc nhiên hậu khả dưỡng, cố thụ chi dĩ Di; Di giả dưỡng dã.|Chứa rồi mới nuôi được, nên tiếp là Di; Di là nuôi.",
+    "不養則不可動，故受之以大過。|Bất dưỡng tắc bất khả động, cố thụ chi dĩ Đại Quá.|Không nuôi thì không động được, nên tiếp là Đại Quá.",
+    "物不可以終過，故受之以坎；坎者陷也。|Vật bất khả dĩ chung quá, cố thụ chi dĩ Khảm; Khảm giả hãm dã.|Không thể quá mãi, nên tiếp là Khảm; Khảm là sa hãm.",
+    "陷必有所麗，故受之以離；離者麗也。|Hãm tất hữu sở lệ, cố thụ chi dĩ Ly; Ly giả lệ dã.|Sa hãm ắt có chỗ bám, nên tiếp là Ly; Ly là bám vào. Hết phần Thượng kinh.",
+    "有天地然後有萬物，有萬物然後有男女，有男女然後有夫婦，有夫婦然後有父子，有父子然後有君臣，有君臣然後有上下，有上下然後禮儀有所錯。|Hữu thiên địa nhiên hậu hữu vạn vật, hữu vạn vật nhiên hậu hữu nam nữ, hữu nam nữ nhiên hậu hữu phu phụ, hữu phu phụ nhiên hậu hữu phụ tử, hữu phụ tử nhiên hậu hữu quân thần, hữu quân thần nhiên hậu hữu thượng hạ, hữu thượng hạ nhiên hậu lễ nghi hữu sở thố.|Có trời đất mới có muôn vật, rồi có nam nữ, vợ chồng, cha con, vua tôi, trên dưới, sau đó lễ nghĩa mới có chỗ đặt. Hạ kinh vì thế mở đầu bằng Hàm, quẻ cảm ứng giữa nam và nữ.",
+    "夫婦之道，不可以不久也，故受之以恆；恆者久也。|Phu phụ chi đạo, bất khả dĩ bất cửu dã, cố thụ chi dĩ Hằng; Hằng giả cửu dã.|Đạo vợ chồng phải lâu bền, nên tiếp là Hằng; Hằng là lâu.",
+    "物不可以久居其所，故受之以遯；遯者退也。|Vật bất khả dĩ cửu cư kỳ sở, cố thụ chi dĩ Độn; Độn giả thoái dã.|Không thể ở mãi một chỗ, nên tiếp là Độn; Độn là lui.",
+    "物不可終遯，故受之以大壯。|Vật bất khả chung độn, cố thụ chi dĩ Đại Tráng.|Không thể lui mãi, nên tiếp là Đại Tráng.",
+    "物不可以終壯，故受之以晉；晉者進也。|Vật bất khả dĩ chung tráng, cố thụ chi dĩ Tấn; Tấn giả tiến dã.|Không thể mạnh mãi, nên tiếp là Tấn; Tấn là tiến.",
+    "進必有所傷，故受之以明夷；夷者傷也。|Tiến tất hữu sở thương, cố thụ chi dĩ Minh Di; Di giả thương dã.|Tiến ắt có chỗ tổn thương, nên tiếp là Minh Di; Di là thương tổn.",
+    "傷於外者，必反其家，故受之以家人。|Thương ư ngoại giả, tất phản kỳ gia, cố thụ chi dĩ Gia Nhân.|Bị thương ở ngoài ắt quay về nhà, nên tiếp là Gia Nhân.",
+    "家道窮必乖，故受之以睽；睽者乖也。|Gia đạo cùng tất quai, cố thụ chi dĩ Khuê; Khuê giả quai dã.|Đạo nhà đến cùng ắt trái nhau, nên tiếp là Khuê; Khuê là trái lìa.",
+    "乖必有難，故受之以蹇；蹇者難也。|Quai tất hữu nạn, cố thụ chi dĩ Kiển; Kiển giả nạn dã.|Trái nhau ắt có nạn, nên tiếp là Kiển; Kiển là gian nan.",
+    "物不可終難，故受之以解；解者緩也。|Vật bất khả chung nạn, cố thụ chi dĩ Giải; Giải giả hoãn dã.|Không thể gặp nạn mãi, nên tiếp là Giải; Giải là thư ra.",
+    "緩必有所失，故受之以損。|Hoãn tất hữu sở thất, cố thụ chi dĩ Tổn.|Thư thả ắt có chỗ mất, nên tiếp là Tổn.",
+    "損而不已，必益，故受之以益。|Tổn nhi bất dĩ, tất ích, cố thụ chi dĩ Ích.|Bớt mãi không thôi ắt được thêm, nên tiếp là Ích.",
+    "益而不已，必決，故受之以夬；夬者決也。|Ích nhi bất dĩ, tất quyết, cố thụ chi dĩ Quải; Quải giả quyết dã.|Thêm mãi không thôi ắt vỡ bờ, nên tiếp là Quải; Quải là quyết đoán, vỡ ra.",
+    "決必有所遇，故受之以姤；姤者遇也。|Quyết tất hữu sở ngộ, cố thụ chi dĩ Cấu; Cấu giả ngộ dã.|Vỡ ra ắt có chỗ gặp, nên tiếp là Cấu; Cấu là gặp.",
+    "物相遇而后聚，故受之以萃；萃者聚也。|Vật tương ngộ nhi hậu tụ, cố thụ chi dĩ Tụy; Tụy giả tụ dã.|Gặp nhau rồi tụ lại, nên tiếp là Tụy; Tụy là tụ.",
+    "聚而上者，謂之升，故受之以升。|Tụ nhi thượng giả, vị chi thăng, cố thụ chi dĩ Thăng.|Tụ lại mà đi lên gọi là thăng, nên tiếp là Thăng.",
+    "升而不已，必困，故受之以困。|Thăng nhi bất dĩ, tất khốn, cố thụ chi dĩ Khốn.|Lên mãi không thôi ắt khốn, nên tiếp là Khốn.",
+    "困乎上者，必反下，故受之以井。|Khốn hồ thượng giả, tất phản hạ, cố thụ chi dĩ Tỉnh.|Khốn ở trên ắt quay xuống dưới, nên tiếp là Tỉnh (giếng).",
+    "井道不可不革，故受之以革。|Tỉnh đạo bất khả bất cách, cố thụ chi dĩ Cách.|Giếng phải được thay sửa, nên tiếp là Cách.",
+    "革物者莫若鼎，故受之以鼎。|Cách vật giả mạc nhược đỉnh, cố thụ chi dĩ Đỉnh.|Đổi được vật không gì bằng cái vạc, nên tiếp là Đỉnh.",
+    "主器者莫若長子，故受之以震；震者動也。|Chủ khí giả mạc nhược trưởng tử, cố thụ chi dĩ Chấn; Chấn giả động dã.|Giữ đồ thờ không ai bằng con trưởng, nên tiếp là Chấn; Chấn là động.",
+    "物不可以終動，止之，故受之以艮；艮者止也。|Vật bất khả dĩ chung động, chỉ chi, cố thụ chi dĩ Cấn; Cấn giả chỉ dã.|Không thể động mãi, phải dừng lại, nên tiếp là Cấn; Cấn là dừng.",
+    "物不可以終止，故受之以漸；漸者進也。|Vật bất khả dĩ chung chỉ, cố thụ chi dĩ Tiệm; Tiệm giả tiến dã.|Không thể dừng mãi, nên tiếp là Tiệm; Tiệm là tiến dần.",
+    "進必有所歸，故受之以歸妹。|Tiến tất hữu sở quy, cố thụ chi dĩ Quy Muội.|Tiến ắt có chỗ về, nên tiếp là Quy Muội.",
+    "得其所歸者必大，故受之以豐；豐者大也。|Đắc kỳ sở quy giả tất đại, cố thụ chi dĩ Phong; Phong giả đại dã.|Được chỗ về ắt lớn, nên tiếp là Phong; Phong là lớn.",
+    "窮大者必失其居，故受之以旅。|Cùng đại giả tất thất kỳ cư, cố thụ chi dĩ Lữ.|Lớn đến cùng ắt mất chỗ ở, nên tiếp là Lữ.",
+    "旅而無所容，故受之以巽；巽者入也。|Lữ nhi vô sở dung, cố thụ chi dĩ Tốn; Tốn giả nhập dã.|Đi trọ không chỗ dung thân, nên tiếp là Tốn; Tốn là vào.",
+    "入而后說之，故受之以兌；兌者說也。|Nhập nhi hậu duyệt chi, cố thụ chi dĩ Đoài; Đoài giả duyệt dã.|Vào được rồi mới vui, nên tiếp là Đoài; Đoài là vui.",
+    "說而后散之，故受之以渙；渙者離也。|Duyệt nhi hậu tán chi, cố thụ chi dĩ Hoán; Hoán giả ly dã.|Vui rồi thì tản ra, nên tiếp là Hoán; Hoán là lìa tan.",
+    "物不可以終離，故受之以節。|Vật bất khả dĩ chung ly, cố thụ chi dĩ Tiết.|Không thể lìa mãi, nên tiếp là Tiết.",
+    "節而信之，故受之以中孚。|Tiết nhi tín chi, cố thụ chi dĩ Trung Phu.|Có tiết độ thì được tin, nên tiếp là Trung Phu.",
+    "有其信者，必行之，故受之以小過。|Hữu kỳ tín giả, tất hành chi, cố thụ chi dĩ Tiểu Quá.|Có lòng tin ắt đem ra làm, nên tiếp là Tiểu Quá.",
+    "有過物者，必濟，故受之既濟。|Hữu quá vật giả, tất tế, cố thụ chi Ký Tế.|Vượt hơn người ắt làm xong việc, nên tiếp là Ký Tế.",
+    "物不可窮也，故受之以未濟；終焉。|Vật bất khả cùng dã, cố thụ chi dĩ Vị Tế; chung yên.|Vật không thể cùng tận, nên tiếp là Vị Tế; Kinh Dịch kết thúc ở đây.",
+  ];
+  /** Câu Tự quái của quẻ số `so`. */
+  function tuQuai(so) {
+    const s = TU_QUAI[so - 1];
+    if (!s) return null;
+    const [han, am, y] = s.split("|");
+    return { han, am, y };
+  }
+
+  // Tạp quái truyện: mỗi câu tóm ý của hai ba quẻ đi cặp.
+  const TAP_QUAI = [
+    "1,2,8,7|乾剛坤柔，比樂師憂。|Càn cương Khôn nhu, Tỷ lạc Sư ưu.|Càn cứng, Khôn mềm; Tỷ (gần gũi) thì vui, Sư (việc binh) thì lo.|",
+    "19,20|臨、觀之義，或與或求。|Lâm, Quan chi nghĩa, hoặc dữ hoặc cầu.|Nghĩa của Lâm và Quan: một bên ban cho, một bên cầu xin.|",
+    "3,4|屯見而不失其居，蒙雜而著。|Truân hiện nhi bất thất kỳ cư, Mông tạp nhi trứ.|Truân là mầm vừa nhú mà không rời chỗ; Mông là còn lẫn lộn rồi dần sáng rõ.|Bản hiệu đính trên cùng trang chép 蒙稚而著: Mông là non trẻ rồi dần rõ.",
+    "51,52|震起也，艮止也。|Chấn khởi dã, Cấn chỉ dã.|Chấn là dấy lên, Cấn là dừng lại.|",
+    "41,42|損、益，盛衰之始也。|Tổn, Ích, thịnh suy chi thủy dã.|Tổn và Ích là đầu mối của thịnh và suy.|",
+    "26,25|大畜時也，无妄災也。|Đại Súc thời dã, Vô Vọng tai dã.|Đại Súc là chứa đúng thời, Vô Vọng là tai họa bất ngờ.|",
+    "45,46|萃聚，而升不來也。|Tụy tụ, nhi Thăng bất lai dã.|Tụy là tụ lại, Thăng là đi lên mà không quay về.|",
+    "15,16|謙輕，而豫怠也。|Khiêm khinh, nhi Dự đãi dã.|Khiêm là tự coi nhẹ mình, Dự là vui mà dễ lười.|",
+    "21,22|噬嗑食也，賁无色也。|Phệ Hạp thực dã, Bí vô sắc dã.|Phệ Hạp là cắn mà ăn, Bí là trang sức mà vốn không màu.|",
+    "58,57|兌見，而巽伏也。|Đoài hiện, nhi Tốn phục dã.|Đoài là lộ ra ngoài, Tốn là nép vào trong.|",
+    "17,18|隨无故也，蠱則飭也。|Tùy vô cố dã, Cổ tắc sức dã.|Tùy là theo mà bỏ chuyện cũ, Cổ là sửa sang lại.|Bản hiệu đính chép 隨無事: Tùy là không có việc.",
+    "23,24|剝爛也，復反也。|Bác lạn dã, Phục phản dã.|Bác là rã mục, Phục là trở lại.|",
+    "35,36|晉晝也，明夷誅也。|Tấn trú dã, Minh Di tru dã.|Tấn là ban ngày sáng sủa, Minh Di là ánh sáng bị tổn hại.|",
+    "48,47|井通，而困相遇也。|Tỉnh thông, nhi Khốn tương ngộ dã.|Tỉnh là thông suốt, Khốn là gặp chỗ bế tắc.|",
+    "31,32|咸速也，恒久也。|Hàm tốc dã, Hằng cửu dã.|Hàm là cảm ứng nhanh, Hằng là lâu bền.|",
+    "59,60|渙離也，節止也。|Hoán ly dã, Tiết chỉ dã.|Hoán là tan rời, Tiết là dừng có mức.|",
+    "40,39|解緩也，蹇難也。|Giải hoãn dã, Kiển nạn dã.|Giải là thư thả, Kiển là gian nan.|",
+    "38,37|睽外也，家人內也。|Khuê ngoại dã, Gia Nhân nội dã.|Khuê là xa cách ra ngoài, Gia Nhân là việc trong nhà.|",
+    "12,11|否、泰，反其類也。|Bĩ, Thái, phản kỳ loại dã.|Bĩ và Thái là hai loại ngược nhau.|",
+    "34,33|大壯則止，遯則退也。|Đại Tráng tắc chỉ, Độn tắc thoái dã.|Đại Tráng thì nên dừng, Độn thì lui.|",
+    "14,13|大有眾也，同人親也。|Đại Hữu chúng dã, Đồng Nhân thân dã.|Đại Hữu là có nhiều, Đồng Nhân là thân với người.|",
+    "49,50|革去故也，鼎取新也。|Cách khứ cố dã, Đỉnh thủ tân dã.|Cách là bỏ cũ, Đỉnh là lấy mới.|",
+    "62,61|小過過也，中孚信也。|Tiểu Quá quá dã, Trung Phu tín dã.|Tiểu Quá là hơi quá, Trung Phu là lòng tin.|",
+    "55,56|豐多故也，親寡旅也。|Phong đa cố dã, thân quả Lữ dã.|Phong là nhiều việc, ít người thân là Lữ.|Bản hiệu đính chép 旅寡親: Lữ là ít người thân.",
+    "30,29|離上，而坎下也。|Ly thượng, nhi Khảm hạ dã.|Ly (lửa) bốc lên, Khảm (nước) chảy xuống.|",
+    "9,10|小畜寡也，履不處也。|Tiểu Súc quả dã, Lý bất xử dã.|Tiểu Súc là chứa được ít, Lý là đi không dừng một chỗ.|",
+    "5,6|需不進也，訟不親也。|Nhu bất tiến dã, Tụng bất thân dã.|Nhu là chờ chưa tiến, Tụng là không thân nhau.|",
+    "28,44|大過顛也，姤遇也，柔遇剛也。|Đại Quá điên dã, Cấu ngộ dã, nhu ngộ cương dã.|Đại Quá là nghiêng đổ; Cấu là gặp gỡ, mềm gặp cứng.|",
+    "53,27,63|漸女歸待男行也，頤養正也，既濟定也。|Tiệm nữ quy đãi nam hành dã, Di dưỡng chính dã, Ký Tế định dã.|Tiệm là con gái về nhà chồng phải chờ nhà trai đến rước; Di là nuôi theo lẽ chính; Ký Tế là đã yên định.|",
+    "54,64|歸妹女之終也，未濟男之窮也。|Quy Muội nữ chi chung dã, Vị Tế nam chi cùng dã.|Quy Muội là chỗ kết thúc của người con gái khi về nhà chồng, Vị Tế là lúc cùng đường của người con trai.|",
+    "43|夬決也，剛決柔也。君子道長，小人道消也。|Quải quyết dã, cương quyết nhu dã. Quân tử đạo trưởng, tiểu nhân đạo tiêu dã.|Quải là quyết đoán, cái cứng quyết bỏ cái mềm; đạo quân tử lớn lên, đạo tiểu nhân tiêu đi.|Bản hiệu đính chép 小人道憂.",
+  ];
+  /** Câu Tạp quái có nói tới quẻ số `so`. */
+  function tapQuai(so) {
+    const s = TAP_QUAI.find((x) => x.split("|")[0].split(",").map(Number).includes(so));
+    if (!s) return null;
+    const [que, han, am, y, diBan] = s.split("|");
+    return { que: que.split(",").map(Number), han, am, y, diBan };
+  }
+
   /** Tiểu Tượng hào i (1…7) của quẻ số `so` (thứ tự Văn Vương). */
   function tieuTuong(so, i) {
     const s = TUONG[so - 1]?.[i - 1];
@@ -656,7 +776,7 @@
     return { han, am, y };
   }
 
-  const api = { VERSION, TUONG, tieuTuong, THOAN_TRUYEN, thoanTruyen, VAN_NGON, vanNgon };
+  const api = { VERSION, TUONG, tieuTuong, THOAN_TRUYEN, thoanTruyen, VAN_NGON, vanNgon, TU_QUAI, tuQuai, TAP_QUAI, tapQuai };
   root.KinhDichTuong = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

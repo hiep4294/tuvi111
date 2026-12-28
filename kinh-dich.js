@@ -3,7 +3,7 @@
  * Lời giải là tóm tắt ngắn tự biên soạn, chỉ để tham khảo. */
 (function (root) {
   "use strict";
-  const VERSION = "1.3.0";
+  const VERSION = "1.4.0";
 
   // Bát quái theo số Tiên thiên. lines: hào 1 (dưới) → hào 3 (trên), 1 = dương.
   const QUAI = {
@@ -353,9 +353,17 @@
     const ds = TT()?.vanNgon?.(so);
     return ds ? `<details class="kd-van-ngon"><summary>Văn Ngôn (lời bàn của Khổng Tử, ${ds.length} đoạn)</summary>${ds.map((d) => `<p>${esc(d.y)}<br><em lang="vi">${esc(d.am)}</em><br><span lang="zh-Hant">${esc(d.han)}</span></p>`).join("")}</details>` : "";
   };
+  const tuTapHtml = (so) => {
+    const a = TT()?.tuQuai?.(so);
+    const b = TT()?.tapQuai?.(so);
+    if (!a && !b) return "";
+    const p1 = a ? `<p><strong>Tự quái (vì sao quẻ đứng ở chỗ này):</strong> ${esc(a.y)}<br><em lang="vi">${esc(a.am)}</em><br><span lang="zh-Hant">${esc(a.han)}</span></p>` : "";
+    const p2 = b ? `<p><strong>Tạp quái (tóm ý quẻ đi cặp):</strong> ${esc(b.y)}<br><em lang="vi">${esc(b.am)}</em><br><span lang="zh-Hant">${esc(b.han)}</span>${b.diBan ? `<br><small>${esc(b.diBan)}</small>` : ""}</p>` : "";
+    return `<details class="kd-tu-tap"><summary>Tự quái và Tạp quái</summary>${p1}${p2}</details>`;
+  };
   const thoanHtml = (h, nhan) => {
     const l = T()?.loiQue(h.so);
-    return l ? `<div class="kd-thoan"><h4>${esc(nhan)}: quẻ ${h.so} ${esc(h.tenDay)}</h4><p><strong>Lời quẻ (Thoán):</strong> ${esc(l.yThoan)}<br><em lang="vi">${esc(l.thoan)}</em></p><p><strong>Đại Tượng:</strong> ${esc(l.yTuong)}<br><em lang="vi">${esc(l.tuong)}</em></p>${thoanTruyenHtml(h.so)}${vanNgonHtml(h.so)}</div>` : "";
+    return l ? `<div class="kd-thoan"><h4>${esc(nhan)}: quẻ ${h.so} ${esc(h.tenDay)}</h4><p><strong>Lời quẻ (Thoán):</strong> ${esc(l.yThoan)}<br><em lang="vi">${esc(l.thoan)}</em></p><p><strong>Đại Tượng:</strong> ${esc(l.yTuong)}<br><em lang="vi">${esc(l.tuong)}</em></p>${thoanTruyenHtml(h.so)}${vanNgonHtml(h.so)}${tuTapHtml(h.so)}</div>` : "";
   };
   const viecHtml = (so) => {
     const v = H()?.viec(so);
