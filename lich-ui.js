@@ -40,7 +40,7 @@
         <dt>Thần trực nhật</dt><dd>${esc(a.than)} ${a.hoangDao ? "Hoàng đạo" : "Hắc đạo"}</dd>
         <dt>Trực</dt><dd>${esc(a.truc.ten)}: ${esc(a.truc.ghiChu)}</dd>
 ${a.dongCong ? `        <dt>Đổng Công</dt><dd>${esc(a.dongCong.nhan)}${a.dongCong.rieng ? ` (riêng ngày ${esc(a.dongCong.canChi)})` : ""}: ${esc(a.dongCong.loi)} <span class="lich-note">Theo sách Đổng Công tuyển trạch nhật yếu lãm; tham khảo, không cộng vào điểm ngày.</span></dd>
-` : ""}        <dt>Sao</dt><dd>${esc(a.sao.day)} (${a.sao.cat ? "cát" : "hung"})</dd>
+` : ""}        <dt>Sao</dt><dd>${esc(a.sao.day)} (${a.sao.cat ? "cát" : "hung"})${a.sao.tho ? `<details class="lich-tho-tu"><summary>Lời thơ sao ${esc(a.sao.ten)} (Ngọc Hạp Ký)</summary><p>${esc(a.sao.tho.y)}</p><p><em lang="vi">${esc(a.sao.tho.am)}</em></p><p lang="zh-Hant">${esc(a.sao.tho.han)}</p></details>` : ""}</dd>
         <dt>Tiết khí</dt><dd>${esc(a.tietKhi)}</dd>
         <dt>Ngày kỵ</dt><dd>${esc(ky)}</dd>
         <dt>Tuổi</dt><dd>${esc(tuoi)}</dd>
