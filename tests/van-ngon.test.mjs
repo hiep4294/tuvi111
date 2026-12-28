@@ -36,5 +36,5 @@ test("âm Hán Việt đủ số chữ và đọc thống nhất với Thoán tr
 
 test("tab Kinh Dịch hiện Văn Ngôn ở Càn, Khôn", () => {
   const kd = readFileSync(new URL("../kinh-dich.js", import.meta.url), "utf8");
-  assert.match(kd, /\$\{thoanTruyenHtml\(h\.so\)\}\$\{vanNgonHtml\(h\.so\)\}<\/div>/);
+  assert.match(kd, /\$\{thoanTruyenHtml\(h\.so\)\}\$\{vanNgonHtml\(h\.so\)\}(\$\{tuTapHtml\(h\.so\)\})?<\/div>/);
 });
