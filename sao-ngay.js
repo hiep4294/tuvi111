@@ -39,6 +39,8 @@
     ["yeu-yen", "Yếu yên", "Tốt cho cưới hỏi", co(bang("Dần Thân Mão Dậu Thìn Tuất Tỵ Hợi Ngọ Tý Mùi Sửu"))],
     ["ngu-phu", "Ngũ phú", "Tốt mọi việc", co(bang("Hợi Dần Tỵ Thân"))],
     ["man-duc-tinh", "Mãn đức tinh", "Tốt mọi việc", co(bang("Dần Mùi Thìn Dậu Ngọ Hợi Thân Sửu Tuất Mão Tý Tỵ"))],
+    // Thiên ân: 15 ngày cố định theo 欽定協紀辨方書 (quyển 5, 9) và 選擇要略; tests/fixtures/thien-an-nguon.txt.
+    ["thien-an", "Thiên ân", "Tốt cho làm ơn, giúp người khó, tiệc mừng, nhậm chức, cưới hỏi", TRONG_60("Giáp Tý, Ất Sửu, Bính Dần, Đinh Mão, Mậu Thìn, Kỷ Mão, Canh Thìn, Tân Tỵ, Nhâm Ngọ, Quý Mùi, Kỷ Dậu, Canh Tuất, Tân Hợi, Nhâm Tý, Quý Sửu")],
     ["cat-khanh", "Cát khánh", "Tốt mọi việc", co(bang("Dậu Dần Hợi Thìn Sửu Ngọ Mão Thân Tỵ Tuất Mùi Tý"))],
   ];
   const XAU = [
@@ -105,7 +107,7 @@
     return CHI.map((chi, i) => ({ chi, gio: GIO[i], ...LTP[mod(ngayAm + thangAm + (i % 6) + 1 - 2, 6)] }));
   }
 
-  const api = { VERSION: "1.0.0", CAN, CHI, TOT, XAU, saoNgay, banhTo, gioLyThuanPhong, LTP };
+  const api = { VERSION: "1.1.0", CAN, CHI, TOT, XAU, saoNgay, banhTo, gioLyThuanPhong, LTP };
   root.SaoNgay = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof self !== "undefined" ? self : this);

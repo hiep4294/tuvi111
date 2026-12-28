@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.75 (28/12/2026)
+
+- Sao ngày: thêm sao tốt **Thiên ân** (15 ngày cố định: Giáp Tý–Mậu Thìn, Kỷ Mão–Quý Mùi, Kỷ Dậu–Quý Sửu), theo 欽定協紀辨方書 quyển 5, 9 và 選擇要略; cả hai bản khớp nhau.
+
 ## v1.74 (28/12/2026)
 
 - Ngày tốt: dòng **Kỵ khác** thêm Tứ bất tường (ngày âm 4, 7, 16, 19, 28: kỵ nhậm chức, nhận việc mới), theo Ngọc Hạp Ký, khớp Luyện binh thực kỷ và Tân quan đáo nhậm nghi chú. Không cộng vào điểm ngày.
