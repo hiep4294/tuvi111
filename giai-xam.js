@@ -8,20 +8,20 @@
   "use strict";
 
   const DANH_SACH = [
-    { ma: "quan-am", ten: "Quan Âm (100 thẻ)", soThe: 100, src: "xam-quan-am.js?v=1.0.0", file: "./xam-quan-am.js" },
-    { ma: "quan-thanh", ten: "Quan Thánh Đế Quân (100 thẻ)", soThe: 100, src: "xam-quan-thanh.js?v=1.0.0", file: "./xam-quan-thanh.js" },
-    { ma: "thien-hau", ten: "Thiên Hậu (60 thẻ Giáp Tý)", soThe: 60, src: "xam-thien-hau.js?v=1.0.0", file: "./xam-thien-hau.js" },
-    { ma: "thien-hau-100", ten: "Thiên Hậu (100 thẻ)", soThe: 100, src: "xam-thien-hau-100.js?v=1.1.0", file: "./xam-thien-hau-100.js" },
-    { ma: "huynh-dai-tien", ten: "Huỳnh Đại Tiên (100 thẻ)", soThe: 100, src: "xam-huynh-dai-tien.js?v=1.0.0", file: "./xam-huynh-dai-tien.js" },
-    { ma: "lu-to", ten: "Lữ Tổ (60 thẻ Giáp Tý)", soThe: 60, src: "xam-lu-to.js?v=1.0.0", file: "./xam-lu-to.js" },
-    { ma: "nguyet-lao", ten: "Nguyệt Lão (100 thẻ cầu duyên)", soThe: 100, src: "xam-nguyet-lao.js?v=1.0.0", file: "./xam-nguyet-lao.js" },
-    { ma: "giang-dong-vuong", ten: "Giang Đông Vương (100 thẻ, Đạo Tạng)", soThe: 100, src: "xam-giang-dong-vuong.js?v=1.0.0", file: "./xam-giang-dong-vuong.js" },
-    { ma: "hong-an", ten: "Hồng Ân Chân Quân (53 thẻ, Đạo Tạng)", soThe: 53, src: "xam-hong-an.js?v=1.0.0", file: "./xam-hong-an.js" },
-    { ma: "chu-sinh-duong", ten: "Chú Sinh Đường (64 thẻ cầu con, Đạo Tạng)", soThe: 64, src: "xam-chu-sinh-duong.js?v=1.0.0", file: "./xam-chu-sinh-duong.js" },
-    { ma: "ve-phong", ten: "Vệ Phòng Thánh Mẫu (99 thẻ cầu con, Đạo Tạng)", soThe: 99, src: "xam-ve-phong.js?v=1.0.0", file: "./xam-ve-phong.js" },
-    { ma: "phu-thien", ten: "Phù Thiên Như Ý (120 thẻ, Đạo Tạng)", soThe: 120, src: "xam-phu-thien.js?v=1.0.0", file: "./xam-phu-thien.js" },
-    { ma: "tu-thanh", ten: "Tứ Thánh Chân Quân (49 thẻ, Đạo Tạng)", soThe: 49, src: "xam-tu-thanh.js?v=1.0.0", file: "./xam-tu-thanh.js" },
-    { ma: "huyen-chan", ten: "Huyền Chân Linh Ứng (365 thẻ, Đạo Tạng)", soThe: 365, src: "xam-huyen-chan.js?v=1.0.0", file: "./xam-huyen-chan.js" },
+    { ma: "quan-am", ten: "Quan Âm (100 thẻ)", soThe: 100, src: "xam-quan-am.js?v=1.0.208420697", file: "./xam-quan-am.js" },
+    { ma: "quan-thanh", ten: "Quan Thánh Đế Quân (100 thẻ)", soThe: 100, src: "xam-quan-thanh.js?v=1.0.218699791", file: "./xam-quan-thanh.js" },
+    { ma: "thien-hau", ten: "Thiên Hậu (60 thẻ Giáp Tý)", soThe: 60, src: "xam-thien-hau.js?v=1.0.52480018", file: "./xam-thien-hau.js" },
+    { ma: "thien-hau-100", ten: "Thiên Hậu (100 thẻ)", soThe: 100, src: "xam-thien-hau-100.js?v=1.0.74395168", file: "./xam-thien-hau-100.js" },
+    { ma: "huynh-dai-tien", ten: "Huỳnh Đại Tiên (100 thẻ)", soThe: 100, src: "xam-huynh-dai-tien.js?v=1.0.38113385", file: "./xam-huynh-dai-tien.js" },
+    { ma: "lu-to", ten: "Lữ Tổ (60 thẻ Giáp Tý)", soThe: 60, src: "xam-lu-to.js?v=1.0.210999773", file: "./xam-lu-to.js" },
+    { ma: "nguyet-lao", ten: "Nguyệt Lão (100 thẻ cầu duyên)", soThe: 100, src: "xam-nguyet-lao.js?v=1.0.85058371", file: "./xam-nguyet-lao.js" },
+    { ma: "giang-dong-vuong", ten: "Giang Đông Vương (100 thẻ, Đạo Tạng)", soThe: 100, src: "xam-giang-dong-vuong.js?v=1.0.169726625", file: "./xam-giang-dong-vuong.js" },
+    { ma: "hong-an", ten: "Hồng Ân Chân Quân (53 thẻ, Đạo Tạng)", soThe: 53, src: "xam-hong-an.js?v=1.0.232629882", file: "./xam-hong-an.js" },
+    { ma: "chu-sinh-duong", ten: "Chú Sinh Đường (64 thẻ cầu con, Đạo Tạng)", soThe: 64, src: "xam-chu-sinh-duong.js?v=1.0.49304544", file: "./xam-chu-sinh-duong.js" },
+    { ma: "ve-phong", ten: "Vệ Phòng Thánh Mẫu (99 thẻ cầu con, Đạo Tạng)", soThe: 99, src: "xam-ve-phong.js?v=1.0.104504399", file: "./xam-ve-phong.js" },
+    { ma: "phu-thien", ten: "Phù Thiên Như Ý (120 thẻ, Đạo Tạng)", soThe: 120, src: "xam-phu-thien.js?v=1.0.93302560", file: "./xam-phu-thien.js" },
+    { ma: "tu-thanh", ten: "Tứ Thánh Chân Quân (49 thẻ, Đạo Tạng)", soThe: 49, src: "xam-tu-thanh.js?v=1.0.197676876", file: "./xam-tu-thanh.js" },
+    { ma: "huyen-chan", ten: "Huyền Chân Linh Ứng (365 thẻ, Đạo Tạng)", soThe: 365, src: "xam-huyen-chan.js?v=1.0.87070477", file: "./xam-huyen-chan.js" },
   ];
 
   const HANG = {

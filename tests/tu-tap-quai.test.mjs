@@ -43,5 +43,5 @@ test("thẻ quẻ hiện mục Tự quái và Tạp quái, tab tải bản tệp
   const kd = readFileSync(new URL("../kinh-dich.js", import.meta.url), "utf8");
   assert.match(kd, /\$\{vanNgonHtml\(h\.so\)\}\$\{tuTapHtml\(h\.so\)\}<\/div>/);
   assert.match(kd, /Tự quái và Tạp quái/);
-  assert.match(readFileSync(new URL("../tab-lazy.js", import.meta.url), "utf8"), /"kinh-dich-tuong\.js\?v=1\.6\.0"/);
+  assert.match(readFileSync(new URL("../tab-lazy.js", import.meta.url), "utf8"), /"kinh-dich-tuong\.js\?v=[\d.]+"/);
 });

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { TRANG } from "../dong-goi.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const html = readFileSync(join(root, "index.html"), "utf8");
@@ -16,13 +17,14 @@ const nativeAi = readFileSync(join(root, "browser-native-ai.js"), "utf8");
 const domain06b = readFileSync(join(root, "hiep-tuvi-06b-domain.js"), "utf8");
 const controller06b = readFileSync(join(root, "hiep-tuvi-06b.js"), "utf8");
 
-assert.match(html, /<title>Tử Vi \+ Bát Tự — Web v1\.70<\/title>/);
+assert.match(html, /<title>Tử Vi \+ Bát Tự — Web v1\.71<\/title>/);
 assert.match(html, /AI QUA MÁY TÍNH/);
 // Đã bỏ luận AI miễn phí chạy trên trình duyệt (Qwen 0.6B, WebGPU Lite, CPU, Chrome built-in).
-for (const gone of [/hiep06b/, /0\.6B/, /Qwen/, /geminiModel/, /<script src="hiep-tuvi-06b/, /<script src="browser-cpu-ai\.js/, /<script src="browser-native-ai\.js/]) {
+for (const gone of [/hiep06b/, /0\.6B/, /Qwen/, /geminiModel/, /hiep-tuvi-06b/, /browser-cpu-ai\.js/, /browser-native-ai\.js/]) {
   assert.doesNotMatch(html, gone);
 }
-assert.match(html, /hiep-tuvi-knowledge\.js\?v=2\.0\.1/);
+for (const f of TRANG) assert.doesNotMatch(f, /^(hiep-tuvi-06b|browser-)/, "không gộp AI chạy trên trình duyệt vào trang");
+assert.ok(TRANG.includes("hiep-tuvi-knowledge.js"));
 assert.match(html, /Content-Security-Policy/);
 assert.match(html, /script-src[^;]*https:\/\/cdn\.jsdelivr\.net/);
 assert.match(html, /connect-src[^;]*https:\/\/huggingface\.co/);
@@ -33,13 +35,15 @@ for (const origin of ["https://*.workers.dev", "https://baohanh.103-161-17-148.s
   assert.ok(html.match(/connect-src[^;]*/)[0].includes(origin));
 }
 assert.doesNotMatch(html, /connect-src[^;]*chatgpt\.com/);
-assert.match(html, /autonomous\.js\?v=1\.31/);
-assert.match(html, /cloud-ai\.js\?v=1\.45\.0" defer><\/script>\s*<script src="analysis-choice\.js\?v=1\.45\.0" defer><\/script>\s*<script src="bai-ai\.js\?v=1\.45\.0" defer><\/script>\s*<script src="ai-lite-router\.js\?v=1\.45\.0" defer/);
+// Thứ tự cũ của các thẻ <script> nay là thứ tự gộp trong goi-trang.js.
+assert.ok(TRANG.indexOf("autonomous.js") > TRANG.indexOf("app.js"));
+assert.deepEqual(TRANG.slice(-4), ["cloud-ai.js", "analysis-choice.js", "bai-ai.js", "ai-lite-router.js"]);
+assert.match(html, /<script src="goi-trang\.js\?v=[\d.]+" defer/);
 
 // Deterministic engine remains the FACT/CALC authority and always renders Local Rules first.
 assert.match(app, /renderOfflineSummary\(state\.chart\)/);
 assert.match(worker, /vendor\/pyodide/);
-assert.match(serviceWorker, /tuvi-battu-web-v1\.70-bridge/);
+assert.match(serviceWorker, /tuvi-battu-web-v1\.71-bridge/);
 // Trang chính không còn dùng model trên trình duyệt nên không cache sẵn các file này.
 for (const f of ["hiep-tuvi-06b", "hiep-tuvi-06b-worker", "hiep-tuvi-06b-domain", "browser-native-ai", "browser-cpu-ai", "browser-cpu-ai-worker", "browser-ai", "browser-ai-worker"]) {
   assert.ok(!serviceWorker.includes(`"./${f}.js"`), f);
@@ -63,4 +67,4 @@ assert.match(nativeAi, /Translator\.create/);
 assert.match(autonomousStyles, /\[hidden\]\s*\{\s*display:\s*none\s*!important/);
 assert.match(autonomousStyles, /overflow-x:\s*hidden/);
 
-console.log("PASS: v1.70 loads the analysis choice before the router and keeps AI only through the home-computer bridge");
+console.log("PASS: v1.71 loads the analysis choice before the router and keeps AI only through the home-computer bridge");
