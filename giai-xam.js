@@ -18,6 +18,7 @@
     { ma: "giang-dong-vuong", ten: "Giang Đông Vương (100 thẻ, Đạo Tạng)", soThe: 100, src: "xam-giang-dong-vuong.js?v=1.0.0", file: "./xam-giang-dong-vuong.js" },
     { ma: "hong-an", ten: "Hồng Ân Chân Quân (53 thẻ, Đạo Tạng)", soThe: 53, src: "xam-hong-an.js?v=1.0.0", file: "./xam-hong-an.js" },
     { ma: "chu-sinh-duong", ten: "Chú Sinh Đường (64 thẻ cầu con, Đạo Tạng)", soThe: 64, src: "xam-chu-sinh-duong.js?v=1.0.0", file: "./xam-chu-sinh-duong.js" },
+    { ma: "ve-phong", ten: "Vệ Phòng Thánh Mẫu (99 thẻ cầu con, Đạo Tạng)", soThe: 99, src: "xam-ve-phong.js?v=1.0.0", file: "./xam-ve-phong.js" },
   ];
 
   const HANG = {
