@@ -21,6 +21,7 @@
     { ma: "ve-phong", ten: "Vệ Phòng Thánh Mẫu (99 thẻ cầu con, Đạo Tạng)", soThe: 99, src: "xam-ve-phong.js?v=1.0.0", file: "./xam-ve-phong.js" },
     { ma: "phu-thien", ten: "Phù Thiên Như Ý (120 thẻ, Đạo Tạng)", soThe: 120, src: "xam-phu-thien.js?v=1.0.0", file: "./xam-phu-thien.js" },
     { ma: "tu-thanh", ten: "Tứ Thánh Chân Quân (49 thẻ, Đạo Tạng)", soThe: 49, src: "xam-tu-thanh.js?v=1.0.0", file: "./xam-tu-thanh.js" },
+    { ma: "huyen-chan", ten: "Huyền Chân Linh Ứng (365 thẻ, Đạo Tạng)", soThe: 365, src: "xam-huyen-chan.js?v=1.0.0", file: "./xam-huyen-chan.js" },
   ];
 
   const HANG = {
