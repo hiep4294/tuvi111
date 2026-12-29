@@ -5,7 +5,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 ## v1.88 — Thêm 307 di tích ở Thái Bình cũ và Bắc Ninh, phần lớn là di tích cấp tỉnh
 
 - Thêm 134 di tích ở Thái Bình cũ (nay thuộc Hưng Yên), theo “Danh sách di tích tỉnh Thái Bình” trên Wikipedia tiếng Việt: chủ yếu là đình, đền, chùa, miếu cấp tỉnh, cùng Đền Tiên Truật và Đền Buộm, đền Rẫy cấp quốc gia.
-- Thêm 173 di tích ở Bắc Ninh theo “Danh sách di tích, di sản văn hóa ở Bắc Ninh”: di tích quốc gia chưa có trong app và 35 di tích cấp tỉnh ở vùng Gia Bình, Đông Cứu, Đại Lai, Cao Đức.
+- Thêm 173 di tích ở Bắc Ninh theo “Danh sách di tích, di sản văn hóa ở Bắc Ninh”: di tích quốc gia chưa có trong app và 34 di tích cấp tỉnh ở vùng Gia Bình, Đông Cứu, Đại Lai, Cao Đức.
 - Tổng di tích 1244 → 1549 (đình 573, chùa 453, đền 362, miếu 76, phủ 8, khác 77). Tất cả mục mới ghi “Chưa xác minh”.
 - Sửa loại cho 89 mục có tên dạng “Đình, chùa …” bị xếp vào “khác”; bỏ 2 mục trùng (Đình làng Quan Đình, Đình Tam Tảo); ghi tỉnh cho 24 mục trước đây thiếu tỉnh.
 
