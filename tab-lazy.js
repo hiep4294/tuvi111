@@ -6,6 +6,8 @@
   "use strict";
   const VAN_HAN = "van-han.js?v=1.0.133593874";
   const DU_LIEU_CO = "dinh-den-chua-co.js?v=1.0.94963783";
+  const VAN_TE_CO = "van-te-co.js?v=1.0.253392592";
+  const DU_LIEU_MO_RONG = "dinh-den-chua-mo-rong.js?v=1.0.1246215";
   const TIEN_ICH_3 = ["huyen-khong.js?v=1.0.266725316", "than-so-hoc.js?v=1.0.44855350", "tien-ich-3-ui.js?v=1.0.217209310"];
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
@@ -14,9 +16,9 @@
     json: ["sao-luu.js?v=1.0.180049269"],
     laban: [VAN_HAN, "la-ban.js?v=1.0.39446734", "la-ban-ui.js?v=1.0.77058147", "lo-ban.js?v=1.0.218562832"], // nạp âm, ngũ hành lấy của van-han.js
     kinhdich: ["kinh-dich-hao.js?v=1.0.16482237", "kinh-dich-thoan.js?v=1.0.32048938", "kinh-dich-tuong.js?v=1.0.70094602", "kinh-dich.js?v=1.0.158228214"],
-    xinxam: ["giai-xam.js?v=1.0.168102829"],
-    vankhan: [VAN_HAN, "van-khan.js?v=1.0.128585232", "hat-van.js?v=1.0.32301426", "van-co.js?v=1.0.187851461"], // bài cúng sao giải hạn cần bảng sao của van-han.js
-    ditich: ["dinh-den-chua-data.js?v=1.0.171520031", DU_LIEU_CO, "dinh-den-chua.js?v=1.0.153518783"],
+    xinxam: ["giai-xam.js?v=1.0.24943650"],
+    vankhan: [VAN_HAN, "van-khan.js?v=1.0.128585232", "hat-van.js?v=1.0.32301426", VAN_TE_CO, "van-co.js?v=1.0.214751996"], // bài cúng sao giải hạn cần bảng sao của van-han.js
+    ditich: ["dinh-den-chua-data.js?v=1.0.117458406", DU_LIEU_CO, DU_LIEU_MO_RONG, "dinh-den-chua.js?v=1.0.29546162"],
     vanhan: [VAN_HAN, "van-han-ui.js?v=1.0.168491634"],
     tuoihop: [VAN_HAN, "van-han-ui.js?v=1.0.168491634", "hop-hon.js?v=1.0.126362861"],
     huyenkhong: TIEN_ICH_3,
@@ -44,7 +46,7 @@
     if (!dangTai[tab]) {
       dangTai[tab] = ds.reduce((p, src) => p.then(() => {
         const nap = napScript(src);
-        return src === DU_LIEU_CO ? nap.catch(() => {}) : nap;
+        return src === DU_LIEU_CO || src === DU_LIEU_MO_RONG || src === VAN_TE_CO ? nap.catch(() => {}) : nap;
       }), Promise.resolve()).then(() => true, (e) => { delete dangTai[tab]; throw e; });
     }
     return dangTai[tab];

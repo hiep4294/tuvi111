@@ -1,9 +1,9 @@
-const CACHE = "tuvi-battu-web-v1.82-bridge-lich48-lazy-enginejs-tuongphan";
+const CACHE = "tuvi-battu-web-v1.83-bridge-lich48-lazy-enginejs-tuongphan";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./goi-trang.css?v=1.0.43682348",
-  "./goi-trang.js?v=1.0.208991845",
+  "./goi-trang.js?v=1.0.35882019",
   "./goi-bo-may.js?v=1.0.77657256",
   "./giao-dien.js?v=1.0.71573027",
   "./tra-sao.js?v=1.0.91237749",
@@ -13,7 +13,7 @@ const CORE_ASSETS = [
   "./kinh-dich-thoan.js?v=1.0.32048938",
   "./kinh-dich-tuong.js?v=1.0.70094602",
   "./kinh-dich.js?v=1.0.158228214",
-  "./giai-xam.js?v=1.0.168102829",
+  "./giai-xam.js?v=1.0.24943650",
   "./xam-chu-sinh.js?v=1.0.56195490",
   "./xam-huyen-thien.js?v=1.0.221128163",
   "./xam-tho-dia.js?v=1.0.259354964",
@@ -32,11 +32,13 @@ const CORE_ASSETS = [
   "./xam-phu-thien.js?v=1.0.93302560",
   "./xam-tu-thanh.js?v=1.0.197676876",
   "./xam-huyen-chan.js?v=1.0.87070477",
+  "./xam-linh-ky.js?v=1.0.171956266",
   "./van-khan.js?v=1.0.128585232",
-  "./dinh-den-chua-data.js?v=1.0.171520031",
-  "./dinh-den-chua.js?v=1.0.153518783",
+  "./dinh-den-chua-data.js?v=1.0.117458406",
+  "./dinh-den-chua.js?v=1.0.29546162",
   "./hat-van.js?v=1.0.32301426",
-  "./van-co.js?v=1.0.187851461",
+  "./van-te-co.js?v=1.0.253392592",
+  "./van-co.js?v=1.0.214751996",
   "./van-han.js?v=1.0.133593874",
   "./van-han-ui.js?v=1.0.168491634",
   "./hop-hon.js?v=1.0.126362861",
@@ -58,6 +60,7 @@ const CORE_ASSETS = [
 ];
 const OPTIONAL_ASSETS = [
   "./dinh-den-chua-co.js?v=1.0.94963783",
+  "./dinh-den-chua-mo-rong.js?v=1.0.1246215",
 ];
 // Pyodide (~13 MB) nằm trong cache riêng theo phiên bản Pyodide, nên mỗi lần
 // cập nhật app không phải tải lại 13 MB này.

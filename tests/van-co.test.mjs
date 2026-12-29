@@ -12,7 +12,7 @@ const VAN_TE = "van-te-thap-loai-chung-sinh";
 const HUONG_DAN = "trinh-tu-lam-le";
 
 test("năm bài mẫu và Văn tế khớp từng chữ với tệp nguồn đã làm sạch", () => {
-  const cacBai = V.BAI.filter((b) => b.id !== HUONG_DAN);
+  const cacBai = V.BAI.slice(0, 7).filter((b) => b.id !== HUONG_DAN);
   const ghep = cacBai.map((b) => `## ${b.id}\n${V.vanBan(b)}`).join("\n\n") + "\n";
   assert.equal(ghep, TAP_NGUON);
   assert.equal(cacBai.length, 6);
@@ -36,8 +36,8 @@ test("Văn tế đủ 184 câu, chia 46 khổ bốn câu và giữ chữ nghi in
 
 test("mỗi bài có nguồn mã hóa, cách dùng và trạng thái xác minh", () => {
   const xacMinh = "Chưa xác minh: chép từ bản Wikisource, chưa so với bản in.";
-  assert.equal(V.BAI.length, 7);
-  assert.equal(new Set(V.BAI.map((b) => b.id)).size, 7);
+  assert.equal(V.BAI.length, 21);
+  assert.equal(new Set(V.BAI.map((b) => b.id)).size, 21);
   for (const b of V.BAI) {
     assert.match(b.nguon, /^https:\/\/vi\.wikisource\.org\/wiki\//);
     assert.equal(encodeURI(decodeURI(b.nguon)), b.nguon);
@@ -106,6 +106,7 @@ test("mô-đun tự gắn giao diện, đổi bài và sao chép lời", async (
     navigator: { clipboard: { async writeText(s) { daChep.push(s); } } },
   };
   ctx.self = ctx;
+  vm.runInNewContext(doc("../van-te-co.js"), ctx);
   vm.runInNewContext(doc("../van-co.js"), ctx);
   assert.equal(cacLuaChon.length, V.BAI.length);
   assert.equal(the.vcVanBan.innerHTML, V.html(V.BAI[0]));
@@ -116,4 +117,18 @@ test("mô-đun tự gắn giao diện, đổi bài và sao chép lời", async (
   await suKien.click();
   assert.deepEqual(daChep, [`${b.ten}\n\n${V.vanBan(b)}`]);
   assert.equal(the.vcThongBao.textContent, "Đã sao chép.");
+});
+
+test("văn tế, kinh và gia lễ: lời sạch dấu mã wiki, có chú thích, giải nghĩa và tên nguồn", () => {
+  const them = require("../van-te-co.js");
+  assert.equal(them.length, 14);
+  for (const b of them) {
+    assert.ok(b.loi.length > 200, b.id);
+    assert.doesNotMatch(b.loi + (b.chuThich || []).join(""), /<|>|\{\{|\[\[|''|undefined/, b.id);
+    assert.ok(b.nghia && b.tenNguon, b.id);
+    assert.ok(V.html(V.tim(b.id)).includes(b.tenNguon.replace(/&/g, "&amp;")), b.id);
+  }
+  assert.match(V.html(V.tim("van-te-can-giuoc")), /Chú thích từ khó \(9\)/);
+  assert.match(V.tim("bat-nha-tam-kinh").loi, /^Quan Tự-tại Bồ-tát hành thâm/);
+  assert.match(V.tim("van-te-truong-dinh").loi, /Tướng-quân mắc hại/);
 });

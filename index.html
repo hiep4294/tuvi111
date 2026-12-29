@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co https://*.workers.dev https://baohanh.103-161-17-148.sslip.io https://api.anthropic.com https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <!-- Để trống: dùng cầu nối VPS hiện tại. Muốn ẩn IP máy chủ thì điền địa chỉ Cloudflare Worker, ví dụ https://hiep-tuvi-ai.ten-ban.workers.dev. -->
   <meta name="tuvi-bridge-endpoint" content="">
-  <title>Tử Vi + Bát Tự — Web v1.82</title>
+  <title>Tử Vi + Bát Tự — Web v1.83</title>
   <link rel="icon" type="image/svg+xml" href="icons/bieu-tuong.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/bieu-tuong-192.png">
   <link rel="apple-touch-icon" href="icons/bieu-tuong-180.png">
@@ -26,13 +26,13 @@
   <!-- goi-*.js, goi-trang.css do dong-goi.mjs gộp từ tệp nguồn; sửa tệp nguồn rồi chạy node dong-goi.mjs. -->
   <link rel="stylesheet" href="goi-trang.css?v=1.0.43682348">
   <script src="giao-dien.js?v=1.0.71573027"></script>
-  <script src="goi-trang.js?v=1.0.208991845" defer fetchpriority="high"></script>
+  <script src="goi-trang.js?v=1.0.35882019" defer fetchpriority="high"></script>
   <link rel="prefetch" href="goi-bo-may.js?v=1.0.77657256" as="script">
 </head>
 <body>
   <header class="topbar">
     <div>
-      <div data-ban="tuvi-battu-web-v1.82-bridge-lich48-lazy-enginejs-tuongphan" class="eyebrow">WEB v1.82 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
+      <div data-ban="tuvi-battu-web-v1.83-bridge-lich48-lazy-enginejs-tuongphan" class="eyebrow">WEB v1.83 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
       <h1>Tử Vi + Bát Tự</h1>
       <p>Lập lá số và luận đủ 12 cung ngay trên máy của bạn. Muốn AI luận thêm thì bật máy tính ở nhà rồi chọn “AI phân tích”.</p>
     </div>
@@ -175,7 +175,7 @@
                   <span class="section-kicker">LUẬN GIẢI</span>
                   <h2>Luận đủ 12 cung</h2>
                 </div>
-                <span class="tag">v1.82 · LOCAL + AI</span>
+                <span class="tag">v1.83 · LOCAL + AI</span>
               </div>
               <div class="inline-gemini-actions">
                 <button id="runGeminiInlineButton" class="primary-button" type="button">AI tổng hợp lại</button>
@@ -657,6 +657,7 @@
                 <option value="phu-thien">Phù Thiên Như Ý (120 thẻ, Đạo Tạng)</option>
                 <option value="tu-thanh">Tứ Thánh Chân Quân (49 thẻ, Đạo Tạng)</option>
                 <option value="huyen-chan">Huyền Chân Linh Ứng (365 thẻ, Đạo Tạng)</option>
+                <option value="linh-ky">Linh Kỳ Kinh (125 quẻ, gieo 12 quân cờ)</option>
                 </optgroup>
               </select>
             </label>
@@ -798,6 +799,7 @@
               <option value="than">Thần, Phật được thờ</option>
               <option value="dienTich">Điển tích</option>
               <option value="tucLe">Tục lệ</option>
+              <option value="leHoi">Lễ hội</option>
             </select>
           </label>
           <label id="dtLoaiWrap">Loại di tích
@@ -833,6 +835,7 @@
         </div>
         <p id="dtDem" class="lich-note" aria-live="polite"></p>
         <div id="dtDanhSach"></div>
+        <button type="button" id="dtXemThem" class="secondary-button" hidden>Xem thêm</button>
       </section>
 
       <section id="tab-vanhan" class="tab-panel">
@@ -1064,7 +1067,7 @@
 
   <footer>
     <p>Tử Vi và Bát Tự chỉ dùng tham khảo xu hướng; không thay thế tư vấn y tế, tài chính, pháp lý hoặc nghề nghiệp.</p>
-    <p>Web v1.82 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
+    <p>Web v1.83 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

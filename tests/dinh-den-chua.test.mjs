@@ -137,23 +137,24 @@ test("lọc và dựng HTML khi trình duyệt thiếu URL.canParse và Object.h
 test("hash mở đúng mục, bỏ bộ lọc, mở và chuyển tiêu điểm đến đúng thẻ", () => {
   let tieuDiem;
   const ds = {
-    set innerHTML(html) {
-      this.html = html;
-      this.children = Array.from(html.matchAll(/data-ma="([^"]+)"/g), ([, ma]) => ({
-        dataset: { ma }, open: false, scrollIntoView() {},
+    children: [],
+    set innerHTML(html) { assert.equal(html, ""); this.children = []; },
+    insertAdjacentHTML(_, html) {
+      this.children.push(...Array.from(html.matchAll(/data-ma="([^"]+)"/g), ([, ma]) => ({
+        dataset: { ma }, open: false, than: "", scrollIntoView() {},
+        insertAdjacentHTML(_v, h) { this.than += h; },
         querySelector: () => ({ focus: () => { tieuDiem = ma; } }),
-      }));
+      })));
     },
-    get innerHTML() { return this.html; },
   };
   const o = {
     "tab-ditich": { dataset: {} },
     dtMuc: { value: "diTich" }, dtLoai: { value: "chua" }, dtTim: { value: "chùa" },
     dtNhom: { value: "le-tet" }, dtXacMinh: { value: "chua" },
-    dtLoaiWrap: {}, dtNhomWrap: {}, dtDem: {}, dtDanhSach: ds,
+    dtLoaiWrap: {}, dtNhomWrap: {}, dtDem: {}, dtDanhSach: ds, dtXemThem: {},
   };
   const nghe = {};
-  for (const k of ["dtMuc", "dtLoai", "dtTim", "dtNhom", "dtXacMinh", "dtDanhSach"]) {
+  for (const k of ["dtMuc", "dtLoai", "dtTim", "dtNhom", "dtXacMinh", "dtDanhSach", "dtXemThem"]) {
     o[k].addEventListener = (event, callback) => { nghe[k + event] = callback; };
   }
   let daMoTab = false;
@@ -163,7 +164,7 @@ test("hash mở đúng mục, bỏ bộ lọc, mở và chuyển tiêu điểm �
       readyState: "complete", getElementById: (id) => o[id],
       querySelector: () => ({ click() { daMoTab = true; } }),
     },
-    addEventListener: (event, callback) => { nghe[event] = callback; },
+    addEventListener: (event, callback) => { nghe[event] = callback; }, setTimeout, clearTimeout,
   };
   ctx.self = ctx;
   vm.runInNewContext("const DINH_DEN_CHUA_CO = " + JSON.stringify(co), ctx);
@@ -177,7 +178,12 @@ test("hash mở đúng mục, bỏ bộ lọc, mở và chuyển tiêu điểm �
   o.dtMuc.value = "than";
   nghe.dtMucchange();
   assert.ok(o.dtLoaiWrap.hidden);
-  assert.match(o.dtDanhSach.innerHTML, /href="#ditich=den-hung"/);
+  assert.equal(ds.children[0].than, "", "chưa mở thẻ thì chưa dựng nội dung");
+  ds.children[0].open = true;
+  nghe.dtDanhSachtoggle({ target: ds.children[0] });
+  assert.match(ds.children[0].than, /href="#ditich=den-hung"/);
+  nghe.dtDanhSachtoggle({ target: ds.children[0] });
+  assert.equal(ds.children[0].than.split("den-hung").length, 2, "mở lại không dựng hai lần");
   nghe.dtDanhSachclick({
     target: { closest: () => ({ hash: "#ditich=den-hung" }) },
     preventDefault() {},
@@ -206,8 +212,55 @@ test("hash mở đúng mục, bỏ bộ lọc, mở và chuyển tiêu điểm �
   o.dtNhom.value = "le-tet";
   nghe.dtNhomchange();
   assert.equal(o.dtDem.textContent, "1 mục");
-  assert.match(ds.innerHTML, /Tết mẫu/);
+  assert.deepEqual(ds.children.map((x) => x.dataset.ma), [tucKhac.ma]);
   o.dtXacMinh.value = "du";
   nghe.dtXacMinhchange();
   assert.equal(o.dtDem.textContent, "0 mục");
+});
+
+test("mục Lễ hội: tìm theo nơi và thời gian, in đủ dòng, gộp cả phần mở rộng", () => {
+  const hoi = { ma: "hoi-mau", ten: "Hội mẫu", noi: "Bắc Ninh", thoiGian: "Rằm tháng Giêng", ke: "Dân làng rước kiệu.", xacMinh: "Chưa xác minh." };
+  const denMoi = { ma: "den-moi", ten: "Đền mới", loai: "den", noi: "Nam Định", tho: [] };
+  const gop = DT.gopDuLieu(data, co, { leHoi: [hoi], diTich: [denMoi] });
+  assert.deepEqual(DT.loc(gop, { loaiMuc: "leHoi", tim: "ram thang gieng bac ninh" }), [hoi]);
+  assert.deepEqual(DT.loc(gop, { loaiMuc: "diTich", tim: "nam dinh" }), [denMoi]);
+  assert.equal(gop.dienTich.length, 2);
+  const h = DT.htmlLeHoi(hoi);
+  assert.match(h, /Địa điểm:<\/strong> Bắc Ninh/);
+  assert.match(h, /Thời gian:<\/strong> Rằm tháng Giêng/);
+  assert.match(h, /Dân làng rước kiệu/);
+  assert.match(h, /xac-minh chua/);
+});
+
+test("danh sách dài in 60 mục mỗi lần, bấm Xem thêm và link trực tiếp đều tới đúng thẻ", () => {
+  const nhieu = Array.from({ length: 150 }, (_, i) => ({ ...chua, ma: "chua-" + i, ten: "Chùa " + i }));
+  const nghe = {}, o = { "tab-ditich": { dataset: {} } };
+  for (const k of ["dtMuc", "dtLoai", "dtTim", "dtNhom", "dtXacMinh", "dtLoaiWrap", "dtNhomWrap", "dtDem", "dtDanhSach", "dtXemThem"]) {
+    o[k] = { value: k === "dtMuc" ? "diTich" : "", addEventListener: (e, f) => { nghe[k + e] = f; } };
+  }
+  const ds = Object.assign(o.dtDanhSach, {
+    children: [],
+    insertAdjacentHTML(_, html) {
+      for (const [, ma] of html.matchAll(/data-ma="([^"]+)"/g)) this.children.push({ dataset: { ma }, insertAdjacentHTML() {}, scrollIntoView() {}, querySelector: () => null });
+    },
+  });
+  Object.defineProperty(ds, "innerHTML", { set() { ds.children = []; } });
+  const ctx = {
+    location: { hash: "" }, URL, DinhDenChuaData: { diTich: [den], than: [], dienTich: [] }, DINH_DEN_CHUA_MO_RONG: { diTich: nhieu },
+    document: { readyState: "complete", getElementById: (id) => o[id], querySelector: () => null },
+    addEventListener: (e, f) => { nghe[e] = f; }, setTimeout, clearTimeout,
+  };
+  ctx.self = ctx;
+  vm.runInNewContext(readFileSync(new URL("../dinh-den-chua.js", import.meta.url), "utf8"), ctx);
+  assert.equal(o.dtDem.textContent, "151 mục");
+  assert.equal(ds.children.length, 60);
+  nghe.dtXemThemclick();
+  assert.equal(ds.children.length, 120);
+  assert.equal(o.dtXemThem.hidden, false);
+  nghe.dtXemThemclick();
+  assert.equal(ds.children.length, 151);
+  assert.equal(o.dtXemThem.hidden, true);
+  ctx.location.hash = "#ditich=chua-130";
+  nghe.hashchange();
+  assert.ok(ds.children.find((x) => x.dataset.ma === "chua-130").open);
 });

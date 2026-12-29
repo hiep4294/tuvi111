@@ -2,6 +2,13 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.83 (29/12/2026)
+
+- Giải xăm: thêm bộ thứ 19, **Linh Kỳ Kinh** (靈棋經) 125 quẻ, đủ lời tượng, thơ, âm Hán Việt, ý và lời khuyên. Đã so bản lưu truyền với bản Tứ khố toàn thư, chỗ khác nhau ghi ở phần dị bản. Nút rút ngẫu nhiên gieo 12 quân cờ như cách cũ.
+- Văn cúng cổ: thêm 14 bài gồm Bát-nhã tâm kinh (bản Trần Trọng Kim), lễ tang, lễ giỗ, lễ Tết theo Gia lễ giản yếu và các bài văn tế xưa, có chú thích từ khó. Chép từ Wikisource nên ghi "Chưa xác minh".
+- Đình đền chùa: thêm 390 di tích, 38 vị thần, 29 điển tích và mục mới **Lễ hội** (15 lễ hội) theo Wikipedia tiếng Việt, ghi "Chưa xác minh". Danh sách in 60 mục mỗi lần, bấm "Xem thêm" để mở tiếp.
+- Kể lại đủ đầu đuôi truyện Kim Quy, Mỵ Châu và Trọng Thủy, Man Nương, Thánh Gióng, Sơn Tinh và Thủy Tinh theo Lĩnh Nam chích quái và Nam Hải dị nhân liệt truyện.
+
 ## v1.82 (29/12/2026)
 
 - Lịch ngày tốt: thêm ngày kỵ **Cửu thổ quỷ** (9 ngày: Ất Dậu, Quý Tỵ, Giáp Ngọ, Tân Sửu, Nhâm Dần, Kỷ Dậu, Canh Tuất, Đinh Tỵ, Mậu Ngọ; kỵ nhậm chức, đi xa, xây dựng, động thổ, giao dịch) theo 玉匣記, khớp 選擇要略; và sao xấu **Bát chuyên** (Đinh Mùi, Kỷ Mùi, Canh Thân, Giáp Dần, Quý Sửu; kỵ ra quân, cưới hỏi) theo 欽定協紀辨方書 quyển 5, khớp 選擇要略. Không cộng vào điểm ngày.

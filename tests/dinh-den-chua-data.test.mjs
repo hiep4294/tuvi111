@@ -7,6 +7,11 @@ import { runInNewContext } from "node:vm";
 const require = createRequire(import.meta.url);
 const data = require("../dinh-den-chua-data.js");
 const loai = new Set(["chua", "den", "dinh", "phu", "mieu", "khac"]);
+const publishers = new Map([
+  ["Wikipedia tiếng Việt", "vi.wikipedia.org"],
+  ["Wikisource tiếng Việt", "vi.wikisource.org"],
+  ["Wikisource chữ Hán", "zh.wikisource.org"]
+]);
 const khan = new Set([
   "", "le-phat", "thanh-hoang", "thanh-mau", "thanh-tran", "quan-thanh",
   "thien-hau", "ba-chua-xu", "ba-chua-kho", "mieu-tho-dia", "quan-am",
@@ -62,13 +67,14 @@ test("đủ số lượng, đúng trường và có nguồn cho từng mục", (
       allIds.add(entry.ma);
       assert.ok(entry.ten.trim(), label);
       assert.ok(entry[schema.story].trim(), label);
-      assertSentenceCount(entry[schema.story], 2, 4, label);
+      // Truyện kể đủ đầu đuôi dài hơn, tối đa 6 câu.
+      assertSentenceCount(entry[schema.story], 2, 6, label);
       if (entry.truyenThuyet) {
         assert.match(entry.truyenThuyet, /^Tương truyền\b/u, label);
         assertSentenceCount(entry.truyenThuyet, 1, 4, label);
       }
       if (group === "dienTich") assertSentenceCount(entry.yNghia, 1, 1, label);
-      assert.match(entry.xacMinh, /^Chưa xác minh/, label);
+      assert.match(entry.xacMinh, /^(?:Chưa xác minh|Đã đối chiếu hai nguồn): \S/, label);
       if (schema.list) {
         const list = entry[schema.list];
         assert.ok(Array.isArray(list), label);
@@ -78,13 +84,23 @@ test("đủ số lượng, đúng trường và có nguồn cho từng mục", (
         }
       }
       assert.ok(Array.isArray(entry.nguon) && entry.nguon.length > 0, label);
+      const hosts = new Set();
+      const urls = new Set();
       for (const source of entry.nguon) {
         assert.deepEqual(Object.keys(source).sort(), ["ten", "url"], label);
         assert.equal(typeof source.ten, "string", label);
         assert.equal(typeof source.url, "string", label);
-        assert.match(source.ten, /^Wikipedia tiếng Việt: \S/, label);
-        const title = source.ten.slice("Wikipedia tiếng Việt: ".length);
-        assert.equal(source.url, "https://vi.wikipedia.org/wiki/" + encodeURI(title.replace(/ /g, "_")), label);
+        const parts = /^([^:]+): (\S.*)$/.exec(source.ten);
+        assert.ok(parts && publishers.has(parts[1]), label);
+        const host = publishers.get(parts[1]);
+        assert.equal(source.url, "https://" + host + "/wiki/" + encodeURI(parts[2].replace(/ /g, "_")), label);
+        assert.ok(!urls.has(source.url), label + " / nguồn trùng");
+        hosts.add(host);
+        urls.add(source.url);
+      }
+      if (entry.xacMinh.startsWith("Đã đối chiếu hai nguồn")) {
+        assert.ok(hosts.has("vi.wikipedia.org"), label + " / thiếu Wikipedia");
+        assert.ok(hosts.has("vi.wikisource.org") || hosts.has("zh.wikisource.org"), label + " / thiếu Wikisource");
       }
     }
   }
