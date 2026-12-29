@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.2 — Điền thêm 15 di tích
+
+- Thêm thần thờ, lịch sử, lễ hội và nguồn cho 15 di tích: Văn Lộc, đền Thận (Quỳnh Đôi), đình Tam Mai, đền Hào Kiệt, Trung Kiên, Đại Yên, chùa Thiên Phúc, đình Nam Hương, chùa Thánh Chúa, đình Yên Phụ, chùa Thổ Khối (Long Biên), cụm đền Xưa – chùa Giám – đền Bia, đền Sinh – đền Hóa, đình Ngọc Xuyên, đình Tri Yếu (miếu Kiến).
+- Mỗi mục mới có một nguồn nên ghi "Chưa xác minh".
+
 ## v2.1 — Bổ sung thêm 18 di tích (Trà Vinh, Cần Thơ, Cà Mau, Thanh Hóa, Nghệ An)
 
 - Điền thần thờ, niên đại, sự tích hoặc lễ hội cho 18 di tích trước chỉ có tên: chùa Giác Linh, Phước Minh cung, chùa Ấp Sóc, chùa Ông Mẹt, chùa Tà Lôn (Trà Vinh); Hiệp Thiên cung, đình Hòa Tú; chùa Cao Dân; đình Động Bồng, đình làng Gạo, đền Cây Vải (Thanh Hóa); đền Thanh Liệt, đình Bích Thị, đền Chính Vị, đình Chợ Xâm, đình Phượng Lịch, tháp Nhạn (đền Nhạn Tháp), chùa Đức Sơn (Nghệ An).
