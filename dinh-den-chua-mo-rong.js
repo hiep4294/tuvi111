@@ -8074,6 +8074,919 @@ var DINH_DEN_CHUA_MO_RONG = {
           "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%A9c_M%E1%BA%B9_M%C4%83ng_%C4%90en"
         }
       ]
+    },
+    {
+      "ma": "phu-na",
+      "ten": "Phủ Na",
+      "loai": "phu",
+      "noi": "Xã Xuân Du, Thanh Hóa",
+      "tho": [
+        "Bà Triệu (Triệu Thị Trinh)"
+      ],
+      "lichSu": "Còn gọi là Na Sơn Động Phủ, ở chân núi Nưa. Tương truyền đây là nơi Bà Triệu dấy binh đánh quân Đông Ngô năm 248.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Phủ Na",
+          "url": "https://vi.wikipedia.org/wiki/Ph%E1%BB%A7_Na"
+        }
+      ]
+    },
+    {
+      "ma": "phu-thien-linh-nghe-an",
+      "ten": "Phủ Thiên Linh",
+      "loai": "phu",
+      "noi": "Làng Cổ Bái, Nghệ An",
+      "tho": [
+        "Mẫu Tam phủ, Tứ phủ"
+      ],
+      "lichSu": "Cơ sở thờ Mẫu Tam phủ, Tứ phủ, pha lẫn yếu tố Nho, Phật, Đạo. Có sắc phong thời Nguyễn thế kỷ XIX. Được xếp hạng di tích lịch sử, văn hóa cấp tỉnh năm 2020.",
+      "truyenThuyet": "Tương truyền phủ ra đời sau một lễ cầu đảo mà thời tiết chuyển thuận lợi.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Phủ Thiên Linh Nghệ An",
+          "url": "https://vi.wikipedia.org/wiki/Ph%E1%BB%A7_Thi%C3%AAn_Linh_Ngh%E1%BB%87_An"
+        }
+      ]
+    },
+    {
+      "ma": "phu-vuon-thien",
+      "ten": "Phủ Vườn Thiên",
+      "loai": "phu",
+      "noi": "Khu di tích Cố đô Hoa Lư, Ninh Bình",
+      "tho": [
+        "Hoàng tử Lê Long Thâu (Kình Thiên Đại Vương)"
+      ],
+      "lichSu": "Còn gọi là phủ Kình Thiên Vương, di tích cấp quốc gia, cách trung tâm Cố đô Hoa Lư khoảng 600 m. Thờ con cả của vua Lê Đại Hành, được phong Kình Thiên Đại Vương năm 989.",
+      "truyenThuyet": "Tương truyền ông trông coi tháp Tư Thiên ở Hoa Lư, xem thiên tượng để báo thời tiết cho vua.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Phủ Vườn Thiên",
+          "url": "https://vi.wikipedia.org/wiki/Ph%E1%BB%A7_V%C6%B0%E1%BB%9Dn_Thi%C3%AAn"
+        }
+      ]
+    },
+    {
+      "ma": "phu-doi-ngang",
+      "ten": "Phủ Đồi Ngang",
+      "loai": "phu",
+      "noi": "Xã Phú Long, Ninh Bình",
+      "tho": [
+        "Cậu Bé Đồi Ngang",
+        "Công chúa Liễu Hạnh",
+        "Tướng Lê Du thời Đinh"
+      ],
+      "lichSu": "Phủ thờ trong tín ngưỡng Tứ phủ, nằm bên đồi thông gần hồ Đồng Chương. Tên gọi từ con đường ngang chạy qua đồi. Có bái đường, tòa thờ tứ vị chầu Bà, động Sơn Trang và cung cấm thờ Liễu Hạnh.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Phủ Đồi Ngang",
+          "url": "https://vi.wikipedia.org/wiki/Ph%E1%BB%A7_%C4%90%E1%BB%93i_Ngang"
+        }
+      ]
+    },
+    {
+      "ma": "den-phat-kim",
+      "ten": "Đền thờ Công chúa Phất Kim",
+      "loai": "den",
+      "noi": "Làng Yên Thành, Cố đô Hoa Lư, Ninh Bình",
+      "tho": [
+        "Công chúa Phất Kim, con gái út vua Đinh Tiên Hoàng"
+      ],
+      "lichSu": "Còn gọi là phủ Bà Chúa, đền nhỏ trong quần thể Cố đô Hoa Lư, nằm giữa đền vua Lê Đại Hành và phủ Vườn Thiên.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền thờ Công chúa Phất Kim",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_th%E1%BB%9D_C%C3%B4ng_ch%C3%BAa_Ph%E1%BA%A5t_Kim"
+        }
+      ]
+    },
+    {
+      "ma": "den-bong-lai-bac-ninh",
+      "ten": "Đền Bồng Lai",
+      "loai": "den",
+      "noi": "Thôn Bòng, phường Phượng Sơn, Bắc Ninh",
+      "tho": [
+        "Ba vị công chúa thời Lý"
+      ],
+      "lichSu": "Đền xưa ở núi Hoàng Sà bên khúc sông Lục Nam gọi là Nhật Đức. Được công nhận di tích lịch sử, văn hóa cấp tỉnh năm 2005 (khi còn thuộc Bắc Giang).",
+      "truyenThuyet": "Tương truyền thờ ba công chúa thời Lý có công giúp nước.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Bồng Lai (Bắc Giang)",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_B%E1%BB%93ng_Lai_(B%E1%BA%AFc_Giang)"
+        }
+      ]
+    },
+    {
+      "ma": "den-xa-tam-giang",
+      "ten": "Đền Xà",
+      "loai": "den",
+      "noi": "Thôn Xà Đoài, xã Tam Giang, Bắc Ninh",
+      "tho": [
+        "Đức Thánh Tam Giang (Trương Hống, Trương Hát)"
+      ],
+      "lichSu": "Di tích cấp quốc gia năm 1988, ở ngã ba Xà nơi sông Cà Lồ gặp sông Cầu, thuộc phòng tuyến sông Như Nguyệt thời Lý Thường Kiệt. Có tiền tế và hậu cung khung gỗ chạm rồng, mây.",
+      "truyenThuyet": "Ban đầu đền thờ thần rắn nên gọi là đền Xà. Tương truyền đây là nơi vang lên bài thơ Nam quốc sơn hà.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Xà",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_X%C3%A0"
+        }
+      ]
+    },
+    {
+      "ma": "den-cau-dao",
+      "ten": "Đền Cầu Đào",
+      "loai": "den",
+      "noi": "Phường Nhân Thắng, Bắc Ninh",
+      "tho": [
+        "Vua Bà Đặng Thị Loan"
+      ],
+      "lichSu": "Còn gọi là đền Vua Bà. Còn giữ bia đá, cây hương đá; quý nhất là bia khắc thời Tự Đức ghi sự tích bà và người góp công dựng đền.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Cầu Đào",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_C%E1%BA%A7u_%C4%90%C3%A0o"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-dong-bac-ninh",
+      "ten": "Đình Đông",
+      "loai": "dinh",
+      "noi": "Thôn Đông, phường Việt Yên, Bắc Ninh",
+      "tho": [
+        "Trương Hống",
+        "Trương Hát",
+        "Hoàng Hoa Thám"
+      ],
+      "lichSu": "Đình cổ dựng thời Lê Trung Hưng (thế kỷ XVIII). Là một trong 23 điểm của di tích Khởi nghĩa Yên Thế, xếp hạng di tích quốc gia đặc biệt năm 2012.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Đông",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_%C4%90%C3%B4ng"
+        }
+      ]
+    },
+    {
+      "ma": "den-ham-rong-dai-mo",
+      "ten": "Đền Hàm Rồng",
+      "loai": "den",
+      "noi": "Phường Đại Mỗ, Hà Nội",
+      "tho": [],
+      "lichSu": "Đền bên sông Nhuệ gần cầu Đôi, đã được xếp hạng di tích lịch sử văn hóa. Thế đất có vạt cỏ chìa ra như lưỡi rồng, hai giếng cổ như mắt rồng nên gọi là Hàm Rồng.",
+      "truyenThuyet": "Tương truyền Cao Biền yểm bùa vào hai giếng cạnh đền; về sau vua Lê cho voi sục giếng để giải bùa.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Hàm Rồng",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_H%C3%A0m_R%E1%BB%93ng"
+        }
+      ]
+    },
+    {
+      "ma": "den-tu-dong-de-quan",
+      "ten": "Đền Tử Đồng Đế Quân",
+      "loai": "den",
+      "noi": "Núi Hoàng Xá, Quốc Oai, Hà Nội",
+      "tho": [
+        "Văn Xương Đế Quân"
+      ],
+      "lichSu": "Còn gọi là đền Thượng, ở lưng chừng núi Hoàng Xá, gần chùa Hoa Vân (chùa Động Hoàng Xá). Thời Lê Thánh Tông, Nguyễn Địch Tâm đi sứ xin tượng thần về lập đền. Năm 1846 được phong Thượng đẳng thần.",
+      "truyenThuyet": "Học trò đi thi đến cầu thường được báo mộng ứng nghiệm.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Tử Đồng Đế Quân",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_T%E1%BB%AD_%C4%90%E1%BB%93ng_%C4%90%E1%BA%BF_Qu%C3%A2n"
+        }
+      ]
+    },
+    {
+      "ma": "mieu-mach-lung",
+      "ten": "Miếu Mạch Lũng",
+      "loai": "mieu",
+      "noi": "Xã Đại Mạch, Hà Nội",
+      "tho": [
+        "Ba Đức Đại Vương, ba Lạc tướng thời Hùng Vương thứ 18"
+      ],
+      "lichSu": "Di tích lịch sử văn hóa năm 1993, bên trái sông Hồng, mặt hướng tây nam, kiến trúc kiểu chuôi vồ. Còn thần phả chữ Hán và sáu đạo sắc phong từ Tự Đức đến Khải Định.",
+      "truyenThuyet": "Ba vị có công đánh giặc, khai hoang và dạy dân trồng dâu, nuôi tằm, dệt vải.",
+      "leHoi": "Tế lễ ngày 10 đến 12 tháng 2 âm lịch.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Miếu Mạch Lũng",
+          "url": "https://vi.wikipedia.org/wiki/Mi%E1%BA%BFu_M%E1%BA%A1ch_L%C5%A9ng"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-kim-ngan",
+      "ten": "Đình Kim Ngân",
+      "loai": "dinh",
+      "noi": "42–44 phố Hàng Bạc, Hà Nội",
+      "tho": [
+        "Hiên Viên, tổ Bách nghệ"
+      ],
+      "lichSu": "Còn gọi là đình Dưới, do thợ kim hoàn làng Châu Khê dựng để thờ tổ nghề và làm nơi trao đổi bạc nén. Di tích kiến trúc nghệ thuật cấp quốc gia năm 2012.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Kim Ngân",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_Kim_Ng%C3%A2n"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-nam-du-ha",
+      "ten": "Đình Nam Dư Hạ",
+      "loai": "dinh",
+      "noi": "Làng Nam Dư Hạ, Hà Nội",
+      "tho": [],
+      "lichSu": "Đình làng, di tích kiến trúc nghệ thuật cấp quốc gia năm 1990.",
+      "truyenThuyet": "",
+      "leHoi": "Lễ hội làng từ 14 đến 16 tháng 2 âm lịch.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Nam Dư Hạ",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_Nam_D%C6%B0_H%E1%BA%A1"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-giap-nhat",
+      "ten": "Đình Giáp Nhất",
+      "loai": "dinh",
+      "noi": "Phường Nhân Chính, Hà Nội",
+      "tho": [
+        "Phùng Luông",
+        "Hoàng hậu Phạm Thị Uyển",
+        "Phạm Miện, Phạm Huy"
+      ],
+      "lichSu": "Còn gọi là đình thôn Lý, di tích lịch sử văn hóa cấp quốc gia năm 1992. Thành hoàng là tướng Phùng Luông, người cùng Phùng Hưng khởi nghĩa chống nhà Đường.",
+      "truyenThuyet": "",
+      "leHoi": "Một điểm của lễ hội năm làng Mọc, ngày 11 tháng 2.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Giáp Nhất",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_Gi%C3%A1p_Nh%E1%BA%A5t"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-tu-thi",
+      "ten": "Đình Tú Thị",
+      "loai": "dinh",
+      "noi": "Phường Hoàn Kiếm, Hà Nội",
+      "tho": [],
+      "lichSu": "Di tích kiến trúc nghệ thuật cấp quốc gia, công nhận năm 2012.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Tú Thị",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_T%C3%BA_Th%E1%BB%8B"
+        }
+      ]
+    },
+    {
+      "ma": "den-bia-tue-tinh",
+      "ten": "Đền Bia",
+      "loai": "den",
+      "noi": "Xã Tuệ Tĩnh, Hải Phòng",
+      "tho": [
+        "Đại danh y, thiền sư Tuệ Tĩnh"
+      ],
+      "lichSu": "Một trong ba di tích quốc gia đặc biệt thờ Tuệ Tĩnh (cùng Đền Xưa và Chùa Giám). Tên đền từ tấm bia đá thời Hậu Lê. Đền dựng lại năm 1936, rộng 4 ha, có khu thờ, khu y xá và vườn thuốc Nam.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Bia",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_Bia"
+        }
+      ]
+    },
+    {
+      "ma": "den-xua-tue-tinh",
+      "ten": "Đền Xưa",
+      "loai": "den",
+      "noi": "Thôn Nghĩa Phú, xã Tuệ Tĩnh, Hải Phòng",
+      "tho": [
+        "Đại danh y, thiền sư Tuệ Tĩnh"
+      ],
+      "lichSu": "Đền ở chính quê Tuệ Tĩnh, thuộc cụm Đền Xưa, Chùa Giám, Đền Bia, xếp hạng di tích quốc gia đặc biệt năm 2017.",
+      "truyenThuyet": "",
+      "leHoi": "Hội ngày 15 tháng 2 âm lịch, có tổ tôm, tam cúc, cờ người, đập niêu, bịt mắt bắt dê, cầu kiều.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Xưa",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_X%C6%B0a"
+        }
+      ]
+    },
+    {
+      "ma": "den-cao-an-phu",
+      "ten": "Đền Cao An Phụ",
+      "loai": "den",
+      "noi": "Đỉnh núi An Phụ, phường Phạm Sư Mạnh, Hải Phòng",
+      "tho": [
+        "An Sinh Vương Trần Liễu",
+        "Đệ Nhất, Đệ Nhị Vương Cô"
+      ],
+      "lichSu": "Tên chữ An Phụ Sơn Từ, trên đỉnh cao nhất dãy An Phụ (246 m). Hậu cung thờ Trần Liễu cùng hai cháu nội là con gái Hưng Đạo Đại Vương.",
+      "truyenThuyet": "",
+      "leHoi": "Hội đền ngày 1 tháng 4 âm lịch.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Cao An Phụ",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_Cao_An_Ph%E1%BB%A5"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-thach-loi",
+      "ten": "Đình Thạch Lỗi",
+      "loai": "dinh",
+      "noi": "Làng Thạch Lỗi, xã Cẩm Giang, Hải Phòng",
+      "tho": [
+        "Lý Quốc Bảo",
+        "Bà Vũ Thị Hương"
+      ],
+      "lichSu": "Đình dựng thời Hậu Lê trên nền miếu cổ, kiểu tiền nhất hậu đinh: tiền tế 7 gian, trung đình 9 gian, hậu cung 3 gian. Còn bia Hành tại đình bi khắc năm 1689.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Thạch Lỗi",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_Th%E1%BA%A1ch_L%E1%BB%97i"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-tru-la",
+      "ten": "Đình Trữ La",
+      "loai": "dinh",
+      "noi": "Làng La, Cẩm Giang, Hải Phòng",
+      "tho": [
+        "Đông Hải Đại Vương Đoàn Thượng"
+      ],
+      "lichSu": "Đình dựng thời Hậu Lê, trùng tu năm 1916, di tích kiến trúc nghệ thuật cấp quốc gia năm 2006. Còn ngai thờ, đài thờ sơn son thếp vàng thời Nguyễn.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Trữ La",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_Tr%E1%BB%AF_La"
+        }
+      ]
+    },
+    {
+      "ma": "den-an-xa",
+      "ten": "Đền An Xá",
+      "loai": "den",
+      "noi": "Thôn An Xá, xã Hoàng Hoa Thám, Hưng Yên",
+      "tho": [
+        "Ngọc Hoàng Thượng Đế",
+        "Ngũ Lão Tiên Ông",
+        "Các vị Thiên tiên, Địa tiên"
+      ],
+      "lichSu": "Tên chữ Thụy Ứng quán, còn gọi là đền Đậu An. Kiến trúc chữ Đinh, có nhà công đồng, đền Hạ. Còn nhang án đất nung thời Lê, Mạc và tháp đất nung thế kỷ XVII.",
+      "truyenThuyet": "Các vị tiên tương truyền giúp dân khai hoang, trừ thú dữ, giữ mùa màng.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền An Xá",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_An_X%C3%A1"
+        }
+      ]
+    },
+    {
+      "ma": "den-kien-oc",
+      "ten": "Đền Kiến Ốc",
+      "loai": "den",
+      "noi": "Xã Khánh Trung, Ninh Bình",
+      "tho": [
+        "Tứ Dương hầu Phạm Tử Nghi"
+      ],
+      "lichSu": "Đền cổ thờ một võ tướng triều Mạc, di tích kiến trúc nghệ thuật cấp quốc gia năm 1996.",
+      "truyenThuyet": "Ông thường cho quân giúp dân khai sông, đắp đê nên dân làng lập đền thờ.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Kiến Ốc",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_Ki%E1%BA%BFn_%E1%BB%90c"
+        }
+      ]
+    },
+    {
+      "ma": "den-xam",
+      "ten": "Đền Xám",
+      "loai": "den",
+      "noi": "Phường Hồng Quang, Ninh Bình",
+      "tho": [
+        "Trần Lãm (Trần Minh Công)"
+      ],
+      "lichSu": "Di tích quốc gia đặc biệt thờ sứ quân Trần Lãm (907–978), được Đinh Tiên Hoàng phong Quốc đô Thành hoàng. Còn ngai thờ, nhang án, tượng Trần Minh Công, chuông đồng.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Xám",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_X%C3%A1m"
+        }
+      ]
+    },
+    {
+      "ma": "den-dong-hoi",
+      "ten": "Đền Đông Hội",
+      "loai": "den",
+      "noi": "Phường Nam Hoa Lư, Ninh Bình",
+      "tho": [
+        "Đống Bụt, Diệu Vũ và Ngọc nữ Trần Hoa"
+      ],
+      "lichSu": "Di tích lịch sử, văn hóa cấp quốc gia năm 1993. Ba long ngai trong chính cung đặt theo hình tam giác.",
+      "truyenThuyet": "Dân sửa chùa Thanh Xuân, nơi ba anh em từng ở, thành đền thờ các vị.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Đông Hội",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_%C4%90%C3%B4ng_H%E1%BB%99i"
+        }
+      ]
+    },
+    {
+      "ma": "mieu-thuong-dang-xa",
+      "ten": "Miếu Thượng Đặng Xá",
+      "loai": "mieu",
+      "noi": "Phường Kim Bảng, Ninh Bình",
+      "tho": [
+        "Linh Lang Bạch Mã Tôn Thần"
+      ],
+      "lichSu": "Miếu thờ thần Bạch Mã dựng từ thời Đinh, một trong ba di tích gắn với việc Đinh Bộ Lĩnh dẹp loạn 12 sứ quân.",
+      "truyenThuyet": "Tương truyền Đinh Tiên Hoàng sai sứ mang sắc phong về cho dân dựng đền riêng thờ thần.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Miếu Thượng (Đặng Xá)",
+          "url": "https://vi.wikipedia.org/wiki/Mi%E1%BA%BFu_Th%C6%B0%E1%BB%A3ng_(%C4%90%E1%BA%B7ng_X%C3%A1)"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-buon",
+      "ten": "Đình Bườn",
+      "loai": "dinh",
+      "noi": "Phường Đông A, Ninh Bình",
+      "tho": [
+        "Đinh triều Quốc mẫu Đàm Thị",
+        "Tướng Phùng Gia",
+        "Tướng Cao Mộc"
+      ],
+      "lichSu": "Di tích quốc gia năm 2015, thờ mẹ vua Đinh Tiên Hoàng. Quanh đình có miếu Trúc, lăng Ông và lăng Bà, đều là di tích quốc gia.",
+      "truyenThuyet": "Làng Bườn tương truyền là căn cứ của Đinh Bộ Lĩnh và nơi an táng Đàm thái hậu.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Bườn",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_B%C6%B0%E1%BB%9Dn"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-ruoi",
+      "ten": "Đình Ruối",
+      "loai": "dinh",
+      "noi": "Thôn Ngọc Chuế, xã Tân Minh, Ninh Bình",
+      "tho": [
+        "Bà Lương Thị Minh Nguyệt",
+        "Ông Đinh Tuấn"
+      ],
+      "lichSu": "Nguyên là đền Kiến Quốc, di tích lịch sử cấp quốc gia. Vua Lê Thái Tổ phong hai ông bà làm phúc thần năm 1433.",
+      "truyenThuyet": "Hai ông bà mở quán rượu gần thành Cổ Lộng để dò tin quân Minh, giúp nghĩa quân Lam Sơn hạ thành.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Ruối",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_Ru%E1%BB%91i"
+        }
+      ]
+    },
+    {
+      "ma": "den-van-luong",
+      "ten": "Đền Vân Luông",
+      "loai": "den",
+      "noi": "Phường Vân Phú, Phú Thọ",
+      "tho": [
+        "Hùng Vương"
+      ],
+      "lichSu": "Di tích lịch sử quốc gia thuộc quần thể Đền Hùng, cách đền Hùng khoảng 4 km.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Vân Luông",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_V%C3%A2n_Lu%C3%B4ng"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-nong-trang",
+      "ten": "Đình Nông Trang",
+      "loai": "dinh",
+      "noi": "Phường Nông Trang, Phú Thọ",
+      "tho": [
+        "Vua Đinh Tiên Hoàng"
+      ],
+      "lichSu": "Di tích lịch sử văn hóa thờ Đinh Tiên Hoàng.",
+      "truyenThuyet": "Tương truyền vua từng về đây chiêu mộ dân Phong Châu đi dẹp loạn 12 sứ quân.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Nông Trang",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_N%C3%B4ng_Trang"
+        }
+      ]
+    },
+    {
+      "ma": "den-le-chan-dong-trieu",
+      "ten": "Đền Lê Chân (An Biên)",
+      "loai": "den",
+      "noi": "Thôn An Biên, phường Đông Triều, Quảng Ninh",
+      "tho": [
+        "Nữ tướng Lê Chân"
+      ],
+      "lichSu": "Còn gọi là đền An Biên, bên sườn núi Vẻn. Dân tôn tạo lại năm 1993; năm 2002 dựng thêm tượng đài nữ tướng.",
+      "truyenThuyet": "",
+      "leHoi": "Ba ngày lễ lớn: 8 tháng 2 (ngày sinh), 15 tháng 8 (ngày thắng trận), 25 tháng 12 âm lịch.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Lê Chân",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_L%C3%AA_Ch%C3%A2n"
+        }
+      ]
+    },
+    {
+      "ma": "den-khai-long",
+      "ten": "Đền Khai Long",
+      "loai": "den",
+      "noi": "Đô Lương, Nghệ An",
+      "tho": [
+        "Khai Long Sứ Quân",
+        "Thượng thư Nguyễn Cảnh Hoan (đền xã Trung Sơn)"
+      ],
+      "lichSu": "Tên chung hai đền ở Đô Lương. Việc thần Khai Long Sứ Quân là ai còn tranh cãi; có ý kiến cho là Ngô Xương Xí.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Khai Long",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_Khai_Long"
+        }
+      ]
+    },
+    {
+      "ma": "mieu-tram-lam",
+      "ten": "Miếu Trầm Lâm",
+      "loai": "mieu",
+      "noi": "Xã Phú Gia, Hà Tĩnh",
+      "tho": [
+        "Đức Thánh Mẫu"
+      ],
+      "lichSu": "Còn gọi là đền Trầm Lâm, miếu Trăm Năm, di tích lịch sử.",
+      "truyenThuyet": "Tương truyền Thánh Mẫu báo mộng cho vua về quân địch vây ráp; vua sai Tôn Thất Thuyết làm lễ tạ và sắc phong.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Miếu Trầm Lâm",
+          "url": "https://vi.wikipedia.org/wiki/Mi%E1%BA%BFu_Tr%E1%BA%A7m_L%C3%A2m"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-phu-khe",
+      "ten": "Đình Phú Khê",
+      "loai": "dinh",
+      "noi": "Xã Hoằng Phú, Thanh Hóa",
+      "tho": [
+        "Hai vị thành hoàng",
+        "Thánh Mẫu",
+        "Phật"
+      ],
+      "lichSu": "Di tích lịch sử quốc gia năm 1993, dựng lại thời Tự Đức. Ba cung: tiền đường thờ thành hoàng, cung giữa thờ Mẫu, cung sau thờ Phật.",
+      "truyenThuyet": "",
+      "leHoi": "Hai đợt: 16–20 tháng 2 và 22–23 tháng 4 âm lịch.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Phú Khê",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_Ph%C3%BA_Kh%C3%AA"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-phu-xuan-hue",
+      "ten": "Đình Phú Xuân",
+      "loai": "dinh",
+      "noi": "Phường Phú Xuân, Huế",
+      "tho": [
+        "Các vị khai canh",
+        "Tiên tổ"
+      ],
+      "lichSu": "Đình dựng nửa đầu thế kỷ XIX, cách trung tâm Huế 2 km về phía bắc. Gian giữa thờ khai canh, gian tả thờ người có công, gian hữu thờ tiên tổ.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Phú Xuân",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_Ph%C3%BA_Xu%C3%A2n"
+        }
+      ]
+    },
+    {
+      "ma": "mieu-do-thanh-hoang-hue",
+      "ten": "Miếu Đô Thành hoàng",
+      "loai": "mieu",
+      "noi": "Kinh thành Huế, phường Thuận Hòa, Huế",
+      "tho": [
+        "Đô Thành Hoàng"
+      ],
+      "lichSu": "Vua Gia Long cho dựng năm 1809 để thờ Thành hoàng kinh đô Phú Xuân; nơi triều đình làm lễ quốc gia.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Miếu Đô Thành hoàng",
+          "url": "https://vi.wikipedia.org/wiki/Mi%E1%BA%BFu_%C4%90%C3%B4_Th%C3%A0nh_ho%C3%A0ng"
+        }
+      ]
+    },
+    {
+      "ma": "mieu-ong-thach",
+      "ten": "Miếu Ông Thạch",
+      "loai": "mieu",
+      "noi": "Chùa Thiên Lộc, thôn Phú Ân Nam, Khánh Hòa",
+      "tho": [
+        "Phiến đá linga-yoni"
+      ],
+      "lichSu": "Miếu dân gian trong khuôn viên chùa Thiên Lộc, thờ một phiến đá xanh chạm linga-yoni khoảng 1 m², thường được cho là di vật Chăm.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Miếu Ông Thạch",
+          "url": "https://vi.wikipedia.org/wiki/Mi%E1%BA%BFu_%C3%94ng_Th%E1%BA%A1ch"
+        }
+      ]
+    },
+    {
+      "ma": "den-ban-tranh-phu-quy",
+      "ten": "Đền thờ Công chúa Bàn Tranh",
+      "loai": "den",
+      "noi": "Xã Long Hải, đảo Phú Quý, Lâm Đồng",
+      "tho": [
+        "Công chúa Bàn Tranh (Bà Chúa Xứ)"
+      ],
+      "lichSu": "Đền do người Chăm dựng cuối thế kỷ XV, đầu XVI. Bà được tôn là Bà Chúa Xứ vì đưa giống cây lên đảo và dạy dân khai khẩn.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền thờ Công chúa Bàn Tranh (Phú Quý)",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_th%E1%BB%9D_C%C3%B4ng_ch%C3%BAa_B%C3%A0n_Tranh_(Ph%C3%BA_Qu%C3%BD)"
+        }
+      ]
+    },
+    {
+      "ma": "den-nguyen-huu-canh",
+      "ten": "Đền thờ Nguyễn Hữu Cảnh",
+      "loai": "den",
+      "noi": "Phường Trấn Biên, Đồng Nai",
+      "tho": [
+        "Lễ Thành hầu Nguyễn Hữu Cảnh"
+      ],
+      "lichSu": "Còn gọi là đình Bình Kính, di tích xếp hạng năm 1991. Năm 1998 dựng nhà bia ghi 300 năm Biên Hòa, Đồng Nai.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền thờ Nguyễn Hữu Cảnh",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_th%E1%BB%9D_Nguy%E1%BB%85n_H%E1%BB%AFu_C%E1%BA%A3nh"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-than-hung-long",
+      "ten": "Đình thần Hưng Long",
+      "loai": "dinh",
+      "noi": "Phường Chơn Thành, Đồng Nai",
+      "tho": [
+        "Thành hoàng bổn cảnh"
+      ],
+      "lichSu": "Đình hơn 150 năm, gắn với thời khai hoang lập làng vùng Bình Phước cũ.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình thần Hưng Long",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_th%E1%BA%A7n_H%C6%B0ng_Long"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-binh-dong",
+      "ten": "Đình Bình Đông",
+      "loai": "dinh",
+      "noi": "Phường Bình Đông, Hồ Chí Minh",
+      "tho": [],
+      "lichSu": "Đình cổ trên cù lao giữa rạch Bà Tàng, sắc phong thời Tự Đức (1853), di tích quốc gia năm 1997. Năm 1925 là cơ sở Công hội bí mật của Tôn Đức Thắng.",
+      "truyenThuyet": "",
+      "leHoi": "Lễ Kỳ yên 12–14 tháng 2 âm lịch.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Bình Đông",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_B%C3%ACnh_%C4%90%C3%B4ng"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-hiep-ninh",
+      "ten": "Đình Hiệp Ninh",
+      "loai": "dinh",
+      "noi": "Phường Tân Ninh, Tây Ninh",
+      "tho": [
+        "Thành hoàng bổn cảnh"
+      ],
+      "lichSu": "Đình dựng khoảng năm 1880, di tích lịch sử quốc gia năm 1990. Còn nhiều hoành phi, khám thờ, kiệu thỉnh sắc, bát bửu.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Hiệp Ninh",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_Hi%E1%BB%87p_Ninh"
+        }
+      ]
+    },
+    {
+      "ma": "mieu-ba-ngu-hanh-can-giuoc",
+      "ten": "Miếu Bà Ngũ Hành (Cần Giuộc)",
+      "loai": "mieu",
+      "noi": "Chợ Long Thượng, xã Phước Lý, Tây Ninh",
+      "tho": [
+        "Ngũ Hành Nương Nương",
+        "Thành hoàng bổn cảnh",
+        "Quan Thánh Đế Quân"
+      ],
+      "lichSu": "Di tích cấp tỉnh năm 1997, kiến trúc như đình làng. Thờ năm vị Kim, Mộc, Thủy, Hỏa, Thổ Đức Thánh Phi được sắc phong thời Duy Tân.",
+      "truyenThuyet": "",
+      "leHoi": "Lễ vía Ngũ Hành Nương Nương.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Miếu Bà Ngũ Hành (Cần Giuộc)",
+          "url": "https://vi.wikipedia.org/wiki/Mi%E1%BA%BFu_B%C3%A0_Ng%C5%A9_H%C3%A0nh_(C%E1%BA%A7n_Giu%E1%BB%99c)"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-nguyen-trung-truc-rach-gia",
+      "ten": "Đình thần Nguyễn Trung Trực",
+      "loai": "dinh",
+      "noi": "8 Nguyễn Công Trứ, phường Rạch Giá, An Giang",
+      "tho": [
+        "Nguyễn Trung Trực"
+      ],
+      "lichSu": "Đền thờ Nguyễn Trung Trực sớm nhất và lớn nhất trong chín đền thờ ông ở An Giang.",
+      "truyenThuyet": "Sau khi ông bị xử chém năm 1868, dân bí mật thờ ông trong miếu Nam Hải đại tướng quân.",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình thần Nguyễn Trung Trực (Rạch Giá)",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_th%E1%BA%A7n_Nguy%E1%BB%85n_Trung_Tr%E1%BB%B1c_(R%E1%BA%A1ch_Gi%C3%A1)"
+        }
+      ]
+    },
+    {
+      "ma": "dinh-pac-mong",
+      "ten": "Đình Pác Mòng",
+      "loai": "dinh",
+      "noi": "Phường Lương Văn Tri, Lạng Sơn",
+      "tho": [
+        "Vua Đinh Tiên Hoàng",
+        "Tướng Lưu Đình Học",
+        "Tướng Nguyễn Đình Lục"
+      ],
+      "lichSu": "Đình cổ của người Tày, Nùng, do họ Chu trông coi nhiều đời.",
+      "truyenThuyet": "Tương truyền một gắp gianh từ miếu trên núi Khau Puồng bay xuống gò Pác Moòng, dân cho là điềm lành nên lập đình.",
+      "leHoi": "Lễ hội Pác Mòng dịp Tết âm lịch, mở đầu mùa hội xứ Lạng.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đình Pác Mòng",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_P%C3%A1c_M%C3%B2ng"
+        }
+      ]
     }
   ],
   "than": [
