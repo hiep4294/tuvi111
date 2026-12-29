@@ -2,6 +2,12 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.90 — Thêm 182 chùa ở Hà Nội và 5 tháp Chăm
+
+- Thêm 182 chùa ở Hà Nội theo “Danh sách chùa tại Hà Nội” trên Wikipedia tiếng Việt (danh sách có 273 chùa; 91 chùa đã có trong app). Mỗi mục ghi tên khác và địa chỉ theo danh sách; danh sách không ghi cấp xếp hạng hay sự tích.
+- Thêm 5 tháp Chăm chưa có: Liễu Cốc, Phú Diên (Huế), Chiên Đàn, Khương Mỹ (Đà Nẵng), Chánh Lộ (Quảng Ngãi), có niên đại và đặc điểm theo bài Wikipedia của từng tháp.
+- Tổng di tích 1549 → 1736 (chùa 635). Tất cả mục mới ghi “Chưa xác minh”. Phần chùa Hà Nội nằm trong tệp miền Bắc.
+
 ## v1.89 — Tách dữ liệu di tích theo miền
 
 - 1013 di tích lấy từ các danh sách di tích chuyển sang ba tệp riêng: miền Bắc (800), miền Trung (150), miền Nam (63). Các di tích có sự tích viết riêng vẫn ở tệp mở rộng cũ.
