@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.85 — Thêm 45 đình, đền, phủ, miếu
+
+- Thêm 45 di tích (4 phủ, 17 đền, 7 miếu, 17 đình) ở các tỉnh còn ít mục: Ninh Bình, Hải Phòng, Bắc Ninh, Hà Nội, Phú Thọ, Huế, Tây Ninh, Đồng Nai, Lạng Sơn, An Giang, Lâm Đồng, Khánh Hòa, Hà Tĩnh, Thanh Hóa, Nghệ An, Hưng Yên, Quảng Ninh.
+- Mỗi mục ghi "Chưa xác minh" vì mới dựa vào Wikipedia tiếng Việt; có link nguồn.
+
 ## v1.84 (29/12/2026)
 
 - Sao ngày: thêm sao xấu **Xúc thủy long** (Bính Tý, Quý Mùi, Quý Sửu; kỵ đi thuyền, qua sông nước) theo 欽定協紀辨方書 quyển 5, 9 và 選擇要略, ba bản khớp.
