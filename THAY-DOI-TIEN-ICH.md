@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.96 — Bổ sung lịch sử, vị thờ, lễ hội cho 10 đình, miếu, tháp quốc gia theo báo
+
+- 10 di tích quốc gia trước chỉ có tên nay có niên đại, vị thờ hoặc ngày hội theo báo và trang địa phương: Miếu Tiên Công Cẩm La, Đình Lưu Khê (Quảng Ninh), Đình Kiền Bái, Đình Hàng Kênh, Tháp Tường Long (Hải Phòng), Đình Hương Canh, Đình Ngọc Canh, Đình Đạm Xuyên (Phú Thọ), Đình Lỗ Hạnh (Bắc Ninh), Đình, đền A Sào (Hưng Yên).
+- Mỗi mục ghi nguồn bên cạnh danh sách di tích, vẫn để “Chưa xác minh”.
+
 ## v1.95 — Bổ sung lịch sử, vị thờ, lễ hội cho 15 chùa quốc gia theo báo
 
 - 15 chùa quốc gia trước chỉ có tên nay có niên đại, vị thờ hoặc ngày hội theo báo và trang địa phương: Chùa Ngọa Vân (Quảng Ninh), Chùa Nễ Châu, Chùa Kem, Chùa Am Vãi, Chùa Lim (Bắc Ninh, Hưng Yên), Chùa Muống (Hải Phòng), Chùa Đồng Quang (Hà Nội), Chùa Quan Âm (Hội An), Chùa Ông (Biên Hòa), Chùa Nam Nhã, Chùa Long Quang, Chùa Ông (Cần Thơ), Chùa Khléang, Chùa Âng, Chùa Phật Tổ (Cà Mau).

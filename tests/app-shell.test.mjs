@@ -17,7 +17,7 @@ const nativeAi = readFileSync(join(root, "browser-native-ai.js"), "utf8");
 const domain06b = readFileSync(join(root, "hiep-tuvi-06b-domain.js"), "utf8");
 const controller06b = readFileSync(join(root, "hiep-tuvi-06b.js"), "utf8");
 
-assert.match(html, /<title>Tử Vi \+ Bát Tự — Web v1\.95<\/title>/);
+assert.match(html, /<title>Tử Vi \+ Bát Tự — Web v1\.96<\/title>/);
 assert.match(html, /<option value="tucLe">Tục lệ<\/option>/);
 assert.match(html, /<label id="dtNhomWrap" hidden>Nhóm tục lệ/);
 assert.match(html, /<select id="dtXacMinh">\s*<option value="">Tất cả<\/option>\s*<option value="du">Đã đối chiếu<\/option>\s*<option value="chua">Chưa xác minh<\/option>/);
@@ -46,7 +46,7 @@ assert.match(html, /<script src="goi-trang\.js\?v=[\d.]+" defer/);
 // Deterministic engine remains the FACT/CALC authority and always renders Local Rules first.
 assert.match(app, /renderOfflineSummary\(state\.chart\)/);
 assert.match(worker, /vendor\/pyodide/);
-assert.match(serviceWorker, /tuvi-battu-web-v1\.95-bridge/);
+assert.match(serviceWorker, /tuvi-battu-web-v1\.96-bridge/);
 // Trang chính không còn dùng model trên trình duyệt nên không cache sẵn các file này.
 for (const f of ["hiep-tuvi-06b", "hiep-tuvi-06b-worker", "hiep-tuvi-06b-domain", "browser-native-ai", "browser-cpu-ai", "browser-cpu-ai-worker", "browser-ai", "browser-ai-worker"]) {
   assert.ok(!serviceWorker.includes(`"./${f}.js"`), f);
@@ -70,4 +70,4 @@ assert.match(nativeAi, /Translator\.create/);
 assert.match(autonomousStyles, /\[hidden\]\s*\{\s*display:\s*none\s*!important/);
 assert.match(autonomousStyles, /overflow-x:\s*hidden/);
 
-console.log("PASS: v1.95 loads the analysis choice before the router and keeps AI only through the home-computer bridge");
+console.log("PASS: v1.96 loads the analysis choice before the router and keeps AI only through the home-computer bridge");
