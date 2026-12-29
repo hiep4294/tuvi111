@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.3 — Điền thêm 15 di tích
+
+- Thêm thần thờ, lịch sử, lễ hội và nguồn cho: miếu Chợ Cốc, đình Quán Khái, chùa Tích Sơn, đình chùa Châu Khê, chùa Hoa Dương, đền Lưu Xá – chùa Báo Quốc, đình Lịch Động, đình chùa Hiến, đền Lộng Khê, đền và lăng Quế Hoa, đình đền Bổng Điền, đình An Cố, đền Hệ, miếu Hòe Thị, đình Phất Lộc.
+- Lễ hội của 3 nơi lấy từ cổng thông tin lễ hội của Cục Văn hóa cơ sở. Mỗi mục mới có một nguồn nên ghi "Chưa xác minh".
+
 ## v2.2 — Điền thêm 15 di tích
 
 - Thêm thần thờ, lịch sử, lễ hội và nguồn cho 15 di tích: Văn Lộc, đền Thận (Quỳnh Đôi), đình Tam Mai, đền Hào Kiệt, Trung Kiên, Đại Yên, chùa Thiên Phúc, đình Nam Hương, chùa Thánh Chúa, đình Yên Phụ, chùa Thổ Khối (Long Biên), cụm đền Xưa – chùa Giám – đền Bia, đền Sinh – đền Hóa, đình Ngọc Xuyên, đình Tri Yếu (miếu Kiến).
