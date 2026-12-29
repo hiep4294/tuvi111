@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.14 — Nút "Mở bài khấn" cho 891 di tích
+
+- Gắn bài khấn chung của ứng dụng theo loại nơi thờ: chùa mở bài lễ Phật (385), đình mở bài lễ Thành hoàng (484); đền, phủ, miếu có thần thờ rõ thì mở bài tương ứng (Thánh Mẫu, Hùng Vương, Hai Bà Trưng, Đức Thánh Trần, Thiên Hậu, Quan Thánh, Bà Chúa Xứ, Văn Miếu).
+- Đền thờ tướng hay nhân thần riêng chưa có bài khấn phù hợp nên để trống.
+
 ## v2.13 — Thêm tư liệu 9 di tích (Gia Bình, Từ Sơn, Mê Linh)
 
 - Đình Hương Vinh, Đông Bình, Phú Dư, Bảo Tháp, Mỹ Thôn; chùa Thiên Thư, chùa Ngọc Hoàng (Đại Lai); đình–đền–chùa Phù Lưu; chùa Trung Hậu. Nguồn: cổng thông tin Bắc Ninh (bản tiếng Anh), Thương hiệu và Công luận. Tất cả ghi "Chưa xác minh".
