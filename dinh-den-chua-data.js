@@ -34,7 +34,6 @@
 
     let xacMinh = "Đã đối chiếu hai nguồn: Wikipedia tiếng Việt và " + tenSach + ".";
     if (!bai.length) xacMinh = "Chưa xác minh: mới dựa vào " + tenSach + ".";
-    else xacMinh += " Các chi tiết kể theo sách này.";
     if (khac) xacMinh = "Chưa xác minh: " + khac;
     return { nguon, xacMinh };
   }
@@ -608,6 +607,11 @@
         { sach: "Nam Hải dị nhân liệt truyện/5", khac: "Wikipedia kể rùa xin lại gươm đã cho vua mượn. Trong Nam Hải dị nhân liệt truyện, vua chỉ gươm xuống nước và rùa bất ngờ đớp lấy." }),
     ]
   };
+
+  // Các truyện kể đủ đầu đuôi: cốt truyện có ở hai nguồn, chi tiết theo sách.
+  const KE_DU = new Set(["phat-mau-man-nuong", "thanh-giong", "rua-than-kim-quy", "kim-quy-giup-dung-thanh-co-loa",
+    "my-chau-va-trong-thuy", "man-nuong-chong-han", "giong-cuoi-ngua-sat", "son-tinh-va-thuy-tinh"]);
+  for (const m of [...data.than, ...data.dienTich]) if (KE_DU.has(m.ma)) m.xacMinh += " Cốt truyện khớp, chi tiết kể theo sách.";
 
   if (typeof module !== "undefined" && module.exports) module.exports = data;
   root.DinhDenChuaData = data;

@@ -26,7 +26,7 @@
     { ma: "phu-thien", ten: "Phù Thiên Như Ý (120 thẻ, Đạo Tạng)", soThe: 120, src: "xam-phu-thien.js?v=1.0.93302560", file: "./xam-phu-thien.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
     { ma: "tu-thanh", ten: "Tứ Thánh Chân Quân (49 thẻ, Đạo Tạng)", soThe: 49, src: "xam-tu-thanh.js?v=1.0.197676876", file: "./xam-tu-thanh.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
     { ma: "huyen-chan", ten: "Huyền Chân Linh Ứng (365 thẻ, Đạo Tạng)", soThe: 365, src: "xam-huyen-chan.js?v=1.0.87070477", file: "./xam-huyen-chan.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
-    { ma: "linh-ky", ten: "Linh Kỳ Kinh (125 quẻ, gieo 12 quân cờ)", soThe: 125, src: "xam-linh-ky.js?v=1.0.0", file: "./xam-linh-ky.js", gieo: "12 quân", xacMinh: "Đã đối chiếu hai bản (bản lưu truyền và bản Tứ khố toàn thư, đều trên Wikisource), chưa so với bản in." },
+    { ma: "linh-ky", ten: "Linh Kỳ Kinh (125 quẻ, gieo 12 quân cờ)", soThe: 125, src: "xam-linh-ky.js?v=1.0.171956266", file: "./xam-linh-ky.js", gieo: "12 quân", xacMinh: "Đã đối chiếu hai bản (bản lưu truyền và bản Tứ khố toàn thư, đều trên Wikisource), chưa so với bản in." },
   ];
 
   const HANG = {

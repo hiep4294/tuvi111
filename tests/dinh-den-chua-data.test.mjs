@@ -67,7 +67,8 @@ test("đủ số lượng, đúng trường và có nguồn cho từng mục", (
       allIds.add(entry.ma);
       assert.ok(entry.ten.trim(), label);
       assert.ok(entry[schema.story].trim(), label);
-      assertSentenceCount(entry[schema.story], 2, 4, label);
+      // Truyện kể đủ đầu đuôi dài hơn, tối đa 6 câu.
+      assertSentenceCount(entry[schema.story], 2, 6, label);
       if (entry.truyenThuyet) {
         assert.match(entry.truyenThuyet, /^Tương truyền\b/u, label);
         assertSentenceCount(entry.truyenThuyet, 1, 4, label);

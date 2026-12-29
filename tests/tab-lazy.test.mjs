@@ -85,7 +85,7 @@ test("mô-đun dùng chung chỉ nạp một lần dù mở nhiều tab hoặc b
   assert.equal(t.the[0], "van-han.js");
   t.bam("huyenkhong"); await cho();
   t.bam("thanso"); await cho();
-  assert.deepEqual(t.the.slice(6), ["huyen-khong.js", "than-so-hoc.js", "tien-ich-3-ui.js"]);
+  assert.deepEqual(t.the.slice(7), ["huyen-khong.js", "than-so-hoc.js", "tien-ich-3-ui.js"]);
 });
 
 test("tải lỗi thì mở lại tab sẽ thử lại, không nạp lại phần đã có", async () => {
@@ -105,13 +105,13 @@ test("mở thẳng bằng link #vankhan= tải đủ cả phần phụ thuộc",
 test("mở thẳng bằng link #ditich= tải dữ liệu trước giao diện", async () => {
   const t = trangGia({ hash: "#ditich=tuc-le-mau" });
   await t.TL.tai("ditich");
-  assert.deepEqual(t.the, ["dinh-den-chua-data.js", tepCo, "dinh-den-chua.js"]);
+  assert.deepEqual(t.the, ["dinh-den-chua-data.js", tepCo, "dinh-den-chua-mo-rong.js", "dinh-den-chua.js"]);
 });
 
 test("thiếu dữ liệu cổ vẫn nạp giao diện với dữ liệu cũ", async () => {
   const t = trangGia({ loi: [tepCo] });
   assert.equal(await t.TL.tai("ditich"), true);
-  assert.deepEqual(t.the, ["dinh-den-chua-data.js", tepCo, "dinh-den-chua.js"]);
+  assert.deepEqual(t.the, ["dinh-den-chua-data.js", tepCo, "dinh-den-chua-mo-rong.js", "dinh-den-chua.js"]);
 });
 
 test("lưu ngoại tuyến dữ liệu cổ khi có và cài được khi thiếu", async () => {
@@ -138,4 +138,13 @@ test("lưu ngoại tuyến dữ liệu cổ khi có và cài được khi thiế
     assert.ok(daLuu.has("./" + TL.NHOM.ditich[2]));
     assert.equal(daLuu.has(srcCo), !loi);
   }
+});
+
+test("thiếu văn tế cổ hoặc phần đình chùa mở rộng vẫn mở được tab", async () => {
+  const v = trangGia({ loi: ["van-te-co.js"] });
+  assert.equal(await v.TL.tai("vankhan"), true);
+  assert.equal(v.the.at(-1), "van-co.js");
+  const d = trangGia({ loi: ["dinh-den-chua-mo-rong.js"] });
+  assert.equal(await d.TL.tai("ditich"), true);
+  assert.equal(d.the.at(-1), "dinh-den-chua.js");
 });

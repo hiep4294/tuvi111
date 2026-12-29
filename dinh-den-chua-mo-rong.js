@@ -153,7 +153,7 @@ var DINH_DEN_CHUA_MO_RONG = {
       "ma": "chua-linh-phuoc",
       "ten": "Chùa Linh Phước",
       "loai": "chua",
-      "noi": "",
+      "noi": "120 Tự Phước, phường Xuân Trường, Đà Lạt",
       "tho": [],
       "lichSu": "Chùa được khởi dựng năm 1949 và hoàn thành năm 1950. Năm 1990, Thượng tọa Thích Tâm Vị tu sửa chùa và cho dựng thêm nhiều công trình.",
       "truyenThuyet": "",
@@ -657,7 +657,7 @@ var DINH_DEN_CHUA_MO_RONG = {
       "loai": "chua",
       "noi": "Đỉnh núi Phượng Hoàng, tổ dân phố Ninh Sơn, phường Chương Mỹ, thành phố Hà Nội",
       "tho": [],
-      "lichSu": "",
+      "lichSu": "Chùa còn có tên Linh Thông. Thời gian gần đây chùa được tu sửa và có quả chuông nặng 1,5 tấn. Từ sân chùa trên núi có thể nhìn bao quát các vùng chung quanh.",
       "truyenThuyet": "",
       "leHoi": "",
       "khan": "le-phat",
@@ -1229,7 +1229,7 @@ var DINH_DEN_CHUA_MO_RONG = {
       "ma": "chua-huynh-dao",
       "ten": "Chùa Huỳnh Đạo",
       "loai": "chua",
-      "noi": "",
+      "noi": "Khóm Vĩnh Đông II, phường Vĩnh Tế, An Giang",
       "tho": [],
       "lichSu": "Chùa được xây theo lối kiến trúc Trung Hoa từ năm 1996. Ban đầu chỉ có tòa Tam bảo, về sau khuôn viên có thêm Quan Âm các, gác chuông và các công trình khác.",
       "truyenThuyet": "",
@@ -4694,7 +4694,7 @@ var DINH_DEN_CHUA_MO_RONG = {
       "ma": "dinh-ngo-noi",
       "ten": "Đình Ngô Nội",
       "loai": "dinh",
-      "noi": "",
+      "noi": "Tổ dân phố Ngô Nội, phường Yên Phong, Bắc Ninh",
       "tho": [
         "Quý Minh Đại Vương"
       ],
@@ -4843,7 +4843,7 @@ var DINH_DEN_CHUA_MO_RONG = {
       "ma": "dinh-tan-lan",
       "ten": "Đình Tân Lân",
       "loai": "dinh",
-      "noi": "",
+      "noi": "Đường Nguyễn Văn Trị, phường Trấn Biên, Đồng Nai",
       "tho": [
         "Trần Thượng Xuyên",
         "Thiên Hậu",
@@ -5130,7 +5130,7 @@ var DINH_DEN_CHUA_MO_RONG = {
       "ma": "hoi-quan-nghia-nhuan",
       "ten": "Hội quán Nghĩa Nhuận",
       "loai": "dinh",
-      "noi": "",
+      "noi": "27 Phan Văn Khỏe, phường Chợ Lớn, Thành phố Hồ Chí Minh",
       "tho": [
         "Quan Thánh Đế Quân",
         "Thành hoàng bổn cảnh",
@@ -5199,7 +5199,7 @@ var DINH_DEN_CHUA_MO_RONG = {
       "ma": "hoi-quan-quang-trieu-thanh-pho-ho-chi-minh",
       "ten": "Hội quán Quảng Triệu (Thành phố Hồ Chí Minh)",
       "loai": "mieu",
-      "noi": "",
+      "noi": "156 Võ Văn Kiệt, phường Bến Thành, Thành phố Hồ Chí Minh",
       "tho": [
         "Thiên Hậu Thánh Mẫu",
         "Kim Hoa nương nương",
@@ -6019,7 +6019,7 @@ var DINH_DEN_CHUA_MO_RONG = {
       "ma": "dinh-luc-na",
       "ten": "Đình Lục Nà",
       "loai": "dinh",
-      "noi": "",
+      "noi": "Xã Lục Hồn, Quảng Ninh",
       "tho": [
         "Hoàng Cần"
       ],
