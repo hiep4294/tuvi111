@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.18 — ngày hội cho 20 nơi thờ
+
+- Thêm ngày hội và nghi lễ chính cho 20 nơi đã có tư liệu, mỗi nơi có nguồn bài báo hoặc cổng thông tin địa phương: đền Nguyễn Xí, đền Bùi Cầm Hổ, đền Đồng Cổ (Thanh Hóa), tháp Pô Klong Garai (lễ Katê), tháp Pô Dam, chùa Ông Hội An (vía Quan Công 24/6), điện thờ Tây Sơn tam kiệt (mùng 5 Tết), đình An Vĩnh (Khao lề thế lính Hoàng Sa 16/3), chùa Giám, chùa Bối Khê, chùa Chân Tiên (Hà Tĩnh), chùa Keo (Hà Nội), Văn miếu Mao Điền, Văn miếu Bắc Ninh, chùa Cổ Lễ, chùa Keo Hành Thiện, chùa Thiên Tâm, chùa Vạ Đông Dịch Lộng, chùa Đông Kỳ, miếu Trung Liệt.
+- Nơi bài báo chỉ nêu lịch một năm, mục ghi rõ "năm 2026" và chưa khẳng định năm nào cũng vậy.
+
 ## v2.17 — Ngày hội cho 14 nơi thờ
 
 - Thêm ngày hội hoặc tin lễ hội di sản cho 14 đình, đền, chùa còn trống: đền Khúc Thừa Dụ (21–23/7 âm), đền Lảnh Giang, đền Trung Đô (rằm tháng Bảy), miếu Tiên Công, chùa Hàm Long, chùa Dạm, chùa Hương, chùa Bích Động, đình Thổ Hà, đình Phương Độ, đền Bình Hải, chùa Triều Khúc, chùa Lệ Mật...
