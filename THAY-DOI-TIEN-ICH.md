@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.4 — Điền thêm 10 di tích (Thái Bình cũ, Hà Nam cũ)
+
+- Thêm thần thờ, lịch sử, lễ hội và nguồn cho: đình đền La Vân, đình chùa Thượng Liệt, cụm Bình Cách, đình Lưu, làng Diệc, đình Thượng Phúc, đình Lại Trì, đình Cả (Vũ Trung), Quan Mộ Đạo, đình Triều Hội.
+- Nguồn chính là trang du lịch của Sở VHTTDL Hưng Yên và cổng lễ hội của Cục Văn hóa cơ sở. Mỗi mục mới có một nguồn nên ghi "Chưa xác minh".
+
 ## v2.3 — Điền thêm 15 di tích
 
 - Thêm thần thờ, lịch sử, lễ hội và nguồn cho: miếu Chợ Cốc, đình Quán Khái, chùa Tích Sơn, đình chùa Châu Khê, chùa Hoa Dương, đền Lưu Xá – chùa Báo Quốc, đình Lịch Động, đình chùa Hiến, đền Lộng Khê, đền và lăng Quế Hoa, đình đền Bổng Điền, đình An Cố, đền Hệ, miếu Hòe Thị, đình Phất Lộc.
