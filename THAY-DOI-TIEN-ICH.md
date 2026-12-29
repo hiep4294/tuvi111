@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.0 — Bổ sung thêm 17 di tích (Hà Tĩnh, Quảng Ninh, Nam Bộ)
+
+- Điền thần thờ, niên đại, sự tích hoặc lễ hội cho 17 di tích trước chỉ có tên: đình Đỉnh Lữ, đền Cả tổng Du Đồng, đền Cả (Ích Hậu), đền Thái Yên, chùa Am (Hà Tĩnh); đền An Biên, miếu Ông miếu Bà Ba Chẽ (Quảng Ninh); đình Phong Phú, Xuân Hiệp, Phú Long (TP.HCM); đình Long Hưng; chùa Hòa Thạnh; chùa Tiên Châu; đình An Hội, đình Phú Lễ, chùa Hội Tôn, chùa Tuyên Linh.
+- Mỗi mục ghi nguồn; mục chỉ có một nguồn được ghi "Chưa xác minh".
+
 ## v1.99 — Bổ sung thêm 15 di tích (tháp Chăm, Huế, Đà Nẵng, Quảng Trị…)
 
 - Điền thần thờ, niên đại, sự tích hoặc lễ hội cho 15 di tích trước chỉ có tên: tháp Hòa Lai, Yang Prong, tháp Nhạn, Pô Sah Inư, Mường Luân, tháp đá Cẩm Duệ; chùa Minh Linh (Hoàng Mai); đình Tri Thủy; đình Dạ Lê, chùa Giác Lương, đình Dương Nỗ (Huế); đình Nại Nam, Quá Giáng, Bồ Bản (Đà Nẵng); chùa Bảo Đông (Quảng Trị).
