@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.92 — Bổ sung niên đại, vị thờ cho 15 di tích theo bài Wikipedia
+
+- Dò bài Wikipedia tiếng Việt cho cả 1195 di tích lấy từ danh sách: 99 tên có bài, 15 bài khớp đúng nơi và có thông tin dùng được (niên đại, vị thờ, năm xếp hạng), như Chùa Duyên Ninh, Chùa Dầu (Ninh Bình), Văn miếu Bắc Ninh, Văn miếu Mao Điền, Văn miếu Trấn Biên, Đền Vua Rộc, Đền Đồng Cổ, tháp Po Dam.
+- Các bài còn lại hoặc là bài chung (trang định hướng, nhân vật) hoặc không nói rõ nơi, nên chưa dùng.
+
 ## v1.91 — Bổ sung nội dung cho 12 di tích quốc gia đặc biệt
 
 - 12 di tích quốc gia đặc biệt trước chỉ có tên và nơi nay có lịch sử, vị được thờ, truyền thuyết hoặc lễ theo bài Wikipedia tiếng Việt: 4 điểm thuộc Khu di tích lịch sử Bạch Đằng (Đình đền Công, Đình Trung Bản, Đình Yên Giang, Đền Trung Cốc), Văn miếu Xích Đằng, Chùa Keo Hành Thiện, Phật viện Đồng Dương, tháp Hòa Lai, tháp Nhạn, tháp Po Klong Garai, tháp Vĩnh Hưng, Đền thờ Tây Sơn tam kiệt.
