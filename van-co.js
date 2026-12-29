@@ -348,6 +348,9 @@ Nam mô Phật, nam mô Pháp, nam mô Tăng
       diBan: "Bản Wikisource ghi «quảng đồng chiêm» (câu 79) và «chúng sình» (câu 180). Giữ nguyên cả hai chỗ vì chưa đối chiếu bản in.",
     },
   ].map((b) => ({ nguon: NGUON.giaLe.url, loi: LOI[b.id], ...b, xacMinh: XAC_MINH }));
+  // Văn tế, kinh và lời sách gia lễ nằm ở van-te-co.js (nạp trước tệp này).
+  const THEM = root.VAN_TE_CO || (typeof require === "function" ? require("./van-te-co.js") : []);
+  for (const b of THEM) BAI.push({ ...b, xacMinh: XAC_MINH });
 
   function tim(id) { return BAI.find((b) => b.id === id) || null; }
   function vanBan(b) { return b.buoc ? b.buoc.map((s, i) => `${i + 1}. ${s}`).join("\n") : b.loi; }
@@ -363,8 +366,10 @@ Nam mô Phật, nam mô Pháp, nam mô Tăng
     const nghia = b.nghia ? `<h4>Giải nghĩa</h4><p>${esc(b.nghia)}</p>` : "";
     const diBan = b.diBan ? `<p class="lich-note">${esc(b.diBan)}</p>` : "";
     const ng = Object.values(NGUON).find((n) => n.url === b.nguon);
-    const nguon = ng ? `<p class="lich-note"><a href="${esc(ng.url)}">${esc(ng.ten)}</a></p>` : "";
-    return `<h3>${esc(b.ten)}</h3>${loi}${nghia}<h4>Cách dùng</h4><ul>${muc(b.cachDung)}</ul>${diBan}${nguon}<p class="xac-minh chua">${esc(b.xacMinh)}</p>`;
+    const tenNguon = ng ? ng.ten : b.tenNguon;
+    const nguon = tenNguon ? `<p class="lich-note"><a href="${esc(b.nguon)}">${esc(tenNguon)}</a></p>` : "";
+    const chuThich = b.chuThich ? `<details class="lich-block"><summary>Chú thích từ khó (${b.chuThich.length})</summary><ul>${muc(b.chuThich)}</ul></details>` : "";
+    return `<h3>${esc(b.ten)}</h3>${loi}${chuThich}${nghia}<h4>Cách dùng</h4><ul>${muc(b.cachDung)}</ul>${diBan}${nguon}<p class="xac-minh chua">${esc(b.xacMinh)}</p>`;
   }
 
   function ganGiaoDien() {

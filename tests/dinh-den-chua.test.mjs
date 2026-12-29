@@ -211,3 +211,17 @@ test("hash mở đúng mục, bỏ bộ lọc, mở và chuyển tiêu điểm �
   nghe.dtXacMinhchange();
   assert.equal(o.dtDem.textContent, "0 mục");
 });
+
+test("mục Lễ hội: tìm theo nơi và thời gian, in đủ dòng, gộp cả phần mở rộng", () => {
+  const hoi = { ma: "hoi-mau", ten: "Hội mẫu", noi: "Bắc Ninh", thoiGian: "Rằm tháng Giêng", ke: "Dân làng rước kiệu.", xacMinh: "Chưa xác minh." };
+  const denMoi = { ma: "den-moi", ten: "Đền mới", loai: "den", noi: "Nam Định", tho: [] };
+  const gop = DT.gopDuLieu(data, co, { leHoi: [hoi], diTich: [denMoi] });
+  assert.deepEqual(DT.loc(gop, { loaiMuc: "leHoi", tim: "ram thang gieng bac ninh" }), [hoi]);
+  assert.deepEqual(DT.loc(gop, { loaiMuc: "diTich", tim: "nam dinh" }), [denMoi]);
+  assert.equal(gop.dienTich.length, 2);
+  const h = DT.htmlLeHoi(hoi);
+  assert.match(h, /Địa điểm:<\/strong> Bắc Ninh/);
+  assert.match(h, /Thời gian:<\/strong> Rằm tháng Giêng/);
+  assert.match(h, /Dân làng rước kiệu/);
+  assert.match(h, /xac-minh chua/);
+});

@@ -15,27 +15,45 @@
     return String(s ?? "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d");
   }
 
-  function gopDuLieu(data, co) {
-    return {
-      ...data,
-      dienTich: [...(data.dienTich || []), ...(co?.dienTich || [])],
-      tucLe: co?.tucLe || [],
-    };
+  function gopDuLieu(data, co, moRong) {
+    const gop = { ...data };
+    for (const k of Object.keys(VE_MUC)) {
+      gop[k] = [...(data[k] || []), ...(co?.[k] || []), ...(moRong?.[k] || [])];
+    }
+    return gop;
   }
 
   const trangThai = (chu) => /^da doi chieu\b/.test(boDau(chu).trim()) ? "du" : "chua";
+  const chiMuc = new WeakMap();
+  function lapChiMuc(data) {
+    if (chiMuc.has(data)) return chiMuc.get(data);
+    const theoMa = new Map((data.diTich || []).map((d) => [d.ma, d]));
+    const bang = new Map();
+    for (const k of Object.keys(VE_MUC)) {
+      for (const m of data[k] || []) {
+        const noiTho = (m.thoO || []).map((noi) => {
+          const d = theoMa.get(noi);
+          return d ? d.ten + " " + d.noi : noi;
+        });
+        const chu = boDau([m.ten, m.noi, ...(m.tho || []), m.lichSu, m.truyenThuyet, m.leHoi,
+          m.hieu, m.suTich, ...noiTho, m.ngayVia, m.chuHan, m.ke, m.yNghia,
+          m.thoiGian, m.luuY, NHOM[m.nhom]].filter(Boolean).join(" "));
+        bang.set(m, { chu, xacMinh: trangThai(m.xacMinh) });
+      }
+    }
+    chiMuc.set(data, bang);
+    return bang;
+  }
 
   function loc(data, { loaiMuc = "diTich", loai = "", nhom = "", xacMinh = "", tim = "" } = {}) {
-    const ds = Object.prototype.hasOwnProperty.call(VE_MUC, loaiMuc) ? data?.[loaiMuc] || [] : [];
+    if (!data || !Object.prototype.hasOwnProperty.call(VE_MUC, loaiMuc)) return [];
+    const ds = data[loaiMuc] || [], bang = lapChiMuc(data);
     const tuKhoa = boDau(tim).trim().split(/\s+/).filter(Boolean);
     return ds.filter((muc) => {
       if (loaiMuc === "diTich" && loai && loai !== "tat-ca" && muc.loai !== loai) return false;
       if (loaiMuc === "tucLe" && nhom && muc.nhom !== nhom) return false;
-      if (xacMinh && trangThai(muc.xacMinh) !== xacMinh) return false;
-      const noiTho = loaiMuc === "than" ? (data.diTich || []).filter((d) => muc.thoO?.includes(d.ma)) : [];
-      const chu = boDau([muc.ten, muc.noi, ...(muc.tho || []), muc.truyenThuyet, muc.hieu, muc.suTich,
-        ...noiTho.flatMap((d) => [d.ten, d.noi]), muc.chuHan, muc.ke, muc.yNghia,
-        muc.luuY, NHOM[muc.nhom]].filter(Boolean).join(" "));
+      const { chu, xacMinh: nhan } = bang.get(muc);
+      if (xacMinh && nhan !== xacMinh) return false;
       return tuKhoa.every((tu) => chu.includes(tu));
     });
   }
@@ -55,22 +73,22 @@
   }
 
   const dong = (nhan, chu) => chu ? `<p><strong>${nhan}:</strong> ${esc(chu)}</p>` : "";
-  function khoi(muc, noiDung) {
+  function voThe(muc, than = "") {
+    return `<details class="card lich-block" data-ma="${esc(muc.ma)}"><summary>${esc(muc.ten)}</summary>${than}</details>`;
+  }
+  function thanThe(muc, noiDung) {
     const xacMinh = muc.xacMinh || "";
     const lop = trangThai(xacMinh);
     const nguon = (muc.nguon || []).map(linkNguon).join("");
-    return `<details class="card lich-block"${muc.ma ? ` data-ma="${esc(muc.ma)}"` : ""}>
-  <summary>${esc(muc.ten || "")}</summary>
-  ${noiDung}
+    return `${noiDung}
   ${muc.khan && MA.test(muc.khan) ? `<p><a class="secondary-button ditich-khan" href="#vankhan=${esc(muc.khan)}">Mở bài khấn</a></p>` : ""}
   ${xacMinh ? `<p class="xac-minh ${lop}">${esc(xacMinh)}</p>` : ""}
-  ${nguon ? `<h3>Nguồn</h3><ul>${nguon}</ul>` : ""}
-</details>`;
+  ${nguon ? `<h3>Nguồn</h3><ul>${nguon}</ul>` : ""}`;
   }
 
   function htmlDiTich(muc) {
     const loai = Object.prototype.hasOwnProperty.call(LOAI, muc.loai) ? LOAI[muc.loai] : muc.loai;
-    return khoi(muc, dong("Loại", loai) + dong("Địa điểm", muc.noi) +
+    return thanThe(muc, dong("Loại", loai) + dong("Địa điểm", muc.noi) +
       dong("Thờ", (muc.tho || []).filter(Boolean).join(", ")) + dong("Lịch sử", muc.lichSu) +
       dong("Truyền thuyết", muc.truyenThuyet) + dong("Lễ hội", muc.leHoi));
   }
@@ -81,20 +99,23 @@
       const ten = esc(d?.ten || ma);
       return d && MA.test(ma) ? `<a href="#ditich=${esc(ma)}">${ten}</a>` : ten;
     });
-    return khoi(muc, dong("Hiệu", muc.hieu) + dong("Sự tích", muc.suTich) +
+    return thanThe(muc, dong("Hiệu", muc.hieu) + dong("Sự tích", muc.suTich) +
       (noiTho.length ? `<p><strong>Thờ ở:</strong> ${noiTho.join(", ")}</p>` : "") + dong("Ngày vía", muc.ngayVia));
   }
 
   function htmlDienTich(muc) {
-    return khoi(muc, dong("Chữ Hán", muc.chuHan) + dong("Điển tích", muc.ke) + dong("Ý nghĩa", muc.yNghia));
+    return thanThe(muc, dong("Chữ Hán", muc.chuHan) + dong("Điển tích", muc.ke) + dong("Ý nghĩa", muc.yNghia));
   }
 
   function htmlTucLe(muc) {
     const nhom = Object.prototype.hasOwnProperty.call(NHOM, muc.nhom) ? NHOM[muc.nhom] : muc.nhom;
-    return khoi(muc, dong("Nhóm", nhom) + dong("Tục lệ", muc.ke) + dong("Lưu ý", muc.luuY));
+    return thanThe(muc, dong("Nhóm", nhom) + dong("Tục lệ", muc.ke) + dong("Lưu ý", muc.luuY));
   }
 
-  const VE_MUC = { diTich: htmlDiTich, than: htmlThan, dienTich: htmlDienTich, tucLe: htmlTucLe };
+  function htmlLeHoi(muc) {
+    return thanThe(muc, dong("Địa điểm", muc.noi) + dong("Thời gian", muc.thoiGian) + dong("Lễ hội", muc.ke));
+  }
+  const VE_MUC = { diTich: htmlDiTich, than: htmlThan, dienTich: htmlDienTich, tucLe: htmlTucLe, leHoi: htmlLeHoi };
 
   function ganGiaoDien() {
     const $ = (id) => document.getElementById(id);
@@ -102,33 +123,72 @@
     if (!khung || !root.DinhDenChuaData || khung.dataset.bound) return;
     khung.dataset.bound = "1";
     const co = typeof DINH_DEN_CHUA_CO === "undefined" ? undefined : DINH_DEN_CHUA_CO;
-    const data = gopDuLieu(root.DinhDenChuaData, co);
+    const data = gopDuLieu(root.DinhDenChuaData, co, root.DINH_DEN_CHUA_MO_RONG);
+    const theoMa = new Map(Object.values(VE_MUC).length && Object.keys(VE_MUC)
+      .flatMap((k) => data[k].map((m) => [m.ma, { k, m }])));
 
     const muc = $("dtMuc"), loai = $("dtLoai"), tim = $("dtTim"), ds = $("dtDanhSach");
     const nhom = $("dtNhom"), xacMinh = $("dtXacMinh");
+    const them = $("dtXemThem"), buoc = 60;
+    let ketQua = [], hen, truocIn = null;
+    const veThem = (den) => {
+      const tiep = ketQua.slice(ds.children.length, den);
+      if (tiep.length) ds.insertAdjacentHTML("beforeend", tiep.map((m) => voThe(m)).join(""));
+      them.hidden = ds.children.length >= ketQua.length;
+    };
     const ve = () => {
+      clearTimeout(hen);
+      hen = undefined;
       const loaiMuc = muc.value;
       $("dtLoaiWrap").hidden = loaiMuc !== "diTich";
       $("dtNhomWrap").hidden = loaiMuc !== "tucLe";
-      const ketQua = loc(data, { loaiMuc, loai: loai.value, nhom: nhom.value, xacMinh: xacMinh.value, tim: tim.value });
+      ketQua = loc(data, { loaiMuc, loai: loai.value, nhom: nhom.value, xacMinh: xacMinh.value, tim: tim.value });
       $("dtDem").textContent = `${ketQua.length} mục`;
-      ds.innerHTML = ketQua.map((x) => VE_MUC[loaiMuc](x, data.diTich)).join("");
+      ds.innerHTML = "";
+      veThem(buoc);
     };
+    const napThan = (the) => {
+      const mucThe = theoMa.get(the.dataset.ma);
+      if (!mucThe || the.dataset.daNap) return;
+      the.insertAdjacentHTML("beforeend", VE_MUC[mucThe.k](mucThe.m, data.diTich));
+      the.dataset.daNap = "1";
+    };
+    ds.addEventListener("toggle", (e) => { if (e.target.open) napThan(e.target); }, true);
+    them.addEventListener("click", () => veThem(ds.children.length + buoc));
     for (const chon of [muc, loai, nhom, xacMinh]) chon.addEventListener("change", ve);
-    tim.addEventListener("input", ve);
+    tim.addEventListener("input", () => {
+      clearTimeout(hen);
+      hen = setTimeout(ve, 120);
+    });
+    addEventListener("beforeprint", () => {
+      if (truocIn !== null) return;
+      if (hen !== undefined) ve();
+      truocIn = ds.children.length;
+      veThem(ketQua.length);
+      for (const the of ds.children) if (the.open) napThan(the);
+    });
+    addEventListener("afterprint", () => {
+      if (truocIn === null) return;
+      while (ds.children.length > truocIn) ds.lastElementChild.remove();
+      truocIn = null;
+      them.hidden = ds.children.length >= ketQua.length;
+    });
 
     const moTuLink = () => {
       const ma = giaiMaLink(location.hash);
       if (!ma) return;
-      const loaiMuc = Object.keys(VE_MUC).find((k) => (data[k] || []).some((d) => d.ma === ma));
+      const loaiMuc = theoMa.get(ma)?.k;
       if (!loaiMuc) return;
       muc.value = loaiMuc;
       for (const boLoc of [loai, nhom, xacMinh, tim]) boLoc.value = "";
       ve();
+      const viTri = ketQua.findIndex((m) => m.ma === ma);
+      veThem(buoc * Math.ceil((viTri + 1) / buoc));
       document.querySelector('.tab-button[data-tab="ditich"]')?.click();
       const the = Array.from(ds.children).find((x) => x.dataset.ma === ma);
       if (the) {
         the.open = true;
+        napThan(the);
         the.querySelector("summary")?.focus({ preventScroll: true });
         the.scrollIntoView({ block: "nearest" });
       }
@@ -152,5 +212,7 @@
     else ganGiaoDien();
   }
 
-  return { boDau, gopDuLieu, loc, htmlDiTich, htmlThan, htmlDienTich, htmlTucLe, giaiMaLink, ganGiaoDien };
+  const caThe = (veThan) => (m, ds) => voThe(m, veThan(m, ds));
+  return { boDau, gopDuLieu, loc, htmlDiTich: caThe(htmlDiTich), htmlThan: caThe(htmlThan),
+    htmlDienTich: caThe(htmlDienTich), htmlTucLe: caThe(htmlTucLe), htmlLeHoi: caThe(htmlLeHoi), giaiMaLink, ganGiaoDien };
 });

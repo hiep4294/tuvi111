@@ -26,6 +26,7 @@
     { ma: "phu-thien", ten: "Phù Thiên Như Ý (120 thẻ, Đạo Tạng)", soThe: 120, src: "xam-phu-thien.js?v=1.0.93302560", file: "./xam-phu-thien.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
     { ma: "tu-thanh", ten: "Tứ Thánh Chân Quân (49 thẻ, Đạo Tạng)", soThe: 49, src: "xam-tu-thanh.js?v=1.0.197676876", file: "./xam-tu-thanh.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
     { ma: "huyen-chan", ten: "Huyền Chân Linh Ứng (365 thẻ, Đạo Tạng)", soThe: 365, src: "xam-huyen-chan.js?v=1.0.87070477", file: "./xam-huyen-chan.js", xacMinh: "Chưa xác minh: chép từ Chính Thống Đạo Tạng bản Wikisource, chưa so với bản in." },
+    { ma: "linh-ky", ten: "Linh Kỳ Kinh (125 quẻ, gieo 12 quân cờ)", soThe: 125, src: "xam-linh-ky.js?v=1.0.0", file: "./xam-linh-ky.js", gieo: "12 quân", xacMinh: "Đã đối chiếu hai bản (bản lưu truyền và bản Tứ khố toàn thư, đều trên Wikisource), chưa so với bản in." },
   ];
 
   const HANG = {
@@ -87,6 +88,22 @@
     }
     return 1 + Math.floor(Math.random() * soThe);
   }
+
+  /** Linh Kỳ Kinh: gieo 12 quân (4 thượng, 4 trung, 4 hạ), đếm quân ngửa rồi suy ra số quẻ. */
+  function queTuQuan(thuong, trung, ha) {
+    if (thuong && trung && ha) return (thuong - 1) * 16 + (trung - 1) * 4 + ha;
+    if (thuong && trung) return 64 + (thuong - 1) * 4 + trung;
+    if (trung && ha) return 80 + (trung - 1) * 4 + ha;
+    if (thuong && ha) return 96 + (thuong - 1) * 4 + ha;
+    if (thuong) return 112 + thuong;
+    if (trung) return 116 + trung;
+    return ha ? 120 + ha : 125;
+  }
+  function gieoLinhKy(rand) {
+    const demNgua = () => { let n = 0; for (let i = 0; i < 4; i++) n += rutNgauNhien(2, rand) - 1; return n; };
+    return queTuQuan(demNgua(), demNgua(), demNgua());
+  }
+  const rutThe = (info, rand) => (info.gieo ? gieoLinhKy(rand) : rutNgauNhien(info.soThe, rand));
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 
@@ -217,7 +234,7 @@
     const nutRut = document.getElementById("xxRut");
     if (nutRut) nutRut.addEventListener("click", () => {
       const info = timBo(chon.value);
-      const so = rutNgauNhien(info.soThe);
+      const so = rutThe(info);
       oSo.value = String(so);
       hien(so);
     });
@@ -242,5 +259,5 @@
     else ganGiaoDien();
   }
 
-  return { DANH_SACH, HANG, timBo, taiBo, docThe, rutNgauNhien, htmlThe, vanBanThe, docBoDaChon, luuBoDaChon, docLichSu, themLichSu, xoaLichSu, maLink, giaiMaLink, ganGiaoDien };
+  return { DANH_SACH, HANG, timBo, taiBo, docThe, rutNgauNhien, rutThe, queTuQuan, htmlThe, vanBanThe, docBoDaChon, luuBoDaChon, docLichSu, themLichSu, xoaLichSu, maLink, giaiMaLink, ganGiaoDien };
 });
