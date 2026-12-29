@@ -2616,7 +2616,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.79";
+const WEB_VERSION = "1.80";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3561,7 +3561,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.79").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.80").catch(()=>{});
 });
 
 
@@ -4437,7 +4437,7 @@ try { (function () {
 (function (root) {
   "use strict";
 
-  const VERSION = "1.9.0";
+  const VERSION = "1.10.0";
   // Sao trong ngày nằm ở sao-ngay.js (nạp trước); thiếu tệp đó thì vẫn xem được ngày, chỉ không có phần sao.
   const SN = root.SaoNgay || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./sao-ngay.js") : null);
   const DC = root.DongCong || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./dong-cong.js") : null);
@@ -4852,6 +4852,22 @@ try { (function () {
     return ds;
   }
 
+  /* Bảo, Nghĩa, Chế, Chuyên, Phạt nhật: chia 60 ngày theo quan hệ ngũ hành giữa can và chi ngày.
+     Danh sách lấy nguyên từ 欽定協紀辨方書 (quyển 9) và 選擇要略; hai bản khớp (tests/fixtures/bao-nghia-che-chuyen-phat-nguon.txt).
+     Chỉ để tham khảo, không cộng vào điểm ngày. */
+  const LOAI_NGAY = [
+    ["Bảo nhật", "Can sinh chi; sách ghi hợp việc chủ động, ra quân.", "Đinh Sửu, Bính Tuất, Giáp Ngọ, Canh Tý, Nhâm Dần, Quý Mão, Ất Tỵ, Đinh Mùi, Mậu Thân, Kỷ Dậu, Tân Hợi, Bính Thìn"],
+    ["Nghĩa nhật", "Chi sinh can.", "Giáp Tý, Bính Dần, Đinh Mão, Kỷ Tỵ, Tân Mùi, Nhâm Thân, Quý Dậu, Ất Hợi, Canh Thìn, Tân Sửu, Canh Tuất, Mậu Ngọ"],
+    ["Chế nhật", "Can khắc chi; sách ghi hợp việc ra quân, bắt trộm, tìm người bỏ trốn.", "Ất Sửu, Giáp Tuất, Nhâm Ngọ, Mậu Tý, Quý Tỵ, Giáp Thìn, Canh Dần, Tân Mão, Ất Mùi, Bính Thân, Đinh Dậu, Kỷ Hợi"],
+    ["Chuyên nhật", "Can chi cùng hành (còn gọi Hòa nhật); sách ghi hợp việc hòa giải.", "Mậu Thìn, Kỷ Sửu, Mậu Tuất, Bính Ngọ, Nhâm Tý, Giáp Dần, Ất Mão, Đinh Tỵ, Kỷ Mùi, Canh Thân, Tân Dậu, Quý Hợi"],
+    ["Phạt nhật", "Chi khắc can.", "Canh Ngọ, Bính Tý, Mậu Dần, Kỷ Mão, Tân Tỵ, Quý Mùi, Giáp Thân, Ất Dậu, Đinh Hợi, Nhâm Thìn, Quý Sửu, Nhâm Tuất"],
+  ].map(([ten, y, ds]) => ({ ten, y, ngay: new Set(ds.split(", ")) }));
+  function loaiNgay(day) {
+    const t = `${CAN[day.can]} ${CHI[day.chi]}`;
+    const l = LOAI_NGAY.find((x) => x.ngay.has(t));
+    return l ? { ten: l.ten, y: l.y } : null;
+  }
+
   /* ---------- Phân tích một ngày ---------- */
   // Ngày kỵ khác theo Ngọc Hạp Ký (玉匣記, bản Wikisource), chỉ lấy mục có nguồn thứ hai khớp:
   // Thập ác (vô lộc) và Thượng sóc khớp Hiệp kỷ biện phương thư (協紀辨方書, quyển 9); Tứ ly, Tứ tuyệt khớp cùng quyển;
@@ -4970,6 +4986,7 @@ try { (function () {
       ky,
       kyKhac: kyNgocHap(jd, day, year, lunar),
       catKhac: catKhac(jd, day),
+      loaiNgay: loaiNgay(day),
       saoNgay,
       banhTo: SN ? SN.banhTo(day.can, day.chi) : [],
       gioXuatHanh: SN ? SN.gioLyThuanPhong(lunar.day, lunar.month) : [],
@@ -5044,7 +5061,7 @@ try { (function () {
   }
 
   const api = {
-    VERSION, CAN, CHI, TRUC, MUC_DICH, THO_TU, thoTu, kyNgocHap, catKhac, thoVuong,
+    VERSION, CAN, CHI, TRUC, MUC_DICH, THO_TU, thoTu, kyNgocHap, catKhac, thoVuong, loaiNgay,
     jdFromDate, jdToDate, solarToLunar, amLichLucSinh, lunarToSolar, lunarMonthLength,
     canChiDay, canChiMonth, canChiYear, canChiName: name,
     gioHoangDao, gioHienTai, icsNgay, analyzeDay, scanRange, tietKhi,
@@ -5402,6 +5419,7 @@ ${a.dongCong ? `        <dt>Đổng Công</dt><dd>${esc(a.dongCong.nhan)}${a.don
         <dt>Ngày kỵ</dt><dd>${esc(ky)}</dd>
 ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${esc(k.ten)}: ${esc(k.y)}`).join("<br>")} <span class="lich-note">Theo Ngọc Hạp Ký; tham khảo, không cộng vào điểm ngày.</span></dd>
 ` : ""}${a.catKhac?.length ? `        <dt>Tốt khác</dt><dd>${a.catKhac.map((k) => `${esc(k.ten)}: ${esc(k.y)}`).join("<br>")} <span class="lich-note">Theo Hiệp kỷ biện phương thư; tham khảo, không cộng vào điểm ngày.</span></dd>
+` : ""}${a.loaiNgay ? `        <dt>Loại ngày</dt><dd>${esc(a.loaiNgay.ten)}: ${esc(a.loaiNgay.y)} <span class="lich-note">Tham khảo, không cộng vào điểm ngày.</span></dd>
 ` : ""}        <dt>Tuổi</dt><dd>${esc(tuoi)}</dd>
         <dt>Giờ hoàng đạo</dt><dd>${esc(gio)}</dd>
         <dt>Xuất hành</dt><dd>Hỷ thần hướng ${esc(a.xuatHanh.hyThan)}, Tài thần hướng ${esc(a.xuatHanh.taiThan)}</dd>
