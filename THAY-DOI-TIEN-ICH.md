@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.5 — Điền thêm 15 di tích (Bắc Ninh, Ninh Bình, Hưng Yên)
+
+- Thêm tư liệu, thần thờ, lễ hội cho 15 di tích trước chỉ có tên: đình Liễu Khê, đình Nội (hội cướp cầu), đình Trang Liệt, đền Vân Mẫu, đền chùa Ngô Xá, đền Chóa, Cổ Mễ, chùa Tứ Giáp, đình Hả, đình An Vũ, đình Phương Lâm, miếu đình Cao Đài, đền Thượng chùa Phúc Long, chùa Nghĩa Xá, chùa Đại Bi.
+- Mỗi mục ghi nguồn; mục chỉ có một nguồn ghi "Chưa xác minh".
+
 ## v2.4 — Điền thêm 10 di tích (Thái Bình cũ, Hà Nam cũ)
 
 - Thêm thần thờ, lịch sử, lễ hội và nguồn cho: đình đền La Vân, đình chùa Thượng Liệt, cụm Bình Cách, đình Lưu, làng Diệc, đình Thượng Phúc, đình Lại Trì, đình Cả (Vũ Trung), Quan Mộ Đạo, đình Triều Hội.
