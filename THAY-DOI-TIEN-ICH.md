@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.7 — Điền thêm 18 đền thờ danh nhân và di tích
+
+- Thêm tư liệu, thần thờ, lễ hội cho: đền Tam Giang (Bạch Hạc), đền Mạc Đĩnh Chi, đền Khúc Thừa Dụ, đền vua Mai Hắc Đế, nhà thờ Phan Đình Phùng, đền Trần Thủ Độ và Linh Từ Quốc mẫu, đền lăng Lê Khôi, chùa Ông Hội An, đền Nguyễn Tri Phương, đền Đào Tấn, Văn Miếu Huế, đền Trần Khát Chân, đền Lý Thường Kiệt (Hà Ngọc), đền Nguyễn Xí, đền Cao Lỗ (Diễn Châu), đền Nguyễn Biểu, đền Nguyễn Đăng Đạo, đền Nguyễn Cao.
+- Mỗi mục ghi nguồn; mục một nguồn ghi "Chưa xác minh".
+
 ## v2.6 — Điền thêm 15 di tích (Bắc Ninh)
 
 - Thêm tư liệu, thần thờ, lễ hội cho: lăng đền Kinh Dương Vương, đền Lê Văn Thịnh, đền Suối Mỡ, đền Cao Lỗ, đền Kỳ Đồng, đền lăng Sĩ Nhiếp, chùa Đại Bi, đền chùa Vân, đình Hoài Thượng, đình Quảng Bố, đình Keo, đình Bài Xanh, đình Mật Ninh, đền Thanh Hà, đình Thanh Lâm.
