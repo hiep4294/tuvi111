@@ -42,7 +42,9 @@ export function tinh() {
   moi.set("goi-bo-may.js", dau + BO_MAY.map((f) => `\n/* ${f} */\n${doc(f)}\n`).join(""));
   moi.set("goi-trang.css", dau + KIEU.map((f) => `\n/* ${f} */\n${doc(f)}\n`).join(""));
   dongDau("giai-xam.js", /^xam-/);
-  dongDau("tab-lazy.js", /./);
+  // Dữ liệu cổ có thể chưa được đưa vào cùng bản phát hành.
+  const coDuLieuCo = existsSync(join(root, "dinh-den-chua-co.js"));
+  dongDau("tab-lazy.js", coDuLieuCo ? /./ : /^(?!dinh-den-chua-co\.js$)/);
   dongDau("app.js", /^(goi-bo-may|engine-worker)\.js$/);
   moi.set("goi-trang.js", `${dau}"use strict";\n${TRANG.map(boc).join("")}`);
   dongDau("index.html", /./);
@@ -50,7 +52,8 @@ export function tinh() {
   // Danh sách lưu ngoại tuyến: tệp nào trang gọi kèm ?v= thì lưu đúng địa chỉ đó, khỏi tải hai lần.
   const coSo = new Map();
   for (const tep of ["index.html", "tab-lazy.js", "giai-xam.js", "app.js"]) for (const m of doc(tep).matchAll(/([\w./-]+\.(?:js|css))\?v=[\d.]+/g)) if (m[1] !== "service-worker.js") coSo.set(m[1], m[0]);
-  const sw = doc("service-worker.js"), a = sw.indexOf("const CORE_ASSETS"), b = sw.indexOf("];", a);
+  const sw = doc("service-worker.js"), a = sw.indexOf("const CORE_ASSETS");
+  const b = sw.indexOf("];", sw.indexOf("const OPTIONAL_ASSETS", a));
   moi.set("service-worker.js", sw.slice(0, a) + sw.slice(a, b).replace(/"\.\/([^"?]+)(?:\?[^"]*)?"/g, (_, f) => `"./${coSo.get(f) || f}"`) + sw.slice(b));
   return moi;
 }

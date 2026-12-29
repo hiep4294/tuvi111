@@ -15,6 +15,37 @@ const chua = { ma: "chua-mau", ten: "Chùa Mẫu", loai: "chua", noi: "", tho: [
 const than = { ma: "vua-hung", ten: "Vua Hùng", hieu: "", suTich: "Truyền đời", thoO: ["den-hung"], ngayVia: "Mùng 10 tháng Ba" };
 const dien = { ma: "trau-cau", ten: "Trầu cau", chuHan: "檳榔", ke: "Chuyện anh em", yNghia: "Nghĩa tình" };
 const data = { diTich: [den, chua], than: [than], dienTich: [dien] };
+const dienCo = { ma: "truyen-mau", ten: "Truyện mẫu", ke: "Tương truyền có một người giữ đền.", xacMinh: "Đã đối chiếu." };
+const tuc = { ma: "le-mau", ten: "Lễ mẫu", nhom: "gia-dinh", ke: "Con cháu sum họp.", luuY: "Tùy từng vùng.", xacMinh: "Đã đối chiếu hai nguồn." };
+const tucKhac = { ma: "tet-mau", ten: "Tết mẫu", nhom: "le-tet", ke: "Con cháu về nhà.", xacMinh: "Chưa xác minh." };
+const co = { dienTich: [dienCo], tucLe: [tuc, tucKhac] };
+
+test("gộp điển tích cũ và cổ, tìm không dấu và lọc nhóm tục lệ", () => {
+  const gop = DT.gopDuLieu(data, co);
+  assert.deepEqual(DT.loc(gop, { loaiMuc: "dienTich" }), [dien, dienCo]);
+  assert.deepEqual(DT.loc(gop, { loaiMuc: "dienTich", tim: "giu den", nhom: "le-tet" }), [dienCo]);
+  assert.deepEqual(DT.loc(gop, { loaiMuc: "tucLe", tim: "con chau" }), [tuc, tucKhac]);
+  assert.deepEqual(DT.loc(gop, { loaiMuc: "tucLe", tim: "tuy tung vung", nhom: "gia-dinh", xacMinh: "du" }), [tuc]);
+  assert.deepEqual(DT.loc(gop, { loaiMuc: "tucLe", tim: "con chau", nhom: "le-tet" }), [tucKhac]);
+  const cu = DT.gopDuLieu(data);
+  assert.deepEqual(DT.loc(cu, { loaiMuc: "dienTich" }), [dien]);
+  assert.deepEqual(DT.loc(cu, { loaiMuc: "tucLe" }), []);
+  assert.deepEqual(data.dienTich, [dien]);
+});
+
+test("lọc xác minh trên cả bốn mục, bản ghi thiếu trạng thái tính là chưa xác minh", () => {
+  const thanDaDoiChieu = { ...than, xacMinh: "Đã đối chiếu." };
+  const gop = DT.gopDuLieu({ ...data, than: [than, thanDaDoiChieu] }, co);
+  for (const [loaiMuc, da, chuaXacMinh] of [
+    ["diTich", den, chua],
+    ["than", thanDaDoiChieu, than],
+    ["dienTich", dienCo, dien],
+    ["tucLe", tuc, tucKhac],
+  ]) {
+    assert.deepEqual(DT.loc(gop, { loaiMuc, xacMinh: "du" }), [da]);
+    assert.deepEqual(DT.loc(gop, { loaiMuc, xacMinh: "chua" }), [chuaXacMinh]);
+  }
+});
 
 test("bỏ dấu tiếng Việt, lọc mục và loại, tìm trong tên, nơi, thần thờ và truyền thuyết", () => {
   assert.equal(DT.boDau("ĐÌNH ĐỀN CHÙA, Quán Thế Âm"), "dinh den chua, quan the am");
@@ -50,6 +81,9 @@ test("thần có link nơi thờ và nhãn chưa xác minh, điển tích có ch
   const t = DT.htmlDienTich(dien);
   assert.match(t, /Chữ Hán:<\/strong> 檳榔/);
   assert.match(t, /Ý nghĩa:<\/strong> Nghĩa tình/);
+  const le = DT.htmlTucLe(tuc);
+  assert.match(le, /Nhóm:<\/strong> Gia đình/);
+  assert.match(le, /Lưu ý:<\/strong> Tùy từng vùng/);
 });
 
 test("thoát HTML trong thẻ và thuộc tính, từ chối URL không phải HTTPS", () => {
@@ -58,6 +92,7 @@ test("thoát HTML trong thẻ và thuộc tính, từ chối URL không phải H
     ma: payload, ten: payload, loai: payload, noi: payload, tho: [payload], lichSu: payload,
     truyenThuyet: payload, leHoi: payload, khan: payload, xacMinh: payload, hieu: payload,
     suTich: payload, thoO: [payload], ngayVia: payload, chuHan: payload, ke: payload, yNghia: payload,
+    nhom: payload, luuY: payload,
     nguon: [
       { ten: payload, url: 'https://example.org/?q=">&' },
       { ten: "JS", url: "javascript:alert(1)" },
@@ -65,7 +100,7 @@ test("thoát HTML trong thẻ và thuộc tính, từ chối URL không phải H
       { ten: "Thiếu máy chủ", url: "https://" },
     ],
   };
-  for (const h of [DT.htmlDiTich(muc), DT.htmlThan(muc, [muc]), DT.htmlDienTich(muc)]) {
+  for (const h of [DT.htmlDiTich(muc), DT.htmlThan(muc, [muc]), DT.htmlDienTich(muc), DT.htmlTucLe(muc)]) {
     assert.ok(!h.includes(payload));
     assert.ok(h.includes("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;"));
     assert.match(h, /href="https:\/\/example\.org\/\?q=&quot;&gt;&amp;"/);
@@ -99,15 +134,26 @@ test("lọc và dựng HTML khi trình duyệt thiếu URL.canParse và Object.h
   }
 });
 
-test("hash di tích xóa bộ lọc, mở đúng thẻ và giữ các thẻ còn lại đóng", () => {
-  const the = [den, chua].map(({ ma }) => ({ dataset: { ma }, open: false, scrollIntoView() {} }));
+test("hash mở đúng mục, bỏ bộ lọc, mở và chuyển tiêu điểm đến đúng thẻ", () => {
+  let tieuDiem;
+  const ds = {
+    set innerHTML(html) {
+      this.html = html;
+      this.children = Array.from(html.matchAll(/data-ma="([^"]+)"/g), ([, ma]) => ({
+        dataset: { ma }, open: false, scrollIntoView() {},
+        querySelector: () => ({ focus: () => { tieuDiem = ma; } }),
+      }));
+    },
+    get innerHTML() { return this.html; },
+  };
   const o = {
     "tab-ditich": { dataset: {} },
     dtMuc: { value: "diTich" }, dtLoai: { value: "chua" }, dtTim: { value: "chùa" },
-    dtLoaiWrap: {}, dtDem: {}, dtDanhSach: { children: the },
+    dtNhom: { value: "le-tet" }, dtXacMinh: { value: "chua" },
+    dtLoaiWrap: {}, dtNhomWrap: {}, dtDem: {}, dtDanhSach: ds,
   };
   const nghe = {};
-  for (const k of ["dtMuc", "dtLoai", "dtTim", "dtDanhSach"]) {
+  for (const k of ["dtMuc", "dtLoai", "dtTim", "dtNhom", "dtXacMinh", "dtDanhSach"]) {
     o[k].addEventListener = (event, callback) => { nghe[k + event] = callback; };
   }
   let daMoTab = false;
@@ -120,12 +166,13 @@ test("hash di tích xóa bộ lọc, mở đúng thẻ và giữ các thẻ còn
     addEventListener: (event, callback) => { nghe[event] = callback; },
   };
   ctx.self = ctx;
+  vm.runInNewContext("const DINH_DEN_CHUA_CO = " + JSON.stringify(co), ctx);
   vm.runInNewContext(readFileSync(new URL("../dinh-den-chua.js", import.meta.url), "utf8"), ctx);
   assert.ok(daMoTab);
   assert.equal(o.dtLoai.value, "");
   assert.equal(o.dtTim.value, "");
   assert.equal(o.dtDem.textContent, "2 mục");
-  assert.deepEqual(the.map((x) => x.open), [true, false]);
+  assert.deepEqual(ds.children.map((x) => x.open), [true, false]);
 
   o.dtMuc.value = "than";
   nghe.dtMucchange();
@@ -137,4 +184,30 @@ test("hash di tích xóa bộ lọc, mở đúng thẻ và giữ các thẻ còn
   });
   assert.equal(o.dtMuc.value, "diTich");
   assert.ok(!o.dtLoaiWrap.hidden);
+
+  for (const [ma, muc] of [[tuc.ma, "tucLe"], [dienCo.ma, "dienTich"], [dien.ma, "dienTich"]]) {
+    o.dtNhom.value = "le-tet";
+    o.dtXacMinh.value = "du";
+    o.dtTim.value = "không khớp";
+    ctx.location.hash = "#ditich=" + ma;
+    nghe.hashchange();
+    assert.equal(o.dtMuc.value, muc);
+    assert.equal(o.dtLoaiWrap.hidden, true);
+    assert.equal(o.dtNhomWrap.hidden, muc !== "tucLe");
+    assert.equal(o.dtNhom.value, "");
+    assert.equal(o.dtXacMinh.value, "");
+    assert.equal(o.dtTim.value, "");
+    assert.deepEqual(ds.children.filter((x) => x.open).map((x) => x.dataset.ma), [ma]);
+    assert.equal(tieuDiem, ma);
+  }
+
+  o.dtMuc.value = "tucLe";
+  nghe.dtMucchange();
+  o.dtNhom.value = "le-tet";
+  nghe.dtNhomchange();
+  assert.equal(o.dtDem.textContent, "1 mục");
+  assert.match(ds.innerHTML, /Tết mẫu/);
+  o.dtXacMinh.value = "du";
+  nghe.dtXacMinhchange();
+  assert.equal(o.dtDem.textContent, "0 mục");
 });
