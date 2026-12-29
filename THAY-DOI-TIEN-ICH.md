@@ -2,9 +2,16 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.88 — Thêm 307 di tích ở Thái Bình cũ và Bắc Ninh, phần lớn là di tích cấp tỉnh
+
+- Thêm 134 di tích ở Thái Bình cũ (nay thuộc Hưng Yên), theo “Danh sách di tích tỉnh Thái Bình” trên Wikipedia tiếng Việt: chủ yếu là đình, đền, chùa, miếu cấp tỉnh, cùng Đền Tiên Truật và Đền Buộm, đền Rẫy cấp quốc gia.
+- Thêm 173 di tích ở Bắc Ninh theo “Danh sách di tích, di sản văn hóa ở Bắc Ninh”: di tích quốc gia chưa có trong app và 35 di tích cấp tỉnh ở vùng Gia Bình, Đông Cứu, Đại Lai, Cao Đức.
+- Tổng di tích 1244 → 1549 (đình 573, chùa 453, đền 362, miếu 76, phủ 8, khác 77). Tất cả mục mới ghi “Chưa xác minh”.
+- Sửa loại cho 89 mục có tên dạng “Đình, chùa …” bị xếp vào “khác”; bỏ 2 mục trùng (Đình làng Quan Đình, Đình Tam Tảo); ghi tỉnh cho 24 mục trước đây thiếu tỉnh.
+
 ## v1.87 — Thêm 708 di tích quốc gia (đình, đền, chùa, miếu, phủ)
 
-- Đối chiếu với “Danh sách Di tích quốc gia Việt Nam” trên Wikipedia tiếng Việt: danh sách có 943 mục là đình, đền, chùa, miếu, phủ, tháp, văn miếu; app trước đó có 207. Lô này thêm 708 mục còn thiếu (đình 278, đền 178, chùa 148, miếu 21, phủ 2, khác 81), tổng di tích 536 → 1244.
+- Đối chiếu với “Danh sách Di tích quốc gia Việt Nam” trên Wikipedia tiếng Việt: danh sách có 943 mục là đình, đền, chùa, miếu, phủ, tháp, văn miếu; app trước đó có 207. Lô này thêm 708 mục còn thiếu (đình 312, đền 183, chùa 148, miếu 22, phủ 2, khác 39; số theo loại đã sửa ở v1.88), tổng di tích 536 → 1244.
 - Mỗi mục ghi tên, nơi (tên xã, huyện cũ theo danh sách, kèm tỉnh mới), loại hình xếp hạng; mục nào có bài Wikipedia riêng thì thêm đường dẫn và vị được thờ. Tất cả ghi “Chưa xác minh” vì mới dựa vào một nguồn.
 - Tỉnh tăng nhiều: Ninh Bình, Hưng Yên, Phú Thọ, Bắc Ninh, Hải Phòng, Nghệ An, Hà Tĩnh, Quảng Trị (1 → 15), Thái Nguyên (1 → 10), Cà Mau (3 → 11).
 - Bỏ qua: nhà thờ Công giáo và nhà thờ họ, từ đường, lăng mộ riêng, phủ đường (công sở), đền thờ Chủ tịch Hồ Chí Minh, 16 mục đã có trong app dưới tên khác.
