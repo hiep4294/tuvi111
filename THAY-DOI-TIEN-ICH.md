@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.91 — Bổ sung nội dung cho 12 di tích quốc gia đặc biệt
+
+- 12 di tích quốc gia đặc biệt trước chỉ có tên và nơi nay có lịch sử, vị được thờ, truyền thuyết hoặc lễ theo bài Wikipedia tiếng Việt: 4 điểm thuộc Khu di tích lịch sử Bạch Đằng (Đình đền Công, Đình Trung Bản, Đình Yên Giang, Đền Trung Cốc), Văn miếu Xích Đằng, Chùa Keo Hành Thiện, Phật viện Đồng Dương, tháp Hòa Lai, tháp Nhạn, tháp Po Klong Garai, tháp Vĩnh Hưng, Đền thờ Tây Sơn tam kiệt.
+- Còn 3 di tích đặc biệt chưa tìm được bài: Đình Phong Cốc, Chùa Kem (Nham Sơn), Đình làng Phú Đền.
+
 ## v1.90 — Thêm 182 chùa ở Hà Nội và 5 tháp Chăm
 
 - Thêm 182 chùa ở Hà Nội theo “Danh sách chùa tại Hà Nội” trên Wikipedia tiếng Việt (danh sách có 273 chùa; 91 chùa đã có trong app). Mỗi mục ghi tên khác và địa chỉ theo danh sách; danh sách không ghi cấp xếp hạng hay sự tích.
