@@ -43,7 +43,10 @@ ${a.dongCong ? `        <dt>Đổng Công</dt><dd>${esc(a.dongCong.nhan)}${a.don
 ` : ""}        <dt>Sao</dt><dd>${esc(a.sao.day)} (${a.sao.cat ? "cát" : "hung"})${a.sao.tho ? `<details class="lich-tho-tu"><summary>Lời thơ sao ${esc(a.sao.ten)} (Ngọc Hạp Ký)</summary><p>${esc(a.sao.tho.y)}</p><p><em lang="vi">${esc(a.sao.tho.am)}</em></p><p lang="zh-Hant">${esc(a.sao.tho.han)}</p></details>` : ""}</dd>
         <dt>Tiết khí</dt><dd>${esc(a.tietKhi)}</dd>
         <dt>Ngày kỵ</dt><dd>${esc(ky)}</dd>
-        <dt>Tuổi</dt><dd>${esc(tuoi)}</dd>
+${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${esc(k.ten)}: ${esc(k.y)}`).join("<br>")} <span class="lich-note">Theo Ngọc Hạp Ký; tham khảo, không cộng vào điểm ngày.</span></dd>
+` : ""}${a.catKhac?.length ? `        <dt>Tốt khác</dt><dd>${a.catKhac.map((k) => `${esc(k.ten)}: ${esc(k.y)}`).join("<br>")} <span class="lich-note">Theo Hiệp kỷ biện phương thư; tham khảo, không cộng vào điểm ngày.</span></dd>
+` : ""}${a.loaiNgay ? `        <dt>Loại ngày</dt><dd>${esc(a.loaiNgay.ten)}: ${esc(a.loaiNgay.y)} <span class="lich-note">Tham khảo, không cộng vào điểm ngày.</span></dd>
+` : ""}        <dt>Tuổi</dt><dd>${esc(tuoi)}</dd>
         <dt>Giờ hoàng đạo</dt><dd>${esc(gio)}</dd>
         <dt>Xuất hành</dt><dd>Hỷ thần hướng ${esc(a.xuatHanh.hyThan)}, Tài thần hướng ${esc(a.xuatHanh.taiThan)}</dd>
         ${saoNgayDong(a)}

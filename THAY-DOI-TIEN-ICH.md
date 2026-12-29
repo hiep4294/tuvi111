@@ -2,11 +2,43 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v1.73
+## v1.81 (29/12/2026)
 
 - Đình đền chùa: thêm 45 truyện cổ theo "Nam Hải dị nhân liệt truyện" và "Lĩnh Nam chích quái"; 5 truyện khớp ở cả hai sách ghi "Đã đối chiếu hai nguồn".
 - Mục mới **Tục lệ**: 46 tục đầu thế kỷ 20 theo "Việt Nam phong tục" của Phan Kế Bính, lọc theo gia đình, lễ tết, đình chùa, tín ngưỡng.
 - Bộ lọc "Đã đối chiếu / Chưa xác minh" cho mọi mục; link mở thẳng được cả vị thần, điển tích và tục lệ.
+
+## v1.80 (29/12/2026)
+
+- Lịch ngày tốt: thêm dòng **Loại ngày** cho biết ngày là Bảo nhật (can sinh chi), Nghĩa nhật (chi sinh can), Chế nhật (can khắc chi), Chuyên nhật (can chi cùng hành) hay Phạt nhật (chi khắc can), kèm việc sách ghi là hợp. Danh sách 60 ngày theo 欽定協紀辨方書 quyển 9 và 選擇要略, hai bản khớp. Không cộng vào điểm ngày.
+
+## v1.79 (29/12/2026)
+
+- Sao ngày: thêm sao tốt **Nguyệt không** (can ngày theo tháng: Nhâm, Canh, Bính, Giáp lặp lại từ tháng giêng; tốt cho bàn mưu tính kế, dâng thư trình bày). Theo 欽定協紀辨方書 quyển 5 và 選擇要略, hai bản khớp.
+
+## v1.78 (29/12/2026)
+
+- Lịch ngày tốt, dòng **Tốt khác**: thêm **Tứ tướng** (can ngày: xuân Bính Đinh, hạ Mậu Kỷ, thu Nhâm Quý, đông Giáp Ất; tốt cho xây sửa, động thổ, dời nhà, đi xa, trồng trọt, chăn nuôi) và **Thời đức** (chi ngày: xuân Ngọ, hạ Thìn, thu Tý, đông Dần; tốt cho nhậm chức, mừng thưởng, tiệc tùng). Theo 欽定協紀辨方書 quyển 5 và 選擇要略, hai bản khớp. Không cộng vào điểm ngày.
+
+## v1.77 (29/12/2026)
+
+- Sao ngày: thêm sao tốt **Ngũ hợp** (ngày Dần, Mão: tốt cho cưới hỏi, gặp gỡ, ký kết, giao dịch) và sao xấu **Ngũ ly (Trừ thần)** (ngày Thân, Dậu: kỵ cưới hỏi, ký kết; riêng tẩy uế, giải trừ thì hợp). Theo 欽定協紀辨方書 quyển 5, 9 và 選擇要略; hai bản khớp.
+
+## v1.76 (29/12/2026)
+
+- Lịch ngày tốt: thêm dòng **Tốt khác** với ngày **Mẫu thương** (tốt cho chăn nuôi, trồng trọt): xuân Hợi Tý, hạ Dần Mão, thu Thìn Tuất Sửu Mùi, đông Thân Dậu; trong 18 ngày thổ vượng trước bốn lập thì là Tỵ Ngọ. Theo 欽定協紀辨方書 quyển 1, 5 và 選擇要略, hai bản khớp. Không cộng vào điểm ngày.
+
+## v1.75 (28/12/2026)
+
+- Sao ngày: thêm sao tốt **Thiên ân** (15 ngày cố định: Giáp Tý–Mậu Thìn, Kỷ Mão–Quý Mùi, Kỷ Dậu–Quý Sửu), theo 欽定協紀辨方書 quyển 5, 9 và 選擇要略; cả hai bản khớp nhau.
+
+## v1.74 (28/12/2026)
+
+- Ngày tốt: dòng **Kỵ khác** thêm Tứ bất tường (ngày âm 4, 7, 16, 19, 28: kỵ nhậm chức, nhận việc mới), theo Ngọc Hạp Ký, khớp Luyện binh thực kỷ và Tân quan đáo nhậm nghi chú. Không cộng vào điểm ngày.
+
+## v1.73 (28/12/2026)
+
+- Ngày tốt: thêm dòng **Kỵ khác** theo sách Ngọc Hạp Ký: Thập ác đại bại (ngày vô lộc), Phục đoạn, Thượng sóc, Tứ ly, Tứ tuyệt, mỗi loại kèm điều nên tránh. Chỉ lấy loại có nguồn thứ hai khớp (Hiệp kỷ biện phương thư, Tuyển trạch kỷ yếu); không cộng vào điểm ngày.
 
 ## v1.72 (28/12/2026)
 
