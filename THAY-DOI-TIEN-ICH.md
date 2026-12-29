@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.98 — Bổ sung thêm 10 di tích (Phú Thọ, Bắc Ninh)
+
+- Điền thần thờ, niên đại, sự tích hoặc lễ hội cho 10 di tích trước chỉ có tên: đình đền Mạo Phổ, chùa Phổ Quang, đình Tiên Lữ, chùa Phúc Ân (Sơn Vi), đình Đình Chu, đình Thổ Hà, đình đền Đồng Kỵ, chùa Đồng Kỵ, đình Hồi Quan, đình Xuân Biều.
+- Mỗi mục ghi nguồn; mục chỉ có một nguồn được ghi "Chưa xác minh".
+
 ## v1.97 — Bổ sung lịch sử, vị thờ, lễ hội cho 12 di tích quốc gia miền Bắc và miền Trung
 
 - 12 di tích quốc gia trước chỉ có tên nay có niên đại, vị thờ hoặc ngày hội theo báo và hồ sơ di tích: Miếu Trung Liệt, Y miếu Thăng Long (Hà Nội), Đền Sòng Sơn, Lăng miếu Triệu Tường (Thanh Hóa), Đình Hoành Sơn, Đền Hồng Sơn (Nghệ An), Hội quán Phúc Kiến, Tháp Bằng An, Đình Túy Loan, Đình Hải Châu (Đà Nẵng), Đình An Hải (Lý Sơn), Tháp Pô Rô Mê (Khánh Hòa).
