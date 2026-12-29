@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.17 — Ngày hội cho 15 nơi thờ
+
+- Thêm ngày hội hoặc tin lễ hội di sản cho 15 đình, đền, chùa còn trống: đền Khúc Thừa Dụ (21–23/7 âm), đền Lảnh Giang, đền Trung Đô (rằm tháng Bảy), miếu Tiên Công, chùa Hàm Long, chùa Dạm, chùa Hương, chùa Bích Động, đình Thổ Hà, đình Phương Độ, đền Bình Hải, chùa Triều Khúc, chùa Lệ Mật...
+- Nguồn: Nhân Dân, Mekong ASEAN, báo Lào Cai, Báo Văn Hóa, Đại biểu Nhân dân, cổng thông tin Bắc Ninh; tất cả vẫn ghi "Chưa xác minh".
+
 ## v2.16 — Lễ hội di sản quốc gia các đợt 2012–2018
 
 - Lễ hội: 196 → 235. Thêm các lễ hội trong Quyết định 5079/2012, 4205/2014, 3465/2015, 829/2016, 266/2018 của Bộ Văn hóa, Thể thao và Du lịch (bản đăng trên các trang văn bản pháp luật) và lễ hội đền Chiêu Trưng (SGGP, 2017).
