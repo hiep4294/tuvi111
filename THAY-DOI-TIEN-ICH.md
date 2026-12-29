@@ -6,6 +6,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 
 - Thêm đền Hang Miếng, đền thờ vua Lê Thái Tông (Quế Lâm linh từ), đền Nàng Han, chùa Trúc Lâm Hưng Quốc, chùa Chiền Viện.
 - Thêm chùa Linh Sơn (Lai Châu).
+- Thêm đền Tả Phủ, chùa Tam Giáo (Lạng Sơn) và chùa An Vinh (Tuyên Quang).
 - Nguồn: báo Sơn La; ghi Chưa xác minh.
 
 ## v2.26 — Thêm tư liệu cho di tích cấp tỉnh
