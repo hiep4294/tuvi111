@@ -11,6 +11,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Thêm đền thờ Vua Lê Lợi ở thành phố Lai Châu và chùa Linh Ứng; bổ sung chùa Linh Sơn.
 - Thêm đình Phú Câu, đình Đông Tác, đình Năng Tịnh, chùa Khánh Sơn (Phú Yên cũ); bổ sung miếu Ông - miếu Bà Cây Da.
 - Thêm chùa Triều Tôn và dấu tích chùa Thắng Quang (Sông Cầu).
+- Thêm 23 đình, đền, chùa ở Lạng Sơn theo cổng du lịch tỉnh (bốn đền cửa ô, đền Vua Lê, đền Đèo Kẻng, chùa Trung Thiên, đình Nông Lục…); bổ sung đền Tả Phủ.
 - Nguồn: báo Sơn La; ghi Chưa xác minh.
 
 ## v2.26 — Thêm tư liệu cho di tích cấp tỉnh
