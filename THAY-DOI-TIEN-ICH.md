@@ -2,9 +2,16 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.86 — Thêm di tích cho 5 tỉnh còn trống và 78 lễ hội
+
+- Thêm 20 di tích, có mục đầu tiên cho Cao Bằng, Tuyên Quang, Điện Biên, Lai Châu, Gia Lai; thêm chùa, tháp Chăm ở Gia Lai và hai tháp cổ ở Sơn La.
+- Lễ hội từ 15 lên 93: lễ hội các dân tộc (Thái, Tày, Mường, Dao, H'Mông, Chăm, Khmer, Ê Đê, Ba Na…) và hội làng như Hội Lim, Hội Gióng, chùa Hương, Hoa Lư, Tràng An.
+- Mỗi mục ghi "Chưa xác minh", có link nguồn (Wikipedia tiếng Việt, hoặc báo Nhân Dân, VOV, Báo Lai Châu, Viet Nam News).
+- Sửa số đếm trong ghi chú v1.85: 18 đền, 6 miếu.
+
 ## v1.85 — Thêm 45 đình, đền, phủ, miếu
 
-- Thêm 45 di tích (4 phủ, 17 đền, 7 miếu, 17 đình) ở các tỉnh còn ít mục: Ninh Bình, Hải Phòng, Bắc Ninh, Hà Nội, Phú Thọ, Huế, Tây Ninh, Đồng Nai, Lạng Sơn, An Giang, Lâm Đồng, Khánh Hòa, Hà Tĩnh, Thanh Hóa, Nghệ An, Hưng Yên, Quảng Ninh.
+- Thêm 45 di tích (4 phủ, 18 đền, 6 miếu, 17 đình) ở các tỉnh còn ít mục: Ninh Bình, Hải Phòng, Bắc Ninh, Hà Nội, Phú Thọ, Huế, Tây Ninh, Đồng Nai, Lạng Sơn, An Giang, Lâm Đồng, Khánh Hòa, Hà Tĩnh, Thanh Hóa, Nghệ An, Hưng Yên, Quảng Ninh.
 - Mỗi mục ghi "Chưa xác minh" vì mới dựa vào Wikipedia tiếng Việt; có link nguồn.
 
 ## v1.84 (29/12/2026)
