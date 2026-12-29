@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.1 — Bổ sung thêm 18 di tích (Trà Vinh, Cần Thơ, Cà Mau, Thanh Hóa, Nghệ An)
+
+- Điền thần thờ, niên đại, sự tích hoặc lễ hội cho 18 di tích trước chỉ có tên: chùa Giác Linh, Phước Minh cung, chùa Ấp Sóc, chùa Ông Mẹt, chùa Tà Lôn (Trà Vinh); Hiệp Thiên cung, đình Hòa Tú; chùa Cao Dân; đình Động Bồng, đình làng Gạo, đền Cây Vải (Thanh Hóa); đền Thanh Liệt, đình Bích Thị, đền Chính Vị, đình Chợ Xâm, đình Phượng Lịch, tháp Nhạn (đền Nhạn Tháp), chùa Đức Sơn (Nghệ An).
+- Mỗi mục ghi nguồn; mục chỉ có một nguồn được ghi "Chưa xác minh".
+
 ## v2.0 — Bổ sung thêm 17 di tích (Hà Tĩnh, Quảng Ninh, Nam Bộ)
 
 - Điền thần thờ, niên đại, sự tích hoặc lễ hội cho 17 di tích trước chỉ có tên: đình Đỉnh Lữ, đền Cả tổng Du Đồng, đền Cả (Ích Hậu), đền Thái Yên, chùa Am (Hà Tĩnh); đền An Biên, miếu Ông miếu Bà Ba Chẽ (Quảng Ninh); đình Phong Phú, Xuân Hiệp, Phú Long (TP.HCM); đình Long Hưng; chùa Hòa Thạnh; chùa Tiên Châu; đình An Hội, đình Phú Lễ, chùa Hội Tôn, chùa Tuyên Linh.
