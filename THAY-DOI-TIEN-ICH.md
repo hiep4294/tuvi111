@@ -2,6 +2,12 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.89 — Tách dữ liệu di tích theo miền
+
+- 1013 di tích lấy từ các danh sách di tích chuyển sang ba tệp riêng: miền Bắc (800), miền Trung (150), miền Nam (63). Các di tích có sự tích viết riêng vẫn ở tệp mở rộng cũ.
+- Khi mở thẻ Đình đền chùa, app nạp cả ba tệp nên tìm kiếm trên cả nước và đường link tới từng di tích vẫn như cũ; tổng vẫn 1549 di tích. Thiếu một tệp (mạng chập chờn) thẻ vẫn mở với phần còn lại.
+- Lợi ích: lần thêm dữ liệu sau chỉ tệp của miền đó phải tải lại khi cập nhật app. Tệp miền Bắc nén chỉ khoảng 25 KB.
+
 ## v1.88 — Thêm 307 di tích ở Thái Bình cũ và Bắc Ninh, phần lớn là di tích cấp tỉnh
 
 - Thêm 134 di tích ở Thái Bình cũ (nay thuộc Hưng Yên), theo “Danh sách di tích tỉnh Thái Bình” trên Wikipedia tiếng Việt: chủ yếu là đình, đền, chùa, miếu cấp tỉnh, cùng Đền Tiên Truật và Đền Buộm, đền Rẫy cấp quốc gia.
