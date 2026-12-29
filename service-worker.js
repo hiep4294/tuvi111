@@ -1,9 +1,9 @@
-const CACHE = "tuvi-battu-web-v1.93-bridge-lich48-lazy-enginejs-tuongphan";
+const CACHE = "tuvi-battu-web-v1.94-bridge-lich48-lazy-enginejs-tuongphan";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./goi-trang.css?v=1.0.43682348",
-  "./goi-trang.js?v=1.0.14013171",
+  "./goi-trang.js?v=1.0.45440619",
   "./goi-bo-may.js?v=1.0.77657256",
   "./giao-dien.js?v=1.0.71573027",
   "./tra-sao.js?v=1.0.91237749",
@@ -61,7 +61,7 @@ const CORE_ASSETS = [
 const OPTIONAL_ASSETS = [
   "./dinh-den-chua-co.js?v=1.0.94963783",
   "./dinh-den-chua-mo-rong.js?v=1.0.232752905",
-  "./dinh-den-chua-ds-bac.js?v=1.0.93849071",
+  "./dinh-den-chua-ds-bac.js?v=1.0.120253164",
   "./dinh-den-chua-ds-trung.js?v=1.0.189952876",
   "./dinh-den-chua-ds-nam.js?v=1.0.260509720",
 ];
