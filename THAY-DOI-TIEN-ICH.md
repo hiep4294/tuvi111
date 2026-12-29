@@ -8,6 +8,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Thêm chùa Linh Sơn (Lai Châu).
 - Thêm đền Tả Phủ, chùa Tam Giáo (Lạng Sơn) và chùa An Vinh (Tuyên Quang).
 - Thêm chùa Bảo Ninh Sùng Phúc, đền Bách Thần (Tuyên Quang).
+- Thêm đền thờ Vua Lê Lợi ở thành phố Lai Châu và chùa Linh Ứng; bổ sung chùa Linh Sơn.
 - Nguồn: báo Sơn La; ghi Chưa xác minh.
 
 ## v2.26 — Thêm tư liệu cho di tích cấp tỉnh
