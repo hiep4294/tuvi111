@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.25 — Thêm 17 di tích cấp tỉnh, đọc lại các bài còn treo
+
+- Thêm 17 nơi cấp tỉnh từ các bài xếp hạng đọc lại được: Hưng Yên 13, Gia Lai (Bình Định cũ) 1, Tây Ninh (Long An cũ) 1, An Giang 1, Đồng Nai (Bình Phước cũ) 1.
+- Miếu Nhàng Nhàng (Hà Tĩnh) có thêm thần thờ, sự tích và ngày lễ.
+
 ## v2.24 — Thêm 69 đình, đền, chùa, miếu cấp tỉnh ở 13 tỉnh
 
 - Thêm 69 nơi đã xếp hạng cấp tỉnh từ tin báo từng đợt: Hưng Yên 20, Cao Bằng 14, Hải Phòng 7, Gia Lai 7, Thái Nguyên 6, Lâm Đồng 4, Cà Mau 2, An Giang 2, Tây Ninh 2, TP.HCM 2, Huế, Sơn La, Đắk Lắk mỗi tỉnh 1.
