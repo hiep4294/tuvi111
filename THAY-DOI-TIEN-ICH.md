@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.27 — Thêm 5 nơi ở Sơn La
+
+- Thêm đền Hang Miếng, đền thờ vua Lê Thái Tông (Quế Lâm linh từ), đền Nàng Han, chùa Trúc Lâm Hưng Quốc, chùa Chiền Viện.
+- Nguồn: báo Sơn La; ghi Chưa xác minh.
+
 ## v2.26 — Thêm tư liệu cho di tích cấp tỉnh
 
 - Thêm 4 nơi cấp tỉnh ở Hà Tĩnh và bổ sung thần thờ, sự tích, ngày hội cho 36 nơi chỉ có tên (Hà Nội, Hà Tĩnh, Hưng Yên, Thái Nguyên, Hải Phòng, Lào Cai).
