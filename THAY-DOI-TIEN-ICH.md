@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.12 — Điền thêm 16 chùa Hà Nội
+
+- Thêm tư liệu cho 16 chùa Hà Nội: Mật Dụng, Nền, Xã Đàn, Cót (Ngọc Quán), Bằng, Duệ Tú, Mỹ Quang, Phụng Thánh, Linh Ứng (Khâm Thiên), Diên Khánh, Đình Quán, Quán Tình, Ái Mộ, Hội Xá, Triều Khúc, Linh Tiên Quán. Nhiều mục chỉ có nguồn là trang tin quảng cáo của hãng xe Xanh SM, đã ghi rõ và để "Chưa xác minh".
+
 ## v2.11 — Điền thêm 12 đình, đền, chùa
 
 - Thêm tư liệu cho đình Thụ Ninh, đình chùa Đọ Xá, chùa Nghiêm Xá, đình Yên Việt (Bắc Ninh); đền Quan (Hưng Yên); chùa Pháp Vân, chùa Cầu Đông, chùa Thắng Nghiêm, chùa Viên Minh (Hai Bà Trưng), chùa Vĩnh Trù, chùa Quảng Bá, chùa Tiên Phúc (Bà Nành) ở Hà Nội. Mỗi mục ghi "Chưa xác minh".
