@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.20 — ngày hội cho 12 nơi thờ, ngày cụ thể cho lễ hội Hoa Lư
+
+- Thêm ngày hội và nghi lễ chính cho 12 nơi, mỗi nơi có nguồn: đền An Sinh, đền Chợ Củi, đền Kỳ Cùng, đền Hát Môn, đền Lăng (Liêm Hà), đền Nội Bình Đà, đền Mây, miễu Bà Chúa Xứ Bàu Mướp, đền Xám, đền Choọng, đền thờ Quản cơ Trần Văn Thành, Núi Voi (Hải Phòng).
+- Lễ hội Hoa Lư ở cố đô Hoa Lư, đền vua Lê Đại Hành và quần thể thờ vua Đinh nay ghi thêm ngày cụ thể năm 2026 (mùng 9–11 tháng Ba) và nguồn thứ hai.
+
 ## v2.19 — ngày hội cho 24 nơi thờ
 
 - Thêm ngày hội và nghi lễ chính cho 24 nơi, mỗi nơi có nguồn: đền Sóc (hội Gióng), đền Mẫu Âu Cơ, Đại Bảo Tháp Tây Thiên, đền Tranh, đền Đức Hoàng, đền Nguyễn Hữu Cảnh, đền Bia (Tuệ Tĩnh), Phủ Na, đền vua Hùng Cần Thơ, cố đô Hoa Lư, đền vua Lê Đại Hành, quần thể thờ vua Đinh (Ninh Bình), khu di tích nhà Trần tại Đông Triều, Tây Yên Tử, đình Bình Thủy, đình Châu Phú, đình Bát Tràng, đình Hoa Vân Hải, Tòa Thánh Tây Ninh, chùa Quỳnh Lâm, chùa Tiên, chùa Sủi, chùa Thanh Mai, chùa Tam Bửu.
