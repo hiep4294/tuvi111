@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.9 — Điền thêm 14 đền, chùa
+
+- Thêm tư liệu cho 14 di tích quốc gia, phần lớn ở Ninh Bình: chùa Bích Động, đền Thái Vi, chùa Nhất Trụ, phủ Khống, đền Trình, chùa Địch Lộng, chùa Bàn Long, chùa Hoa Sơn, đền Nguyễn Công Trứ, đền vua Đinh ở Gia Phương, chùa Long Đọi Sơn, chùa Cổ Lễ; và đền Cửu Thiên Huyền Nữ (Hưng Yên), đền lãnh binh Nguyễn Ngọc Thăng. Mỗi mục ghi "Chưa xác minh" vì mới có một nguồn.
+
 ## v2.8 — Điền thêm 21 đền, miếu, di tích
 
 - Thêm tư liệu (thờ ai, lịch sử, lễ hội, nguồn) cho 21 di tích quốc gia: đền thờ danh nhân Thanh Hóa, Nghệ An, Hà Tĩnh; đền Cô Tân An, đền Nhược Sơn (Lào Cai); miếu Hai Thôn; Văn miếu Diên Khánh, Am Chúa, miếu Trịnh Phong, đền Trần Quý Cáp (Khánh Hòa); đền Tăng Bạt Hổ; đền vua Lê Lợi (Lai Châu); đền Chu Văn An (Chí Linh). Mỗi mục ghi "Chưa xác minh" vì mới có một nguồn.
