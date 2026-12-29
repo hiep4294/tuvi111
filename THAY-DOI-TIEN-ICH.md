@@ -2,6 +2,12 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.95 — Bổ sung lịch sử, vị thờ, lễ hội cho 15 chùa quốc gia theo báo
+
+- 15 chùa quốc gia trước chỉ có tên nay có niên đại, vị thờ hoặc ngày hội theo báo và trang địa phương: Chùa Ngọa Vân (Quảng Ninh), Chùa Nễ Châu, Chùa Kem, Chùa Am Vãi, Chùa Lim (Bắc Ninh, Hưng Yên), Chùa Muống (Hải Phòng), Chùa Đồng Quang (Hà Nội), Chùa Quan Âm (Hội An), Chùa Ông (Biên Hòa), Chùa Nam Nhã, Chùa Long Quang, Chùa Ông (Cần Thơ), Chùa Khléang, Chùa Âng, Chùa Phật Tổ (Cà Mau).
+- Bỏ mục trùng “Chùa Từ Quang (chùa Đá Trắng)” vì app đã có mục Chùa Đá Trắng đầy đủ hơn. Tổng di tích 1735 → 1734.
+- Mỗi mục ghi nguồn báo bên cạnh danh sách di tích, vẫn để “Chưa xác minh”.
+
 ## v1.94 — Bổ sung vị thờ, sự tích, lễ hội cho 19 đền quốc gia theo báo
 
 - Tìm trên báo tỉnh, báo trung ương và trang địa phương cho các đền quốc gia chỉ có tên. 19 đền có bài nói đúng nơi và đã được bổ sung, như Đền Bắc Hà, Đền Cô Tân An, Đền Đông Cuông, Đền Nhược Sơn (Lào Cai), Đền Tam Giang Bạch Hạc, Đền Thính, Đền Ngô Miễn (Phú Thọ), Đền Lục Giáp (Thái Nguyên), Đền Quan Đại (Quảng Ninh), Đền Nghè, Đền Cao, Đền Sượt (Hải Phòng), Đền Mẫu, Đền Hét (Hưng Yên), Đền Hả, Đền Suối Mỡ (Bắc Ninh), Đền Lảnh Giang, Đền Trúc, Đền Thiên Trường (Ninh Bình).
