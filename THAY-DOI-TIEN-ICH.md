@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.97 — Bổ sung lịch sử, vị thờ, lễ hội cho 12 di tích quốc gia miền Bắc và miền Trung
+
+- 12 di tích quốc gia trước chỉ có tên nay có niên đại, vị thờ hoặc ngày hội theo báo và hồ sơ di tích: Miếu Trung Liệt, Y miếu Thăng Long (Hà Nội), Đền Sòng Sơn, Lăng miếu Triệu Tường (Thanh Hóa), Đình Hoành Sơn, Đền Hồng Sơn (Nghệ An), Hội quán Phúc Kiến, Tháp Bằng An, Đình Túy Loan, Đình Hải Châu (Đà Nẵng), Đình An Hải (Lý Sơn), Tháp Pô Rô Mê (Khánh Hòa).
+- Mỗi mục ghi nguồn bên cạnh danh sách di tích, vẫn để “Chưa xác minh”.
+
 ## v1.96 — Bổ sung lịch sử, vị thờ, lễ hội cho 10 đình, miếu, tháp quốc gia theo báo
 
 - 10 di tích quốc gia trước chỉ có tên nay có niên đại, vị thờ hoặc ngày hội theo báo và trang địa phương: Miếu Tiên Công Cẩm La, Đình Lưu Khê (Quảng Ninh), Đình Kiền Bái, Đình Hàng Kênh, Tháp Tường Long (Hải Phòng), Đình Hương Canh, Đình Ngọc Canh, Đình Đạm Xuyên (Phú Thọ), Đình Lỗ Hạnh (Bắc Ninh), Đình, đền A Sào (Hưng Yên).
