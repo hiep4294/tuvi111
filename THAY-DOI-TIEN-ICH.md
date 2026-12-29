@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.15 — Thêm 103 lễ hội là di sản văn hóa phi vật thể quốc gia
+
+- Lễ hội: 93 → 196. Lấy từ các tin công bố Danh mục di sản văn hóa phi vật thể quốc gia (2016–2026) trên Nhân Dân, Báo Văn Hóa, VOH, Đại Đoàn Kết, VietNamNet và các báo khác; nhiều lễ hội có hai nguồn. Tất cả ghi "Chưa xác minh" vì tin chỉ nêu tên, nơi và năm công nhận.
+- Gắn tin di sản vào 13 đình, đền, chùa đã có trong ứng dụng (đình Tường Phiêu, Trà Cổ, Quan Lạn, chùa Nành, chùa Bà Đanh, đền Đa Hòa, Vân Luông, Đông Cuông, Thanh Liệt...).
+
 ## v2.14 — Nút "Mở bài khấn" cho 891 di tích
 
 - Gắn bài khấn chung của ứng dụng theo loại nơi thờ: chùa mở bài lễ Phật (385), đình mở bài lễ Thành hoàng (484); đền, phủ, miếu có thần thờ rõ thì mở bài tương ứng (Thánh Mẫu, Hùng Vương, Hai Bà Trưng, Đức Thánh Trần, Thiên Hậu, Quan Thánh, Bà Chúa Xứ, Văn Miếu).
