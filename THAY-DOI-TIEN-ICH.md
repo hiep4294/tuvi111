@@ -2,6 +2,12 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.16 — Lễ hội di sản quốc gia các đợt 2012–2018
+
+- Lễ hội: 196 → 235. Thêm các lễ hội trong Quyết định 5079/2012, 4205/2014, 3465/2015, 829/2016, 266/2018 của Bộ Văn hóa, Thể thao và Du lịch (bản đăng trên các trang văn bản pháp luật) và lễ hội đền Chiêu Trưng (SGGP, 2017).
+- Lễ hội có nhiều nguồn được gộp nguồn; 4 lễ hội trùng với mục đã có được bỏ qua (Hội Gióng, Tháp Bà Po Nagar, chọi trâu Đồ Sơn, Trường Yên = Hoa Lư).
+- Đo dữ liệu Di tích: thô 1,7 MB nhưng bản nén tải về chỉ khoảng 250 KB, nên chưa cần tách thêm.
+
 ## v2.15 — Thêm 103 lễ hội là di sản văn hóa phi vật thể quốc gia
 
 - Lễ hội: 93 → 196. Lấy từ các tin công bố Danh mục di sản văn hóa phi vật thể quốc gia (2016–2026) trên Nhân Dân, Báo Văn Hóa, VOH, Đại Đoàn Kết, VietNamNet và các báo khác; nhiều lễ hội có hai nguồn. Tất cả ghi "Chưa xác minh" vì tin chỉ nêu tên, nơi và năm công nhận.
