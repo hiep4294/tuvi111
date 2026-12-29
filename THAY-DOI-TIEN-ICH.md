@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.93 — Bổ sung vị thờ, sự tích, lễ hội cho 8 di tích theo báo
+
+- Thử tìm trên báo và trang địa phương cho 24 di tích quốc gia chỉ có tên, ở 14 tỉnh. 8 nơi có bài nói đúng nơi và đã được bổ sung: Đền Trung Đô (Lào Cai), Đền Pác Tạ (Tuyên Quang), Chùa Mỹ Cụ (Quảng Ninh), Chùa Dư Hàng (Hải Phòng), Chùa Tiêu (Bắc Ninh), Đền Vua Bà làng Diềm (Bắc Ninh), Bích Câu đạo quán (Hà Nội), Đền Rặm (Nghệ An).
+- Mỗi mục ghi nguồn báo bên cạnh danh sách di tích, vẫn để “Chưa xác minh”.
+
 ## v1.92 — Bổ sung niên đại, vị thờ cho 15 di tích theo bài Wikipedia
 
 - Dò bài Wikipedia tiếng Việt cho cả 1195 di tích lấy từ danh sách: 99 tên có bài, 15 bài khớp đúng nơi và có thông tin dùng được (niên đại, vị thờ, năm xếp hạng), như Chùa Duyên Ninh, Chùa Dầu (Ninh Bình), Văn miếu Bắc Ninh, Văn miếu Mao Điền, Văn miếu Trấn Biên, Đền Vua Rộc, Đền Đồng Cổ, tháp Po Dam.
