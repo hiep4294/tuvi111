@@ -69,6 +69,8 @@
     ["bang-tieu", "Băng tiêu ngọa hãm", "Tránh khởi công, việc cần chắc chắn", co(bang("Tỵ Tý Sửu Dần Mão Tuất Hợi Ngọ Mùi Thân Dậu Thìn"))],
     // Ngũ ly (còn gọi Trừ thần): ngày Thân, Dậu; cùng nguồn với Ngũ hợp.
     ["ngu-ly", "Ngũ ly (Trừ thần)", "Kỵ cưới hỏi, gặp gỡ, ký kết giao dịch; riêng việc tắm gội tẩy uế, giải trừ thì hợp", co(bang("Thân/Dậu"))],
+    // Bát chuyên: 5 ngày cố định theo 欽定協紀辨方書 (quyển 5, dẫn 曾門經) và 選擇要略.
+    ["bat-chuyen", "Bát chuyên", "Kỵ ra quân, cưới hỏi", TRONG_60("Đinh Mùi, Kỷ Mùi, Canh Thân, Giáp Dần, Quý Sửu")],
   ];
 
   const lap = (ds, x) => ds.filter((s) => s[3](x)).map(([ma, ten, y, , rat]) => ({ ma, ten, y, manh: rat === "rat" }));
@@ -113,7 +115,7 @@
     return CHI.map((chi, i) => ({ chi, gio: GIO[i], ...LTP[mod(ngayAm + thangAm + (i % 6) + 1 - 2, 6)] }));
   }
 
-  const api = { VERSION: "1.3.0", CAN, CHI, TOT, XAU, saoNgay, banhTo, gioLyThuanPhong, LTP };
+  const api = { VERSION: "1.4.0", CAN, CHI, TOT, XAU, saoNgay, banhTo, gioLyThuanPhong, LTP };
   root.SaoNgay = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof self !== "undefined" ? self : this);

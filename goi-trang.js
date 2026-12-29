@@ -2616,7 +2616,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.81";
+const WEB_VERSION = "1.82";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3561,7 +3561,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.81").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.82").catch(()=>{});
 });
 
 
@@ -4188,6 +4188,8 @@ try { (function () {
     ["bang-tieu", "Băng tiêu ngọa hãm", "Tránh khởi công, việc cần chắc chắn", co(bang("Tỵ Tý Sửu Dần Mão Tuất Hợi Ngọ Mùi Thân Dậu Thìn"))],
     // Ngũ ly (còn gọi Trừ thần): ngày Thân, Dậu; cùng nguồn với Ngũ hợp.
     ["ngu-ly", "Ngũ ly (Trừ thần)", "Kỵ cưới hỏi, gặp gỡ, ký kết giao dịch; riêng việc tắm gội tẩy uế, giải trừ thì hợp", co(bang("Thân/Dậu"))],
+    // Bát chuyên: 5 ngày cố định theo 欽定協紀辨方書 (quyển 5, dẫn 曾門經) và 選擇要略.
+    ["bat-chuyen", "Bát chuyên", "Kỵ ra quân, cưới hỏi", TRONG_60("Đinh Mùi, Kỷ Mùi, Canh Thân, Giáp Dần, Quý Sửu")],
   ];
 
   const lap = (ds, x) => ds.filter((s) => s[3](x)).map(([ma, ten, y, , rat]) => ({ ma, ten, y, manh: rat === "rat" }));
@@ -4232,7 +4234,7 @@ try { (function () {
     return CHI.map((chi, i) => ({ chi, gio: GIO[i], ...LTP[mod(ngayAm + thangAm + (i % 6) + 1 - 2, 6)] }));
   }
 
-  const api = { VERSION: "1.3.0", CAN, CHI, TOT, XAU, saoNgay, banhTo, gioLyThuanPhong, LTP };
+  const api = { VERSION: "1.4.0", CAN, CHI, TOT, XAU, saoNgay, banhTo, gioLyThuanPhong, LTP };
   root.SaoNgay = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof self !== "undefined" ? self : this);
@@ -4437,7 +4439,7 @@ try { (function () {
 (function (root) {
   "use strict";
 
-  const VERSION = "1.10.0";
+  const VERSION = "1.11.0";
   // Sao trong ngày nằm ở sao-ngay.js (nạp trước); thiếu tệp đó thì vẫn xem được ngày, chỉ không có phần sao.
   const SN = root.SaoNgay || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./sao-ngay.js") : null);
   const DC = root.DongCong || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./dong-cong.js") : null);
@@ -4879,9 +4881,12 @@ try { (function () {
   const TU_LY = ["Xuân phân", "Hạ chí", "Thu phân", "Đông chí"];
   const TU_TUYET = ["Lập xuân", "Lập hạ", "Lập thu", "Lập đông"];
   const TU_BAT_TUONG = [4, 7, 16, 19, 28]; // ngày âm lịch
+  // Cửu thổ quỷ: 9 ngày theo 玉匣記 (mục 九土鬼日), khớp 選擇要略; tests/fixtures/cuu-tho-quy-bat-chuyen-nguon.txt.
+  const CUU_THO_QUY = [[1, 9], [9, 5], [0, 6], [7, 1], [8, 2], [5, 9], [6, 10], [3, 5], [4, 6]]; // [can, chi] ngày
   function kyNgocHap(jd, day, year, lunar) {
     const ds = [];
     if (lunar && TU_BAT_TUONG.includes(lunar.day)) ds.push({ ten: "Tứ bất tường", y: "Kỵ nhậm chức, nhận việc mới." });
+    if (CUU_THO_QUY.some(([c, h]) => c === day.can && h === day.chi)) ds.push({ ten: "Cửu thổ quỷ", y: "Kỵ nhậm chức, đi xa, xây dựng, động thổ, giao dịch; gặp sao tốt cùng ngày thì sách ghi không kỵ." });
     if (THAP_AC.some(([c, h]) => c === day.can && h === day.chi)) ds.push({ ten: "Thập ác đại bại (vô lộc)", y: "Ngày can không có lộc; sách ghi kỵ mọi việc." });
     if (PHUC_DOAN[day.chi] === tuIndex(jd)) ds.push({ ten: "Phục đoạn", y: "Nên cai sữa cho trẻ, bịt hang chuột, trừ mối; việc khác nên tránh." });
     const ts = THUONG_SOC[year.can];
