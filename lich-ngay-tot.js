@@ -6,7 +6,7 @@
 (function (root) {
   "use strict";
 
-  const VERSION = "1.10.0";
+  const VERSION = "1.11.0";
   // Sao trong ngày nằm ở sao-ngay.js (nạp trước); thiếu tệp đó thì vẫn xem được ngày, chỉ không có phần sao.
   const SN = root.SaoNgay || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./sao-ngay.js") : null);
   const DC = root.DongCong || (typeof module !== "undefined" && module.exports && typeof require === "function" ? require("./dong-cong.js") : null);
@@ -448,9 +448,12 @@
   const TU_LY = ["Xuân phân", "Hạ chí", "Thu phân", "Đông chí"];
   const TU_TUYET = ["Lập xuân", "Lập hạ", "Lập thu", "Lập đông"];
   const TU_BAT_TUONG = [4, 7, 16, 19, 28]; // ngày âm lịch
+  // Cửu thổ quỷ: 9 ngày theo 玉匣記 (mục 九土鬼日), khớp 選擇要略; tests/fixtures/cuu-tho-quy-bat-chuyen-nguon.txt.
+  const CUU_THO_QUY = [[1, 9], [9, 5], [0, 6], [7, 1], [8, 2], [5, 9], [6, 10], [3, 5], [4, 6]]; // [can, chi] ngày
   function kyNgocHap(jd, day, year, lunar) {
     const ds = [];
     if (lunar && TU_BAT_TUONG.includes(lunar.day)) ds.push({ ten: "Tứ bất tường", y: "Kỵ nhậm chức, nhận việc mới." });
+    if (CUU_THO_QUY.some(([c, h]) => c === day.can && h === day.chi)) ds.push({ ten: "Cửu thổ quỷ", y: "Kỵ nhậm chức, đi xa, xây dựng, động thổ, giao dịch; gặp sao tốt cùng ngày thì sách ghi không kỵ." });
     if (THAP_AC.some(([c, h]) => c === day.can && h === day.chi)) ds.push({ ten: "Thập ác đại bại (vô lộc)", y: "Ngày can không có lộc; sách ghi kỵ mọi việc." });
     if (PHUC_DOAN[day.chi] === tuIndex(jd)) ds.push({ ten: "Phục đoạn", y: "Nên cai sữa cho trẻ, bịt hang chuột, trừ mối; việc khác nên tránh." });
     const ts = THUONG_SOC[year.can];

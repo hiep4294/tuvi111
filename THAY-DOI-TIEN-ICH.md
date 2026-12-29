@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.82 (29/12/2026)
+
+- Lịch ngày tốt: thêm ngày kỵ **Cửu thổ quỷ** (9 ngày: Ất Dậu, Quý Tỵ, Giáp Ngọ, Tân Sửu, Nhâm Dần, Kỷ Dậu, Canh Tuất, Đinh Tỵ, Mậu Ngọ; kỵ nhậm chức, đi xa, xây dựng, động thổ, giao dịch) theo 玉匣記, khớp 選擇要略; và sao xấu **Bát chuyên** (Đinh Mùi, Kỷ Mùi, Canh Thân, Giáp Dần, Quý Sửu; kỵ ra quân, cưới hỏi) theo 欽定協紀辨方書 quyển 5, khớp 選擇要略. Không cộng vào điểm ngày.
+
 ## v1.81 (29/12/2026)
 
 - Đình đền chùa: thêm 45 truyện cổ theo "Nam Hải dị nhân liệt truyện" và "Lĩnh Nam chích quái"; 5 truyện khớp ở cả hai sách ghi "Đã đối chiếu hai nguồn".
