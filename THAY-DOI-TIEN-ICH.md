@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.19 — ngày hội cho 24 nơi thờ
+
+- Thêm ngày hội và nghi lễ chính cho 24 nơi, mỗi nơi có nguồn: đền Sóc (hội Gióng), đền Mẫu Âu Cơ, Đại Bảo Tháp Tây Thiên, đền Tranh, đền Đức Hoàng, đền Nguyễn Hữu Cảnh, đền Bia (Tuệ Tĩnh), Phủ Na, đền vua Hùng Cần Thơ, cố đô Hoa Lư, đền vua Lê Đại Hành, quần thể thờ vua Đinh (Ninh Bình), khu di tích nhà Trần tại Đông Triều, Tây Yên Tử, đình Bình Thủy, đình Châu Phú, đình Bát Tràng, đình Hoa Vân Hải, Tòa Thánh Tây Ninh, chùa Quỳnh Lâm, chùa Tiên, chùa Sủi, chùa Thanh Mai, chùa Tam Bửu.
+- Mục nào bài báo chỉ nêu lịch một năm, hoặc ghi địa danh cũ trước khi sáp nhập, đều nói rõ trong phần ngày hội.
+
 ## v2.18 — ngày hội cho 20 nơi thờ
 
 - Thêm ngày hội và nghi lễ chính cho 20 nơi đã có tư liệu, mỗi nơi có nguồn bài báo hoặc cổng thông tin địa phương: đền Nguyễn Xí, đền Bùi Cầm Hổ, đền Đồng Cổ (Thanh Hóa), tháp Pô Klong Garai (lễ Katê), tháp Pô Dam, chùa Ông Hội An (vía Quan Công 24/6), điện thờ Tây Sơn tam kiệt (mùng 5 Tết), đình An Vĩnh (Khao lề thế lính Hoàng Sa 16/3), chùa Giám, chùa Bối Khê, chùa Chân Tiên (Hà Tĩnh), chùa Keo (Hà Nội), Văn miếu Mao Điền, Văn miếu Bắc Ninh, chùa Cổ Lễ, chùa Keo Hành Thiện, chùa Thiên Tâm, chùa Vạ Đông Dịch Lộng, chùa Đông Kỳ, miếu Trung Liệt.
