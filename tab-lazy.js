@@ -9,7 +9,7 @@
   const VAN_TE_CO = "van-te-co.js?v=1.0.253392592";
   const DU_LIEU_MO_RONG = "dinh-den-chua-mo-rong.js?v=1.0.232752905";
   // Di tích lấy từ các danh sách di tích, tách theo miền để mỗi lần thêm chỉ một tệp phải tải lại.
-  const DU_LIEU_DS = ["dinh-den-chua-ds-bac.js?v=1.0.53907915", "dinh-den-chua-ds-trung.js?v=1.0.258480711", "dinh-den-chua-ds-nam.js?v=1.0.31150960"];
+  const DU_LIEU_DS = ["dinh-den-chua-ds-bac.js?v=1.0.43974989", "dinh-den-chua-ds-trung.js?v=1.0.160779423", "dinh-den-chua-ds-nam.js?v=1.0.31150960"];
   const TIEN_ICH_3 = ["huyen-khong.js?v=1.0.266725316", "than-so-hoc.js?v=1.0.44855350", "tien-ich-3-ui.js?v=1.0.217209310"];
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
