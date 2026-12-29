@@ -1,9 +1,9 @@
-const CACHE = "tuvi-battu-web-v2.17-bridge-lich48-lazy-enginejs-tuongphan";
+const CACHE = "tuvi-battu-web-v2.18-bridge-lich48-lazy-enginejs-tuongphan";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./goi-trang.css?v=1.0.43682348",
-  "./goi-trang.js?v=1.0.63293345",
+  "./goi-trang.js?v=1.0.40205982",
   "./goi-bo-may.js?v=1.0.77657256",
   "./giao-dien.js?v=1.0.71573027",
   "./tra-sao.js?v=1.0.91237749",
@@ -60,9 +60,9 @@ const CORE_ASSETS = [
 ];
 const OPTIONAL_ASSETS = [
   "./dinh-den-chua-co.js?v=1.0.94963783",
-  "./dinh-den-chua-mo-rong.js?v=1.0.112836744",
-  "./dinh-den-chua-ds-bac.js?v=1.0.90698798",
-  "./dinh-den-chua-ds-trung.js?v=1.0.260495198",
+  "./dinh-den-chua-mo-rong.js?v=1.0.61558309",
+  "./dinh-den-chua-ds-bac.js?v=1.0.28067192",
+  "./dinh-den-chua-ds-trung.js?v=1.0.262584422",
   "./dinh-den-chua-ds-nam.js?v=1.0.135478319",
 ];
 // Pyodide (~13 MB) nằm trong cache riêng theo phiên bản Pyodide, nên mỗi lần
