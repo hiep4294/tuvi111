@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.84 (29/12/2026)
+
+- Sao ngày: thêm sao xấu **Xúc thủy long** (Bính Tý, Quý Mùi, Quý Sửu; kỵ đi thuyền, qua sông nước) theo 欽定協紀辨方書 quyển 5, 9 và 選擇要略, ba bản khớp.
+
 ## v1.83 (29/12/2026)
 
 - Giải xăm: thêm bộ thứ 19, **Linh Kỳ Kinh** (靈棋經) 125 quẻ, đủ lời tượng, thơ, âm Hán Việt, ý và lời khuyên. Đã so bản lưu truyền với bản Tứ khố toàn thư, chỗ khác nhau ghi ở phần dị bản. Nút rút ngẫu nhiên gieo 12 quân cờ như cách cũ.
