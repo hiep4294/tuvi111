@@ -2,6 +2,14 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.87 — Thêm 708 di tích quốc gia (đình, đền, chùa, miếu, phủ)
+
+- Đối chiếu với “Danh sách Di tích quốc gia Việt Nam” trên Wikipedia tiếng Việt: danh sách có 943 mục là đình, đền, chùa, miếu, phủ, tháp, văn miếu; app trước đó có 207. Lô này thêm 708 mục còn thiếu (đình 278, đền 178, chùa 148, miếu 21, phủ 2, khác 81), tổng di tích 536 → 1244.
+- Mỗi mục ghi tên, nơi (tên xã, huyện cũ theo danh sách, kèm tỉnh mới), loại hình xếp hạng; mục nào có bài Wikipedia riêng thì thêm đường dẫn và vị được thờ. Tất cả ghi “Chưa xác minh” vì mới dựa vào một nguồn.
+- Tỉnh tăng nhiều: Ninh Bình, Hưng Yên, Phú Thọ, Bắc Ninh, Hải Phòng, Nghệ An, Hà Tĩnh, Quảng Trị (1 → 15), Thái Nguyên (1 → 10), Cà Mau (3 → 11).
+- Bỏ qua: nhà thờ Công giáo và nhà thờ họ, từ đường, lăng mộ riêng, phủ đường (công sở), đền thờ Chủ tịch Hồ Chí Minh, 16 mục đã có trong app dưới tên khác.
+- File dữ liệu mở rộng chuyển sang mỗi mục một dòng; chỉ tải khi mở thẻ Đình đền chùa (khoảng 120 KB nén).
+
 ## v1.86 — Thêm di tích cho 5 tỉnh còn trống và 78 lễ hội
 
 - Thêm 20 di tích, có mục đầu tiên cho Cao Bằng, Tuyên Quang, Điện Biên, Lai Châu, Gia Lai; thêm chùa, tháp Chăm ở Gia Lai và hai tháp cổ ở Sơn La.
