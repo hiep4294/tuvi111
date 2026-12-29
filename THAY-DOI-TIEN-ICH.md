@@ -4,7 +4,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 
 ## v2.26 — Thêm tư liệu cho di tích cấp tỉnh
 
-- Thêm 4 nơi cấp tỉnh (Hưng Yên, Thái Bình cũ) và bổ sung thần thờ, sự tích, ngày hội cho 36 nơi chỉ có tên (Hà Nội, Hà Tĩnh, Hưng Yên, Thái Nguyên, Hải Phòng, Lào Cai).
+- Thêm 4 nơi cấp tỉnh ở Hà Tĩnh và bổ sung thần thờ, sự tích, ngày hội cho 36 nơi chỉ có tên (Hà Nội, Hà Tĩnh, Hưng Yên, Thái Nguyên, Hải Phòng, Lào Cai).
 - Mọi mục mới vẫn ghi Chưa xác minh, kèm bài báo nguồn.
 
 ## v2.25 — Thêm 17 di tích cấp tỉnh, đọc lại các bài còn treo
