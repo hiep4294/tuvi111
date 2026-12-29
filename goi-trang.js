@@ -2616,7 +2616,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "1.85";
+const WEB_VERSION = "1.86";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3561,7 +3561,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.85").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=1.86").catch(()=>{});
 });
 
 
@@ -6716,7 +6716,7 @@ try { (function () {
   const VAN_HAN = "van-han.js?v=1.0.133593874";
   const DU_LIEU_CO = "dinh-den-chua-co.js?v=1.0.94963783";
   const VAN_TE_CO = "van-te-co.js?v=1.0.253392592";
-  const DU_LIEU_MO_RONG = "dinh-den-chua-mo-rong.js?v=1.0.259020195";
+  const DU_LIEU_MO_RONG = "dinh-den-chua-mo-rong.js?v=1.0.223912769";
   const TIEN_ICH_3 = ["huyen-khong.js?v=1.0.266725316", "than-so-hoc.js?v=1.0.44855350", "tien-ich-3-ui.js?v=1.0.217209310"];
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {

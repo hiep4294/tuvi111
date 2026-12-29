@@ -8987,6 +8987,396 @@ var DINH_DEN_CHUA_MO_RONG = {
           "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_P%C3%A1c_M%C3%B2ng"
         }
       ]
+    },
+    {
+      "ma": "chua-bo-de-hoai-nhon",
+      "ten": "Chùa Bồ Đề (Hoài Nhơn)",
+      "loai": "chua",
+      "noi": "Khu phố Ngọc Sơn Bắc, phường Hoài Nhơn, Gia Lai",
+      "tho": [
+        "Bà Cao Thị Nguyên, vợ Đào Duy Từ (theo lời truyền)"
+      ],
+      "lichSu": "Chùa nhỏ, tên lấy theo xã Bồ Đề xưa thuộc phủ Hoài Nhơn; trên chấn thủy có biển chữ Hán Bồ Đề Tự.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Chùa Bồ Đề (Hoài Nhơn)",
+          "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_B%E1%BB%93_%C4%90%E1%BB%81_(Ho%C3%A0i_Nh%C6%A1n)"
+        }
+      ]
+    },
+    {
+      "ma": "chua-hang-binh-dinh",
+      "ten": "Chùa Hang (Thiên Sanh Thạch tự)",
+      "loai": "chua",
+      "noi": "Thôn Hội Khánh, xã Phù Mỹ Tây, Gia Lai",
+      "tho": [
+        "Phật"
+      ],
+      "lichSu": "Chùa ở lưng chừng núi Chùa (Lý Thạch), hình thành từ hang đá. Theo trụ trì, chùa khai sơn năm 1613 thời chúa Nguyễn Phúc Nguyên.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Chùa Hang (Bình Định)",
+          "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Hang_(B%C3%ACnh_%C4%90%E1%BB%8Bnh)"
+        }
+      ]
+    },
+    {
+      "ma": "chua-linh-phong-binh-dinh",
+      "ten": "Chùa Linh Phong (chùa Ông Núi)",
+      "loai": "chua",
+      "noi": "Gia Lai (Bình Định cũ)",
+      "tho": [
+        "Phật"
+      ],
+      "lichSu": "Linh Phong Thiền Tự, cổ tự danh tiếng. Năm 1897 vua Thành Thái cấp bạc trùng tu theo lời mẹ.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Chùa Linh Phong (Bình Định)",
+          "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Linh_Phong_(B%C3%ACnh_%C4%90%E1%BB%8Bnh)"
+        }
+      ]
+    },
+    {
+      "ma": "chua-minh-thanh-pleiku",
+      "ten": "Chùa Minh Thành",
+      "loai": "chua",
+      "noi": "348 Nguyễn Viết Xuân, phường Hội Phú, Gia Lai",
+      "tho": [
+        "Phật"
+      ],
+      "lichSu": "Chùa dựng năm 1964, cách trung tâm Pleiku khoảng 2 km, kiến trúc pha phong cách Lý, Trần với chùa Nhật Bản.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Chùa Minh Thành (Pleiku)",
+          "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Minh_Th%C3%A0nh_(Pleiku)"
+        }
+      ]
+    },
+    {
+      "ma": "thap-banh-it",
+      "ten": "Tháp Bánh Ít (tháp Bạc)",
+      "loai": "khac",
+      "noi": "Thôn Đại Lộc, xã Tuy Phước Bắc, Gia Lai",
+      "tho": [],
+      "lichSu": "Cụm tháp Chăm Pa trên đồi, phong cách chuyển tiếp từ Mỹ Sơn A1 sang phong cách Bình Định.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Tháp Bánh Ít",
+          "url": "https://vi.wikipedia.org/wiki/Th%C3%A1p_B%C3%A1nh_%C3%8Dt"
+        }
+      ]
+    },
+    {
+      "ma": "thap-doi-quy-nhon",
+      "ten": "Tháp Đôi (tháp Hưng Thạnh)",
+      "loai": "khac",
+      "noi": "Phường Quy Nhơn, Gia Lai",
+      "tho": [],
+      "lichSu": "Hai tháp Chăm Pa đứng cạnh nhau, tháp bắc và tháp nam.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Tháp Đôi",
+          "url": "https://vi.wikipedia.org/wiki/Th%C3%A1p_%C4%90%C3%B4i"
+        }
+      ]
+    },
+    {
+      "ma": "thap-duong-long",
+      "ten": "Tháp Dương Long",
+      "loai": "khac",
+      "noi": "Xã Bình An, Gia Lai",
+      "tho": [],
+      "lichSu": "Ba tháp Chăm thẳng hàng trên gò cao, dựng cuối thế kỷ XII; tháp giữa cao 39 m, hai tháp bên 32 m, có ảnh hưởng kiến trúc Khmer.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Tháp Dương Long",
+          "url": "https://vi.wikipedia.org/wiki/Th%C3%A1p_D%C6%B0%C6%A1ng_Long"
+        }
+      ]
+    },
+    {
+      "ma": "thap-canh-tien",
+      "ten": "Tháp Cánh Tiên (tháp Đồng)",
+      "loai": "khac",
+      "noi": "Phường An Nhơn, Gia Lai",
+      "tho": [],
+      "lichSu": "Tháp Chăm Pa ở giữa thành Đồ Bàn xưa.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Tháp Cánh Tiên",
+          "url": "https://vi.wikipedia.org/wiki/Th%C3%A1p_C%C3%A1nh_Ti%C3%AAn"
+        }
+      ]
+    },
+    {
+      "ma": "thap-thu-thien",
+      "ten": "Tháp Thủ Thiện",
+      "loai": "khac",
+      "noi": "Làng Thủ Thiện, xã Tây Sơn, Gia Lai",
+      "tho": [],
+      "lichSu": "Tháp cổ Chăm Pa bên bờ nam sông Côn.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Tháp Thủ Thiện",
+          "url": "https://vi.wikipedia.org/wiki/Th%C3%A1p_Th%E1%BB%A7_Thi%E1%BB%87n"
+        }
+      ]
+    },
+    {
+      "ma": "thap-binh-lam",
+      "ten": "Tháp Bình Lâm",
+      "loai": "khac",
+      "noi": "Thôn Bình Lâm, xã Tuy Phước Đông, Gia Lai",
+      "tho": [],
+      "lichSu": "Tháp cổ Chăm Pa hiếm hoi nằm giữa đồng bằng, giữa khu dân cư chứ không trên đồi.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Tháp Bình Lâm",
+          "url": "https://vi.wikipedia.org/wiki/Th%C3%A1p_B%C3%ACnh_L%C3%A2m"
+        }
+      ]
+    },
+    {
+      "ma": "thap-phu-loc",
+      "ten": "Tháp Phú Lốc (tháp Vàng)",
+      "loai": "khac",
+      "noi": "Làng Phú Thành, phường An Nhơn Bắc, Gia Lai",
+      "tho": [],
+      "lichSu": "Tháp Chăm Pa phong cách Bình Định, chịu một phần ảnh hưởng kiến trúc Angkor.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Tháp Phú Lốc",
+          "url": "https://vi.wikipedia.org/wiki/Th%C3%A1p_Ph%C3%BA_L%E1%BB%91c"
+        }
+      ]
+    },
+    {
+      "ma": "thap-muong-bam",
+      "ten": "Tháp Mường Bám (Thạt Bản Lào)",
+      "loai": "khac",
+      "noi": "Bản Lào, xã Mường Bám, Sơn La",
+      "tho": [],
+      "lichSu": "Di tích kiến trúc nghệ thuật, xếp hạng di tích lịch sử quốc gia năm 2012.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Tháp Mường Bám",
+          "url": "https://vi.wikipedia.org/wiki/Th%C3%A1p_M%C6%B0%E1%BB%9Dng_B%C3%A1m"
+        }
+      ]
+    },
+    {
+      "ma": "thap-muong-va",
+      "ten": "Tháp Mường Và",
+      "loai": "khac",
+      "noi": "Bản Mường Và, xã Sốp Cộp, Sơn La",
+      "tho": [
+        "Phật"
+      ],
+      "lichSu": "Tháp cổ dựng thế kỷ XVII cùng chùa làm nơi dân lễ Phật, nghe kinh; di tích lịch sử quốc gia năm 1998.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Tháp Mường Và",
+          "url": "https://vi.wikipedia.org/wiki/Th%C3%A1p_M%C6%B0%E1%BB%9Dng_V%C3%A0"
+        }
+      ]
+    },
+    {
+      "ma": "chua-ha-giang-dong-trieu",
+      "ten": "Chùa Hà Giang (Hà Nguyên tự)",
+      "loai": "chua",
+      "noi": "Làng Hà Lôi, phường Đông Triều, Quảng Ninh",
+      "tho": [
+        "Phật",
+        "Bốn vị thành hoàng làng Hà Lôi thời Trần"
+      ],
+      "lichSu": "Còn gọi là chùa Hà Lôi. Ngoài Phật còn thờ Trần triều Bảo Huệ Quốc mẫu, Bảo Từ Hoàng Thái Hậu, Văn Huệ Thái trưởng Công chúa, Thượng Trân Công chúa. Là di tích được kiểm kê.",
+      "truyenThuyet": "",
+      "leHoi": "",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Chùa Hà Giang",
+          "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_H%C3%A0_Giang"
+        }
+      ]
+    },
+    {
+      "ma": "den-thuong-tuyen-quang",
+      "ten": "Đền Thượng (Tuyên Quang)",
+      "loai": "den",
+      "noi": "Phường Nông Tiến, Tuyên Quang",
+      "tho": [
+        "Thánh Mẫu"
+      ],
+      "lichSu": "Di tích xếp hạng quốc gia (Quyết định 2250/QĐ-BVHTTDL). Một trong ba đền của lễ hội rước Mẫu Tuyên Quang.",
+      "truyenThuyet": "",
+      "leHoi": "Lễ hội rước Mẫu: rước Mẫu từ đền Thượng và đền Ỷ La về đền Hạ hợp tế, rồi rước về lại.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt và báo, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đền Thượng",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_Th%C6%B0%E1%BB%A3ng"
+        },
+        {
+          "ten": "VOV: Độc đáo lễ hội rước Mẫu qua 3 ngôi đền thiêng ở Tuyên Quang",
+          "url": "https://vov.vn/van-hoa/di-san/doc-dao-le-hoi-ruoc-mau-qua-3-ngoi-den-thieng-o-tuyen-quang-post1160361.vov"
+        }
+      ]
+    },
+    {
+      "ma": "den-ha-tuyen-quang",
+      "ten": "Đền Hạ (Tuyên Quang)",
+      "loai": "den",
+      "noi": "Tuyên Quang",
+      "tho": [
+        "Thánh Mẫu (gắn với tục thờ Mẫu Thoải)"
+      ],
+      "lichSu": "Nơi hợp tế chính của lễ hội rước Mẫu Tuyên Quang, lễ hội được dân khôi phục từ năm 2007.",
+      "truyenThuyet": "",
+      "leHoi": "Lễ hội rước Mẫu mùa xuân; năm 2025 diễn ra 9 đến 15 tháng 3 dương lịch.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào báo, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "VOV: Độc đáo lễ hội rước Mẫu qua 3 ngôi đền thiêng ở Tuyên Quang",
+          "url": "https://vov.vn/van-hoa/di-san/doc-dao-le-hoi-ruoc-mau-qua-3-ngoi-den-thieng-o-tuyen-quang-post1160361.vov"
+        }
+      ]
+    },
+    {
+      "ma": "den-y-la-tuyen-quang",
+      "ten": "Đền Ỷ La",
+      "loai": "den",
+      "noi": "Tuyên Quang",
+      "tho": [
+        "Thánh Mẫu"
+      ],
+      "lichSu": "Một trong ba đền của lễ hội rước Mẫu Tuyên Quang; Mẫu được rước từ đây về đền Hạ hợp tế rồi rước về.",
+      "truyenThuyet": "",
+      "leHoi": "Lễ hội rước Mẫu mùa xuân.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào báo, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "VOV: Độc đáo lễ hội rước Mẫu qua 3 ngôi đền thiêng ở Tuyên Quang",
+          "url": "https://vov.vn/van-hoa/di-san/doc-dao-le-hoi-ruoc-mau-qua-3-ngoi-den-thieng-o-tuyen-quang-post1160361.vov"
+        }
+      ]
+    },
+    {
+      "ma": "den-ky-sam",
+      "ten": "Đền Kỳ Sầm",
+      "loai": "den",
+      "noi": "Cao Bằng",
+      "tho": [
+        "Tướng Nùng Trí Cao"
+      ],
+      "lichSu": "Đền thờ Nùng Trí Cao ở Cao Bằng; lễ hội đền Kỳ Sầm là một trong các lễ hội mùa xuân lớn của tỉnh.",
+      "truyenThuyet": "",
+      "leHoi": "Lễ hội đền Kỳ Sầm tôn vinh tướng Nùng Trí Cao, vào mùa xuân.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào báo, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Viet Nam News: Festivals in full bloom: Cao Bằng turns tradition into tourism appeal",
+          "url": "https://vietnamnews.vn/life-style/1779384/festivals-in-full-bloom-cao-bang-turns-tradition-into-tourism-appeal.html"
+        }
+      ]
+    },
+    {
+      "ma": "den-hoang-cong-chat",
+      "ten": "Đền thờ Hoàng Công Chất (Thành Bản Phủ)",
+      "loai": "den",
+      "noi": "Điện Biên",
+      "tho": [
+        "Thủ lĩnh Hoàng Công Chất",
+        "Tướng Ngải, tướng Khanh"
+      ],
+      "lichSu": "Di tích lịch sử Thành Bản Phủ có đền thờ Hoàng Công Chất, xếp hạng di tích quốc gia năm 1981.",
+      "truyenThuyet": "",
+      "leHoi": "Lễ hội Thành Bản Phủ ngày 24, 25 tháng 2 âm lịch: dâng lễ, rước kiệu, rước trống khai hội.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào báo, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Báo Nhân Dân: Điện Biên long trọng tổ chức Lễ hội Thành Bản Phủ",
+          "url": "https://nhandan.vn/post-802763.html"
+        }
+      ]
+    },
+    {
+      "ma": "den-le-thai-to-lai-chau",
+      "ten": "Đền thờ Vua Lê Thái Tổ (Lai Châu)",
+      "loai": "den",
+      "noi": "Xã Lê Lợi, Nậm Nhùn cũ, Lai Châu",
+      "tho": [
+        "Vua Lê Thái Tổ (Lê Lợi)"
+      ],
+      "lichSu": "Đền gần bia Lê Lợi trên vách đá Pú Huổi Chỏ bờ bắc sông Đà, nơi vua khắc bài văn tháng Chạp năm Tân Hợi (1431) sau khi bình định Tây Bắc. Bia và đền đều là di tích lịch sử quốc gia.",
+      "truyenThuyet": "",
+      "leHoi": "Dân thường đến cầu sức khỏe, an khang dịp năm mới.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào báo, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Báo Lai Châu: Về với Đền thờ Vua Lê Thái Tổ, hành trình tri ân cội nguồn",
+          "url": "https://baolaichau.vn/van-hoa/ve-voi-den-tho-vua-le-thai-to-hanh-trinh-tri-an-coi-nguon"
+        }
+      ]
     }
   ],
   "than": [
@@ -10298,6 +10688,1176 @@ var DINH_DEN_CHUA_MO_RONG = {
         {
           "ten": "Wikipedia tiếng Việt: Tết Trung thu",
           "url": "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Trung_thu"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-dam-trau-ba-na",
+      "ten": "Lễ hội đâm trâu (Tây Nguyên)",
+      "noi": "Các buôn làng Ba Na, Cor, Gia Rai, Lạch ở Tây Nguyên",
+      "thoiGian": "Sau mùa màng, khi mừng chiến thắng hay sự kiện lớn của buôn.",
+      "ke": "Lễ tế thần linh và người có công lập làng; con trâu là vật hiến tế để cầu buôn làng khỏe mạnh, ấm no.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội đâm trâu (người Ba Na)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_%C4%91%C3%A2m_tr%C3%A2u_(ng%C6%B0%E1%BB%9Di_Ba_Na)"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-kate",
+      "ten": "Lễ hội Katé",
+      "noi": "Các đền tháp Chăm ở Nam Trung Bộ",
+      "thoiGian": "Ngày 1 tháng 7 lịch Chăm (khoảng cuối tháng 9 đến cuối tháng 10 dương lịch).",
+      "ke": "Lễ tưởng nhớ người đã khuất và các anh hùng được người Chăm tôn làm thần; dân tụ về đền tháp, có múa nhạc dân gian.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Katé",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Kat%C3%A9"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-cau-mua-dao",
+      "ten": "Lễ cầu mùa (người Dao Tuyển)",
+      "noi": "Vùng người Dao Tuyển",
+      "thoiGian": "",
+      "ke": "Lễ cầu mùa của cộng đồng, không cầu kỳ nhưng nặng yếu tố tâm linh.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Cầu mùa (người Dao)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_C%E1%BA%A7u_m%C3%B9a_(ng%C6%B0%E1%BB%9Di_Dao)"
+        }
+      ]
+    },
+    {
+      "ma": "le-cung-than-rung",
+      "ten": "Lễ cúng thần rừng",
+      "noi": "Miền núi phía Bắc (Pu Péo, Nùng, Giáy, Hà Nhì)",
+      "thoiGian": "Có nơi cúng rừng đầu bản ngày 30 tháng Giêng và rừng cấm giữa đồng ngày 2 tháng 7 âm lịch.",
+      "ke": "Lễ thờ thần rừng, thần núi, thần suối theo tín ngưỡng sùng bái tự nhiên; nhiều nơi là di sản phi vật thể quốc gia.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội cúng thần rừng",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_c%C3%BAng_th%E1%BA%A7n_r%E1%BB%ABng"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-ramuwan",
+      "ten": "Lễ Ramưwan",
+      "noi": "Người Chăm Bà ni ở Nam Trung Bộ",
+      "thoiGian": "",
+      "ke": "Lễ lớn của người Chăm Bà ni, được ví như Tết.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Ramưwan",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Ram%C6%B0wan"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-mua-xuan-ede",
+      "ten": "Lễ hội mùa xuân, mừng lúa mới (người Ê Đê)",
+      "noi": "Tây Nguyên",
+      "thoiGian": "Sau mùa gặt, đón năm mới.",
+      "ke": "Rước hồn lúa về nhà, ăn cơm mới tạ ơn trời đất, thần lúa, tổ tiên và cầu mùa sau đầy kho.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Mùa xuân (người Êđê)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_M%C3%B9a_xu%C3%A2n_(ng%C6%B0%E1%BB%9Di_%C3%8A%C4%91%C3%AA)"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-roya-phik-trok",
+      "ten": "Lễ Roya Phik Trok",
+      "noi": "Người Chăm",
+      "thoiGian": "Sau tháng nhịn ăn.",
+      "ke": "Tết của người Chăm mừng kết thúc tháng nhịn ăn.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Roya Phik Trok",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Roya_Phik_Trok"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-cau-mua-cham-hroi",
+      "ten": "Lễ cầu mưa (người Chăm H'roi)",
+      "noi": "Vân Canh, Gia Lai (Bình Định cũ)",
+      "thoiGian": "Đầu tháng 2 âm lịch hằng năm, sau Tết.",
+      "ke": "Hạn thì gọi lễ cầu mưa, có mưa thì gọi lễ mừng mưa; cúng khấn thần linh để được trợ giúp.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội cầu mưa (người Chăm)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_c%E1%BA%A7u_m%C6%B0a_(ng%C6%B0%E1%BB%9Di_Ch%C4%83m)"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-puh-ho-drih",
+      "ten": "Lễ Puh Hơ Drih (người Ba Na)",
+      "noi": "Vùng người Ba Na",
+      "thoiGian": "",
+      "ke": "Lễ cầu an: cầu mưa thuận gió hòa, mùa màng bội thu, xua tà ma, dịch bệnh.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Puh Hơ Drih",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Puh_H%C6%A1_Drih"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-gau-tao",
+      "ten": "Lễ hội Gầu tào (người H'Mông)",
+      "noi": "Vùng người H'Mông",
+      "thoiGian": "Từ mồng 1 đến 15 tháng Giêng.",
+      "ke": "Gia chủ mở hội theo lời thầy cúng để cầu phúc (cầu con) hoặc cầu mệnh (khi ốm đau, làm ăn sa sút).",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội gầu tào",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_g%E1%BA%A7u_t%C3%A0o"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-nhay-lua-dao",
+      "ten": "Lễ hội nhảy lửa (người Dao đỏ)",
+      "noi": "Tuyên Quang",
+      "thoiGian": "Mồng 2 đến mồng 5 tháng Giêng âm lịch.",
+      "ke": "Hội khai xuân của người Dao đỏ, người đi xa trở về dự.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội nhảy lửa (người Dao)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_nh%E1%BA%A3y_l%E1%BB%ADa_(ng%C6%B0%E1%BB%9Di_Dao)"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-thap-ba-po-nagar",
+      "ten": "Lễ hội Tháp Bà Po Nagar",
+      "noi": "Tháp Po Nagar, phường Bắc Nha Trang, Khánh Hòa",
+      "thoiGian": "20 đến 23 tháng 3 âm lịch.",
+      "ke": "Lễ hội dân gian lớn nhất Khánh Hòa, tưởng nhớ nữ thần Yang Po Inư Nagar.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội tháp Bà Po Nagar",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_th%C3%A1p_B%C3%A0_Po_Nagar"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-nao-cong",
+      "ten": "Lễ hội Nào cống",
+      "noi": "Thung lũng Mường Hoa, Sa Pa, Lào Cai",
+      "thoiGian": "Ngày Thìn tháng 6 âm lịch.",
+      "ke": "Lễ chung của người H'Mông, Dao, Giáy, tổ chức ở miếu đầu cầu treo sang làng Tả Van Giáy.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội nào cống",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_n%C3%A0o_c%E1%BB%91ng"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-ko-pan",
+      "ten": "Lễ Kơ Pan (người Ê Đê)",
+      "noi": "Tây Nguyên",
+      "thoiGian": "",
+      "ke": "Lễ gắn với ghế Kơ Pan, biểu tượng giàu có của gia đình và niềm tự hào của buôn.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Kơ Pan",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_K%C6%A1_Pan"
+        }
+      ]
+    },
+    {
+      "ma": "le-lap-tich-dao",
+      "ten": "Lễ lập tịch (người Dao Họ)",
+      "noi": "Bản Khe Mụ, Lào Cai",
+      "thoiGian": "",
+      "ke": "Lễ trưởng thành của nam giới, được cộng đồng và thần linh công nhận là thành viên chính thức.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội lập tịch (người Dao)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_l%E1%BA%ADp_t%E1%BB%8Bch_(ng%C6%B0%E1%BB%9Di_Dao)"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-roong-pooc",
+      "ten": "Lễ hội Roóng poọc (người Giáy)",
+      "noi": "Sa Pa, Lào Cai",
+      "thoiGian": "",
+      "ke": "Lễ xuống đồng cầu mùa bội thu, người yên vật thịnh.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội roóng poọc",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_ro%C3%B3ng_po%E1%BB%8Dc"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-sayangva",
+      "ten": "Lễ Sayangva (người Chơ Ro)",
+      "noi": "Vùng người Chơ Ro",
+      "thoiGian": "",
+      "ke": "Lễ hội dân gian nặng tâm linh, nay nhiều nét đã mai một.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Sayangva",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Sayangva"
+        }
+      ]
+    },
+    {
+      "ma": "le-cung-ban-cong",
+      "ten": "Lễ cúng bản (người Cống)",
+      "noi": "Điện Biên",
+      "thoiGian": "Tháng 3 âm lịch hằng năm.",
+      "ke": "Lễ cầu mùa màng tốt tươi, sâu bọ chim chóc không phá hoại.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Cúng bản",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_C%C3%BAng_b%E1%BA%A3n"
+        }
+      ]
+    },
+    {
+      "ma": "le-tet-nhay-dao",
+      "ten": "Lễ tết nhảy (người Dao Quần Chẹt)",
+      "noi": "Vùng người Dao Quần Chẹt",
+      "thoiGian": "Đầu năm mới.",
+      "ke": "Lễ tạ tổ tiên, khấn trời đất, thần linh giải trừ rủi ro và xin may mắn cho năm mới.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội tết nhảy",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_t%E1%BA%BFt_nh%E1%BA%A3y"
+        }
+      ]
+    },
+    {
+      "ma": "le-mo-cua-thap-cham",
+      "ten": "Lễ mở cửa tháp (Chăm)",
+      "noi": "Đền tháp Chăm Nam Trung Bộ",
+      "thoiGian": "Đầu năm lễ.",
+      "ke": "Lễ Pơ Bang Yang mở đầu năm cúng tế đền tháp, xin thần cho mưa thuận gió hòa, được phép đắp đập, gieo cày.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ mở cửa tháp (Chăm)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_m%E1%BB%9F_c%E1%BB%ADa_th%C3%A1p_(Ch%C4%83m)"
+        }
+      ]
+    },
+    {
+      "ma": "le-ok-om-bok",
+      "ten": "Lễ Ok Om Bok (cúng trăng)",
+      "noi": "Người Khmer Nam Bộ",
+      "thoiGian": "Khoảng rằm tháng 10 âm lịch.",
+      "ke": "Lễ cúng thần Mặt Trăng khi xong vụ mùa; người lớn đút cốm dẹp cho trẻ và ước nguyện điều lành.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Ok om bok",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Ok_om_bok"
+        }
+      ]
+    },
+    {
+      "ma": "le-chol-chnam-thmay",
+      "ten": "Tết Chôl Chnăm Thmây",
+      "noi": "Người Khmer Nam Bộ",
+      "thoiGian": "Khoảng giữa tháng 4 dương lịch (tháng 3 âm lịch).",
+      "ke": "Tết năm mới của người Khmer; tin rằng mỗi năm có một vị thần Têvôđa xuống trông nom con người.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Chol Chnam Thmay",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Chol_Chnam_Thmay"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-mah-gro",
+      "ten": "Lễ Mah Grợ (người Khơ Mú)",
+      "noi": "Vùng người Khơ Mú",
+      "thoiGian": "",
+      "ke": "Lễ tổng kết mùa vụ và mở đầu vụ mới; điệu múa Vêlr Guông giữ vai trò chính.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Mah Grợ",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Mah_Gr%E1%BB%A3"
+        }
+      ]
+    },
+    {
+      "ma": "le-nghinh-ong-quan-thanh-phan-thiet",
+      "ten": "Lễ hội Nghinh Ông Quan Thánh Đế Quân",
+      "noi": "Phan Thiết, Lâm Đồng",
+      "thoiGian": "Quanh rằm tháng 7 âm lịch, vào các năm chẵn.",
+      "ke": "Lễ của người Hoa, lập đàn cúng thần linh và rước Quan Công đi khắp phố, cầu quốc thái dân an.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Nghinh Ông Quan Thánh Đế Quân",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Nghinh_%C3%94ng_Quan_Th%C3%A1nh_%C4%90%E1%BA%BF_Qu%C3%A2n"
+        }
+      ]
+    },
+    {
+      "ma": "le-xip-xi",
+      "ten": "Tết Xíp xí (người Thái, người Kháng)",
+      "noi": "Tây Bắc",
+      "thoiGian": "Tháng 7 âm lịch.",
+      "ke": "Lễ tưởng nhớ tổ tiên và người khai mường lập bản, giống rằm tháng 7 của người Kinh.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Xíp xí",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_X%C3%ADp_x%C3%AD"
+        }
+      ]
+    },
+    {
+      "ma": "le-sene-dolta",
+      "ten": "Lễ Sene Dolta (cúng ông bà)",
+      "noi": "Người Khmer Nam Bộ",
+      "thoiGian": "29 tháng 8 đến mùng 1 tháng 9 âm lịch.",
+      "ke": "Lễ lớn nhất năm của người Khmer, tưởng nhớ ông bà cha mẹ, giống lễ Vu Lan.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Sene Dolta",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Sene_Dolta"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-dua-bo-bay-nui",
+      "ten": "Lễ hội đua bò Bảy Núi",
+      "noi": "Vùng Bảy Núi, An Giang",
+      "thoiGian": "Cùng lễ Sene Dolta, 29 tháng 8 đến mùng 1 tháng 9 âm lịch.",
+      "ke": "Đua bò kéo bừa truyền thống của người Khmer.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội đua bò Bảy Núi",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_%C4%91ua_b%C3%B2_B%E1%BA%A3y_N%C3%BAi"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-poon-poong",
+      "ten": "Lễ hội Pôồn Pôông (người Mường)",
+      "noi": "Xã Cao Ngọc, Thanh Hóa",
+      "thoiGian": "Rằm tháng Giêng và rằm tháng 7 âm lịch.",
+      "ke": "Hội chơi hoa, vừa là dân ca nghi lễ cầu phúc vừa giao duyên; di sản phi vật thể quốc gia năm 2016.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Pôồn Pôông",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_P%C3%B4%E1%BB%93n_P%C3%B4%C3%B4ng"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-dam-duong",
+      "ten": "Lễ hội Đâm đuống (người Mường)",
+      "noi": "Vùng người Mường",
+      "thoiGian": "",
+      "ke": "Giã gạo trong máng gõ thành nghi lễ có tổ chức và nghệ thuật.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Đâm đuống",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_%C4%90%C3%A2m_%C4%91u%E1%BB%91ng"
+        }
+      ]
+    },
+    {
+      "ma": "le-cau-mua-kho-mu",
+      "ten": "Lễ cầu mùa Pa Sưm (người Khơ Mú)",
+      "noi": "Nghệ An",
+      "thoiGian": "",
+      "ke": "Cầu trời đất, tổ tiên, thần linh cho nương rẫy bội thu.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Cầu mùa (người Khơ Mú)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_C%E1%BA%A7u_m%C3%B9a_(ng%C6%B0%E1%BB%9Di_Kh%C6%A1_M%C3%BA)"
+        }
+      ]
+    },
+    {
+      "ma": "le-cau-mua-lo-lo",
+      "ten": "Lễ cầu mưa (người Lô Lô)",
+      "noi": "Tuyên Quang",
+      "thoiGian": "Tháng 3 âm lịch, ngày 15, 17 hoặc 19.",
+      "ke": "Lễ cầu mưa truyền đời, cũng là dịp gặp gỡ, cầu may, trai gái giao duyên.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội cầu mưa (người Lô Lô)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_c%E1%BA%A7u_m%C6%B0a_(ng%C6%B0%E1%BB%9Di_L%C3%B4_L%C3%B4)"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-dooc-moong",
+      "ten": "Lễ hội Đoọc moong (người Mường)",
+      "noi": "Vùng người Mường",
+      "thoiGian": "Ngày 6 tháng Giêng.",
+      "ke": "Hội đi săn thú rừng mở đầu mùa làm ăn sau Tết.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội đoọc moong",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_%C4%91o%E1%BB%8Dc_moong"
+        }
+      ]
+    },
+    {
+      "ma": "le-dai-phan",
+      "ten": "Lễ Đại phan (người Sán Dìu)",
+      "noi": "Vùng người Sán Dìu, Hoa, Ngái",
+      "thoiGian": "",
+      "ke": "Lễ cầu an, cầu mùa, xua tà ma dịch bệnh, có ca múa nhạc và nghi thức thờ cúng riêng.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Đại phan",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_%C4%90%E1%BA%A1i_phan"
+        }
+      ]
+    },
+    {
+      "ma": "le-dang-hoa-mang-la-ha",
+      "ten": "Lễ dâng hoa măng (người La Ha)",
+      "noi": "Vùng người La Ha",
+      "thoiGian": "",
+      "ke": "Lễ tri ân thầy lang chữa bệnh cho cộng đồng và truyền cách thờ cúng tổ tiên.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội dâng hoa măng (người La Ha)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_d%C3%A2ng_hoa_m%C4%83ng_(ng%C6%B0%E1%BB%9Di_La_Ha)"
+        }
+      ]
+    },
+    {
+      "ma": "le-xen-pang-a",
+      "ten": "Lễ Xen pang ả (người Kháng)",
+      "noi": "Vùng người Kháng",
+      "thoiGian": "",
+      "ke": "Lễ do thầy cúng Pa ả tổ chức cho bản.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội xen pang ả",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_xen_pang_%E1%BA%A3"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-ooc-po",
+      "ten": "Lễ hội Oóc Pò (người Nùng)",
+      "noi": "Vùng người Nùng",
+      "thoiGian": "Chính hội ngày 28 tháng 3 âm lịch.",
+      "ke": "Lễ ra đồi cầu mùa của người Nùng.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Oóc Pò",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_O%C3%B3c_P%C3%B2"
+        }
+      ]
+    },
+    {
+      "ma": "le-nhay-lua-pa-then",
+      "ten": "Lễ nhảy lửa (người Pà Thẻn)",
+      "noi": "Tuyên Quang",
+      "thoiGian": "Thường đi cùng lễ kéo chày, ngày 16 tháng 10 âm lịch.",
+      "ke": "Lễ tâm linh xua tà ma, bệnh tật; người nhảy qua đống lửa.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội nhảy lửa (người Pà Thẻn)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_nh%E1%BA%A3y_l%E1%BB%ADa_(ng%C6%B0%E1%BB%9Di_P%C3%A0_Th%E1%BA%BBn)"
+        }
+      ]
+    },
+    {
+      "ma": "le-trum-chan-ha-nhi",
+      "ten": "Lễ trùm chăn (người Hà Nhì đen)",
+      "noi": "Vùng người Hà Nhì",
+      "thoiGian": "",
+      "ke": "Lễ cúng thần gió, thần đất.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội trùm chăn",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_tr%C3%B9m_ch%C4%83n"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-cam-muong",
+      "ten": "Lễ hội Căm Mường (người Lự)",
+      "noi": "Lai Châu",
+      "thoiGian": "Mùng 3 tháng 3 âm lịch.",
+      "ke": "Dâng lễ cầu thần sông, núi, khe, suối, thần rồng cho bản no đủ, điều dữ đi xa.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Căm Mường",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_C%C4%83m_M%C6%B0%E1%BB%9Dng"
+        }
+      ]
+    },
+    {
+      "ma": "le-keo-chay-pa-then",
+      "ten": "Lễ kéo chày (người Pà Thẻn)",
+      "noi": "Tuyên Quang",
+      "thoiGian": "Ngày 16 tháng 10 âm lịch.",
+      "ke": "Lễ của người Pà Thẻn, đi kèm lễ nhảy lửa.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội kéo chày (người Pà Thẻn)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_k%C3%A9o_ch%C3%A0y_(ng%C6%B0%E1%BB%9Di_P%C3%A0_Th%E1%BA%BBn)"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-long-tong",
+      "ten": "Lễ hội Lồng tồng (xuống đồng)",
+      "noi": "Vùng người Tày",
+      "thoiGian": "Đầu xuân; ở Chiêm Hóa thường mùng 8 tháng Giêng.",
+      "ke": "Cầu trời cho mưa thuận gió hòa, mùa màng bội thu; tổ chức ở thửa ruộng tốt nhất.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Lồng tồng",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_L%E1%BB%93ng_t%E1%BB%93ng"
+        }
+      ]
+    },
+    {
+      "ma": "le-kin-pang-then",
+      "ten": "Lễ Kin pang then (người Thái)",
+      "noi": "Vùng người Thái",
+      "thoiGian": "Thường ngày 10 tháng 3 âm lịch.",
+      "ke": "Thầy mo cúng và gặp các con nuôi đã được chữa khỏi bệnh; mời các vị then xuống chung vui.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Kin pang then",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Kin_pang_then"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-hoa-ban",
+      "ten": "Lễ hội hoa ban (Xên Mường)",
+      "noi": "Tây Bắc",
+      "thoiGian": "Tháng 2 âm lịch, khi hoa ban nở.",
+      "ke": "Tri ân các vị nhân thần tiền bối, cầu bản mường no ấm, mưa thuận gió hòa.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội hoa ban",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_hoa_ban"
+        }
+      ]
+    },
+    {
+      "ma": "le-xen-ban-xen-muong",
+      "ten": "Lễ xên bản, xên mường (người Thái Đen)",
+      "noi": "Tây Bắc",
+      "thoiGian": "Ngày 5 tháng 2 âm lịch, trong một ngày.",
+      "ke": "Lễ cầu an, cúng người lập bản và thần linh khai mường.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội xên bản, xên mường",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_x%C3%AAn_b%E1%BA%A3n,_x%C3%AAn_m%C6%B0%E1%BB%9Dng"
+        }
+      ]
+    },
+    {
+      "ma": "le-cau-mua-thai-nghe-an",
+      "ten": "Lễ cơm mới (người Thái)",
+      "noi": "Miền tây Nghệ An",
+      "thoiGian": "",
+      "ke": "Lễ cầu mùa bày tỏ lòng kính với thần linh theo quan niệm người Thái.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Cầu mùa (người Thái)",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_C%E1%BA%A7u_m%C3%B9a_(ng%C6%B0%E1%BB%9Di_Th%C3%A1i)"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-dap-trong",
+      "ten": "Lễ hội đập trống (người Ma Coong)",
+      "noi": "Bố Trạch cũ, Quảng Trị",
+      "thoiGian": "Rằm và 16 tháng Giêng âm lịch.",
+      "ke": "Lễ mừng mùa trăng mới của người Ma Coong (Bru, Vân Kiều).",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội đập trống",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_%C4%91%E1%BA%ADp_tr%E1%BB%91ng"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-xoe-chieng",
+      "ten": "Lễ hội xòe chiêng (người Thái)",
+      "noi": "Vùng người Thái",
+      "thoiGian": "Dịp Tết, mồng 1 đến 15 tháng Giêng âm lịch.",
+      "ke": "Hội xòe đón xuân trên các bản.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội xòe chiêng",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_x%C3%B2e_chi%C3%AAng"
+        }
+      ]
+    },
+    {
+      "ma": "le-ka-pee-nau",
+      "ten": "Lễ Ká pêê nau (mừng lúa mới, người Cadong)",
+      "noi": "Đà Nẵng",
+      "thoiGian": "Khoảng tháng 9, tháng 10 âm lịch khi lúa nương chín.",
+      "ke": "Gia đình xin hội đồng già làng chọn ngày mở hội mừng vụ mùa no đủ.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Ká pêê nau",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_K%C3%A1_p%C3%AA%C3%AA_nau"
+        }
+      ]
+    },
+    {
+      "ma": "le-xang-khan",
+      "ten": "Lễ Xăng khan (người Thái)",
+      "noi": "Vùng người Thái",
+      "thoiGian": "3 hoặc 5 năm một lần, khoảng tháng 11 âm lịch.",
+      "ke": "Lễ tạ ơn của thầy mo với tổ tiên và các thầy đã truyền nghề chữa bệnh.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội xang khan",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_xang_khan"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-ma-ma",
+      "ten": "Lễ mạ ma (người Xinh Mun)",
+      "noi": "Sơn La",
+      "thoiGian": "",
+      "ke": "Lễ thể hiện phong tục, tín ngưỡng của người Xinh Mun.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội mạ ma",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_m%E1%BA%A1_ma"
+        }
+      ]
+    },
+    {
+      "ma": "le-ruoc-dat-ruoc-nuoc",
+      "ten": "Lễ rước Đất, rước Nước (người Tày)",
+      "noi": "Vùng người Tày",
+      "thoiGian": "11 đến 16 tháng Giêng âm lịch.",
+      "ke": "Cầu Mẹ Đất, Mẹ Nước cho đất màu mỡ, nguồn nước không cạn.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội rước Đất, rước Nước",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_r%C6%B0%E1%BB%9Bc_%C4%90%E1%BA%A5t,_r%C6%B0%E1%BB%9Bc_N%C6%B0%E1%BB%9Bc"
+        }
+      ]
+    },
+    {
+      "ma": "le-nang-hai",
+      "ten": "Lễ Nàng Hai (người Tày)",
+      "noi": "Việt Bắc",
+      "thoiGian": "Đêm trăng mùa thu; có nơi tổ chức tháng 3 âm lịch.",
+      "ke": "Mời Nàng Trăng xuống hạ giới giao lưu với người, hát lượn, bói mùa màng, duyên phận.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Nàng Hai",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_N%C3%A0ng_Hai"
+        }
+      ]
+    },
+    {
+      "ma": "hoi-lang-long-kham",
+      "ten": "Hội làng Long Khám",
+      "noi": "Làng Long Khám, xã Liên Bão, Bắc Ninh",
+      "thoiGian": "Mùng 7 đến 15 tháng 2 âm lịch.",
+      "ke": "Hội suy tôn Lý Phủ Quan thời Tiền Lý.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Hội làng Long Khám",
+          "url": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_l%C3%A0ng_Long_Kh%C3%A1m"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-na-nhem",
+      "ten": "Lễ hội Ná Nhèm",
+      "noi": "Xã Hưng Vũ, Lạng Sơn",
+      "thoiGian": "Rằm tháng Giêng âm lịch.",
+      "ke": "Lễ hội phồn thực, diễn lại chuyện đánh giặc; con cháu họ Mạc hô vạn tế Mạc Thái Tổ, Mạc Thái Tông.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Ná Nhèm",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_N%C3%A1_Nh%C3%A8m"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-den-nguyen-cong-tru",
+      "ten": "Lễ hội đền Nguyễn Công Trứ",
+      "noi": "Xã Quang Thiện, Ninh Bình",
+      "thoiGian": "14 đến 16 tháng 11 âm lịch.",
+      "ke": "Tưởng niệm Doanh điền sứ Nguyễn Công Trứ, người chiêu dân khai hoang lập huyện Kim Sơn, Tiền Hải.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội đền Nguyễn Công Trứ",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_%C4%91%E1%BB%81n_Nguy%E1%BB%85n_C%C3%B4ng_Tr%E1%BB%A9"
+        }
+      ]
+    },
+    {
+      "ma": "hoi-yen-dieu-tri-cung",
+      "ten": "Hội Yến Diêu Trì Cung (Cao Đài)",
+      "noi": "Báo Ân Từ, Tòa Thánh Tây Ninh",
+      "thoiGian": "Ngày 14, 15 tháng 8 âm lịch.",
+      "ke": "Đại lễ vía Đức Diêu Trì Kim Mẫu của đạo Cao Đài.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Hội Yến Diêu Trì Cung",
+          "url": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Y%E1%BA%BFn_Di%C3%AAu_Tr%C3%AC_Cung"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-nam-tri",
+      "ten": "Lễ hội Nam Trì (Bảo, Lang, Biền)",
+      "noi": "Làng Nam Trì, Hưng Yên",
+      "thoiGian": "Tháng 3 âm lịch.",
+      "ke": "Lễ tế ba vị Thượng đẳng phúc thần, thành hoàng thờ ở đền Nam Trì.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Nam Trì",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Nam_Tr%C3%AC"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-hoa-lu",
+      "ten": "Lễ hội Hoa Lư",
+      "noi": "Cố đô Hoa Lư, Ninh Bình",
+      "thoiGian": "6 đến 10 tháng 3 âm lịch.",
+      "ke": "Tôn vinh Đinh Bộ Lĩnh dựng kinh đô Hoa Lư, lập nước Đại Cồ Việt; di sản phi vật thể quốc gia.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Hoa Lư",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Hoa_L%C6%B0"
+        }
+      ]
+    },
+    {
+      "ma": "hoi-lim",
+      "ten": "Hội Lim",
+      "noi": "Phường Tiên Du, Bắc Ninh",
+      "thoiGian": "13 tháng Giêng.",
+      "ke": "Hội lớn vùng Kinh Bắc, nổi tiếng hát quan họ.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Hội Lim",
+          "url": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Lim"
+        }
+      ]
+    },
+    {
+      "ma": "hoi-giong",
+      "ten": "Hội Gióng (Phù Đổng, Sóc Sơn)",
+      "noi": "Đền Phù Đổng và đền Sóc, Hà Nội",
+      "thoiGian": "Hội Phù Đổng 6 đến 12 tháng 4 âm lịch.",
+      "ke": "Tưởng niệm Thánh Gióng; UNESCO ghi danh di sản phi vật thể của nhân loại.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Hội Gióng",
+          "url": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Gi%C3%B3ng"
+        }
+      ]
+    },
+    {
+      "ma": "le-khao-le-the-linh",
+      "ten": "Lễ khao lề thế lính Hoàng Sa",
+      "noi": "Âm Linh tự, đảo Lý Sơn, Quảng Ngãi",
+      "thoiGian": "Tháng 2, tháng 3 âm lịch.",
+      "ke": "Cầu an cho lính hải đội Hoàng Sa trước khi đi; đắp mộ gió cho người không trở về.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ khao lề thế lính",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_khao_l%E1%BB%81_th%E1%BA%BF_l%C3%ADnh"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-choi-trau-do-son",
+      "ten": "Lễ hội chọi trâu Đồ Sơn",
+      "noi": "Đồ Sơn, Hải Phòng",
+      "thoiGian": "Ngày 9 tháng 8 âm lịch.",
+      "ke": "Tập tục cổ của dân vạn chài, có rước kiệu thần; di sản phi vật thể quốc gia năm 2020.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội chọi trâu Đồ Sơn",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_ch%E1%BB%8Di_tr%C3%A2u_%C4%90%E1%BB%93_S%C6%A1n"
+        }
+      ]
+    },
+    {
+      "ma": "hoi-phet-hien-quan",
+      "ten": "Hội phết Hiền Quan",
+      "noi": "Xã Hiền Quan, Phú Thọ",
+      "thoiGian": "12 đến 13 tháng Giêng, chính hội ngày 13.",
+      "ke": "Tưởng nhớ hai thành hoàng Thiều Hoa công chúa và Mộc Trang đại vương; tranh phết đề cao tinh thần thượng võ.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Hội phết Hiền Quan",
+          "url": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_ph%E1%BA%BFt_Hi%E1%BB%81n_Quan"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-ruoc-banh-giay-ba-duong-noi",
+      "ten": "Hội rước bánh giầy (làng Bá)",
+      "noi": "Làng Bá Dương Nội, Hà Nội",
+      "thoiGian": "Mùng 3 Tết.",
+      "ke": "Tạ ơn thái phó Thiếu Khanh thời Hậu Lê có công sửa chùa, tậu ruộng cho dân.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội rước bánh giầy",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_r%C6%B0%E1%BB%9Bc_b%C3%A1nh_gi%E1%BA%A7y"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-chua-huong",
+      "ten": "Lễ hội chùa Hương",
+      "noi": "Hương Sơn, Mỹ Đức, Hà Nội",
+      "thoiGian": "Mùng 6 tháng Giêng đến hết tháng 3 âm lịch; đông nhất từ rằm tháng Giêng đến 18 tháng 2.",
+      "ke": "Hành hương về nơi tương truyền Quan Thế Âm ứng hiện tu hành.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội chùa Hương",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_ch%C3%B9a_H%C6%B0%C6%A1ng"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-tich-dien-doi-son",
+      "ten": "Lễ hội Tịch điền Đọi Sơn",
+      "noi": "Chân núi Đọi Sơn, phường Tiên Sơn, Ninh Bình",
+      "thoiGian": "Mùng 6, 7 tháng Giêng.",
+      "ke": "Lễ khuyến nông có từ thế kỷ X thời Lê Đại Hành, khôi phục từ năm 2009.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Tịch điền Đọi Sơn",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_T%E1%BB%8Bch_%C4%91i%E1%BB%81n_%C4%90%E1%BB%8Di_S%C6%A1n"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-bao-ban-non-khe",
+      "ten": "Lễ hội báo bản Nộn Khê",
+      "noi": "Làng Nộn Khê, xã Yên Từ, Ninh Bình",
+      "thoiGian": "14 tháng Giêng âm lịch.",
+      "ke": "Lễ hội làng truyền thống.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Báo bản làng Nộn Khê",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_B%C3%A1o_b%E1%BA%A3n_l%C3%A0ng_N%E1%BB%99n_Kh%C3%AA"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-choi-trau-bao-ha",
+      "ten": "Lễ hội chọi trâu Bảo Hà",
+      "noi": "Làng Lúc, xã Bảo Hà, Lào Cai",
+      "thoiGian": "Ngày Thìn đầu năm và 16 tháng 7 âm lịch (hội đền Bảo Hà).",
+      "ke": "Lễ cầu thịnh vượng có từ cuối thời Lê.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội chọi trâu Bảo Hà",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_ch%E1%BB%8Di_tr%C3%A2u_B%E1%BA%A3o_H%C3%A0"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-binh-da",
+      "ten": "Lễ hội Bình Đà",
+      "noi": "Làng Bình Đà, Hà Nội",
+      "thoiGian": "25 tháng 2 đến mùng 6 tháng 3 âm lịch.",
+      "ke": "Lễ ở đền Nội thờ Lạc Long Quân và đình Ngoại thờ Linh Lang Đại Vương; di sản phi vật thể quốc gia đầu tiên của Hà Nội.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Bình Đà",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_B%C3%ACnh_%C4%90%C3%A0"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-minh-the",
+      "ten": "Lễ hội Minh thề",
+      "noi": "Miếu thành hoàng, thôn Hòa Liễu, Hải Phòng",
+      "thoiGian": "14 tháng Giêng.",
+      "ke": "Hội thề trước thần không tham lam, giữ đạo lý; di sản văn hóa cấp quốc gia.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Minh thề",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Minh_th%E1%BB%81"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-trang-an",
+      "ten": "Lễ hội Tràng An",
+      "noi": "Tràng An, Ninh Bình",
+      "thoiGian": "Chính hội 18 tháng 3 âm lịch.",
+      "ke": "Tôn vinh các thần núi Quý Minh, Cao Sơn, Khổng Lồ trấn Hoa Lư tứ trấn và các tướng thời Đinh, Trần.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Tràng An",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Tr%C3%A0ng_An"
+        }
+      ]
+    },
+    {
+      "ma": "dai-le-via-duc-chi-ton",
+      "ten": "Đại lễ vía Đức Chí Tôn (Cao Đài)",
+      "noi": "Tòa Thánh Tây Ninh",
+      "thoiGian": "Mùng 9 tháng Giêng.",
+      "ke": "Một trong hai đại lễ lớn nhất năm của đạo Cao Đài.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Đại lễ vía Đức Chí Tôn",
+          "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A1i_l%E1%BB%85_v%C3%ADa_%C4%90%E1%BB%A9c_Ch%C3%AD_T%C3%B4n"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-dinh-chem",
+      "ten": "Lễ hội đình Chèm",
+      "noi": "Đình Chèm, Hà Nội",
+      "thoiGian": "14 đến 16 tháng 5 âm lịch.",
+      "ke": "Tưởng niệm Lý Ông Trọng (Đức Thánh Chèm), có rước nước sông Hồng, rước văn, mộc dục.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội đình Chèm",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_%C4%91%C3%ACnh_Ch%C3%A8m"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-nghinh-ong",
+      "ten": "Lễ hội Nghinh Ông (cầu ngư)",
+      "noi": "Ven biển từ Quảng Trị trở vào Nam",
+      "thoiGian": "",
+      "ke": "Lễ cúng cá Ông cầu biển lặng, ngư dân làm ăn may mắn.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội nghinh Ông",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_nghinh_%C3%94ng"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-banh-giay-banh-chung-sam-son",
+      "ten": "Lễ hội bánh giầy bánh chưng Sầm Sơn",
+      "noi": "Đền Độc Cước, Sầm Sơn, Thanh Hóa",
+      "thoiGian": "11 đến 13 tháng 5 âm lịch.",
+      "ke": "Tôn vinh tổ nghề dệt xúc và thần Độc Cước, cầu mưa thuận gió hòa.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội bánh giầy bánh chưng",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_b%C3%A1nh_gi%E1%BA%A7y_b%C3%A1nh_ch%C6%B0ng"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-thanh-tuyen",
+      "ten": "Lễ hội Thành Tuyên",
+      "noi": "Phường Minh Xuân, Tuyên Quang",
+      "thoiGian": "Tháng 8 âm lịch.",
+      "ke": "Hội Trung thu rước mô hình đèn lồng lớn quanh phố.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào Wikipedia tiếng Việt, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Wikipedia tiếng Việt: Lễ hội Thành Tuyên",
+          "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Th%C3%A0nh_Tuy%C3%AAn"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-ruoc-mau-tuyen-quang",
+      "ten": "Lễ hội rước Mẫu Tuyên Quang",
+      "noi": "Đền Hạ, đền Thượng, đền Ỷ La, Tuyên Quang",
+      "thoiGian": "Mùa xuân; năm 2025 diễn ra 9 đến 15 tháng 3 dương lịch.",
+      "ke": "Rước Mẫu từ đền Ỷ La và đền Thượng về đền Hạ hợp tế, dâng hương, dâng rượu, rồi lễ hoàn cung rước Mẫu về lại. Dân khôi phục lễ từ năm 2007.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào báo, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "VOV: Độc đáo lễ hội rước Mẫu qua 3 ngôi đền thiêng ở Tuyên Quang",
+          "url": "https://vov.vn/van-hoa/di-san/doc-dao-le-hoi-ruoc-mau-qua-3-ngoi-den-thieng-o-tuyen-quang-post1160361.vov"
+        }
+      ]
+    },
+    {
+      "ma": "le-hoi-thanh-ban-phu",
+      "ten": "Lễ hội Thành Bản Phủ",
+      "noi": "Thành Bản Phủ, Điện Biên",
+      "thoiGian": "24, 25 tháng 2 âm lịch.",
+      "ke": "Tưởng nhớ thủ lĩnh Hoàng Công Chất cùng tướng Ngải, tướng Khanh; dâng lễ, rước kiệu, rước trống khai hội.",
+      "khan": "",
+      "xacMinh": "Chưa xác minh: mới dựa vào báo, chưa đối chiếu với tư liệu của di tích.",
+      "nguon": [
+        {
+          "ten": "Báo Nhân Dân: Điện Biên long trọng tổ chức Lễ hội Thành Bản Phủ",
+          "url": "https://nhandan.vn/post-802763.html"
         }
       ]
     }
