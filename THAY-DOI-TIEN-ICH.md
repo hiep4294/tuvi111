@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.24 — Thêm 69 đình, đền, chùa, miếu cấp tỉnh ở 13 tỉnh
+
+- Thêm 69 nơi đã xếp hạng cấp tỉnh từ tin báo từng đợt: Hưng Yên 20, Cao Bằng 14, Hải Phòng 7, Gia Lai 7, Thái Nguyên 6, Lâm Đồng 4, Cà Mau 2, An Giang 2, Tây Ninh 2, TP.HCM 2, Huế, Sơn La, Đắk Lắk mỗi tỉnh 1.
+- Mỗi mục ghi năm, quyết định, thần thờ, ngày lễ khi báo có và ghi "Chưa xác minh" vì mới có một nguồn.
+
 ## v2.23 — Thêm 109 đình, đền, chùa, miếu cấp tỉnh ở Hà Nội, Huế, Thanh Hóa
 
 - Thêm 109 nơi đã xếp hạng cấp tỉnh hoặc cấp thành phố: Hà Nội 84 (ba đợt 2025–2026), Huế 8 (đợt 2026), Thanh Hóa 17 (đợt 2011), lấy từ tin báo về từng đợt xếp hạng.
