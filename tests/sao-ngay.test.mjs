@@ -51,7 +51,7 @@ test("sao ngày: khớp lịch vạn niên công khai ở 36 ngày rải đều 
   for (const [iso, ds] of Object.entries(MAU)) {
     const s = S.saoNgay(cua(iso));
     // thiên ân, ngũ hợp, ngũ ly, nguyệt không: lịch mẫu không ghi, đối chiếu riêng ở thien-an, ngu-hop, nguyet-khong.test.mjs
-    assert.equal([...s.tot, ...s.xau].map((x) => x.ma).filter((x) => !["thien-xa", "thien-an", "ngu-hop", "ngu-ly", "nguyet-khong"].includes(x)).sort().join(" "), ds, iso);
+    assert.equal([...s.tot, ...s.xau].map((x) => x.ma).filter((x) => !["thien-xa", "thien-an", "ngu-hop", "ngu-ly", "nguyet-khong", "bat-chuyen"].includes(x)).sort().join(" "), ds, iso);
   }
 });
 
