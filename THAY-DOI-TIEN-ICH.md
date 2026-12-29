@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.23 — Thêm 109 đình, đền, chùa, miếu cấp tỉnh ở Hà Nội, Huế, Thanh Hóa
+
+- Thêm 109 nơi đã xếp hạng cấp tỉnh hoặc cấp thành phố: Hà Nội 84 (ba đợt 2025–2026), Huế 8 (đợt 2026), Thanh Hóa 17 (đợt 2011), lấy từ tin báo về từng đợt xếp hạng.
+- Mỗi mục ghi năm, số quyết định khi báo có và ghi "Chưa xác minh" vì mới có một nguồn.
+
 ## v2.22 — Thêm 47 đình, đền, miếu, chùa cấp tỉnh từ báo tỉnh
 
 - Thêm 47 nơi đã được xếp hạng di tích cấp tỉnh ở Lào Cai (13), Hà Tĩnh (28), Quảng Ngãi (4), Gia Lai (1), Bắc Ninh (1), lấy từ các bài báo tỉnh đưa tin về từng đợt xếp hạng.
