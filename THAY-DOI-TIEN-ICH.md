@@ -2,6 +2,12 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.94 — Bổ sung vị thờ, sự tích, lễ hội cho 19 đền quốc gia theo báo
+
+- Tìm trên báo tỉnh, báo trung ương và trang địa phương cho các đền quốc gia chỉ có tên. 19 đền có bài nói đúng nơi và đã được bổ sung, như Đền Bắc Hà, Đền Cô Tân An, Đền Đông Cuông, Đền Nhược Sơn (Lào Cai), Đền Tam Giang Bạch Hạc, Đền Thính, Đền Ngô Miễn (Phú Thọ), Đền Lục Giáp (Thái Nguyên), Đền Quan Đại (Quảng Ninh), Đền Nghè, Đền Cao, Đền Sượt (Hải Phòng), Đền Mẫu, Đền Hét (Hưng Yên), Đền Hả, Đền Suối Mỡ (Bắc Ninh), Đền Lảnh Giang, Đền Trúc, Đền Thiên Trường (Ninh Bình).
+- Bỏ mục trùng “Đền Xà, ngã ba Xà” vì app đã có mục Đền Xà (Tam Giang) đầy đủ hơn. Tổng di tích 1736 → 1735.
+- Mỗi mục ghi nguồn báo bên cạnh danh sách di tích, vẫn để “Chưa xác minh”.
+
 ## v1.93 — Bổ sung vị thờ, sự tích, lễ hội cho 8 di tích theo báo
 
 - Thử tìm trên báo và trang địa phương cho 24 di tích quốc gia chỉ có tên, ở 14 tỉnh. 8 nơi có bài nói đúng nơi và đã được bổ sung: Đền Trung Đô (Lào Cai), Đền Pác Tạ (Tuyên Quang), Chùa Mỹ Cụ (Quảng Ninh), Chùa Dư Hàng (Hải Phòng), Chùa Tiêu (Bắc Ninh), Đền Vua Bà làng Diềm (Bắc Ninh), Bích Câu đạo quán (Hà Nội), Đền Rặm (Nghệ An).
