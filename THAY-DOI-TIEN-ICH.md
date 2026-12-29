@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.13 — Thêm tư liệu 9 di tích (Gia Bình, Từ Sơn, Mê Linh)
+
+- Đình Hương Vinh, Đông Bình, Phú Dư, Bảo Tháp, Mỹ Thôn; chùa Thiên Thư, chùa Ngọc Hoàng (Đại Lai); đình–đền–chùa Phù Lưu; chùa Trung Hậu. Nguồn: cổng thông tin Bắc Ninh (bản tiếng Anh), Thương hiệu và Công luận. Tất cả ghi "Chưa xác minh".
+- Đã tìm xong các di tích cấp thấp ở Hưng Hà, Đông Hưng, Kiến Xương, Gia Bình: phần lớn không có bài viết riêng.
+
 ## v2.12 — Điền thêm 16 chùa Hà Nội
 
 - Thêm tư liệu cho 16 chùa Hà Nội: Mật Dụng, Nền, Xã Đàn, Cót (Ngọc Quán), Bằng, Duệ Tú, Mỹ Quang, Phụng Thánh, Linh Ứng (Khâm Thiên), Diên Khánh, Đình Quán, Quán Tình, Ái Mộ, Hội Xá, Triều Khúc, Linh Tiên Quán. Nhiều mục chỉ có nguồn là trang tin quảng cáo của hãng xe Xanh SM, đã ghi rõ và để "Chưa xác minh".
