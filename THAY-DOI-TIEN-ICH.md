@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v1.80 (29/12/2026)
+
+- Lịch ngày tốt: thêm dòng **Loại ngày** cho biết ngày là Bảo nhật (can sinh chi), Nghĩa nhật (chi sinh can), Chế nhật (can khắc chi), Chuyên nhật (can chi cùng hành) hay Phạt nhật (chi khắc can), kèm việc sách ghi là hợp. Danh sách 60 ngày theo 欽定協紀辨方書 quyển 9 và 選擇要略, hai bản khớp. Không cộng vào điểm ngày.
+
 ## v1.79 (29/12/2026)
 
 - Sao ngày: thêm sao tốt **Nguyệt không** (can ngày theo tháng: Nhâm, Canh, Bính, Giáp lặp lại từ tháng giêng; tốt cho bàn mưu tính kế, dâng thư trình bày). Theo 欽定協紀辨方書 quyển 5 và 選擇要略, hai bản khớp.
