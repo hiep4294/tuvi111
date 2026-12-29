@@ -10,6 +10,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Thêm chùa Bảo Ninh Sùng Phúc, đền Bách Thần (Tuyên Quang).
 - Thêm đền thờ Vua Lê Lợi ở thành phố Lai Châu và chùa Linh Ứng; bổ sung chùa Linh Sơn.
 - Thêm đình Phú Câu, đình Đông Tác, đình Năng Tịnh, chùa Khánh Sơn (Phú Yên cũ); bổ sung miếu Ông - miếu Bà Cây Da.
+- Thêm chùa Triều Tôn và dấu tích chùa Thắng Quang (Sông Cầu).
 - Nguồn: báo Sơn La; ghi Chưa xác minh.
 
 ## v2.26 — Thêm tư liệu cho di tích cấp tỉnh
