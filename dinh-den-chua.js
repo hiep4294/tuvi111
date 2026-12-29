@@ -15,10 +15,11 @@
     return String(s ?? "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d");
   }
 
-  function gopDuLieu(data, co, moRong) {
+  // ds: các mục lấy từ danh sách di tích (dinh-den-chua-ds-*.js), chỉ là di tích.
+  function gopDuLieu(data, co, moRong, ds) {
     const gop = { ...data };
     for (const k of Object.keys(VE_MUC)) {
-      gop[k] = [...(data[k] || []), ...(co?.[k] || []), ...(moRong?.[k] || [])];
+      gop[k] = [...(data[k] || []), ...(co?.[k] || []), ...(moRong?.[k] || []), ...(k === "diTich" && Array.isArray(ds) ? ds : [])];
     }
     return gop;
   }
@@ -123,7 +124,7 @@
     if (!khung || !root.DinhDenChuaData || khung.dataset.bound) return;
     khung.dataset.bound = "1";
     const co = typeof DINH_DEN_CHUA_CO === "undefined" ? undefined : DINH_DEN_CHUA_CO;
-    const data = gopDuLieu(root.DinhDenChuaData, co, root.DINH_DEN_CHUA_MO_RONG);
+    const data = gopDuLieu(root.DinhDenChuaData, co, root.DINH_DEN_CHUA_MO_RONG, root.DINH_DEN_CHUA_DS);
     const theoMa = new Map(Object.values(VE_MUC).length && Object.keys(VE_MUC)
       .flatMap((k) => data[k].map((m) => [m.ma, { k, m }])));
 

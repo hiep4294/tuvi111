@@ -105,13 +105,13 @@ test("mở thẳng bằng link #vankhan= tải đủ cả phần phụ thuộc",
 test("mở thẳng bằng link #ditich= tải dữ liệu trước giao diện", async () => {
   const t = trangGia({ hash: "#ditich=tuc-le-mau" });
   await t.TL.tai("ditich");
-  assert.deepEqual(t.the, ["dinh-den-chua-data.js", tepCo, "dinh-den-chua-mo-rong.js", "dinh-den-chua.js"]);
+  assert.deepEqual(t.the, ["dinh-den-chua-data.js", tepCo, "dinh-den-chua-mo-rong.js", "dinh-den-chua-ds-bac.js", "dinh-den-chua-ds-trung.js", "dinh-den-chua-ds-nam.js", "dinh-den-chua.js"]);
 });
 
 test("thiếu dữ liệu cổ vẫn nạp giao diện với dữ liệu cũ", async () => {
   const t = trangGia({ loi: [tepCo] });
   assert.equal(await t.TL.tai("ditich"), true);
-  assert.deepEqual(t.the, ["dinh-den-chua-data.js", tepCo, "dinh-den-chua-mo-rong.js", "dinh-den-chua.js"]);
+  assert.deepEqual(t.the, ["dinh-den-chua-data.js", tepCo, "dinh-den-chua-mo-rong.js", "dinh-den-chua-ds-bac.js", "dinh-den-chua-ds-trung.js", "dinh-den-chua-ds-nam.js", "dinh-den-chua.js"]);
 });
 
 test("lưu ngoại tuyến dữ liệu cổ khi có và cài được khi thiếu", async () => {
@@ -147,4 +147,7 @@ test("thiếu văn tế cổ hoặc phần đình chùa mở rộng vẫn mở �
   const d = trangGia({ loi: ["dinh-den-chua-mo-rong.js"] });
   assert.equal(await d.TL.tai("ditich"), true);
   assert.equal(d.the.at(-1), "dinh-den-chua.js");
+  const m = trangGia({ loi: ["dinh-den-chua-ds-bac.js", "dinh-den-chua-ds-nam.js"] });
+  assert.equal(await m.TL.tai("ditich"), true);
+  assert.equal(m.the.at(-1), "dinh-den-chua.js");
 });

@@ -232,7 +232,7 @@ test("mục Lễ hội: tìm theo nơi và thời gian, in đủ dòng, gộp c�
   assert.match(h, /xac-minh chua/);
 });
 
-test("danh sách dài in 60 mục mỗi lần, bấm Xem thêm và link trực tiếp đều tới đúng thẻ", () => {
+test("danh sách dài in 60 mục mỗi lần, bấm Xem thêm và link trực tiếp đều tới đúng thẻ, kể cả mục ở tệp theo miền", () => {
   const nhieu = Array.from({ length: 150 }, (_, i) => ({ ...chua, ma: "chua-" + i, ten: "Chùa " + i }));
   const nghe = {}, o = { "tab-ditich": { dataset: {} } };
   for (const k of ["dtMuc", "dtLoai", "dtTim", "dtNhom", "dtXacMinh", "dtLoaiWrap", "dtNhomWrap", "dtDem", "dtDanhSach", "dtXemThem"]) {
@@ -246,7 +246,8 @@ test("danh sách dài in 60 mục mỗi lần, bấm Xem thêm và link trực t
   });
   Object.defineProperty(ds, "innerHTML", { set() { ds.children = []; } });
   const ctx = {
-    location: { hash: "" }, URL, DinhDenChuaData: { diTich: [den], than: [], dienTich: [] }, DINH_DEN_CHUA_MO_RONG: { diTich: nhieu },
+    location: { hash: "" }, URL, DinhDenChuaData: { diTich: [den], than: [], dienTich: [] }, DINH_DEN_CHUA_MO_RONG: { diTich: nhieu.slice(0, 100) },
+    DINH_DEN_CHUA_DS: nhieu.slice(100),
     document: { readyState: "complete", getElementById: (id) => o[id], querySelector: () => null },
     addEventListener: (e, f) => { nghe[e] = f; }, setTimeout, clearTimeout,
   };
