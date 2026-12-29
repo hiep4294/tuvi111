@@ -2,6 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.11 — Điền thêm 12 đình, đền, chùa
+
+- Thêm tư liệu cho đình Thụ Ninh, đình chùa Đọ Xá, chùa Nghiêm Xá, đình Yên Việt (Bắc Ninh); đền Quan (Hưng Yên); chùa Pháp Vân, chùa Cầu Đông, chùa Thắng Nghiêm, chùa Viên Minh (Hai Bà Trưng), chùa Vĩnh Trù, chùa Quảng Bá, chùa Tiên Phúc (Bà Nành) ở Hà Nội. Mỗi mục ghi "Chưa xác minh".
+
 ## v2.10 — Điền thêm 7 đình, đền, chùa
 
 - Thêm tư liệu cho đền Như Độ, đình Thượng Kiệm (Kim Sơn), chùa Lạc Khoái, chùa Phong Phú, chùa Lỗi Sơn (Ninh Bình), đình Dương Sơn, đình Thượng Đồng và chùa Lãm (Bắc Ninh). Mỗi mục ghi "Chưa xác minh" vì mới có một nguồn.
