@@ -5,6 +5,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 ## v2.27 — Thêm 5 nơi ở Sơn La
 
 - Thêm đền Hang Miếng, đền thờ vua Lê Thái Tông (Quế Lâm linh từ), đền Nàng Han, chùa Trúc Lâm Hưng Quốc, chùa Chiền Viện.
+- Thêm chùa Linh Sơn (Lai Châu).
 - Nguồn: báo Sơn La; ghi Chưa xác minh.
 
 ## v2.26 — Thêm tư liệu cho di tích cấp tỉnh
