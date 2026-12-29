@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.21 — ngày hội cho 3 nơi thờ
+
+- Thêm ngày hội cho chùa Sùng Hưng (Phú Quốc), đình Phú Cang (Khánh Hòa) và mục chung đình làng Nam Bộ (lễ Kỳ yên, ghi rõ là mô tả chung).
+- Đã tìm hết 508 nơi có tư liệu mà thiếu ngày hội: 58 nơi có ngày hội, 448 nơi không có bài báo khớp, 1 trang chưa mở được (đền Khai Long).
+
 ## v2.20 — ngày hội cho 12 nơi thờ, ngày cụ thể cho lễ hội Hoa Lư
 
 - Thêm ngày hội và nghi lễ chính cho 12 nơi, mỗi nơi có nguồn: đền An Sinh, đền Chợ Củi, đền Kỳ Cùng, đền Hát Môn, đền Lăng (Liêm Hà), đền Nội Bình Đà, đền Mây, miễu Bà Chúa Xứ Bàu Mướp, đền Xám, đền Choọng, đền thờ Quản cơ Trần Văn Thành, Núi Voi (Hải Phòng).
