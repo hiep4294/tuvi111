@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.22 — Thêm 47 đình, đền, miếu, chùa cấp tỉnh từ báo tỉnh
+
+- Thêm 47 nơi đã được xếp hạng di tích cấp tỉnh ở Lào Cai (13), Hà Tĩnh (28), Quảng Ngãi (4), Gia Lai (1), Bắc Ninh (1), lấy từ các bài báo tỉnh đưa tin về từng đợt xếp hạng.
+- Mỗi mục ghi năm và số quyết định xếp hạng khi báo có, thần thờ và ngày hội khi báo nêu. Tất cả ghi "Chưa xác minh" vì mới có một nguồn.
+
 ## v2.21 — ngày hội cho 3 nơi thờ
 
 - Thêm ngày hội cho chùa Sùng Hưng (Phú Quốc), đình Phú Cang (Khánh Hòa) và mục chung đình làng Nam Bộ (lễ Kỳ yên, ghi rõ là mô tả chung).
