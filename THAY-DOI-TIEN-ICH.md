@@ -2,7 +2,7 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v2.31 — Thêm 134 mục di tích ở 14 tỉnh, thành và 8 lễ hội
+## v2.31 — Thêm 136 mục di tích ở 14 tỉnh, thành và 9 lễ hội
 
 - Sơn La (5 mục) có đền Hang Miếng, đền vua Lê Thái Tông, cụm đền Linh Sơn Thủy Từ và đền Nàng Han, chùa Trúc Lâm Hưng Quốc, chùa Chiền Viện.
 - Lai Châu (3) có chùa Linh Sơn, chùa Linh Ứng và đền vua Lê Lợi ở phường Đoàn Kết.
@@ -12,12 +12,12 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Quảng Trị (3) có đền Song Trung và mộ hai cha con họ Hoàng, chùa Cảnh Tiên, miếu và mộ bà Vương phi họ Lê.
 - Đồng Nai (5) có chùa Bửu Hưng, miếu Tổ Sư, đình Bình Quan, đền Đoàn Văn Cự và 16 nghĩa binh, đền Trần Hưng Đạo ở Bình Sơn.
 - Cao Bằng (3) có chùa Sùng Phúc, miếu Bách Linh và chùa Phật tích Trúc Lâm Bản Giốc. Bổ sung ngày hội đền Kỳ Sầm.
-- Thái Nguyên và Quảng Ngãi mỗi tỉnh thêm một mục, lần lượt là đền Mục thờ Lý Nam Đế và đình Lâm Sơn.
+- Thái Nguyên (3) có đền Mục thờ Lý Nam Đế, đền Nà Phả ở Hà Vị và đền Slấn Slảnh ở Phủ Thông. Quảng Ngãi thêm đình Lâm Sơn.
 - Cà Mau (9) có bốn đình thần, ba chùa, lăng Ông Nam Hải ở Sông Đốc và miếu Bà Thủy Long, theo cổng thông tin và trang di tích tỉnh.
 - Cần Thơ (6) có các đình Thường Thạnh, Thới An, Thới Bình, khu tưởng niệm Bùi Hữu Nghĩa và hai đền thờ Bác Hồ ở Cù Lao Dung và Lương Tâm. Bổ sung mục Đình Bình Thủy đã có.
 - Đồng Tháp (39) có 34 mục theo danh mục tháng 1/2018 của Bảo tàng Đồng Tháp. Đình Vĩnh Bình theo Báo Đồng Tháp và cổng du lịch tỉnh. Bốn mục còn lại gồm Gò Tháp, mộ cụ Nguyễn Sinh Sắc, di tích Trương Định và đền thờ, lăng mộ Nguyễn Hữu Huân, theo Cục Di sản văn hóa và Báo Đồng Tháp.
 - Tây Ninh (21) có 17 mục theo cổng du lịch tỉnh và bốn di tích quốc gia theo Báo Tây Ninh gồm đình Gia Lộc, đình Vĩnh Phong, tháp Chót Mạt và tháp Bình Thạnh.
-- Thêm lễ hội Đông Sửa (Sơn La), Then Kin Pang và Gầu Tào (Lai Châu), Lồng tồng Bủng Kham, Lồng tồng Hải Yến và Trò Ngô (Lạng Sơn), Nàng Hai bản Nưa Khau (Cao Bằng), lễ cúng rừng của người Mông Nà Hẩu (Lào Cai).
+- Thêm lễ hội Đông Sửa (Sơn La), Then Kin Pang và Gầu Tào (Lai Châu), Lồng tồng Bủng Kham, Lồng tồng Hải Yến và Trò Ngô (Lạng Sơn), Nàng Hai bản Nưa Khau (Cao Bằng), lễ cúng rừng của người Mông Nà Hẩu (Lào Cai), lễ hội Slam Chiêm (Thái Nguyên).
 - Các mục mới đều có nguồn và nhãn Chưa xác minh. Mỗi cụm di tích tính một mục.
 
 ## v2.30 — Bổ sung cách cục và nguồn tra cứu
