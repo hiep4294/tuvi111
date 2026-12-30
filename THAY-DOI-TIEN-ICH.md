@@ -2,7 +2,7 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v2.27 — Thêm 5 nơi ở Sơn La
+## v2.29 — Thêm 107 đình, đền, chùa ở 10 tỉnh
 
 - Thêm đền Hang Miếng, đền thờ vua Lê Thái Tông (Quế Lâm linh từ), đền Nàng Han, chùa Trúc Lâm Hưng Quốc, chùa Chiền Viện.
 - Thêm chùa Linh Sơn (Lai Châu).
@@ -14,9 +14,14 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Thêm 23 đình, đền, chùa ở Lạng Sơn theo cổng du lịch tỉnh (bốn đền cửa ô, đền Vua Lê, đền Đèo Kẻng, chùa Trung Thiên, đình Nông Lục…); bổ sung đền Tả Phủ.
 - Thêm 9 di tích cấp tỉnh ở Cà Mau theo cổng thông tin tỉnh (đình Tân Đức, Tân Bằng, Tân Nghĩa, Phú Mỹ; chùa Đầu Nai, Giác Hoa, Vĩnh Đức; lăng Ông Sông Đốc; miếu Bà Thủy Long).
 - Thêm 4 đình ở Cần Thơ (Bình Thủy, Thường Thạnh, Thới An, Thới Bình).
-- Thêm 34 di tích ở Đồng Tháp theo danh mục xếp hạng của Bảo tàng Đồng Tháp (1/2018); mục nào cũng chỉ có tóm tắt ngắn.
+- Thêm 35 di tích ở Đồng Tháp (có đình Vĩnh Bình, Gò Công) theo danh mục xếp hạng của Bảo tàng Đồng Tháp (1/2018); mục nào cũng chỉ có tóm tắt ngắn.
 - Thêm 17 di tích ở Tây Ninh theo cổng du lịch tỉnh (đình Long Thành, Thái Bình, Tân Xuân, Trí Bình, Thanh Phước, Truông Mít, Phước Trạch…; đền Quan lớn Trà Vong; chùa Khedol; miếu Quan Thánh Đế Quân).
-- Nguồn: báo Sơn La; ghi Chưa xác minh.
+- Mọi mục mới ghi Chưa xác minh, kèm nguồn.
+
+## v2.28 — Tra cứu 250 tên cách cục Tử Vi
+
+- Tìm bằng tên không dấu, tên khác hoặc chữ Hán. Mỗi mục ghi rõ nguồn đối chiếu hoặc đánh dấu chưa xác minh.
+- Lá số nhận thêm các cách có điều kiện rõ, kèm vị trí sao để tự kiểm tra. Các cách xét vận hạn chỉ dùng để tra cứu.
 
 ## v2.26 — Thêm tư liệu cho di tích cấp tỉnh
 
