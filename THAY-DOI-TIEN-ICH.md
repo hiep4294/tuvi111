@@ -12,7 +12,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Thêm đình Phú Câu, đình Đông Tác, đình Năng Tịnh, chùa Khánh Sơn (Phú Yên cũ); bổ sung miếu Ông - miếu Bà Cây Da.
 - Thêm chùa Triều Tôn và dấu tích chùa Thắng Quang (Sông Cầu).
 - Thêm 23 đình, đền, chùa ở Lạng Sơn theo cổng du lịch tỉnh (bốn đền cửa ô, đền Vua Lê, đền Đèo Kẻng, chùa Trung Thiên, đình Nông Lục…); bổ sung đền Tả Phủ.
-- Thêm 8 di tích cấp tỉnh ở Cà Mau theo cổng thông tin tỉnh (đình Tân Đức, Tân Bằng, Tân Nghĩa, Phú Mỹ; chùa Đầu Nai, Giác Hoa, Vĩnh Đức; lăng Ông Sông Đốc).
+- Thêm 9 di tích cấp tỉnh ở Cà Mau theo cổng thông tin tỉnh (đình Tân Đức, Tân Bằng, Tân Nghĩa, Phú Mỹ; chùa Đầu Nai, Giác Hoa, Vĩnh Đức; lăng Ông Sông Đốc; miếu Bà Thủy Long).
 - Nguồn: báo Sơn La; ghi Chưa xác minh.
 
 ## v2.26 — Thêm tư liệu cho di tích cấp tỉnh
