@@ -14,6 +14,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Thêm 23 đình, đền, chùa ở Lạng Sơn theo cổng du lịch tỉnh (bốn đền cửa ô, đền Vua Lê, đền Đèo Kẻng, chùa Trung Thiên, đình Nông Lục…); bổ sung đền Tả Phủ.
 - Thêm 9 di tích cấp tỉnh ở Cà Mau theo cổng thông tin tỉnh (đình Tân Đức, Tân Bằng, Tân Nghĩa, Phú Mỹ; chùa Đầu Nai, Giác Hoa, Vĩnh Đức; lăng Ông Sông Đốc; miếu Bà Thủy Long).
 - Thêm 4 đình ở Cần Thơ (Bình Thủy, Thường Thạnh, Thới An, Thới Bình).
+- Thêm 34 di tích ở Đồng Tháp theo danh mục xếp hạng của Bảo tàng Đồng Tháp (1/2018); mục nào cũng chỉ có tóm tắt ngắn.
 - Thêm 17 di tích ở Tây Ninh theo cổng du lịch tỉnh (đình Long Thành, Thái Bình, Tân Xuân, Trí Bình, Thanh Phước, Truông Mít, Phước Trạch…; đền Quan lớn Trà Vong; chùa Khedol; miếu Quan Thánh Đế Quân).
 - Nguồn: báo Sơn La; ghi Chưa xác minh.
 
