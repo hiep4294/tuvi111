@@ -1931,6 +1931,12 @@ try { (function () {
     };
     return {
       goc, tp, o,
+      mieu: s => sang.get(key(s)) === "M",
+      hoaKy: s => {
+        const can = chart.heaven?.year_can_chi?.split(" ")[0];
+        const dong = chart.heaven?.tu_hoa_method === "toan_tap";
+        return (can === "Ất" && s === "Thái âm") || (can === "Canh" && s === (dong ? "Thiên đồng" : "Thái âm"));
+      },
       laMenh: key(cung.get(goc)?.palace_name) === "mệnh",
       than: chart.palaces.find(p => p.is_body)?.branch_id,
       can: chart.heaven?.year_can_chi?.split(" ")[0],
@@ -2023,6 +2029,7 @@ try { (function () {
   const SAT = [...KINH, ...LUA, ...KHONG], HOA = ["Hóa lộc", "Hóa quyền", "Hóa khoa"];
   const CAT = ["Lộc tồn", ...HOA, ...TA, ...VAN, ...KHOI];
   const kem = (chinh, phu) => phu.length && [...chinh, ...phu];
+  const bonCungSat = k => k.tp.every(b => SAT.some(s => k.o(s) === b));
   function giapHoa(k) {
     const haiBen = HOA.filter(s => [mod(k.goc - 1), mod(k.goc + 1)].includes(k.o(s)));
     return new Set(haiBen.map(k.o)).size === 2 && haiBen;
@@ -2035,11 +2042,11 @@ try { (function () {
       const ds = tim(k);
       if (!ds) return "";
       const vi = k.noi(ds);
-      return ["sinh-bat-phung", "loc-luong-sat"].includes(ma) ? vi + " gặp " + k.khong(k.goc).join(", ") : vi;
+      return ["sinh-bat-phung", "loc-luong-sat", "dac-tam"].includes(ma) ? vi + " gặp " + k.khong(k.goc).join(", ") : vi;
     }]);
   }
 
-  boSung("chung-thuy", "Chúng Thủy Triều Đông", "tot", "Hai dòng nước cùng về đông. Có thể kết hợp óc đổi mới với khả năng diễn đạt.",
+  boSung("chung-thuy", "Chúng Thủy Triều Đông", "tuy", "Hai dòng nước cùng về đông. Có thể kết hợp óc đổi mới với khả năng diễn đạt.",
     k => k.tai(DAN, MAO) && k.thuDu("Phá quân", "Văn Khúc"), true);
   boSung("minh-chau", "Minh Châu Xuất Hải", "tot", "Như viên ngọc nổi lên mặt biển, tài riêng dễ được thấy khi ra ngoài.",
     k => k.goc === MUI && !k.chinh.length && k.o("Thiên đồng") === SUU && k.o("Cự môn") === SUU && k.o("Thái Dương") === MAO && k.o("Thái âm") === HOI && ["Thiên đồng", "Cự môn", ...NHAT_NGUYET]);
@@ -2048,15 +2055,15 @@ try { (function () {
   boSung("dan-tri", "Đan Trì Quế Trì", "tot", "Thềm son và thềm quế gợi cơ hội được công nhận từ sớm.",
     k => (k.tai(THIN, TI) && k.thuDu("Thái Dương")) || (k.tai(DAU, TUAT) && k.thuDu("Thái âm")));
   boSung("nhat-nguyet-bich", "Nhật Nguyệt Chiếu Bích", "tot", "Ánh sáng soi vách nhà, gợi khả năng chăm lo chỗ ở.",
-    k => k.o("Thái âm") === k.viTri("Điền trạch") && k.cung(...NHAT_NGUYET) && NHAT_NGUYET);
+    k => [SUU, MUI].includes(k.o("Thái âm")) && k.o("Thái âm") === k.viTri("Điền trạch") && k.cung(...NHAT_NGUYET) && NHAT_NGUYET);
   boSung("nhat-nguyet-tang", "Nhật Nguyệt Tàng Huy", "xau", "Khi khó giãi bày, nên chọn lúc bình tĩnh để nói rõ.",
     k => NHAT_NGUYET.every(k.ham) && k.hoiDu(...NHAT_NGUYET, "Cự môn"));
   boSung("nhat-nguyet-dong", "Nhật Nguyệt Đồng Cung", "tuy", "Hai nguồn sáng chung chỗ, gợi sự đan xen giữa lý trí và cảm xúc.",
-    k => k.thuDu(...NHAT_NGUYET), true);
+    k => k.tai(SUU, MUI) && k.thuDu(...NHAT_NGUYET), true);
   boSung("nhi-dieu", "Nhị Diệu Đồng Lâm", "tot", "Hai sao cùng soi từ phía đối diện, dễ được giúp khi ra ngoài.",
-    k => k.o("Thái âm") === k.doi && k.cung(...NHAT_NGUYET) && NHAT_NGUYET);
+    k => k.tai(SUU, MUI) && k.o("Thái âm") === k.doi && k.cung(...NHAT_NGUYET) && NHAT_NGUYET);
   boSung("nhat-nguyet-tai", "Nhật Nguyệt Giáp Tài", "tot", "Gợi sự hỗ trợ khi thu xếp tiền bạc.",
-    k => k.giapTai("Thái Dương", "Thái âm", k.viTri("Tài Bạch")) && NHAT_NGUYET);
+    k => (k.giapTai(...NHAT_NGUYET, k.viTri("Tài Bạch")) && NHAT_NGUYET) || (k.thu("Vũ khúc") && k.giap(...NHAT_NGUYET) && ["Vũ khúc", ...NHAT_NGUYET]));
   boSung("nhat-nguyet-tat", "Nhật Nguyệt Tật Ách", "xau", "Nên giữ giờ nghỉ đều đặn, tránh làm việc quá sức.",
     k => k.o("Thái âm") === k.viTri("Tật Ách") && k.cung(...NHAT_NGUYET) && k.khong(k.o("Thái âm")).length && NHAT_NGUYET);
   boSung("dong-minh", "Nhật Nguyệt Đồng Minh", "tot", "Nhật và Nguyệt đều sáng, gợi thuận lợi trong học hành.",
@@ -2088,7 +2095,7 @@ try { (function () {
   boSung("van-luong", "Văn Lương Chấn Kỷ", "tot", "Biết dùng lời lẽ và lý lẽ để giữ nề nếp.",
     k => k.mieuVuong("Thiên lương") && k.thuDu("Thiên lương", "Văn Khúc"), true);
   boSung("cu-nhat-dong", "Cự Nhật Đồng Cung", "tot", "Có thể dùng lời nói để làm sáng tỏ chuyện khó hiểu.",
-    k => k.thuDu("Cự môn", "Thái Dương"), true);
+    k => k.tai(DAN, THAN) && k.thuDu("Cự môn", "Thái Dương"), true);
   boSung("co-cu-dong", "Cơ Cự Đồng Lâm", "tuy", "Nhạy trong phân tích, nên nghe kỹ trước khi phản biện.",
     k => k.tai(DAU) && (!k.laMenh || !k.thu("Hóa kỵ")) && k.thuDu("Thiên cơ", "Cự môn"), true);
   boSung("cu-co-dau", "Cự Cơ Hóa Dậu", "xau", "Nên kiểm tra thông tin để tránh hiểu lầm khi tranh luận.",
@@ -2104,9 +2111,9 @@ try { (function () {
   boSung("vu-tham-than", "Vũ Tham Thủ Thân", "tuy", "Ra ngoài dễ có dịp thử sức và học cách quản tiền.",
     k => !k.chinh.length && k.than === k.doi && k.o("Vũ khúc") === k.doi && k.cung("Vũ khúc", "Tham lang") && ["Vũ khúc", "Tham lang"]);
   boSung("liem-van-vo", "Liêm Trinh Văn Vũ", "tot", "Vừa biết sắp xếp công việc, vừa biết diễn đạt.",
-    k => k.tai(DAN, THAN) && k.thu("Liêm trinh") && k.hoiDu("Liêm trinh", ...VAN));
+    k => k.tai(DAN, THAN) && VAN.every(k.chieu) && k.thuDu("Liêm trinh") && ["Liêm trinh", ...VAN]);
   boSung("loc-ma-an", "Lộc Mã Bội Ấn", "tot", "Đi xa có thể đi cùng trách nhiệm quản lý.",
-    k => k.thuDu(MA, "Lộc tồn", "Thiên tướng"), true);
+    k => k.thuDu(MA, "Thiên tướng") && kem([MA, "Thiên tướng"], LOC.filter(s => k.thu(s) && (k.laMenh || s === "Lộc tồn"))), true);
   boSung("tai-loc-ma", "Tài Lộc Giáp Mã", "tuy", "Có cơ hội làm ăn khi di chuyển, cần tính kỹ chi phí.",
     k => k.thu(MA) && k.giap("Vũ khúc", "Hóa lộc") && [MA, "Vũ khúc", "Hóa lộc"]);
   boSung("ma-trang-sinh", "Mã Ngộ Tràng Sinh", "tot", "Gợi sức vươn lên khi bắt đầu một chặng đường mới.",
@@ -2115,7 +2122,7 @@ try { (function () {
     k => k.thuDu(MA, "Thiên lương"), true);
   boSung("phu-du", "Phù Dư Mã", "tot", "Ngựa kéo xe vua, gợi khả năng gánh vác việc chung.",
     k => k.tai(DAN, THAN) && k.thuDu(MA, ...PHU), true);
-  boSung("chien-ma", "Chiến Mã", "tuy", "Hợp việc cần phản ứng nhanh, vẫn nên giữ nhịp ổn định.",
+  boSung("chien-ma", "Chiến Mã", "tot", "Hợp việc cần phản ứng nhanh, vẫn nên giữ nhịp ổn định.",
     k => k.thu(MA) && kem([MA], LUA.filter(s => k.thu(s) && k.sang(s))), true);
   boSung("chiet-tuc", "Chiết Túc Mã", "xau", "Khi đi lại hay đổi việc, nên chuẩn bị phương án thay thế.",
     k => (k.thu(MA) && k.o("Đà la") === k.doi || k.thu("Đà la") && k.o(MA) === k.doi || k.thuDu(MA, "Đà la")) && [MA, "Đà la"], true);
@@ -2170,7 +2177,12 @@ try { (function () {
   boSung("khoi-viet-giap", "Khôi Việt Giáp Mệnh", "tot", "Có thể được người có kinh nghiệm dẫn dắt.",
     k => k.giap(...KHOI) && KHOI);
   boSung("thien-at", "Thiên Ất Củng Mệnh", "tot", "Có cơ hội gặp người chỉ cách tháo gỡ việc khó.",
-    k => k.than && k.than !== k.doi && k.than !== k.goc && KHOI.some(k.thu) && KHOI.some(s => k.o(s) === k.than) && KHOI);
+    k => {
+      if (!k.than || k.than === k.doi || k.than === k.goc) return false;
+      const chinh = k.chinh.filter(k.mieuVuong);
+      return chinh.length && KHOI.some(k.thu) && KHOI.some(s => k.o(s) === k.than) &&
+        kem([...KHOI, ...chinh], CAT.filter(s => !KHOI.includes(s) && k.hoi(s)));
+    });
   boSung("toa-quy", "Tọa Quý Hướng Quý", "tot", "Được hỗ trợ cả ở chỗ quen và khi bước ra ngoài.",
     k => KHOI.some(k.thu) && KHOI.some(s => k.o(s) === k.doi) && KHOI);
   boSung("xuong-khuc-giap", "Xương Khúc Giáp Mệnh", "tot", "Môi trường xung quanh dễ khuyến khích học hành và sáng tác.",
@@ -2180,7 +2192,7 @@ try { (function () {
   boSung("phu-cung-van", "Phụ Củng Văn Tinh", "tot", "Có người hỗ trợ để biến ý tưởng thành bài viết hoặc kế hoạch.",
     k => k.thu("Văn xương") && k.chieu("Tả phù") && ["Văn xương", "Tả phù"]);
   boSung("van-que", "Văn Quế Văn Hoa", "tot", "Gợi sự ham học và năng khiếu văn chương.",
-    k => k.cung(...VAN) && (k.thu(VAN[0]) || (k.laMenh && k.o(VAN[0]) === k.doi)) && kem(VAN, CAT.filter(s => !VAN.includes(s) && k.hoi(s))), true);
+    k => k.tai(SUU, MUI) && k.cung(...VAN) && (k.thu(VAN[0]) || (k.laMenh && k.o(VAN[0]) === k.doi)) && kem(VAN, CAT.filter(s => !VAN.includes(s) && k.hoi(s))), true);
   boSung("van-quy", "Văn Quý Văn Hoa", "tot", "Biết chọn lời và trình bày có thứ tự.",
     k => k.cung(...VAN) && (k.laMenh ? k.hoiDu(...VAN) : k.thuDu(...VAN)), true);
   boSung("kiem-van-vo", "Kiêm Văn Vũ", "tot", "Có thể vừa bàn ý tưởng vừa đứng ra thực hiện.",
@@ -2198,7 +2210,7 @@ try { (function () {
   boSung("khoa-pha", "Khoa Tinh Phùng Phá", "xau", "Đừng chủ quan vì kết quả tốt ở những lần trước.",
     k => k.thu("Hóa khoa") && kem(["Hóa khoa"], SAT.filter(k.chieu)));
   boSung("lo-thuong", "Lộ Thượng Mai Thi", "xau", "Tên cổ có sắc thái nặng. Khi đi xa nên tính kỹ lịch trình và tránh vội.",
-    k => k.thuDu("Thất sát", "Liêm trinh"), true);
+    k => k.tai(SUU, MUI) && k.thuDu("Thất sát", "Liêm trinh"), true);
   boSung("nguyet-dong-sat", "Nguyệt Đồng Ngộ Sát", "xau", "Nên cho mình thời gian bình tâm trước quyết định lớn.",
     k => NHOM_DONG.every(k.ham) && k.thuDu(...NHOM_DONG) && kem(NHOM_DONG, SAT.filter(k.hoi)));
   boSung("kinh-da-giap", "Kình Đà Giáp Mệnh", "xau", "Khi chịu sức ép từ hai phía, nên phân rõ việc nào cần làm trước.",
@@ -2214,7 +2226,131 @@ try { (function () {
   boSung("khong-kiep-sat", "Không Kiếp Giáp Sát", "xau", "Nên để dư thời gian xử lý những thay đổi bất ngờ.",
     k => k.giap(...KHONG) && kem(KHONG, [...KINH, ...LUA].filter(k.thu)), true);
   boSung("tam-phuong-sat", "Tam Phương Giai Sát", "xau", "Nên cân đối sức lực giữa công việc, tiền bạc và đi lại.",
-    k => k.tp.every(b => SAT.some(s => k.o(s) === b)) && SAT.filter(k.hoi));
+    k => bonCungSat(k) && SAT.filter(k.hoi));
+
+  boSung("thuy-moc", "Thủy Mộc Thanh Hoa", "tot", "Dễ hứng thú với việc học và tìm hiểu điều mới.",
+    k => k.tai(DAN, THAN) && k.cungO(k.doi) && !k.cungO(k.doi).stars.some(s => s.nature === "main") && k.thuDu("Thiên cơ", "Thái âm"));
+  boSung("ngoc-tu", "Ngọc Tụ Thiên Hương", "tot", "Việc học có thể được gia đình nâng đỡ.",
+    k => k.o(VAN[0]) === k.viTri("Phúc đức") && k.cung(...VAN) && kem(VAN, CAT.filter(s => !VAN.includes(s) && k.cung(s, VAN[0]))));
+  boSung("nhat-tram", "Nhật Trầm Thủy Để", "tuy", "Nên chia việc dài thành từng chặng để giữ sức.",
+    k => k.tai(HOI) && k.thuDu("Thái Dương"));
+  boSung("nguyet-dan", "Nguyệt Tàng Dần Vị", "tuy", "Khi có nhiều ý tưởng, nên chọn một việc để làm đến cùng.",
+    k => k.tai(DAN) && k.thuDu("Thiên cơ", "Thái âm"));
+  boSung("de-la", "Đế Tọa La Võng", "tuy", "Nên cân nhắc kỹ các ràng buộc trước khi nhận việc.",
+    k => k.tai(THIN, TUAT) && k.thuDu("Tử vi"));
+  boSung("de-hung", "Đế Ngộ Hung Đồ", "xau", "Khi có quyền quyết định, nên lắng nghe cả ý kiến trái chiều.",
+    k => k.thu("Tử vi") && kem(["Tử vi"], [...KINH, ...LUA].filter(k.hoi)));
+  boSung("tai-da", "Tại Dã Cô Quân", "tuy", "Có thể phải tự đảm đương phần lớn công việc.",
+    k => ![...TA, ...VAN, ...KHOI, ...LOC, MA, ...KINH, ...LUA].some(k.hoi) && k.thuDu("Tử vi"));
+  boSung("quan-xa", "Quần Thần Viễn Ly", "xau", "Nên tìm người cùng làm để bớt áp lực.",
+    k => !CAT.some(k.hoi) && k.thuDu("Tử vi"));
+  boSung("ho-dan", "Hổ Cư Hổ Vị", "tuy", "Gợi sự chủ động khi gặp việc khó.",
+    k => k.tai(DAN) && k.thuDu("Bạch hổ"), true);
+  boSung("ho-tay-son", "Hổ Khiếu Tây Sơn", "tot", "Gợi khả năng đứng ra gánh vác việc khó.",
+    k => k.tai(THAN, DAU) && k.thuDu("Bạch hổ"), true);
+  boSung("ho-tay", "Hổ Khiếu Tây Phương", "tot", "Dễ giữ bình tĩnh khi đã quen việc.",
+    k => k.tai(DAU) && k.thuDu("Bạch hổ"), true);
+  boSung("ho-kiem", "Hổ Đới Kiếm Hùng", "tot", "Gợi sự quyết đoán khi nhận trách nhiệm.",
+    k => ["Giáp", "Kỷ"].includes(k.can) && k.tai(DAN) && k.thuDu("Thiên hình", "Bạch hổ") && k.hoiDu("Thiên hình", "Bạch hổ", "Tử vi"));
+  boSung("ho-canh", "Hổ Mọc Cánh", "tot", "Khi có người hỗ trợ, công việc dễ tiến nhanh hơn.",
+    k => k.thuDu("Phi liêm", "Bạch hổ"), true);
+  boSung("ho-sac", "Hổ Đội Hòm Sắc", "tot", "Gợi duyên với việc viết và trình bày.",
+    k => k.thuDu("Bạch hổ", "Tấu thư"), true);
+  boSung("dao-pham", "Đào Hoa Phạm Chủ", "tuy", "Có sức hút, cần giữ ranh giới rõ trong tình cảm.",
+    k => k.tai(MAO, DAU) && !k.khong(k.goc).length && !k.thu("Thiên không") && k.thuDu("Tử vi", "Tham lang"));
+  boSung("con-lang", "Đào Hoa Cổn Lãng", "tuy", "Nên nói rõ mong muốn trong chuyện tình cảm.",
+    k => k.tai(TUAT) && !k.chinh.length && k.thu("Văn Khúc") && k.viTri("Quan lộc") === DAN && k.o("Cự môn") === DAN && k.cung("Cự môn", "Thái Dương") && ["Văn Khúc", "Cự môn", "Thái Dương"]);
+  boSung("tam-minh", "Tam Minh Đào Hồng Hỷ", "tuy", "Gợi sự cởi mở khi gặp người mới.",
+    k => k.hoiDu("Đào hoa", "Hồng loan", "Thiên hỷ"));
+  boSung("luong-dong", "Lương Đồng Tỵ Hợi", "tuy", "Có thể hợp việc cần đổi chỗ hoặc thích nghi thường xuyên.",
+    k => k.tai(TI, HOI) && k.thu("Thiên lương") && k.o("Thiên đồng") === k.doi && ["Thiên lương", "Thiên đồng"]);
+  boSung("nguong-dau", "Thất Sát Ngưỡng Đẩu", "tot", "Gợi ý chí tự vươn lên khi được giao trọng trách.",
+    k => k.tai(DAN, TY) && k.thuDu("Thất sát"));
+  boSung("hoa-linh-tham", "Hỏa Linh Tham", "tuy", "Khi cơ hội đến nhanh, nên cân nhắc sức mình.",
+    k => k.chinh.length === 1 && k.thu("Tham lang") && k.hoiDu("Tham lang", ...LUA));
+  boSung("hoa-quy", "Hỏa Quý", "tot", "Gợi cơ hội lập công khi dám nhận việc khó.",
+    k => ["Tham lang", "Hỏa tinh"].every(s => k.tp.slice(1, 3).includes(k.o(s))) && ["Tham lang", "Hỏa tinh"], true);
+  boSung("tien-ma", "Tiền Mã Hậu Cái", "tot", "Gợi cảm giác yên ổn khi đã thu xếp được việc.",
+    k => k.o(MA) === mod(k.goc - 1) && k.o("Hoa cái") === mod(k.goc + 1) && [MA, "Hoa cái"]);
+  boSung("chiet-tien", "Chiết Tiên Mã", "tuy", "Việc đi lại có thể gắn với sinh kế.",
+    k => k.thuDu(MA, "Lộc tồn"), true);
+  boSung("thu-hung", "Thư Hùng Mã", "tot", "Hình ảnh đôi ngựa khỏe gợi sự phối hợp ăn ý.",
+    k => k.thu(MA) && kem([MA], NHAT_NGUYET.filter(s => k.thu(s) && k.sang(s))), true);
+  boSung("phu-thi-ma", "Phụ Thi Mã", "xau", "Nên chừa thời gian cho thay đổi khi đi xa.",
+    k => k.thuDu(MA, "Thiên hình", "Thất sát"), true);
+  boSung("lien-chau", "Tam Hóa Liên Châu", "tot", "Công việc và học hành có thể hỗ trợ nhau.",
+    k => HOA.some(k.thu) && HOA.some(s => k.giapTai(...HOA.filter(t => t !== s), k.o(s))) && HOA, true);
+  boSung("trieu-thien", "Đối Diện Triều Thiên", "tot", "Có thể được giúp khi làm việc bên ngoài.",
+    k => k.tai(TY) && k.o("Tử vi") === DAU && k.o("Thái Dương") === NGO && k.cung("Thái Dương", "Hóa lộc") && ["Tử vi", "Thái Dương", "Hóa lộc"]);
+  boSung("loc-xung", "Lộc Phùng Xung Phá", "xau", "Nên xem kỹ rủi ro trước khi nhận lời.",
+    k => LOC.some(k.thu) && kem(LOC.filter(k.thu), [...SAT, "Hóa kỵ"].filter(s => k.thu(s) || k.o(s) === k.doi)), true);
+  boSung("quy-giap", "Quý Tinh Giáp Mệnh", "tot", "Tên chung cho những thế được nâng đỡ hai bên.",
+    k => k.tai(DAN, THAN) ? k.giap(...PHU) && PHU : k.tai(SUU, MUI) && [NHAT_NGUYET, TA, VAN].find(cap => k.giap(...cap)));
+  boSung("gia-nghi", "Giả Nghị Đăng Khoa", "tot", "Có thể phát huy sở trường viết lách khi học và thi.",
+    k => {
+      const sao = [...VAN, "Hóa khoa"];
+      if (!sao.every(k.chieu) || !CAT.some(k.thu)) return false;
+      const quan = k.viTri("Quan lộc");
+      const taiQuan = s => k.o(s) === quan;
+      return CAT.some(taiQuan) && !SAT.some(s => k.thu(s) || taiQuan(s)) &&
+        [...new Set([...sao, ...CAT.filter(k.thu), ...CAT.filter(taiQuan)])];
+    });
+  boSung("dac-tam", "Vô Chính Diệu Đắc Tam Không", "tot", "Có thể tìm ra cách xoay xở khi hoàn cảnh thay đổi.",
+    k => !k.chinh.length && k.khong(k.goc).length === 1 && k.chieu("Thiên không") && k.tp.slice(1).some(b => k.khong(b).some(v => !k.khong(k.goc).includes(v))) && ["Thiên không"]);
+  boSung("dac-tu", "Vô Chính Diệu Đắc Tứ Không", "tuy", "Nên xem thêm chính tinh ở đối cung.",
+    k => !k.chinh.length && new Set(k.tp.flatMap(k.khong)).size === 2 && k.hoiDu("Thiên không", "Địa không"), true);
+  boSung("menh-phung-khong", "Mệnh Lý Phùng Không", "xau", "Nên chia kế hoạch thành từng bước và giữ khoản dự phòng.",
+    k => {
+      const thu = ["Thiên không", "Địa kiếp"].filter(k.thu);
+      return !k.chinh.length && !CAT.some(k.chieu) &&
+        (thu.length === 1 || (thu.length === 2 && k.tai(TI, HOI))) && thu;
+    });
+  boSung("chinh-vi", "Tinh Lâm Chính Vị", "tot", "Gợi việc dùng sở trường đúng chỗ.",
+    k => kem([], [["Vũ khúc", "Tài Bạch"], ["Liêm trinh", "Quan lộc"], ["Thiên đồng", "Phúc đức"], ["Thái âm", "Điền trạch"], ["Thiên lương", "Phụ mẫu"]]
+      .filter(([s, cung]) => k.o(s) && k.o(s) === k.viTri(cung)).map(([s]) => s)));
+  boSung("mieu-bien", "Miếu Tinh Biến Cảnh", "tuy", "Sau vướng mắc ban đầu, có thể tìm ra cách làm mới.",
+    k => k.thu("Hóa kỵ") && !SAT.some(k.hoi) && kem(["Hóa kỵ"], NHOM_DONG.filter(s => k.thu(s) && k.mieu(s) && k.hoaKy(s))));
+  boSung("hinh-tu-linh", "Hình Tù Hội Linh", "xau", "Khi đang bực, nên tạm dừng trước khi quyết định.",
+    k => k.can === "Bính" && k.thuDu("Liêm trinh", "Hóa kỵ", "Kình dương") && k.hoiDu("Liêm trinh", "Hóa kỵ", "Kình dương", "Linh tinh"), true);
+  boSung("liem-sat-linh", "Liêm Sát Dương Linh", "xau", "Nên kiểm tra kỹ khi việc gấp.",
+    k => k.thuDu("Liêm trinh", "Thất sát", "Kình dương") && k.hoiDu("Liêm trinh", "Thất sát", "Kình dương", "Linh tinh"), true);
+  boSung("cu-tu-sat", "Cự Phùng Tứ Sát", "xau", "Nên tránh tranh cãi và ghi lại những điều đã thống nhất.",
+    k => k.thu("Cự môn") && kem(["Cự môn"], [...KINH, ...LUA].filter(k.thu)));
+  boSung("cu-linh", "Cự Linh Dương", "tuy", "Khi tranh luận, nên để người khác nói hết ý.",
+    k => k.hoiDu("Cự môn", "Linh tinh", "Kình dương"), true);
+  boSung("hoa-am", "Hỏa Âm Thập Ác", "xau", "Nên dành thời gian nghỉ khi cảm xúc lên xuống.",
+    k => k.thu("Thái âm") && kem(["Thái âm"], LUA.filter(k.hoi)));
+  boSung("hoa-duong", "Hỏa Dương", "tuy", "Sức bật tốt khi có mục tiêu rõ.",
+    k => k.hoiDu("Hỏa tinh", "Kình dương"));
+  boSung("linh-da", "Linh Đà", "tuy", "Có thể kiên nhẫn với việc cần đào sâu.",
+    k => k.hoiDu("Linh tinh", "Đà la"));
+  boSung("hoa-da", "Hỏa Đà", "tuy", "Nên để dư thời gian khi việc dễ bị chậm.",
+    k => k.hoiDu("Hỏa tinh", "Đà la"));
+  boSung("linh-duong", "Linh Dương", "tuy", "Nên thống nhất nhịp làm việc với người cùng nhóm.",
+    k => k.hoiDu("Linh tinh", "Kình dương"));
+  boSung("tam-ky", "Tam Phương Kỵ Sát", "xau", "Nên rà lại các cam kết và ưu tiên việc cần thiết.",
+    k => k.hoi("Hóa kỵ") && bonCungSat(k) && ["Hóa kỵ", ...SAT.filter(k.hoi)]);
+  boSung("luong-long", "Lưỡng Long", "tot", "Gợi lúc thuận để thể hiện sở trường.",
+    k => k.tai(THIN) && k.thuDu("Thanh long"), true);
+  boSung("song-long", "Song Long", "tot", "Dễ có người cùng góp sức.",
+    k => k.thuDu("Thanh long", "Long đức"), true);
+  boSung("long-nhap-uyen", "Song Long Nhập Uyên", "tot", "Gợi ý tìm nơi phù hợp để dùng khả năng của mình.",
+    k => k.tai(THIN) && k.thuDu("Thanh long", "Long đức"), true);
+  boSung("long-phiem-hai", "Thanh Long Phiếm Hải", "tot", "Có thể thấy thoải mái khi được tự chọn cách làm.",
+    k => k.tai(HOI, TY) && k.thuDu("Thanh long"));
+  boSung("liem-thanh", "Liêm Trinh Thanh Bạch", "tot", "Coi trọng sự rõ ràng trong công việc và tiền bạc.",
+    k => (k.tai(MUI) && k.thuDu("Liêm trinh", "Hóa lộc")) || (k.tai(DAN, THAN) && k.thuDu("Liêm trinh", "Lộc tồn")));
+  boSung("trieu-thien-tu", "Đối Diện Triều Thiên Tử", "tot", "Có thể gặp cơ hội khi làm việc xa nhà.",
+    k => k.tai(TY, NGO) && k.o("Hóa lộc") === k.doi && ["Hóa lộc"]);
+
+  boSung("thuy-hoa", "Thủy Hỏa Ký Tế", "tuy", "Gợi cách phối hợp giữa quyết đoán và mềm mỏng.",
+    k => k.thuDu("Liêm trinh", "Thiên tướng"), true);
+  boSung("loc-hop", "Lộc Hợp", "tot", "Có thể tìm được cách dùng sở trường để tạo thu nhập.",
+    k => ["Ất", "Nhâm"].includes(k.can) && k.tai(SUU, MUI) && k.thuDu("Thiên cơ"));
+  boSung("van-vu-tai", "Văn Vũ Tài Quan", "tot", "Gợi khả năng vừa lập kế hoạch vừa tổ chức công việc.",
+    k => ["Ất", "Bính", "Mậu", "Tân"].includes(k.can) && k.tai(TI, DAU, SUU) && k.thuDu("Thiên phủ"));
+  boSung("giap-quy", "Giáp Quý", "tot", "Công việc có thể được hỗ trợ cả về nguồn lực lẫn quyền quyết định.",
+    k => k.giap("Hóa lộc", "Hóa quyền") && ["Hóa lộc", "Hóa quyền"]);
 
   const LAM_YEU = ["Địa không", "Địa kiếp", "Hóa kỵ"];
 
@@ -2835,7 +2971,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "2.29";
+const WEB_VERSION = "2.31";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3780,7 +3916,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.29").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.31").catch(()=>{});
 });
 
 
@@ -6941,7 +7077,7 @@ try { (function () {
   const TIEN_ICH_3 = ["huyen-khong.js?v=1.0.266725316", "than-so-hoc.js?v=1.0.44855350", "tien-ich-3-ui.js?v=1.0.217209310"];
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
-    tracuu: ["cach-cuc-250.js?v=1.0.60418801", "tra-sao.js?v=1.0.240133533"],
+    tracuu: ["cach-cuc-250.js?v=1.0.111967886", "tra-sao.js?v=1.0.75085804"],
     giosinh: ["gio-sinh.js?v=1.0.111260025"],
     json: ["sao-luu.js?v=1.0.180049269"],
     laban: [VAN_HAN, "la-ban.js?v=1.0.39446734", "la-ban-ui.js?v=1.0.77058147", "lo-ban.js?v=1.0.218562832"], // nạp âm, ngũ hành lấy của van-han.js

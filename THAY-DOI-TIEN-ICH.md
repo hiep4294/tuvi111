@@ -2,7 +2,7 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v2.29 — Thêm 134 mục di tích ở 14 tỉnh, thành và 8 lễ hội
+## v2.31 — Thêm 134 mục di tích ở 14 tỉnh, thành và 8 lễ hội
 
 - Sơn La (5 mục) có đền Hang Miếng, đền vua Lê Thái Tông, cụm đền Linh Sơn Thủy Từ và đền Nàng Han, chùa Trúc Lâm Hưng Quốc, chùa Chiền Viện.
 - Lai Châu (3) có chùa Linh Sơn, chùa Linh Ứng và đền vua Lê Lợi ở phường Đoàn Kết.
@@ -19,6 +19,11 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Tây Ninh (21) có 17 mục theo cổng du lịch tỉnh và bốn di tích quốc gia theo Báo Tây Ninh gồm đình Gia Lộc, đình Vĩnh Phong, tháp Chót Mạt và tháp Bình Thạnh.
 - Thêm lễ hội Đông Sửa (Sơn La), Then Kin Pang và Gầu Tào (Lai Châu), Lồng tồng Bủng Kham, Lồng tồng Hải Yến và Trò Ngô (Lạng Sơn), Nàng Hai bản Nưa Khau (Cao Bằng), lễ cúng rừng của người Mông Nà Hẩu (Lào Cai).
 - Các mục mới đều có nguồn và nhãn Chưa xác minh. Mỗi cụm di tích tính một mục.
+
+## v2.30 — Bổ sung cách cục và nguồn tra cứu
+
+- Giữ nguyên 250 tên ban đầu và đưa các cách tìm thêm vào cùng ô tra cứu. Dòng Nguồn có địa chỉ trang để đọc lại.
+- Sửa điều kiện dò theo từng nguồn. Các cách xét vận hạn vẫn chỉ dùng để tra cứu.
 
 ## v2.28 — Tra cứu 250 tên cách cục Tử Vi
 
