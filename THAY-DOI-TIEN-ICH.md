@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.30 — Bổ sung cách cục và nguồn tra cứu
+
+- Giữ nguyên 250 tên ban đầu và đưa các cách tìm thêm vào cùng ô tra cứu. Dòng Nguồn có địa chỉ trang để đọc lại.
+- Sửa điều kiện dò theo từng nguồn. Các cách xét vận hạn vẫn chỉ dùng để tra cứu.
+
 ## v2.28 — Tra cứu 250 tên cách cục Tử Vi
 
 - Tìm bằng tên không dấu, tên khác hoặc chữ Hán. Mỗi mục ghi rõ nguồn đối chiếu hoặc đánh dấu chưa xác minh.
