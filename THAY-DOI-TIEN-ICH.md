@@ -2,26 +2,23 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v2.29 — Thêm 122 đình, đền, chùa ở 15 tỉnh
+## v2.29 — Thêm 134 mục di tích ở 14 tỉnh, thành và 8 lễ hội
 
-- Thêm đền Hang Miếng, đền thờ vua Lê Thái Tông (Quế Lâm linh từ), đền Nàng Han, chùa Trúc Lâm Hưng Quốc, chùa Chiền Viện.
-- Thêm chùa Linh Sơn (Lai Châu).
-- Thêm đền Tả Phủ, chùa Tam Giáo (Lạng Sơn) và chùa An Vinh (Tuyên Quang).
-- Thêm chùa Bảo Ninh Sùng Phúc, đền Bách Thần (Tuyên Quang).
-- Thêm đền thờ Vua Lê Lợi ở thành phố Lai Châu và chùa Linh Ứng; bổ sung chùa Linh Sơn.
-- Thêm đình Phú Câu, đình Đông Tác, đình Năng Tịnh, chùa Khánh Sơn (Phú Yên cũ); bổ sung miếu Ông - miếu Bà Cây Da.
-- Thêm chùa Triều Tôn và dấu tích chùa Thắng Quang (Sông Cầu); lăng mộ và đền thờ Lương Văn Chánh, ba lăng Ông Lò (Phú Yên cũ).
-- Thêm đền Song Trung (di tích quốc gia 2025), chùa Cảnh Tiên và miếu bà Vương phi họ Lê (Quảng Trị).
-- Thêm chùa Bửu Hưng, miếu Tổ Sư (Bửu Long), đình Bình Quan, đền thờ Đoàn Văn Cự (Biên Hòa) và đền thờ Trần Hưng Đạo (Bình Sơn, Long Thành), Đồng Nai.
-- Thêm chùa Sùng Phúc (Hạ Lang), miếu Bách Linh (Quảng Uyên), chùa Phật tích Trúc Lâm Bản Giốc (Cao Bằng); ghi ngày hội đền Kỳ Sầm (10 tháng Giêng).
-- Thêm đền thờ Lý Nam Đế (đền Mục, Phổ Yên, Thái Nguyên) và đình Lâm Sơn (Hành Nhân, Quảng Ngãi).
-- Thêm lễ hội Đông Sửa của người Thái bản Khá (Yên Châu, Sơn La), lễ hội Then Kin Pang (Khổng Lào) và Gầu Tào (Dào San) ở Lai Châu; Lồng tồng Bủng Khắm (Thất Khê), Lồng tồng Hải Yến, Trò Ngô (Yên Thịnh) ở Lạng Sơn; Nàng Hai bản Nưa Khau (Cao Bằng); lễ cúng rừng của người Mông Nà Hẩu (Lào Cai).
-- Thêm 23 đình, đền, chùa ở Lạng Sơn theo cổng du lịch tỉnh (bốn đền cửa ô, đền Vua Lê, đền Đèo Kẻng, chùa Trung Thiên, đình Nông Lục…); bổ sung đền Tả Phủ.
-- Thêm 9 di tích cấp tỉnh ở Cà Mau theo cổng thông tin tỉnh (đình Tân Đức, Tân Bằng, Tân Nghĩa, Phú Mỹ; chùa Đầu Nai, Giác Hoa, Vĩnh Đức; lăng Ông Sông Đốc; miếu Bà Thủy Long).
-- Thêm 4 đình ở Cần Thơ (Bình Thủy, Thường Thạnh, Thới An, Thới Bình).
-- Thêm 35 di tích ở Đồng Tháp (có đình Vĩnh Bình, Gò Công) theo danh mục xếp hạng của Bảo tàng Đồng Tháp (1/2018); mục nào cũng chỉ có tóm tắt ngắn.
-- Thêm 17 di tích ở Tây Ninh theo cổng du lịch tỉnh (đình Long Thành, Thái Bình, Tân Xuân, Trí Bình, Thanh Phước, Truông Mít, Phước Trạch…; đền Quan lớn Trà Vong; chùa Khedol; miếu Quan Thánh Đế Quân).
-- Mọi mục mới ghi Chưa xác minh, kèm nguồn.
+- Sơn La (5 mục) có đền Hang Miếng, đền vua Lê Thái Tông, cụm đền Linh Sơn Thủy Từ và đền Nàng Han, chùa Trúc Lâm Hưng Quốc, chùa Chiền Viện.
+- Lai Châu (3) có chùa Linh Sơn, chùa Linh Ứng và đền vua Lê Lợi ở phường Đoàn Kết.
+- Lạng Sơn (25) có đền Tả Phủ, chùa Tam Giáo và 23 di tích khác theo cổng du lịch tỉnh. Đình Nông Lục thuộc quần thể di tích Khởi nghĩa Bắc Sơn.
+- Tuyên Quang (4) có chùa An Vinh, chùa Bảo Ninh Sùng Phúc, đền Bách Thần và khu di tích Tân Trào.
+- Đắk Lắk (9) có các đình Phú Câu, Đông Tác, Năng Tịnh, chùa Khánh Sơn, chùa Triều Tôn, dấu tích chùa Thắng Quang, lăng mộ và đền thờ Lương Văn Chánh, ba lăng Ông Lò và đền Lê Thành Phương. Bổ sung thông tin miếu Ông - miếu Bà Cây Da.
+- Quảng Trị (3) có đền Song Trung và mộ hai cha con họ Hoàng, chùa Cảnh Tiên, miếu và mộ bà Vương phi họ Lê.
+- Đồng Nai (5) có chùa Bửu Hưng, miếu Tổ Sư, đình Bình Quan, đền Đoàn Văn Cự và 16 nghĩa binh, đền Trần Hưng Đạo ở Bình Sơn.
+- Cao Bằng (3) có chùa Sùng Phúc, miếu Bách Linh và chùa Phật tích Trúc Lâm Bản Giốc. Bổ sung ngày hội đền Kỳ Sầm.
+- Thái Nguyên và Quảng Ngãi mỗi tỉnh thêm một mục, lần lượt là đền Mục thờ Lý Nam Đế và đình Lâm Sơn.
+- Cà Mau (9) có bốn đình thần, ba chùa, lăng Ông Nam Hải ở Sông Đốc và miếu Bà Thủy Long, theo cổng thông tin và trang di tích tỉnh.
+- Cần Thơ (6) có các đình Thường Thạnh, Thới An, Thới Bình, khu tưởng niệm Bùi Hữu Nghĩa và hai đền thờ Bác Hồ ở Cù Lao Dung và Lương Tâm. Bổ sung mục Đình Bình Thủy đã có.
+- Đồng Tháp (39) có 34 mục theo danh mục tháng 1/2018 của Bảo tàng Đồng Tháp. Đình Vĩnh Bình theo Báo Đồng Tháp và cổng du lịch tỉnh. Bốn mục còn lại gồm Gò Tháp, mộ cụ Nguyễn Sinh Sắc, di tích Trương Định và đền thờ, lăng mộ Nguyễn Hữu Huân, theo Cục Di sản văn hóa và Báo Đồng Tháp.
+- Tây Ninh (21) có 17 mục theo cổng du lịch tỉnh và bốn di tích quốc gia theo Báo Tây Ninh gồm đình Gia Lộc, đình Vĩnh Phong, tháp Chót Mạt và tháp Bình Thạnh.
+- Thêm lễ hội Đông Sửa (Sơn La), Then Kin Pang và Gầu Tào (Lai Châu), Lồng tồng Bủng Kham, Lồng tồng Hải Yến và Trò Ngô (Lạng Sơn), Nàng Hai bản Nưa Khau (Cao Bằng), lễ cúng rừng của người Mông Nà Hẩu (Lào Cai).
+- Các mục mới đều có nguồn và nhãn Chưa xác minh. Mỗi cụm di tích tính một mục.
 
 ## v2.28 — Tra cứu 250 tên cách cục Tử Vi
 
