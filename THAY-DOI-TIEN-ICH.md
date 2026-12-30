@@ -14,7 +14,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Thêm đền Song Trung (di tích quốc gia 2025), chùa Cảnh Tiên và miếu bà Vương phi họ Lê (Quảng Trị).
 - Thêm chùa Bửu Hưng, miếu Tổ Sư (Bửu Long), đình Bình Quan, đền thờ Đoàn Văn Cự (Biên Hòa) và đền thờ Trần Hưng Đạo (Bình Sơn, Long Thành), Đồng Nai.
 - Thêm chùa Sùng Phúc (Hạ Lang), miếu Bách Linh (Quảng Uyên), chùa Phật tích Trúc Lâm Bản Giốc (Cao Bằng); ghi ngày hội đền Kỳ Sầm (10 tháng Giêng).
-- Thêm lễ hội Đông Sửa của người Thái bản Khá (Yên Châu, Sơn La), lễ hội Then Kin Pang (Khổng Lào) và Gầu Tào (Dào San) ở Lai Châu.
+- Thêm lễ hội Đông Sửa của người Thái bản Khá (Yên Châu, Sơn La), lễ hội Then Kin Pang (Khổng Lào) và Gầu Tào (Dào San) ở Lai Châu; Lồng tồng Bủng Khắm (Thất Khê) và Lồng tồng Hải Yến ở Lạng Sơn.
 - Thêm 23 đình, đền, chùa ở Lạng Sơn theo cổng du lịch tỉnh (bốn đền cửa ô, đền Vua Lê, đền Đèo Kẻng, chùa Trung Thiên, đình Nông Lục…); bổ sung đền Tả Phủ.
 - Thêm 9 di tích cấp tỉnh ở Cà Mau theo cổng thông tin tỉnh (đình Tân Đức, Tân Bằng, Tân Nghĩa, Phú Mỹ; chùa Đầu Nai, Giác Hoa, Vĩnh Đức; lăng Ông Sông Đốc; miếu Bà Thủy Long).
 - Thêm 4 đình ở Cần Thơ (Bình Thủy, Thường Thạnh, Thới An, Thới Bình).
