@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.28 — Tra cứu 250 tên cách cục Tử Vi
+
+- Tìm bằng tên không dấu, tên khác hoặc chữ Hán. Mỗi mục ghi rõ nguồn đối chiếu hoặc đánh dấu chưa xác minh.
+- Lá số nhận thêm các cách có điều kiện rõ, kèm vị trí sao để tự kiểm tra. Các cách xét vận hạn chỉ dùng để tra cứu.
+
 ## v2.26 — Thêm tư liệu cho di tích cấp tỉnh
 
 - Thêm 4 nơi cấp tỉnh ở Hà Tĩnh và bổ sung thần thờ, sự tích, ngày hội cho 36 nơi chỉ có tên (Hà Nội, Hà Tĩnh, Hưng Yên, Thái Nguyên, Hải Phòng, Lào Cai).
