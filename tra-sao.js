@@ -70,7 +70,7 @@
           ...theoCung(o.ten, o.nhom)],
         co.sao.get(o.ten.normalize("NFC").toLowerCase()) || "");
     }
-    for (const c of C?.DANH_SACH || []) them("cach", c.ten, LOAI[c.loai], [["Nghĩa", c.y]], co.cach.get(c.ma) || "");
+    themCachCuc(C, root.CachCuc250, co.cach, them);
     for (const [sao, ten, y] of L?.DONG_CUNG || []) them("cap", ten, sao.join(" và "), [["Nghĩa", y]], sao.every((s) => co.sao.get(s.toLowerCase()) && co.sao.get(s.toLowerCase()) === co.sao.get(sao[0].toLowerCase())) ? co.sao.get(sao[0].toLowerCase()) : "");
     for (const c of L?.CUNG || []) them("cung", `Cung ${c}`, "", [["Nói về", L.CUNG_Y[c]], ["Khi không có sao chính", L.voChinhDieu(c)], ["Khi gặp Tuần hoặc Triệt", L.tuanTriet(c)], ["Khi đại hạn tới đây", L.daiHan(c)]]);
     for (const [k, y] of Object.entries(B?.THAP_THAN || {})) them("battu", k, "Thập thần", [["Nghĩa", y]]);
@@ -87,13 +87,51 @@
     return `${M.CAN[i % 10]} ${M.CHI[i % 12]}, ${M.CAN[(i + 1) % 10]} ${M.CHI[(i + 1) % 12]}`;
   }
 
-  const boDau = (s) => (root.YNghiaSao?.boDau ? root.YNghiaSao.boDau(s) : String(s).toLowerCase());
+  // Giữ mục của bộ dò làm đầu mối. Tên chung có thể bao gồm nhiều biến thể
+  // với điều kiện riêng, chẳng hạn Hỏa Tham và Linh Tham.
+  function themCachCuc(C, sach, co, them) {
+    const bang = new Map();
+    const cach = C?.DANH_SACH || [];
+    // Khi dùng riêng tra-sao.js mà không nạp danh mục, giữ bộ tra cứu gốc.
+    for (const c of sach ? cach : cach.slice(0, C?.SO_CACH_GOC ?? cach.length)) {
+      bang.set(c.ma, { c, muc: [] });
+    }
+    for (const x of sach?.DANH_SACH || []) {
+      const id = x.ma || x.trung || x.stt;
+      if (!bang.has(id)) bang.set(id, { muc: [] });
+      bang.get(id).muc.push(x);
+    }
+    for (const { c, muc } of bang.values()) {
+      const chinh = muc.filter(x => !x.trung);
+      const dau = chinh[0] || c;
+      const ten = c?.ten || dau.ten;
+      const khac = muc.map(x => x.ten).filter(t => t.toLowerCase() !== ten.toLowerCase());
+      const han = [...new Set(muc.flatMap(x => [x.han, x.hanKhac]).filter(Boolean))];
+      const phu = [LOAI[c?.loai ?? dau.loai], sach?.NHOM[dau.nhom], ...han];
+      const y = [["Tên khác", khac.join(", ")], ["Chữ Hán", han.join(", ")]];
+      for (const x of chinh) {
+        const nhan = chinh.length > 1 ? x.ten + " · " : "";
+        if (x.tt === "chua-xac-minh") phu.push("Chưa xác minh");
+        y.push([nhan + "Điều kiện", x.dk], [nhan + "Nghĩa", x.y], [nhan + "Nguồn", x.nguon]);
+      }
+      if (c && !chinh.some(x => x.y === c.y)) y.push([muc.length ? "Lời của bộ dò" : "Nghĩa", c.y]);
+      them("cach", ten, phu.filter(Boolean).join(" · "), y, co.get(c?.ma) || "");
+    }
+  }
+
+  const boDau = (s) => (root.YNghiaSao?.boDau ? root.YNghiaSao.boDau(s) : String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase());
   // Tên khớp đứng trước, rồi tới chữ phụ, sau cùng là lời giải thích. Tìm không cần gõ dấu.
   function tim(ds, chu, nhom = "") {
     const q = boDau(String(chu || "").trim()).replace(/\s+/g, " "), loc = ds.filter((x) => !nhom || x.nhom === nhom || (nhom === "sao" && !NHOM_KHAC[x.nhom]) || (nhom === "cua-toi" && x.noi));
     if (!q) return loc;
     const bien = root.YNghiaSao?.tim?.(chu)?.ten; // tên gọi khác, ví dụ Thiên Diêu là Thiên riêu
-    const diem = (x) => { const t = boDau(x.ten); return x.ten === bien || t === q ? 0 : t.startsWith(q) ? 1 : t.includes(q) ? 2 : boDau(x.phu).includes(q) ? 3 : x.y.some(([, y]) => boDau(y).includes(q)) ? 4 : 9; };
+    const diem = (x) => {
+      const t = boDau(x.ten);
+      if (x.nhom === "cach" && x.ten.toLowerCase() === String(chu).trim().toLowerCase()) return -1;
+      if (x.ten === bien || t === q) return 0;
+      if (x.nhom === "cach" && x.y.some(([k, y]) => ["Tên khác", "Chữ Hán"].includes(k) && boDau(y).replace(/\.$/, "").split(", ").includes(q))) return 0;
+      return t.startsWith(q) ? 1 : t.includes(q) ? 2 : boDau(x.phu).includes(q) ? 3 : x.y.some(([, y]) => boDau(y).includes(q)) ? 4 : 9;
+    };
     return loc.map((x) => [diem(x), x]).filter(([d]) => d < 9).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
   }
 

@@ -13,7 +13,7 @@
   const TIEN_ICH_3 = ["huyen-khong.js?v=1.0.266725316", "than-so-hoc.js?v=1.0.44855350", "tien-ich-3-ui.js?v=1.0.217209310"];
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
-    tracuu: ["tra-sao.js?v=1.0.91237749"],
+    tracuu: ["cach-cuc-250.js?v=1.0.60418801", "tra-sao.js?v=1.0.240133533"],
     giosinh: ["gio-sinh.js?v=1.0.111260025"],
     json: ["sao-luu.js?v=1.0.180049269"],
     laban: [VAN_HAN, "la-ban.js?v=1.0.39446734", "la-ban-ui.js?v=1.0.77058147", "lo-ban.js?v=1.0.218562832"], // nạp âm, ngũ hành lấy của van-han.js
@@ -74,7 +74,7 @@
     moHash();
     addEventListener("hashchange", moHash);
     const ranh = root.requestIdleCallback || ((f) => setTimeout(f, 2500));
-    const napNen = () => ranh(() => Object.keys(NHOM).forEach((t) => tai(t).catch(() => {})));
+    const napNen = () => ranh(() => Object.keys(NHOM).filter(t => t !== "tracuu").forEach((t) => tai(t).catch(() => {})));
     if (document.readyState === "complete") napNen();
     else addEventListener("load", napNen, { once: true });
   }
