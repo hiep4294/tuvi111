@@ -10,6 +10,7 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Thêm đền thờ Trung tướng Đồng Văn Cống; bổ sung ngày lễ chùa Hội Tôn, sự tích đình Rắn, ngày và nghi lễ hội Nghinh Ông Bình Đại.
 - Thêm đình Tân Đông (Gò Công Đông), đình Trung Gò Công, lăng Ông Nam Hải Vàm Láng, lễ nghinh Ông Vàm Láng, lăng Hoàng Gia (Phạm Đăng Hưng) và lăng thân sinh Tả quân Lê Văn Duyệt; bổ sung lịch sử đền thờ Phan Văn Trị.
 - Thêm chùa Sắc tứ Linh Thứu (Tiền Giang cũ) và chùa Tổ Đỉa (Bình Dương cũ); bổ sung ngày giỗ âm lịch và năm dựng đền thờ Trương Định.
+- Thêm khu di tích và lễ hội Chiến thắng Rạch Gầm – Xoài Mút; lễ nghinh Ông Vàm Láng ghi thêm ngày lễ nay 9–10 tháng 3 âm lịch.
 - Mọi mục ghi nguồn và nhãn Chưa xác minh.
 
 ## v2.38 — Lá số 3D
