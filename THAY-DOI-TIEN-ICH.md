@@ -2,6 +2,12 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.35 — So giờ sinh thêm mục, viết gọn
+
+- Bảng so nhanh 13 giờ, bấm tên giờ để mở thẻ.
+- Mỗi giờ có cách nhận ra so với giờ kề bên, câu hỏi cho người nhà, thêm con cái, sức khỏe, ra ngoài, bạn bè, nhà cửa, tinh thần.
+- Các chặng 10 năm kèm năm dương lịch để đối chiếu với chuyện đã qua.
+
 ## v2.34 — Thêm phương pháp trong tab Kinh Dịch
 
 - Chọn giờ Việt Nam và việc muốn hỏi. Xem lại quẻ cũ và bàn mới trong cùng lịch sử trên máy.
