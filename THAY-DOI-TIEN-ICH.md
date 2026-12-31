@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.32 — So giờ sinh theo dáng người và tính cách
+
+- So nhanh 13 khung giờ qua nét dáng và tính cách. Mở từng giờ để xem thêm công việc, tiền bạc và các đại hạn, kèm cung và sao dùng để luận.
+- Với trẻ dưới 16 tuổi, cha mẹ có thể đối chiếu qua trò chơi, sở thích và cách con tập dùng tiền. Vóc dáng còn tùy di truyền, ăn uống và tuổi tác. Các dự đoán chỉ để tham khảo.
+
 ## v2.31 — Thêm 134 mục di tích ở 14 tỉnh, thành và 8 lễ hội
 
 - Sơn La (5 mục) có đền Hang Miếng, đền vua Lê Thái Tông, cụm đền Linh Sơn Thủy Từ và đền Nàng Han, chùa Trúc Lâm Hưng Quốc, chùa Chiền Viện.

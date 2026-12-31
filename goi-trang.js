@@ -2971,7 +2971,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "2.31";
+const WEB_VERSION = "2.32";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3916,7 +3916,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.31").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.32").catch(()=>{});
 });
 
 
@@ -7078,7 +7078,7 @@ try { (function () {
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
     tracuu: ["cach-cuc-250.js?v=1.0.111967886", "tra-sao.js?v=1.0.75085804"],
-    giosinh: ["gio-sinh.js?v=1.0.111260025"],
+    giosinh: ["voc-dang.js?v=1.0.19612393", "gio-sinh.js?v=1.0.92818342"],
     json: ["sao-luu.js?v=1.0.180049269"],
     laban: [VAN_HAN, "la-ban.js?v=1.0.39446734", "la-ban-ui.js?v=1.0.77058147", "lo-ban.js?v=1.0.218562832"], // nạp âm, ngũ hành lấy của van-han.js
     kinhdich: ["kinh-dich-hao.js?v=1.0.16482237", "kinh-dich-thoan.js?v=1.0.32048938", "kinh-dich-tuong.js?v=1.0.70094602", "kinh-dich.js?v=1.0.158228214"],
@@ -7138,7 +7138,7 @@ try { (function () {
     moHash();
     addEventListener("hashchange", moHash);
     const ranh = root.requestIdleCallback || ((f) => setTimeout(f, 2500));
-    const napNen = () => ranh(() => Object.keys(NHOM).filter(t => t !== "tracuu").forEach((t) => tai(t).catch(() => {})));
+    const napNen = () => ranh(() => Object.keys(NHOM).filter(t => t !== "tracuu" && t !== "giosinh").forEach((t) => tai(t).catch(() => {})));
     if (document.readyState === "complete") napNen();
     else addEventListener("load", napNen, { once: true });
   }
