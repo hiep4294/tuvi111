@@ -2,6 +2,7 @@
  * - bấm vào cung hoặc vào tên sao: mở khung chi tiết, có lời giải thích từng sao;
  * - dải đại hạn 10 năm nằm ngay dưới lá số;
  * - xem gọn (12 cung vừa màn hình điện thoại) hoặc xem đủ sao;
+ * - nút "Xem 3D": nạp la-so-3d.js khi bấm;
  * - màn hình hẹp: lập xong thì thu ô nhập lại và đưa lá số lên; có thanh "Mục" khi đã cuộn qua hàng tab.
  * Không tính toán gì về sao; chỉ hiển thị dữ liệu bộ máy đã lập. */
 (function (root) {
@@ -62,6 +63,7 @@
     const than = $("hopCungThan");
     than.innerHTML = root.renderMarkdownSafe(d.md) + (d.luu ? `<div class="hop-luu">${root.renderMarkdownSafe(d.luu)}</div>` : "") + phiHoaHtml(chart, d.palace.branch_id);
     if (!hop.open) hop.showModal();
+    root.LaSo3D?.chonCung?.(cungDangXem);
     than.scrollTop = 0;
     toSao(than, sao);
     return true;
@@ -114,6 +116,20 @@
     apGon();
   }
 
+  /* ---------- Lá số 3D ---------- */
+  async function doi3D() {
+    const nut = $("nut3D"), chart = root.TuviHopHonHost?.chart?.() || dang;
+    if (!chart || nut.disabled) return;
+    if (root.LaSo3D?.dangMo()) root.LaSo3D.dong();
+    else {
+      nut.disabled = true; nut.textContent = "Đang mở…";
+      try { (await root.TabLazy.nap3D()).mo(chart); } catch (_) { root.toast?.("Chưa tải được phần 3D, hãy kiểm tra mạng rồi bấm lại."); }
+      nut.disabled = false;
+    }
+    const mo = Boolean(root.LaSo3D?.dangMo());
+    nut.textContent = mo ? "Bản phẳng" : "Xem 3D"; nut.setAttribute("aria-pressed", String(mo));
+  }
+
   /* ---------- Màn hình hẹp: thu ô nhập, đưa lá số lên ---------- */
   const cuonToi = (el) => el?.scrollIntoView?.({ block: "start" });
   function thuONhap(thu) {
@@ -129,7 +145,7 @@
     if (o && h) o.textContent = [h.name, h.gender, h.input_time, `xem năm ${h.annual_year}`].filter(Boolean).join(" · ");
   }
 
-  function ve(chart) { dang = chart; apGon(); veDaiHan(chart); tomTat(chart); root.NhapAm?.capNhat?.(); }
+  function ve(chart) { dang = chart; root.LaSo3D?.capNhat?.(chart); apGon(); veDaiHan(chart); tomTat(chart); root.NhapAm?.capNhat?.(); }
   function sauKhiLap(chart, { auto = false } = {}) {
     ve(chart);
     thuONhap(true);
@@ -187,6 +203,7 @@
   function khoiDong() {
     ganThongBao();
     $("gonButton")?.addEventListener("click", doiGon);
+    $("nut3D")?.addEventListener("click", doi3D);
     $("suaThongTin")?.addEventListener("click", () => thuONhap(!document.querySelector(".input-panel").classList.contains("thu-gon")));
     $("daiHanDai")?.addEventListener("click", (e) => {
       const b = e.target.closest("[data-cung]");

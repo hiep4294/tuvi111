@@ -10,6 +10,7 @@
   const DU_LIEU_MO_RONG = "dinh-den-chua-mo-rong.js?v=1.0.90580993";
   // Di tích lấy từ các danh sách di tích, tách theo miền để mỗi lần thêm chỉ một tệp phải tải lại.
   const DU_LIEU_DS = ["dinh-den-chua-ds-bac.js?v=1.0.46915434", "dinh-den-chua-ds-trung.js?v=1.0.262584422", "dinh-den-chua-ds-nam.js?v=1.0.135478319"];
+  const LA_SO_3D = "la-so-3d.js?v=1.0.111198766"; // không thuộc tab nào: chỉ nạp khi bấm nút "Xem 3D"
   const TIEN_ICH_3 = ["huyen-khong.js?v=1.0.266725316", "than-so-hoc.js?v=1.0.44855350", "tien-ich-3-ui.js?v=1.0.217209310"];
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
@@ -62,6 +63,8 @@
     if (khung) khung.scrollIntoView({ block: "start" });
     return tai(tab);
   }
+  /** Nạp phần lá số 3D; trả về root.LaSo3D. */
+  const nap3D = () => napScript(LA_SO_3D).then(() => root.LaSo3D);
   function tabTheoHash(hash) {
     for (const [re, tab] of THEO_HASH) if (re.test(String(hash || ""))) return tab;
     return null;
@@ -81,7 +84,7 @@
     else addEventListener("load", napNen, { once: true });
   }
 
-  const api = { NHOM, tai, mo, tabTheoHash };
+  const api = { NHOM, LA_SO_3D, tai, mo, nap3D, tabTheoHash };
   root.TabLazy = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof self !== "undefined" ? self : this);

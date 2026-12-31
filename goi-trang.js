@@ -2971,7 +2971,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "2.37";
+const WEB_VERSION = "2.38";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3916,7 +3916,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.37").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.38").catch(()=>{});
 });
 
 
@@ -4132,6 +4132,7 @@ try { (function () {
  * - bấm vào cung hoặc vào tên sao: mở khung chi tiết, có lời giải thích từng sao;
  * - dải đại hạn 10 năm nằm ngay dưới lá số;
  * - xem gọn (12 cung vừa màn hình điện thoại) hoặc xem đủ sao;
+ * - nút "Xem 3D": nạp la-so-3d.js khi bấm;
  * - màn hình hẹp: lập xong thì thu ô nhập lại và đưa lá số lên; có thanh "Mục" khi đã cuộn qua hàng tab.
  * Không tính toán gì về sao; chỉ hiển thị dữ liệu bộ máy đã lập. */
 (function (root) {
@@ -4192,6 +4193,7 @@ try { (function () {
     const than = $("hopCungThan");
     than.innerHTML = root.renderMarkdownSafe(d.md) + (d.luu ? `<div class="hop-luu">${root.renderMarkdownSafe(d.luu)}</div>` : "") + phiHoaHtml(chart, d.palace.branch_id);
     if (!hop.open) hop.showModal();
+    root.LaSo3D?.chonCung?.(cungDangXem);
     than.scrollTop = 0;
     toSao(than, sao);
     return true;
@@ -4244,6 +4246,20 @@ try { (function () {
     apGon();
   }
 
+  /* ---------- Lá số 3D ---------- */
+  async function doi3D() {
+    const nut = $("nut3D"), chart = root.TuviHopHonHost?.chart?.() || dang;
+    if (!chart || nut.disabled) return;
+    if (root.LaSo3D?.dangMo()) root.LaSo3D.dong();
+    else {
+      nut.disabled = true; nut.textContent = "Đang mở…";
+      try { (await root.TabLazy.nap3D()).mo(chart); } catch (_) { root.toast?.("Chưa tải được phần 3D, hãy kiểm tra mạng rồi bấm lại."); }
+      nut.disabled = false;
+    }
+    const mo = Boolean(root.LaSo3D?.dangMo());
+    nut.textContent = mo ? "Bản phẳng" : "Xem 3D"; nut.setAttribute("aria-pressed", String(mo));
+  }
+
   /* ---------- Màn hình hẹp: thu ô nhập, đưa lá số lên ---------- */
   const cuonToi = (el) => el?.scrollIntoView?.({ block: "start" });
   function thuONhap(thu) {
@@ -4259,7 +4275,7 @@ try { (function () {
     if (o && h) o.textContent = [h.name, h.gender, h.input_time, `xem năm ${h.annual_year}`].filter(Boolean).join(" · ");
   }
 
-  function ve(chart) { dang = chart; apGon(); veDaiHan(chart); tomTat(chart); root.NhapAm?.capNhat?.(); }
+  function ve(chart) { dang = chart; root.LaSo3D?.capNhat?.(chart); apGon(); veDaiHan(chart); tomTat(chart); root.NhapAm?.capNhat?.(); }
   function sauKhiLap(chart, { auto = false } = {}) {
     ve(chart);
     thuONhap(true);
@@ -4317,6 +4333,7 @@ try { (function () {
   function khoiDong() {
     ganThongBao();
     $("gonButton")?.addEventListener("click", doiGon);
+    $("nut3D")?.addEventListener("click", doi3D);
     $("suaThongTin")?.addEventListener("click", () => thuONhap(!document.querySelector(".input-panel").classList.contains("thu-gon")));
     $("daiHanDai")?.addEventListener("click", (e) => {
       const b = e.target.closest("[data-cung]");
@@ -7118,6 +7135,7 @@ try { (function () {
   const DU_LIEU_MO_RONG = "dinh-den-chua-mo-rong.js?v=1.0.90580993";
   // Di tích lấy từ các danh sách di tích, tách theo miền để mỗi lần thêm chỉ một tệp phải tải lại.
   const DU_LIEU_DS = ["dinh-den-chua-ds-bac.js?v=1.0.46915434", "dinh-den-chua-ds-trung.js?v=1.0.262584422", "dinh-den-chua-ds-nam.js?v=1.0.135478319"];
+  const LA_SO_3D = "la-so-3d.js?v=1.0.111198766"; // không thuộc tab nào: chỉ nạp khi bấm nút "Xem 3D"
   const TIEN_ICH_3 = ["huyen-khong.js?v=1.0.266725316", "than-so-hoc.js?v=1.0.44855350", "tien-ich-3-ui.js?v=1.0.217209310"];
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
@@ -7170,6 +7188,8 @@ try { (function () {
     if (khung) khung.scrollIntoView({ block: "start" });
     return tai(tab);
   }
+  /** Nạp phần lá số 3D; trả về root.LaSo3D. */
+  const nap3D = () => napScript(LA_SO_3D).then(() => root.LaSo3D);
   function tabTheoHash(hash) {
     for (const [re, tab] of THEO_HASH) if (re.test(String(hash || ""))) return tab;
     return null;
@@ -7189,7 +7209,7 @@ try { (function () {
     else addEventListener("load", napNen, { once: true });
   }
 
-  const api = { NHOM, tai, mo, tabTheoHash };
+  const api = { NHOM, LA_SO_3D, tai, mo, nap3D, tabTheoHash };
   root.TabLazy = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof self !== "undefined" ? self : this);
