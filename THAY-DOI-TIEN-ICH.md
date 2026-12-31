@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.31 — So giờ sinh theo dáng người và tính cách
+
+- So nhanh 13 khung giờ qua nét dáng và tính cách. Mở từng giờ để xem thêm công việc, tiền bạc và các đại hạn, kèm cung và sao dùng để luận.
+- Với trẻ dưới 16 tuổi, cha mẹ có thể đối chiếu qua trò chơi, sở thích và cách con tập dùng tiền. Vóc dáng còn tùy di truyền, ăn uống và tuổi tác. Các dự đoán chỉ để tham khảo.
+
 ## v2.28 — Tra cứu 250 tên cách cục Tử Vi
 
 - Tìm bằng tên không dấu, tên khác hoặc chữ Hán. Mỗi mục ghi rõ nguồn đối chiếu hoặc đánh dấu chưa xác minh.
