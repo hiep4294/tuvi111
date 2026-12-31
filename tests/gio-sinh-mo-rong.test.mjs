@@ -45,7 +45,7 @@ function kiemNguon() {
   for (const d of [...Object.values(VD.chinh), ...Object.values(VD.phu)]) {
     assert.ok(d.net.length && d.nguon.length > 10);
   }
-  assert.deepEqual(require("../tab-lazy.js").NHOM.giosinh.map(f => f.split("?")[0]), ["voc-dang.js", "gio-sinh.js"]);
+  assert.deepEqual(require("../tab-lazy.js").NHOM.giosinh.map(f => f.split("?")[0]), ["voc-dang.js", "gio-sinh-chi-tiet.js", "gio-sinh.js"]);
 }
 
 // Dò ngược từng dòng hiện trên thẻ, kể cả cung cho mượn và sao đồng cung.
@@ -156,13 +156,13 @@ async function kiemThe() {
   };
   const moc = { querySelector: k => ({ value: k === "select" ? "cuoi" : String(nam - 2) }) };
   const document = { getElementById: k => form[k], querySelector: () => null, querySelectorAll: () => [moc] };
-  const window = { VocDang: VD, LuanCung: globalThis.LuanCung, CachCuc: globalThis.CachCuc,
+  const window = { VocDang: VD, GioSinhChiTiet: globalThis.GioSinhChiTiet, LuanCung: globalThis.LuanCung, CachCuc: globalThis.CachCuc,
     LaSoMoRong: require("../la-so-mo-rong.js"),
     TuviHopHonHost: { lap: d => generateChart({ ...d, calendar_type: "solar" }) } };
   runInNewContext(readFileSync(new URL("../gio-sinh.js", import.meta.url), "utf8"), { document, window });
   form.gsNgay.value = (nam - 35) + "-04-14";
   await nghe.submit();
-  const the = form.gsKetQua.innerHTML.match(/<details[\s\S]*?<\/details>/g) || [];
+  const the = form.gsKetQua.innerHTML.split(/(?=<details class="card gs-o")/).slice(1);
   assert.equal(the.length, 13);
   let truoc = Infinity;
   for (const html of the) {
@@ -173,7 +173,7 @@ async function kiemThe() {
     const ten = Array.from(html.matchAll(/<dt>([^<]+)<\/dt>/g), m => m[1]);
     assert.deepEqual(ten.slice(0, 7), ["Vóc dáng", "Tính cách", "Sự nghiệp", "Tiền bạc", "Cha mẹ", "Anh chị em", "Hôn nhân"]);
     assert.equal(ten.at(-1), "Mốc đời");
-    assert.equal(html.match(/<small>Dựa vào: [^<]+<\/small>/g).length, ten.length);
+    assert.equal(html.split('<details class="gs-chang">')[0].match(/<small>Dựa vào: [^<]+<\/small>/g).length, ten.length);
     const i = html.match(/data-gio="(\d+)">Lập lá số giờ này/)[1];
     assert.ok(html.includes("<b>Giờ " + G.GIO[i].ten + "</b>"));
     nghe.click({ target: { closest: () => ({ dataset: { gio: i } }) } });

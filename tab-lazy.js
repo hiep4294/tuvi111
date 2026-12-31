@@ -14,7 +14,7 @@
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
     tracuu: ["cach-cuc-250.js?v=1.0.111967886", "tra-sao.js?v=1.0.75085804"],
-    giosinh: ["voc-dang.js?v=1.0.19612393", "gio-sinh.js?v=1.0.92818342"],
+    giosinh: ["voc-dang.js?v=1.0.19612393", "gio-sinh-chi-tiet.js?v=1.0.103050523", "gio-sinh.js?v=1.0.40036711"],
     json: ["sao-luu.js?v=1.0.180049269"],
     laban: [VAN_HAN, "la-ban.js?v=1.0.39446734", "la-ban-ui.js?v=1.0.77058147", "lo-ban.js?v=1.0.218562832"], // nạp âm, ngũ hành lấy của van-han.js
     kinhdich: ["luc-nham.js?v=1.0.44383433", "ky-mon.js?v=1.0.117954500", "phuong-phap-khac.js?v=1.0.79710722", "kinh-dich-hao.js?v=1.0.16482237", "kinh-dich-thoan.js?v=1.0.32048938", "kinh-dich-tuong.js?v=1.0.70094602", "kinh-dich.js?v=1.0.173312680"],

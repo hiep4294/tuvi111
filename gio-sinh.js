@@ -4,7 +4,7 @@
  * thường bị hạn năm ấy chạm tới: đại hạn, tiểu hạn, lưu Thái Tuế, Tứ Hóa của can năm. Giờ nào chạm nhiều hơn thì xếp lên trước. */
 (function (root) {
   "use strict";
-  const VERSION = "1.3.0";
+  const VERSION = "1.4.0";
   const GIO = [["Tý", "00:00–00:59", 0], ["Sửu", "01:00–02:59", 2], ["Dần", "03:00–04:59", 4], ["Mão", "05:00–06:59", 6], ["Thìn", "07:00–08:59", 8], ["Tỵ", "09:00–10:59", 10],
     ["Ngọ", "11:00–12:59", 12], ["Mùi", "13:00–14:59", 14], ["Thân", "15:00–16:59", 16], ["Dậu", "17:00–18:59", 18], ["Tuất", "19:00–20:59", 20], ["Hợi", "21:00–22:59", 22],
     ["Tý đêm", "23:00–23:59, tính sang ngày hôm sau", 23]].map(([ten, khung, gio]) => ({ ten, khung, gio, phut: gio === 0 || gio === 23 ? 30 : 0 }));
@@ -28,6 +28,7 @@
   // Giữ nguyên sáu lời cũ trong loi cho nơi gọi API. Thẻ mới dùng muc.
   if (typeof module !== "undefined" && module.exports && !root.LuanCung) require("./knowledge/luan-cung.js");
   const VD = root.VocDang || (typeof module !== "undefined" && module.exports && require("./voc-dang.js"));
+  const CT = root.GioSinhChiTiet || (typeof module !== "undefined" && module.exports && require("./gio-sinh-chi-tiet.js"));
   const chuDau = (s) => s[0].toUpperCase() + s.slice(1);
   const thuongDau = (s) => s ? s[0].toLowerCase() + s.slice(1) : s;
 
@@ -348,7 +349,11 @@
     const loi = LAM_CUNG.map(([cung, ten]) => ({ cung, ten, y: docCung(chart, cung) }));
     const muc = [vocDang(doc), tinhCach(chart, doc), congTai(chart, false, tre), congTai(chart, true, tre),
       ...loi.slice(1, 4).map(l => giaDinh(chart, l))];
+    // Ý thêm về việc làm, tiền bạc, hôn nhân chỉ dành cho người lớn.
+    ["", "Mệnh", !tre && "Quan lộc", !tre && "Tài bạch", "Phụ mẫu", "Huynh đệ", !tre && "Phu thê"].forEach((ten, i) => { muc[i].them = ten ? CT.yThem(chart, ten, 2, tre) : []; });
     return {
+      tre, dang: muc[0].ngan, tinh: muc[1].ngan, hopViec: NGHE[docChinh(chart, cungTen(chart, "Quan lộc")).sao[0].saoTen][tre ? 5 : 0],
+      mucThem: CT.mucThem(chart, tre), chang: CT.chang(chart),
       menhChi: m.branch_name, sao: sao.map(tenSao), saoText: sao.map(tenSao).join(", ") || "không có sao chính", thanCu: h.than_cu, cuc: h.cuc, truGio: h.hour_can_chi, thuanLy: h.am_duong_menh,
       loi, muc, ngan: muc[0].ngan + " · " + muc[1].ngan,
       cach: cach.map((x) => x.ten), canCuCach: cach.map(x => x.vi).join(" · "),
@@ -389,7 +394,7 @@
       const chart = await lap({ ...dau, name: "", hour: g.gio, minute: g.phut });
       ds.push({ ...g, ...tomTat(chart), ...(suKien.length ? { cham: chamSuKien(chart, suKien) } : {}) });
     }
-    return ds;
+    return ds.map((x, i) => ({ ...x, nhanRa: CT.nhanRa(ds, i) }));
   }
 
   const api = { VERSION, GIO, SU_KIEN, tomTat, docCung, soGio, chamSuKien };
@@ -407,13 +412,27 @@
     if ($("gender")) $("gsGioi").value = $("gender").value;
     root.GioCu?.capNhat?.();
   }
+  function bangNhanh(ds) {
+    return `<div class="card gs-bang" tabindex="0" role="region" aria-label="Bảng so nhanh các giờ"><table><thead><tr><th>Giờ</th><th>Vóc dáng</th><th>Tính nết</th><th>Sao ở Mệnh</th><th>${ds[0].tre ? "Con có thể thích" : "Hợp việc"}</th></tr></thead><tbody>${ds.map((x) =>
+      `<tr><th scope="row"><button type="button" data-mo="${GIO.findIndex((g) => g.ten === x.ten)}">${esc(x.ten)}</button></th><td>${esc(x.dang)}</td><td>${esc(chuDau(x.tinh))}</td><td>${esc(x.saoText)}</td><td>${esc(chuDau(x.hopViec))}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+  function moGio(i) {
+    const o = $("gsGio" + i);
+    if (!o) return;
+    o.open = true;
+    o.scrollIntoView({ block: "start" });
+    o.querySelector("summary").focus({ preventScroll: true });
+  }
   function the(x) {
     const i = GIO.findIndex((g) => g.ten === x.ten), c = x.cham;
     const diem = c ? ` <em class="gs-diem">khớp mốc đời ${c.diem}/${c.toiDa}</em>` : "";
     const ghi = (y) => `<small>Dựa vào: ${esc(y)}</small>`;
     const moc = c?.chiTiet.length ? `<dt>Mốc đời</dt><dd><ul>${c.chiTiet.map((m) => `<li><b>${esc(m.ten)} (${m.nam})</b>: ${esc(m.loi)}.</li>`).join("")}</ul>${ghi([...new Set(c.chiTiet.map(m => m.cung))].join(", ") + " · đại hạn, tiểu hạn, lưu Thái Tuế và Tứ Hóa từng năm")}</dd>` : "";
-    return `<details class="card gs-o"><summary><b>Giờ ${esc(x.ten)}</b> <span>${esc(x.khung)}</span>${diem}<small class="gs-ngan">${esc(x.ngan)}</small><small>Mệnh ở ${esc(x.menhChi)}: ${esc(x.saoText)} · Thân cư ${esc(x.thanCu)} · ${esc(x.cuc)} · trụ giờ ${esc(x.truGio)}</small></summary>
-      <dl>${x.muc.map((l) => `<dt>${esc(l.ten)}</dt><dd>${esc(l.y)}${ghi(l.duaVao)}</dd>`).join("")}${x.cach.length ? `<dt>Cách cục ở Mệnh</dt><dd>${esc(x.cach.join(", "))}${ghi(x.canCuCach)}</dd>` : ""}${moc}</dl>
+    const mucHtml = (l) => `<dt>${esc(l.ten)}</dt><dd>${esc(l.y)}${l.them.length ? `<ul>${l.them.map((t) => `<li><b>${esc(t.nhan)}:</b> ${esc(t.y)}</li>`).join("")}</ul>` : ""}${ghi(l.duaVao + (l.them.length ? " · ý thêm: " + l.them.map((t) => t.duaVao).join(", ") : ""))}</dd>`;
+    const nr = x.nhanRa, nhan = `<div class="gs-nhan"><b>Cách nhận ra giờ này</b><ul>${nr.khac.map((k) => `<li>Khác giờ ${esc(k.ten)}: ${esc(k.y.join("; "))}.</li>`).join("")}</ul>${nr.hoi.length ? `<b>Hỏi người nhà</b><ul>${nr.hoi.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}</div>`;
+    const doi = `<details class="gs-chang"><summary>Các chặng đời, mỗi chặng 10 năm</summary><ul>${x.chang.map((c) => `<li${c.luc === "nay" ? ' class="gs-nay"' : ""}><b>${c.tu}–${c.den} tuổi (${c.namTu}–${c.namDen})${c.luc === "nay" ? " · hiện nay" : ""}</b>: ${esc(c.y)}${ghi(c.duaVao)}</li>`).join("")}</ul></details>`;
+    return `<details class="card gs-o" id="gsGio${i}"><summary><b>Giờ ${esc(x.ten)}</b> <span>${esc(x.khung)}</span>${diem}<small class="gs-ngan">${esc(x.ngan)}</small><small>Mệnh ở ${esc(x.menhChi)}: ${esc(x.saoText)} · Thân cư ${esc(x.thanCu)} · ${esc(x.cuc)} · trụ giờ ${esc(x.truGio)}</small></summary>
+      ${nhan}<dl>${[...x.muc, ...x.mucThem].map(mucHtml).join("")}${x.cach.length ? `<dt>Cách cục ở Mệnh</dt><dd>${esc(x.cach.join(", "))}${ghi(x.canCuCach)}</dd>` : ""}${moc}</dl>${doi}
       <button type="button" class="primary-button" data-gio="${i}">Lập lá số giờ này</button></details>`;
   }
   async function chay(e) {
@@ -430,7 +449,7 @@
       if (ma !== lan) return;
       const xep = suKien.length ? [...ds].sort((a, b) => b.cham.diem - a.cham.diem) : ds;
       const dau = suKien.length ? `<p class="lich-note">Đã xếp theo số điểm khớp ${suKien.length} mốc đời. Cách chấm: năm có việc, đại hạn, tiểu hạn, lưu Thái Tuế vào đúng cung ứng với việc được 2 điểm, chiếu từ cung tam hợp hoặc xung được 1 điểm; Tứ Hóa của can năm rơi vào cung được thêm tối đa 2 điểm. Các phái định giờ khác nhau, nên coi đây là gợi ý; càng nhiều mốc thì càng đáng tin.</p>` : "";
-      kq.innerHTML = dau + xep.map(the).join("");
+      kq.innerHTML = dau + bangNhanh(xep) + xep.map(the).join("");
     } catch (err) { if (ma === lan) kq.innerHTML = `<p class="lich-note">Không lập được: ${esc(thuongDau(err.message))}</p>`; }
   }
   function docSuKien() {
@@ -466,7 +485,7 @@
     $("gsThemMoc")?.addEventListener("click", themMoc);
     $("gsMocDs")?.addEventListener("click", (e) => { if (e.target.closest(".gs-bo")) e.target.closest(".gs-moc").remove(); });
     if ($("gsMocDs") && !$("gsMocDs").children.length) themMoc();
-    $("gsKetQua").addEventListener("click", (e) => { const b = e.target.closest("[data-gio]"); if (b) lapGio(Number(b.dataset.gio)); });
+    $("gsKetQua").addEventListener("click", (e) => { const b = e.target.closest("[data-gio]"); if (b) { lapGio(Number(b.dataset.gio)); return; } const m = e.target.closest("[data-mo]"); if (m) moGio(Number(m.dataset.mo)); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })(typeof window !== "undefined" ? window : globalThis);
