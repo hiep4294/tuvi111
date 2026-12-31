@@ -22,7 +22,7 @@
     vankhan: [VAN_HAN, "van-khan.js?v=1.0.128585232", "hat-van.js?v=1.0.32301426", VAN_TE_CO, "van-co.js?v=1.0.214751996"], // bài cúng sao giải hạn cần bảng sao của van-han.js
     ditich: ["dinh-den-chua-data.js?v=1.0.117458406", DU_LIEU_CO, DU_LIEU_MO_RONG, ...DU_LIEU_DS, "dinh-den-chua.js?v=1.0.194667671"],
     vanhan: [VAN_HAN, "van-han-ui.js?v=1.0.168491634"],
-    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.0.168491634", "hop-hon.js?v=1.0.126362861"],
+    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.0.168491634", "hop-hon.js?v=1.0.126362861", "xem-viec.js?v=1.0.51289907", "xem-viec-ui.js?v=1.0.21310374"],
     huyenkhong: TIEN_ICH_3,
     thanso: TIEN_ICH_3,
   };

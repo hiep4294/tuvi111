@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.32 — Xem theo việc trong tab Tuổi hợp & ngũ hành
+
+- Chọn việc để xem tuổi, so các năm, tìm ngày và chuyển sang Ngày tốt với thông tin đã điền.
+- Xem giờ và hướng xuất hành mùng 1 đến mùng 10. So từng cặp khi hùn vốn hoặc xem cho cả nhà.
+
 ## v2.28 — Tra cứu 250 tên cách cục Tử Vi
 
 - Tìm bằng tên không dấu, tên khác hoặc chữ Hán. Mỗi mục ghi rõ nguồn đối chiếu hoặc đánh dấu chưa xác minh.

@@ -653,6 +653,14 @@ button.lich-badge { border: 0; font-family: inherit; line-height: 1.4; cursor: p
 #tab-vanhan h3, #tab-tuoihop h3 { margin: 14px 0 6px; font-size: 16px; }
 #tab-tuoihop form + div:empty { display: none; }
 #tab-tuoihop .lich-form { margin-top: 12px; }
+#xvForm { padding: 0; }
+#xvForm label:first-child { flex-basis: 100%; }
+#xvForm input, #xvForm select { min-width: 0; }
+#xvResult { border-top: 1px solid var(--line); padding-top: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+#xvResult ul { margin: 0; padding-left: 20px; }
+#xvResult li { margin-bottom: 6px; }
+#xvResult .vh-table td:first-child { white-space: nowrap; }
+#xvResult :focus-visible, #xvForm :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #tab-tuoihop .lich-badge[title] { cursor: help; }
 
 .update-notice { margin: 0 0 12px; padding: 10px 14px; font-size: 14px; color: #5a4236; background: #fff7e6; border-left: 4px solid #c9822b; }
