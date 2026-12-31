@@ -4,10 +4,10 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 
 ## v2.38 — Lá số 3D
 
-- Nút "Xem 3D" trên lá số: 12 cung đứng quanh bàn tròn, Âm Dương ở giữa. Xoay bằng cách kéo, bấm nút hoặc phím mũi tên.
-- Cột càng cao thì sao chính càng sáng; cung có sao chính miếu, vượng có đốm vàng.
+- Nút "Xem 3D" trên lá số: 12 cung là 12 hành tinh bay quanh, Âm Dương ở giữa. Xoay bằng cách kéo, bấm nút hoặc phím mũi tên.
+- Hành tinh càng to và nổi cao thì sao chính càng sáng; sao chính miếu, vượng có quầng sáng. Màu theo ngũ hành của chi, nhóm Thổ có vành.
 - Bấm một cung thì cung đó xoay ra trước, hiện đường tam hợp và xung chiếu, rồi mở lời giải.
-- Bản phẳng vẫn là mặc định và là bản đem in. Phần 3D chỉ tải khi bấm nút, khoảng 20 KB.
+- Bản phẳng vẫn là mặc định và là bản đem in. Phần 3D chỉ tải khi bấm nút, khoảng 23 KB.
 
 ## v2.37 — Thêm 23 di tích và 1 lễ hội
 
