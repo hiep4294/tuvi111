@@ -2,13 +2,19 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v2.35 — Thêm 20 di tích và 1 lễ hội
+## v2.36 — Thêm 23 di tích và 1 lễ hội
 
 - Thêm đền Nà Phả ở Hà Vị (Cẩm Giàng), đền Slấn Slảnh ở Phủ Thông và lễ hội Slam Chiêm ở Hiệp Lực (mùng 8 tháng Giêng), Thái Nguyên.
 - Ở Phan Thiết (Lâm Đồng): dinh Vạn Thủy Tú thờ cá Ông (di tích quốc gia năm 1996), đình làng An Hải (Phú Hài), đình Tú Luông, đình Lạc Đạo và chùa Hưng Long; đình làng Phú Hội (di tích quốc gia) và đình An Hòa, ngôi đình cổ nhất Đà Lạt (1925).
 - Ở Gia Lai (Bình Định cũ): lăng Ông Nam Hải Xương Lý, Trường Lăng ở Lý Hòa, lăng Ông Nam Hải Nhơn Hải (kèm lễ cầu ngư) và chùa Bà Nước Mặn.
-- Ở Đà Nẵng (Quảng Nam cũ): đình An Mỹ, đình Cẩm Phô, đình tiền hiền Cẩm Kim, chùa Chúc Thánh, Nam Diêu Tổ miếu, lăng Ông Ngư Cù Lao Chàm (Hội An) và đình làng Phiếm Ái (Đại Lộc, di tích quốc gia năm 2018). Các mục ở Hội An lấy theo hồ sơ lý lịch di tích của Ban quản lý di tích Hội An.
+- Ở Đà Nẵng (Quảng Nam cũ): đình An Mỹ, đình Cẩm Phô, đình tiền hiền Cẩm Kim, chùa Chúc Thánh, Nam Diêu Tổ miếu, lăng Ông Ngư Cù Lao Chàm, miếu Ông Địa, miếu ấp Cây Giá hạ, hội quán Quảng Đông (Hội An) và đình làng Phiếm Ái (Đại Lộc, di tích quốc gia năm 2018). Các mục ở Hội An lấy theo hồ sơ lý lịch di tích của Ban quản lý di tích Hội An.
 - Mọi mục ghi nguồn và nhãn Chưa xác minh.
+
+## v2.35 — So giờ sinh thêm mục, viết gọn
+
+- Bảng so nhanh 13 giờ, bấm tên giờ để mở thẻ.
+- Mỗi giờ có cách nhận ra so với giờ kề bên, câu hỏi cho người nhà, thêm con cái, sức khỏe, ra ngoài, bạn bè, nhà cửa, tinh thần.
+- Các chặng 10 năm kèm năm dương lịch để đối chiếu với chuyện đã qua.
 
 ## v2.34 — Thêm phương pháp trong tab Kinh Dịch
 

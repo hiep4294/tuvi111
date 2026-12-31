@@ -52,7 +52,9 @@ test("so giờ sinh: 13 lá số, trụ giờ đúng tên giờ, giờ Tý đêm
   }
   assert.equal(new Set(ds.slice(0, 12).map((x) => x.menhChi)).size, 12, "12 giờ cho 12 cung Mệnh khác nhau");
   const sau = G.tomTat(lap({ gender: -1, day: 16, hour: 0 }));
-  assert.deepEqual({ ...ds[12], ten: 0, khung: 0, gio: 0, phut: 0 }, { ...sau, ten: 0, khung: 0, gio: 0, phut: 0 });
+  const { nhanRa, ...dem } = ds[12]; // so với giờ kề bên, chỉ có khi lập đủ bảng
+  assert.ok(nhanRa.khac.every((k) => k.ten === "Hợi"));
+  assert.deepEqual({ ...dem, ten: 0, khung: 0, gio: 0, phut: 0 }, { ...sau, ten: 0, khung: 0, gio: 0, phut: 0 });
 });
 
 // Kho giả giống localStorage, có thể giới hạn dung lượng.
