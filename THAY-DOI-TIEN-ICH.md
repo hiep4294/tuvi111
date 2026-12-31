@@ -2,11 +2,17 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v2.32 — Thêm 9 di tích và 1 lễ hội
+## v2.33 — Thêm 12 di tích và 1 lễ hội
 
 - Thêm đền Nà Phả ở Hà Vị (Cẩm Giàng), đền Slấn Slảnh ở Phủ Thông và lễ hội Slam Chiêm ở Hiệp Lực (mùng 8 tháng Giêng), Thái Nguyên.
 - Ở Phan Thiết (Lâm Đồng): dinh Vạn Thủy Tú thờ cá Ông (di tích quốc gia năm 1996), đình làng An Hải (Phú Hài), đình Tú Luông, đình Lạc Đạo và chùa Hưng Long; đình làng Phú Hội (di tích quốc gia) và đình An Hòa, ngôi đình cổ nhất Đà Lạt (1925).
+- Ở Gia Lai (Bình Định cũ): lăng Ông Nam Hải Xương Lý, lăng Ông Nam Hải Nhơn Hải (kèm lễ cầu ngư) và chùa Bà Nước Mặn.
 - Mọi mục ghi nguồn và nhãn Chưa xác minh.
+
+## v2.32 — So giờ sinh theo dáng người và tính cách
+
+- So nhanh 13 khung giờ qua nét dáng và tính cách. Mở từng giờ để xem thêm công việc, tiền bạc và các đại hạn, kèm cung và sao dùng để luận.
+- Với trẻ dưới 16 tuổi, cha mẹ có thể đối chiếu qua trò chơi, sở thích và cách con tập dùng tiền. Vóc dáng còn tùy di truyền, ăn uống và tuổi tác. Các dự đoán chỉ để tham khảo.
 
 ## v2.31 — Thêm 134 mục di tích ở 14 tỉnh, thành và 8 lễ hội
 
