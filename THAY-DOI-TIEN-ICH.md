@@ -2,10 +2,10 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v2.32 — Thêm 3 di tích và 1 lễ hội
+## v2.32 — Thêm 4 di tích và 1 lễ hội
 
 - Thêm đền Nà Phả ở Hà Vị (Cẩm Giàng), đền Slấn Slảnh ở Phủ Thông và lễ hội Slam Chiêm ở Hiệp Lực (mùng 8 tháng Giêng), Thái Nguyên.
-- Thêm dinh Vạn Thủy Tú thờ cá Ông ở Phan Thiết (Lâm Đồng), di tích quốc gia năm 1996.
+- Thêm dinh Vạn Thủy Tú thờ cá Ông (di tích quốc gia năm 1996) và đình làng An Hải ở Phú Hài, Phan Thiết (Lâm Đồng).
 - Mọi mục ghi nguồn và nhãn Chưa xác minh.
 
 ## v2.31 — Thêm 134 mục di tích ở 14 tỉnh, thành và 8 lễ hội
