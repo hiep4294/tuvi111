@@ -34,7 +34,7 @@ const ten = (tab) => TL.NHOM[tab].map((src) => src.split("?")[0]);
 
 test("nhóm tab: đúng tệp, đúng thứ tự phụ thuộc, gia phả vẫn nạp sẵn", () => {
   assert.deepEqual(ten("vanhan"), ["van-han.js", "van-han-ui.js"]);
-  assert.deepEqual(ten("tuoihop"), ["van-han.js", "van-han-ui.js", "hop-hon.js"]);
+  assert.deepEqual(ten("tuoihop"), ["van-han.js", "van-han-ui.js", "hop-hon.js", "xem-viec.js", "xem-viec-ui.js"]);
   for (const tab of ["huyenkhong", "thanso"]) assert.deepEqual(ten(tab), ["huyen-khong.js", "than-so-hoc.js", "tien-ich-3-ui.js"]);
   // Bài cúng sao giải hạn trong van-khan.js đọc bảng sao của van-han.js.
   assert.deepEqual(ten("vankhan"), ["van-han.js", "van-khan.js", "hat-van.js", "van-te-co.js", "van-co.js"]);
@@ -81,11 +81,11 @@ test("mô-đun dùng chung chỉ nạp một lần dù mở nhiều tab hoặc b
   assert.deepEqual(t.the, [], "chưa mở tab nào thì chưa tải gì");
   t.bam("vanhan"); t.bam("tuoihop"); t.bam("vankhan"); t.bam("vanhan");
   await cho();
-  assert.deepEqual([...t.the].sort(), ["hat-van.js", "hop-hon.js", "van-co.js", "van-han-ui.js", "van-han.js", "van-khan.js", "van-te-co.js"]);
+  assert.deepEqual([...t.the].sort(), ["hat-van.js", "hop-hon.js", "van-co.js", "van-han-ui.js", "van-han.js", "van-khan.js", "van-te-co.js", "xem-viec-ui.js", "xem-viec.js"]);
   assert.equal(t.the[0], "van-han.js");
   t.bam("huyenkhong"); await cho();
   t.bam("thanso"); await cho();
-  assert.deepEqual(t.the.slice(7), ["huyen-khong.js", "than-so-hoc.js", "tien-ich-3-ui.js"]);
+  assert.deepEqual(t.the.slice(9), ["huyen-khong.js", "than-so-hoc.js", "tien-ich-3-ui.js"]);
 });
 
 test("tải lỗi thì mở lại tab sẽ thử lại, không nạp lại phần đã có", async () => {
@@ -93,7 +93,7 @@ test("tải lỗi thì mở lại tab sẽ thử lại, không nạp lại phầ
   await assert.rejects(t.TL.tai("tuoihop"), /Không tải được van-han-ui\.js/);
   assert.deepEqual(t.the, ["van-han.js", "van-han-ui.js"], "phần sau không chạy khi phần trước lỗi");
   await t.TL.tai("tuoihop");
-  assert.deepEqual(t.the, ["van-han.js", "van-han-ui.js", "van-han-ui.js", "hop-hon.js"]);
+  assert.deepEqual(t.the, ["van-han.js", "van-han-ui.js", "van-han-ui.js", "hop-hon.js", "xem-viec.js", "xem-viec-ui.js"]);
 });
 
 test("mở thẳng bằng link #vankhan= tải đủ cả phần phụ thuộc", async () => {

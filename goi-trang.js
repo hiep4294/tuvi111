@@ -2971,7 +2971,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "2.32";
+const WEB_VERSION = "2.33";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3916,7 +3916,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.32").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.33").catch(()=>{});
 });
 
 
@@ -5754,6 +5754,13 @@ try { (function () {
     return { lunarYear: lunar.year, namLapXuan: L.namLapXuan(d, m, y), gender: Number(el("gender")?.value || 1), name: el("name")?.value || "" };
   }
 
+  // Tuổi chuyển từ Xem theo việc chỉ dùng ở tab Ngày tốt. Không sửa thông tin sinh chung.
+  function tuoiTraNgay() {
+    if (el("ngayTotUseAge")?.checked) return birthInfo();
+    const y = Number(el("ngayTotYear1")?.value);
+    return Number.isInteger(y) && y >= 1600 && y <= 2600 ? { lunarYear: y } : null;
+  }
+
   function namThuHai() {
     const v = Number(el("ngayTotYear2")?.value);
     return Number.isInteger(v) && v >= 1600 && v <= 2600 ? [v] : [];
@@ -5829,7 +5836,7 @@ ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${es
 
   function renderToday() {
     const now = new Date();
-    const b = el("ngayTotUseAge")?.checked ? birthInfo() : null;
+    const b = tuoiTraNgay();
     const a = L.analyzeDay(now.getDate(), now.getMonth() + 1, now.getFullYear(), { purpose: "chung", birthLunarYear: b?.lunarYear });
     el("ngayTotToday").innerHTML = `
       <div class="lich-today-head">
@@ -5891,7 +5898,7 @@ ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${es
     if (!box) return;
     const { y, m } = lichThang;
     const purpose = el("ngayTotPurpose")?.value || "chung";
-    const b = el("ngayTotUseAge")?.checked ? birthInfo() : null;
+    const b = tuoiTraNgay();
     const soNgay = new Date(y, m, 0).getDate();
     const dau = (new Date(y, m - 1, 1).getDay() + 6) % 7; // Thứ hai là cột đầu
     const now = new Date();
@@ -5963,7 +5970,7 @@ ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${es
   function search(event) {
     event?.preventDefault();
     const purpose = el("ngayTotPurpose").value;
-    const b = el("ngayTotUseAge").checked ? birthInfo() : null;
+    const b = tuoiTraNgay();
     let days;
     try {
       days = L.scanRange(el("ngayTotFrom").value, el("ngayTotTo").value, { purpose, birthLunarYear: b?.lunarYear, birthLunarYears: namThuHai() });
@@ -6002,8 +6009,8 @@ ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${es
     const btn = e.target.closest?.("[data-ics]");
     if (!btn || typeof L.icsNgay !== "function") return;
     const [y, m, d] = btn.dataset.ics.split("-").map(Number);
-    const b = el("ngayTotUseAge").checked ? birthInfo() : null;
-    const a = L.analyzeDay(d, m, y, { purpose: el("ngayTotPurpose").value, birthLunarYear: b?.lunarYear });
+    const b = tuoiTraNgay();
+    const a = L.analyzeDay(d, m, y, { purpose: el("ngayTotPurpose").value, birthLunarYear: b?.lunarYear, birthLunarYears: namThuHai() });
     const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
     const url = URL.createObjectURL(new Blob([L.icsNgay(a, stamp)], { type: "text/calendar" }));
     const link = document.createElement("a");
@@ -6160,7 +6167,16 @@ ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${es
     el("doiAmForm")?.addEventListener("submit", doiAm);
     if (el("doiDuongNgay")) el("doiDuongNgay").value = iso(today);
     el("ngayTotResults")?.addEventListener("click", onResultClick);
-    el("ngayTotUseAge").addEventListener("change", () => { renderToday(); renderMonth(); });
+    el("ngayTotUseAge").addEventListener("change", () => {
+      const input = el("ngayTotYear1");
+      if (input) {
+        input.value = "";
+        input.parentElement.hidden = true;
+      }
+      renderToday();
+      renderMonth();
+    });
+    el("ngayTotYear1")?.addEventListener("change", () => { renderToday(); renderMonth(); });
     el("ngayTotPurpose").addEventListener("change", renderMonth);
     el("ngayTotYear2")?.addEventListener("change", renderMonth);
     el("lichThang")?.addEventListener("click", onMonthClick);
@@ -7086,7 +7102,7 @@ try { (function () {
     vankhan: [VAN_HAN, "van-khan.js?v=1.0.128585232", "hat-van.js?v=1.0.32301426", VAN_TE_CO, "van-co.js?v=1.0.214751996"], // bài cúng sao giải hạn cần bảng sao của van-han.js
     ditich: ["dinh-den-chua-data.js?v=1.0.258843533", DU_LIEU_CO, DU_LIEU_MO_RONG, ...DU_LIEU_DS, "dinh-den-chua.js?v=1.0.194667671"],
     vanhan: [VAN_HAN, "van-han-ui.js?v=1.0.168491634"],
-    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.0.168491634", "hop-hon.js?v=1.0.126362861"],
+    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.0.168491634", "hop-hon.js?v=1.0.126362861", "xem-viec.js?v=1.0.51289907", "xem-viec-ui.js?v=1.0.21310374"],
     huyenkhong: TIEN_ICH_3,
     thanso: TIEN_ICH_3,
   };

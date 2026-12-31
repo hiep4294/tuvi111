@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.33 — Xem theo việc trong tab Tuổi hợp & ngũ hành
+
+- Chọn việc để xem tuổi, so các năm, tìm ngày và chuyển sang Ngày tốt với thông tin đã điền.
+- Xem giờ và hướng xuất hành mùng 1 đến mùng 10. So từng cặp khi hùn vốn hoặc xem cho cả nhà.
+
 ## v2.32 — So giờ sinh theo dáng người và tính cách
 
 - So nhanh 13 khung giờ qua nét dáng và tính cách. Mở từng giờ để xem thêm công việc, tiền bạc và các đại hạn, kèm cung và sao dùng để luận.
