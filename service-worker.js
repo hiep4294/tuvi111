@@ -1,9 +1,9 @@
-const CACHE = "tuvi-battu-web-v2.35-bridge-lich48-lazy-enginejs-tuongphan";
+const CACHE = "tuvi-battu-web-v2.36-bridge-lich48-lazy-enginejs-tuongphan";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./goi-trang.css?v=1.0.130187721",
-  "./goi-trang.js?v=1.0.126731846",
+  "./goi-trang.css?v=1.0.122644368",
+  "./goi-trang.js?v=1.0.265141967",
   "./goi-bo-may.js?v=1.0.77657256",
   "./giao-dien.js?v=1.0.71573027",
   "./cach-cuc-250.js?v=1.0.111967886",
@@ -40,8 +40,8 @@ const CORE_ASSETS = [
   "./xam-huyen-chan.js?v=1.0.87070477",
   "./xam-linh-ky.js?v=1.0.171956266",
   "./van-khan.js?v=1.0.128585232",
-  "./dinh-den-chua-data.js?v=1.0.258843533",
-  "./dinh-den-chua.js?v=1.0.194667671",
+  "./dinh-den-chua-data.js?v=1.0.169477749",
+  "./dinh-den-chua.js?v=1.0.160510003",
   "./hat-van.js?v=1.0.32301426",
   "./van-te-co.js?v=1.0.253392592",
   "./van-co.js?v=1.0.214751996",
@@ -68,8 +68,8 @@ const CORE_ASSETS = [
 ];
 const OPTIONAL_ASSETS = [
   "./dinh-den-chua-co.js?v=1.0.94963783",
-  "./dinh-den-chua-mo-rong.js?v=1.0.16173621",
-  "./dinh-den-chua-ds-bac.js?v=1.0.28067192",
+  "./dinh-den-chua-mo-rong.js?v=1.0.264874542",
+  "./dinh-den-chua-ds-bac.js?v=1.0.46915434",
   "./dinh-den-chua-ds-trung.js?v=1.0.262584422",
   "./dinh-den-chua-ds-nam.js?v=1.0.135478319",
 ];

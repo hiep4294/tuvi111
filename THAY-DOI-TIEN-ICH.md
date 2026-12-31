@@ -2,6 +2,13 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.36 — Rà soát tổng thể
+
+- Điện thoại: 19 tab chia bốn nhóm, phần đầu trang gọn hơn. Thông báo trên lá số ngắn lại.
+- Đình đền chùa: lọc theo 34 tỉnh, thành (địa chỉ cũ quy về tỉnh mới); mục có lịch sử xếp trước mục chỉ có tên. Gộp ba mục bị trùng (Đền Sóc, Đền Bà Triệu, Chùa Tổ), sửa tên Đình An Cố.
+- Không tải sẵn gần 3 MB dữ liệu di tích khi mở trang.
+- Sửa chữ có dấu bị lệch ở tiêu đề, tăng cỡ chữ quá nhỏ.
+
 ## v2.35 — So giờ sinh thêm mục, viết gọn
 
 - Bảng so nhanh 13 giờ, bấm tên giờ để mở thẻ.

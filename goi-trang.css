@@ -24,7 +24,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 .topbar { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px clamp(18px,4vw,56px); color:#fff; background:linear-gradient(125deg,#4b201d,#7a3026 60%,#9e5932); box-shadow:var(--shadow); }
-.topbar h1 { margin:2px 0 4px; font-family: Georgia, serif; font-size:clamp(30px,4vw,50px); letter-spacing:.02em; }
+.topbar h1 { margin:2px 0 4px; font-family: "Palatino Linotype","Times New Roman",Georgia,serif; font-size:clamp(30px,4vw,50px); letter-spacing:.02em; }
 .topbar p { margin:0; color:#f3ddd1; }
 .eyebrow { font-size:12px; font-weight:800; letter-spacing:.14em; color:#f0bd8d; }
 .engine-state { display:flex; align-items:center; gap:10px; min-width:220px; padding:10px 14px; border:1px solid rgba(255,255,255,.25); border-radius:999px; background:rgba(0,0,0,.14); font-size:14px; }
@@ -55,6 +55,17 @@ input:focus, select:focus, textarea:focus { border-color:var(--accent-2); box-sh
 .tabs { display:flex; flex-wrap:wrap; gap:4px 6px; padding:7px; margin-bottom:12px; border:1px solid var(--line); border-radius:12px; background:#f5ecdf; }
 .tab-button { min-height:38px; border:0; white-space:nowrap; padding:7px 10px; font-size:14px; border-radius:8px; background:transparent; color:#6c5c53; font-weight:800; }
 .tab-button.active { color:#fff; background:var(--accent); }
+.tab-nhom { display:none; }
+@media (max-width:680px) {
+  .tab-nhom { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-bottom:6px; }
+  .tab-nhom button { min-height:42px; padding:4px 2px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); font-size:13px; font-weight:800; }
+  .tab-nhom button[aria-pressed="true"] { border-color:var(--accent); box-shadow:inset 0 -3px var(--accent); }
+  .tabs.co-nhom .tab-button:not(.trong-nhom) { display:none; }
+  .topbar-phai { width:100%; flex-wrap:nowrap; }
+  .topbar-phai .engine-state { flex:1 1 0; width:auto; padding:8px 12px; font-size:13px; }
+}
+.update-notice details { margin-top:4px; }
+.update-notice summary { min-height:32px; padding:6px 0; cursor:pointer; font-weight:700; }
 .tab-panel { display:none; }
 .tab-panel.active { display:block; }
 .empty-state { padding:56px 24px; text-align:center; color:var(--muted); }
@@ -91,7 +102,7 @@ input:focus, select:focus, textarea:focus { border-color:var(--accent-2); box-sh
 .tuan { color:#fff; background:#111; padding:3px 7px; }
 .triet { color:#fff; background:#7f1d1d; padding:3px 7px; }
 .center-info { grid-row:2 / 4; grid-column:2 / 4; min-width:430px; padding:25px; background:radial-gradient(circle at 50% 40%,#fffdf8,#efe2cc); display:grid; align-content:center; border:2px solid #5e5048; }
-.center-info h2 { margin:0 0 13px; color:var(--accent); font-family:Georgia,serif; text-align:center; }
+.center-info h2 { margin:0 0 13px; color:var(--accent); font-family:"Palatino Linotype","Times New Roman",Georgia,serif; text-align:center; }
 .center-grid { display:grid; gap:6px; margin:0; font-size:14px; }
 .center-grid > div { display:grid; grid-template-columns:145px minmax(0,1fr); gap:0 12px; }
 .center-grid small { color:var(--muted); }
@@ -101,12 +112,12 @@ input:focus, select:focus, textarea:focus { border-color:var(--accent-2); box-sh
 .bazi-section { margin-top:16px; padding:18px; }
 .section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .section-heading h2 { margin:2px 0 12px; }
-.section-kicker { color:var(--accent-2); font-weight:900; font-size:11px; letter-spacing:.13em; }
+.section-kicker { color:var(--accent-2); font-weight:900; font-size:12px; letter-spacing:.1em; }
 .tag { padding:5px 9px; border-radius:999px; background:#efe0ca; font-size:12px; font-weight:800; }
 .pillar-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
 .pillar { padding:13px; text-align:center; border:1px solid #d6c3a8; border-radius:11px; background:#fffaf1; }
 .pillar-label { font-size:11px; font-weight:900; color:#806d61; }
-.pillar-text { margin:5px 0; font-family:Georgia,serif; font-size:24px; font-weight:900; color:var(--accent); }
+.pillar-text { margin:5px 0; font-family:"Palatino Linotype","Times New Roman",Georgia,serif; font-size:24px; font-weight:900; color:var(--accent); }
 .pillar-meta { font-size:12px; line-height:1.55; color:#65564e; }
 .bazi-details { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,2fr); gap:12px; margin-top:12px; }
 .info-block { padding:13px; border:1px solid #dfd1bf; border-radius:10px; background:#fff; }
@@ -128,7 +139,7 @@ input:focus, select:focus, textarea:focus { border-color:var(--accent-2); box-sh
 .relation-item p { margin:5px 0; font-size:12px; line-height:1.45; }
 .detail-label { color:#746760; font-weight:900; }
 .star-chips { display:flex; flex-wrap:wrap; gap:5px; }
-.star-chip { padding:3px 6px; border:1px solid currentColor; border-radius:999px; background:#fff; font-size:11px; font-weight:800; }
+.star-chip { padding:3px 6px; border:1px solid currentColor; border-radius:999px; background:#fff; font-size:12px; font-weight:800; }
 .system-column { padding:13px; border:1px solid #dfd1bf; border-radius:11px; background:#fffdf9; }
 .system-column h3 { margin:0 0 9px; }
 .prompt-text { min-height:65vh; resize:vertical; padding:16px; line-height:1.55; font-family:"Cascadia Code",Consolas,monospace; font-size:13px; }
@@ -152,7 +163,7 @@ footer { max-width:1600px; margin:12px auto 28px; padding:0 22px; color:#6b5e57;
 }
 @media print {
   body { background:#fff; }
-  .topbar, .input-panel, .tabs, .chart-toolbar, footer, .toast { display:none !important; }
+  .topbar, .input-panel, .tabs, .tab-nhom, .chart-toolbar, footer, .toast { display:none !important; }
   .app-shell { display:block; margin:0; padding:0; max-width:none; }
   .tab-panel { display:none !important; }
   #tab-chart { display:block !important; }
@@ -997,6 +1008,6 @@ html.toi .tuvi-board .palace, html.toi .tuvi-board .center-info { color:#2b211d;
 
 /* Sửa sau khi đo độ tương phản trên trang thật (26/12): nút tab đang chọn, chip sao và chữ màu ngũ hành */
 html.toi .tab-button.active { background:#a1442f; color:#fff; }
-html.toi .star-chip { background:#f3ebe1; }
+html.toi .star-chip { background:#fff; }
 html.toi #dayMasterCard strong { background:#f3ebe1; padding:0 8px; border-radius:6px; }
 
