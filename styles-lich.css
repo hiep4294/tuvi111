@@ -361,6 +361,7 @@ button.lich-badge { border: 0; font-family: inherit; line-height: 1.4; cursor: p
 
 /* Tra cứu, so giờ sinh, sao lưu */
 .tc-muc .lich-facts { grid-template-columns: 170px minmax(0, 1fr); }
+.tc-muc .lich-facts dd { overflow-wrap: anywhere; }
 .gs-ds { display: grid; gap: 8px; }
 .gs-o { padding: 12px 14px; min-width: 0; overflow-wrap: anywhere; }
 .gs-o summary .gs-ngan { font-size: 14px; font-weight: 650; color: var(--ink); }

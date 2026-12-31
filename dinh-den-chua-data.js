@@ -201,9 +201,13 @@
       diTich("Đình Chu Quyến", "dinh", "làng Châu Chàng, xã Quảng Oai, Hà Nội", ["Nhã Lang"],
         "Đình bằng gỗ lim có niên đại cuối thế kỷ 17. Bộ Văn hóa, Thể thao và Du lịch thực hiện đợt bảo tồn lớn từ năm 2007 đến năm 2010.",
         { khan: "thanh-hoang", truyenThuyet: "Tương truyền Nhã Lang, con trai Lý Phật Tử, là con rể của Triệu Quang Phục." }),
-      diTich("Đình Bình Thủy", "dinh", "phường Bình Thủy, quận Bình Thủy, thành phố Cần Thơ", ["Bổn Cảnh Thành Hoàng"],
-        "Đình được dựng năm 1844 để thờ Thành hoàng làng Bình Hưng. Sau một dự định xây lại bị gián đoạn, việc dựng đình tại vàm Bình Thủy được nối lại năm 1909.",
-        { khan: "thanh-hoang", leHoi: "Lễ Thượng điền từ ngày 12 đến ngày 14 tháng 4 âm lịch." }),
+      {
+        ...diTich("Đình Bình Thủy", "dinh", "46/11A, phường Bình Thủy, thành phố Cần Thơ (trước đây thuộc quận Bình Thủy)",
+          ["Thành hoàng làng Bình Hưng", "Đinh Công Chánh", "Nguyễn Trung Trực", "Bùi Hữu Nghĩa", "Võ Duy Tập"],
+          "Đình Bình Thủy còn gọi là Long Tuyền cổ miếu. Năm 1844, dân làng dựng đình bằng tranh tre. Vua Tự Đức ban sắc năm 1852. Năm 1909, đình được xây lại với mái ngói, gồm đình chính và khu lục ấp.",
+          { khan: "thanh-hoang", leHoi: "Lễ Thượng điền thường vào ngày 12–14 tháng 4 âm lịch. Đình còn có lễ Hạ điền. Ngày hội có thả vịt, kéo co và thi nữ công." }),
+        xacMinh: "Chưa xác minh: ngoài Wikipedia, thông tin về các ban thờ và trò chơi theo Cổng du lịch Cần Thơ (https://canthotourism.vn/vi/dinhbinhthuy)."
+      },
       diTich("Phủ Tây Hồ", "phu", "52 phố Đặng Thai Mai, phường Tây Hồ, thành phố Hà Nội", ["Liễu Hạnh Công chúa"],
         "Phủ nằm trên bán đảo của làng Nghi Tàm. Bộ Văn hóa cấp bằng di tích lịch sử văn hóa cho phủ năm 1996.",
         { khan: "thanh-mau", truyenThuyet: "Tương truyền phủ được dựng vào khoảng thế kỷ 17.",
