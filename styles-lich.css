@@ -1,4 +1,24 @@
 /* Ngày tốt, hướng hợp, gia phả & ngày giỗ, Kinh Dịch, vận hạn */
+#tab-kinhdich [hidden] { display: none !important; }
+#tab-kinhdich :is(label, input, select, .kd-number-form) { min-width: 0; max-width: 100%; }
+.kd-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 10px; }
+.kd-fields label { display: grid; gap: 5px; }
+.kd-fields :is(select, input) { width: 100%; }
+#kdLap { margin-top: 12px; }
+#kdResult, #kdHistory { overflow-wrap: anywhere; line-height: 1.55; }
+.kd-ban { display: grid; gap: 4px; grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 680px; margin: 12px auto; }
+.kd-ban.kd-muoi-hai { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.kd-ban > div { border: 1px solid var(--line); border-radius: 8px; text-align: center; padding: 8px 3px; }
+.kd-ban .kd-tam { grid-area: 2 / 2 / 4 / 4; display: grid; align-content: center; }
+.kd-ban strong { display: block; }
+.kd-ban .kd-chon { border: 2px solid currentColor; }
+#kdResult summary { cursor: pointer; font-weight: 700; }
+@media (max-width: 500px) {
+  .kd-ban { font-size: 13px; gap: 2px; }
+  .kd-ban > div { padding-inline: 1px; }
+  #kdCu label { flex-basis: 100%; }
+  #kdPhuongPhap, #kdResult .lich-block { padding-inline: 10px; }
+}
 .lich-form { align-items: end; }
 .lich-form label { min-width: 170px; flex: 1 1 170px; }
 .lich-check { display: flex !important; align-items: center; gap: 8px; min-width: auto !important; flex: 0 1 auto !important; font-weight: 600; }
