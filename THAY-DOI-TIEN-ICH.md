@@ -2,6 +2,13 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.38 — Lá số 3D
+
+- Nút "Xem 3D" trên lá số: 12 cung đứng quanh bàn tròn, Âm Dương ở giữa. Xoay bằng cách kéo, bấm nút hoặc phím mũi tên.
+- Cột càng cao thì sao chính càng sáng; cung có sao chính miếu, vượng có đốm vàng.
+- Bấm một cung thì cung đó xoay ra trước, hiện đường tam hợp và xung chiếu, rồi mở lời giải.
+- Bản phẳng vẫn là mặc định và là bản đem in. Phần 3D chỉ tải khi bấm nút, khoảng 20 KB.
+
 ## v2.37 — Thêm 23 di tích và 1 lễ hội
 
 - Thêm đền Nà Phả ở Hà Vị (Cẩm Giàng), đền Slấn Slảnh ở Phủ Thông và lễ hội Slam Chiêm ở Hiệp Lực (mùng 8 tháng Giêng), Thái Nguyên.
