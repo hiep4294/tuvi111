@@ -15,6 +15,29 @@
     return String(s ?? "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d");
   }
 
+  // 34 tỉnh, thành từ 1/7/2025; tên cũ quy về tỉnh mới để lọc được cả địa chỉ ghi kiểu cũ.
+  const TINH = ["An Giang", "Bắc Ninh", "Cà Mau", "Cao Bằng", "Cần Thơ", "Đà Nẵng", "Đắk Lắk", "Điện Biên", "Đồng Nai", "Đồng Tháp", "Gia Lai", "Hà Nội", "Hà Tĩnh", "Hải Phòng", "Hồ Chí Minh", "Huế", "Hưng Yên",
+    "Khánh Hòa", "Lai Châu", "Lạng Sơn", "Lào Cai", "Lâm Đồng", "Nghệ An", "Ninh Bình", "Phú Thọ", "Quảng Ngãi", "Quảng Ninh", "Quảng Trị", "Sơn La", "Tây Ninh", "Thái Nguyên", "Thanh Hóa", "Tuyên Quang", "Vĩnh Long"];
+  const TINH_CU = { "Hà Giang": "Tuyên Quang", "Yên Bái": "Lào Cai", "Bắc Kạn": "Thái Nguyên", "Vĩnh Phúc": "Phú Thọ", "Hòa Bình": "Phú Thọ", "Bắc Giang": "Bắc Ninh", "Thái Bình": "Hưng Yên", "Hải Dương": "Hải Phòng",
+    "Hà Nam": "Ninh Bình", "Nam Định": "Ninh Bình", "Quảng Bình": "Quảng Trị", "Quảng Nam": "Đà Nẵng", "Kon Tum": "Quảng Ngãi", "Bình Định": "Gia Lai", "Ninh Thuận": "Khánh Hòa", "Đắk Nông": "Lâm Đồng", "Bình Thuận": "Lâm Đồng",
+    "Phú Yên": "Đắk Lắk", "Bình Dương": "Hồ Chí Minh", "Bà Rịa": "Hồ Chí Minh", "Vũng Tàu": "Hồ Chí Minh", "Bình Phước": "Đồng Nai", "Long An": "Tây Ninh", "Sóc Trăng": "Cần Thơ", "Hậu Giang": "Cần Thơ",
+    "Bến Tre": "Vĩnh Long", "Trà Vinh": "Vĩnh Long", "Tiền Giang": "Đồng Tháp", "Bạc Liêu": "Cà Mau", "Kiên Giang": "An Giang", "Thừa Thiên": "Huế" };
+  // Giữ dấu để "Tân Huề" không thành Huế; chỉ đưa hai cách đặt dấu "hoà", "hoá" về một.
+  const chuanTinh = (s) => String(s ?? "").normalize("NFC").toLowerCase().replace(/oà/g, "òa").replace(/oá/g, "óa");
+  const mauTinh = (ds) => ds.map(([ten, ve]) => [new RegExp("(?<!\\p{L})" + chuanTinh(ten) + "(?!\\p{L})", "gu"), ve]);
+  const MAU_MOI = mauTinh(TINH.map((t) => [t, t])), MAU_CU = mauTinh(Object.entries(TINH_CU));
+  function tinhCua(noi) {
+    const chu = chuanTinh(noi);
+    for (const mau of [MAU_MOI, MAU_CU]) {
+      let cuoi = -1, tinh = "";
+      for (const [re, ve] of mau) for (const m of chu.matchAll(re)) if (m.index > cuoi) { cuoi = m.index; tinh = ve; }
+      if (tinh) return tinh;
+    }
+    return "";
+  }
+  // Mục mới chỉ có tên trong danh sách, chưa có lịch sử.
+  const soSai = (muc) => !muc.lichSu || /Danh sách chưa ghi niên đại/.test(muc.lichSu || "");
+
   // ds: các mục lấy từ danh sách di tích (dinh-den-chua-ds-*.js), chỉ là di tích.
   function gopDuLieu(data, co, moRong, ds) {
     const gop = { ...data };
@@ -39,21 +62,22 @@
         const chu = boDau([m.ten, m.noi, ...(m.tho || []), m.lichSu, m.truyenThuyet, m.leHoi,
           m.hieu, m.suTich, ...noiTho, m.ngayVia, m.chuHan, m.ke, m.yNghia,
           m.thoiGian, m.luuY, NHOM[m.nhom]].filter(Boolean).join(" "));
-        bang.set(m, { chu, xacMinh: trangThai(m.xacMinh) });
+        bang.set(m, { chu, xacMinh: trangThai(m.xacMinh), tinh: m.noi ? tinhCua(m.noi) : "" });
       }
     }
     chiMuc.set(data, bang);
     return bang;
   }
 
-  function loc(data, { loaiMuc = "diTich", loai = "", nhom = "", xacMinh = "", tim = "" } = {}) {
+  function loc(data, { loaiMuc = "diTich", loai = "", nhom = "", xacMinh = "", tinh = "", tim = "" } = {}) {
     if (!data || !Object.prototype.hasOwnProperty.call(VE_MUC, loaiMuc)) return [];
     const ds = data[loaiMuc] || [], bang = lapChiMuc(data);
     const tuKhoa = boDau(tim).trim().split(/\s+/).filter(Boolean);
     return ds.filter((muc) => {
       if (loaiMuc === "diTich" && loai && loai !== "tat-ca" && muc.loai !== loai) return false;
       if (loaiMuc === "tucLe" && nhom && muc.nhom !== nhom) return false;
-      const { chu, xacMinh: nhan } = bang.get(muc);
+      const { chu, xacMinh: nhan, tinh: noi } = bang.get(muc);
+      if (tinh && (loaiMuc === "diTich" || loaiMuc === "leHoi") && noi !== tinh) return false;
       if (xacMinh && nhan !== xacMinh) return false;
       return tuKhoa.every((tu) => chu.includes(tu));
     });
@@ -129,7 +153,10 @@
       .flatMap((k) => data[k].map((m) => [m.ma, { k, m }])));
 
     const muc = $("dtMuc"), loai = $("dtLoai"), tim = $("dtTim"), ds = $("dtDanhSach");
-    const nhom = $("dtNhom"), xacMinh = $("dtXacMinh");
+    const nhom = $("dtNhom"), xacMinh = $("dtXacMinh"), tinh = $("dtTinh");
+    const demTinh = new Map();
+    for (const m of data.diTich) { const t = tinhCua(m.noi); demTinh.set(t, (demTinh.get(t) || 0) + 1); }
+    tinh?.insertAdjacentHTML("beforeend", TINH.filter((t) => demTinh.has(t)).map((t) => `<option value="${esc(t)}">${esc(t)} (${demTinh.get(t)})</option>`).join(""));
     const them = $("dtXemThem"), buoc = 60;
     let ketQua = [], hen, truocIn = null;
     const veThem = (den) => {
@@ -143,7 +170,9 @@
       const loaiMuc = muc.value;
       $("dtLoaiWrap").hidden = loaiMuc !== "diTich";
       $("dtNhomWrap").hidden = loaiMuc !== "tucLe";
-      ketQua = loc(data, { loaiMuc, loai: loai.value, nhom: nhom.value, xacMinh: xacMinh.value, tim: tim.value });
+      if ($("dtTinhWrap")) $("dtTinhWrap").hidden = loaiMuc !== "diTich" && loaiMuc !== "leHoi";
+      ketQua = loc(data, { loaiMuc, loai: loai.value, nhom: nhom.value, xacMinh: xacMinh.value, tinh: tinh?.value || "", tim: tim.value });
+      if (loaiMuc === "diTich") ketQua.sort((a, b) => soSai(a) - soSai(b));
       $("dtDem").textContent = `${ketQua.length} mục`;
       ds.innerHTML = "";
       veThem(buoc);
@@ -156,7 +185,7 @@
     };
     ds.addEventListener("toggle", (e) => { if (e.target.open) napThan(e.target); }, true);
     them.addEventListener("click", () => veThem(ds.children.length + buoc));
-    for (const chon of [muc, loai, nhom, xacMinh]) chon.addEventListener("change", ve);
+    for (const chon of [muc, loai, nhom, xacMinh, tinh].filter(Boolean)) chon.addEventListener("change", ve);
     tim.addEventListener("input", () => {
       clearTimeout(hen);
       hen = setTimeout(ve, 120);
@@ -176,12 +205,13 @@
     });
 
     const moTuLink = () => {
-      const ma = giaiMaLink(location.hash);
+      let ma = giaiMaLink(location.hash);
       if (!ma) return;
+      if (!theoMa.has(ma)) ma = ma.replace(/-2$/, ""); // link cũ của ba mục trùng đã gộp
       const loaiMuc = theoMa.get(ma)?.k;
       if (!loaiMuc) return;
       muc.value = loaiMuc;
-      for (const boLoc of [loai, nhom, xacMinh, tim]) boLoc.value = "";
+      for (const boLoc of [loai, nhom, xacMinh, tinh, tim].filter(Boolean)) boLoc.value = "";
       ve();
       const viTri = ketQua.findIndex((m) => m.ma === ma);
       veThem(buoc * Math.ceil((viTri + 1) / buoc));
@@ -214,6 +244,6 @@
   }
 
   const caThe = (veThan) => (m, ds) => voThe(m, veThan(m, ds));
-  return { boDau, gopDuLieu, loc, htmlDiTich: caThe(htmlDiTich), htmlThan: caThe(htmlThan),
+  return { boDau, gopDuLieu, tinhCua, TINH, loc, htmlDiTich: caThe(htmlDiTich), htmlThan: caThe(htmlThan),
     htmlDienTich: caThe(htmlDienTich), htmlTucLe: caThe(htmlTucLe), htmlLeHoi: caThe(htmlLeHoi), giaiMaLink, ganGiaoDien };
 });

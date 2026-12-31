@@ -2971,7 +2971,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "2.36";
+const WEB_VERSION = "2.37";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3916,7 +3916,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.36").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.37").catch(()=>{});
 });
 
 
@@ -4138,7 +4138,7 @@ try { (function () {
   "use strict";
   const VERSION = "1.0.0";
   const KHOA_GON = "tuvi-xem-gon";
-  const KHOA_THONG_BAO = "tuvi-da-doc-thong-bao", THONG_BAO = "1.45"; // đổi số khi thông báo có nội dung mới
+  const KHOA_THONG_BAO = "tuvi-da-doc-thong-bao", THONG_BAO = "2.36"; // đổi số khi thông báo có nội dung mới
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const khopManHinh = (q) => Boolean(root.matchMedia?.(q)?.matches);
@@ -7057,8 +7057,8 @@ try { (function () {
       if (j === undefined) return;
       e.preventDefault();
       const dich = nut[(j + n) % n];
+      dich.click(); // bấm trước: tab ở nhóm khác phải hiện ra rồi mới nhận được con trỏ
       dich.focus();
-      dich.click();
     });
     if (Obs) {
       const ob = new Obs(() => dongBo(nut));
@@ -7068,10 +7068,38 @@ try { (function () {
     return null;
   }
 
-  if (typeof window !== "undefined" && typeof document !== "undefined") {
-    window.addEventListener("DOMContentLoaded", () => gan(document, window.MutationObserver));
+  // Điện thoại: 19 tab chiếm gần nửa màn hình, nên chia bốn nhóm và chỉ hiện tab của nhóm đang chọn (CSS lo phần ẩn).
+  const NHOM = [["Lá số", ["chart", "relations", "combined", "vanhan", "tracuu", "giosinh", "prompt", "json"]], ["Ngày, tuổi", ["ngaytot", "tuoihop", "thanso"]],
+    ["Phong thủy", ["huong", "laban", "huyenkhong"]], ["Lễ, quẻ", ["giapha", "kinhdich", "xinxam", "vankhan", "ditich"]]];
+  function chiaNhom(doc, Obs) {
+    const nav = doc.querySelector("nav.tabs");
+    if (!nav || doc.getElementById("tabNhom")) return;
+    const nut = [...nav.querySelectorAll(".tab-button")], hang = doc.createElement("div");
+    hang.id = "tabNhom"; hang.className = "tab-nhom";
+    hang.setAttribute("role", "group"); hang.setAttribute("aria-label", "Nhóm mục");
+    hang.innerHTML = NHOM.map(([ten], i) => `<button type="button" data-nhom="${i}">${ten}</button>`).join("");
+    nav.before(hang);
+    const cua = (tab) => Math.max(0, NHOM.findIndex(([, ds]) => ds.includes(tab)));
+    const hien = (i) => {
+      nut.forEach((b) => b.classList.toggle("trong-nhom", cua(b.dataset.tab) === i));
+      [...hang.children].forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    };
+    let tabCu = "";
+    const theoTab = () => {
+      const tab = nut.find((b) => b.classList.contains("active"))?.dataset.tab;
+      if (tab && tab !== tabCu) { tabCu = tab; hien(cua(tab)); }
+    };
+    hang.addEventListener("click", (e) => { const b = e.target.closest("[data-nhom]"); if (b) hien(Number(b.dataset.nhom)); });
+    nav.classList.add("co-nhom");
+    theoTab();
+    const ob = new Obs(theoTab);
+    nut.forEach((b) => ob.observe(b, { attributes: true, attributeFilter: ["class"] }));
   }
-  return { gan, dongBo };
+
+  if (typeof window !== "undefined" && typeof document !== "undefined") {
+    window.addEventListener("DOMContentLoaded", () => { gan(document, window.MutationObserver); chiaNhom(document, window.MutationObserver); });
+  }
+  return { gan, dongBo, NHOM };
 });
 
 }).call(self); } catch (loi) { setTimeout(() => { throw loi; }); }
@@ -7087,9 +7115,9 @@ try { (function () {
   const VAN_HAN = "van-han.js?v=1.0.133593874";
   const DU_LIEU_CO = "dinh-den-chua-co.js?v=1.0.94963783";
   const VAN_TE_CO = "van-te-co.js?v=1.0.253392592";
-  const DU_LIEU_MO_RONG = "dinh-den-chua-mo-rong.js?v=1.0.235194489";
+  const DU_LIEU_MO_RONG = "dinh-den-chua-mo-rong.js?v=1.0.90580993";
   // Di tích lấy từ các danh sách di tích, tách theo miền để mỗi lần thêm chỉ một tệp phải tải lại.
-  const DU_LIEU_DS = ["dinh-den-chua-ds-bac.js?v=1.0.28067192", "dinh-den-chua-ds-trung.js?v=1.0.262584422", "dinh-den-chua-ds-nam.js?v=1.0.135478319"];
+  const DU_LIEU_DS = ["dinh-den-chua-ds-bac.js?v=1.0.46915434", "dinh-den-chua-ds-trung.js?v=1.0.262584422", "dinh-den-chua-ds-nam.js?v=1.0.135478319"];
   const TIEN_ICH_3 = ["huyen-khong.js?v=1.0.266725316", "than-so-hoc.js?v=1.0.44855350", "tien-ich-3-ui.js?v=1.0.217209310"];
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
@@ -7100,13 +7128,15 @@ try { (function () {
     kinhdich: ["luc-nham.js?v=1.0.44383433", "ky-mon.js?v=1.0.117954500", "phuong-phap-khac.js?v=1.0.79710722", "kinh-dich-hao.js?v=1.0.16482237", "kinh-dich-thoan.js?v=1.0.32048938", "kinh-dich-tuong.js?v=1.0.70094602", "kinh-dich.js?v=1.0.173312680"],
     xinxam: ["giai-xam.js?v=1.0.24943650"],
     vankhan: [VAN_HAN, "van-khan.js?v=1.0.128585232", "hat-van.js?v=1.0.32301426", VAN_TE_CO, "van-co.js?v=1.0.214751996"], // bài cúng sao giải hạn cần bảng sao của van-han.js
-    ditich: ["dinh-den-chua-data.js?v=1.0.258843533", DU_LIEU_CO, DU_LIEU_MO_RONG, ...DU_LIEU_DS, "dinh-den-chua.js?v=1.0.194667671"],
+    ditich: ["dinh-den-chua-data.js?v=1.0.169477749", DU_LIEU_CO, DU_LIEU_MO_RONG, ...DU_LIEU_DS, "dinh-den-chua.js?v=1.0.168651044"],
     vanhan: [VAN_HAN, "van-han-ui.js?v=1.0.168491634"],
     tuoihop: [VAN_HAN, "van-han-ui.js?v=1.0.168491634", "hop-hon.js?v=1.0.126362861", "xem-viec.js?v=1.0.51289907", "xem-viec-ui.js?v=1.0.21310374"],
     huyenkhong: TIEN_ICH_3,
     thanso: TIEN_ICH_3,
   };
   const THEO_HASH = [[/^#xam=/, "xinxam"], [/^#vankhan=/, "vankhan"], [/^#ditich=/, "ditich"], [/^#laban$/, "laban"]];
+  // Ít dùng hoặc nặng (di tích gần 3 MB): chỉ nạp khi mở tab. Bộ nhớ ngoại tuyến vẫn lưu sẵn nên mở vẫn nhanh.
+  const KHONG_NAP_NEN = ["tracuu", "giosinh", "ditich"];
   const dangTai = {}, daNap = {};
 
   // Mô-đun dùng chung nhiều tab chỉ gắn thẻ <script> một lần; tải lỗi thì lần mở sau được thử lại.
@@ -7154,7 +7184,7 @@ try { (function () {
     moHash();
     addEventListener("hashchange", moHash);
     const ranh = root.requestIdleCallback || ((f) => setTimeout(f, 2500));
-    const napNen = () => ranh(() => Object.keys(NHOM).filter(t => t !== "tracuu" && t !== "giosinh").forEach((t) => tai(t).catch(() => {})));
+    const napNen = () => ranh(() => Object.keys(NHOM).filter(t => !KHONG_NAP_NEN.includes(t)).forEach((t) => tai(t).catch(() => {})));
     if (document.readyState === "complete") napNen();
     else addEventListener("load", napNen, { once: true });
   }
