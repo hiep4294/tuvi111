@@ -3,7 +3,7 @@ const CORE_ASSETS = [
   "./",
   "./index.html",
   "./goi-trang.css?v=1.0.122644368",
-  "./goi-trang.js?v=1.0.124907415",
+  "./goi-trang.js?v=1.0.127281343",
   "./goi-bo-may.js?v=1.0.77657256",
   "./giao-dien.js?v=1.0.71573027",
   "./la-so-3d.js?v=1.0.111198766",
@@ -69,10 +69,10 @@ const CORE_ASSETS = [
 ];
 const OPTIONAL_ASSETS = [
   "./dinh-den-chua-co.js?v=1.0.94963783",
-  "./dinh-den-chua-mo-rong.js?v=1.0.141611330",
+  "./dinh-den-chua-mo-rong.js?v=1.0.216420148",
   "./dinh-den-chua-ds-bac.js?v=1.0.46915434",
   "./dinh-den-chua-ds-trung.js?v=1.0.262584422",
-  "./dinh-den-chua-ds-nam.js?v=1.0.104409115",
+  "./dinh-den-chua-ds-nam.js?v=1.0.137523480",
 ];
 // Pyodide (~13 MB) nằm trong cache riêng theo phiên bản Pyodide, nên mỗi lần
 // cập nhật app không phải tải lại 13 MB này.
