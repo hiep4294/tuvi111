@@ -2,10 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v2.39 — Thêm 6 di tích ở Hội An và Huế
+## v2.39 — Thêm di tích ở Hội An, Huế và Bến Tre
 
 - Thêm chùa Phước Lâm (Cẩm Hà) và lăng Bà Lồi (Cẩm Thanh) theo hồ sơ lý lịch di tích của Hội An.
 - Thêm đình làng Thế Lại Thượng (di tích quốc gia năm 1999) và đình làng Lựu Bảo (Kim Long), đình làng An Cựu và đình làng Phù Bài ở Huế.
+- Thêm đình Bình Hòa (Giồng Trôm) và đình Phú Tự (Bến Tre cũ); bổ sung ngày lễ đình Phú Lễ, địa chỉ và hạng di tích đình Tân Thạch.
 - Mọi mục ghi nguồn và nhãn Chưa xác minh.
 
 ## v2.38 — Lá số 3D
