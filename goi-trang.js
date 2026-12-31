@@ -2835,7 +2835,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "2.28";
+const WEB_VERSION = "2.33";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3780,7 +3780,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.28").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.33").catch(()=>{});
 });
 
 
@@ -6945,7 +6945,7 @@ try { (function () {
     giosinh: ["gio-sinh.js?v=1.0.111260025"],
     json: ["sao-luu.js?v=1.0.180049269"],
     laban: [VAN_HAN, "la-ban.js?v=1.0.39446734", "la-ban-ui.js?v=1.0.77058147", "lo-ban.js?v=1.0.218562832"], // nạp âm, ngũ hành lấy của van-han.js
-    kinhdich: ["kinh-dich-hao.js?v=1.0.16482237", "kinh-dich-thoan.js?v=1.0.32048938", "kinh-dich-tuong.js?v=1.0.70094602", "kinh-dich.js?v=1.0.158228214"],
+    kinhdich: ["luc-nham.js?v=1.0.44383433", "ky-mon.js?v=1.0.117954500", "phuong-phap-khac.js?v=1.0.73727840", "kinh-dich-hao.js?v=1.0.16482237", "kinh-dich-thoan.js?v=1.0.32048938", "kinh-dich-tuong.js?v=1.0.70094602", "kinh-dich.js?v=1.0.173312680"],
     xinxam: ["giai-xam.js?v=1.0.24943650"],
     vankhan: [VAN_HAN, "van-khan.js?v=1.0.128585232", "hat-van.js?v=1.0.32301426", VAN_TE_CO, "van-co.js?v=1.0.214751996"], // bài cúng sao giải hạn cần bảng sao của van-han.js
     ditich: ["dinh-den-chua-data.js?v=1.0.117458406", DU_LIEU_CO, DU_LIEU_MO_RONG, ...DU_LIEU_DS, "dinh-den-chua.js?v=1.0.194667671"],

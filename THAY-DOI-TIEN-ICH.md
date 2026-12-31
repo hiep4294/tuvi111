@@ -2,6 +2,12 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.33 — Thêm phương pháp trong tab Kinh Dịch
+
+- Chọn giờ Việt Nam và việc muốn hỏi. Xem lại quẻ cũ và bàn mới trong cùng lịch sử trên máy.
+- Tiểu Lục Nhâm hiện ba bước bấm. Đại Lục Nhâm có bàn 12 cung và Kỳ Môn thời gia có bàn 9 ô.
+- Gieo cỏ thi, lập Mai Hoa theo chữ hoặc theo vật và hướng đều xem được nạp giáp.
+
 ## v2.28 — Tra cứu 250 tên cách cục Tử Vi
 
 - Tìm bằng tên không dấu, tên khác hoặc chữ Hán. Mỗi mục ghi rõ nguồn đối chiếu hoặc đánh dấu chưa xác minh.

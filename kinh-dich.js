@@ -267,7 +267,10 @@
   const KHOA_LS = "tuvi.kinhdich.lichsu";
   const MAX_LS = 20;
   function hopLe(x) {
-    return x && typeof x.cach === "string" && /^[01]{6}$/.test(x.lines) && Array.isArray(x.dong)
+    if (x?.lap && !root.PhuongPhap?.hopLe(x.lap)) return false;
+    if (x?.ban) return x.ban === true && typeof x.cach === "string" && Number.isFinite(x.t)
+      && ["tieu","ba","dai","ky"].includes(x.lap?.k);
+    return x && typeof x.cach === "string" && typeof x.lines === "string" && /^[01]{6}$/.test(x.lines) && Array.isArray(x.dong)
       && x.dong.every((d) => Number.isInteger(d) && d >= 1 && d <= 6) && Number.isFinite(x.t)
       && (Array.isArray(x.tosses) ? x.tosses.length === 6 && x.tosses.every((v) => [6, 7, 8, 9].includes(v)) : x.soLieu && typeof x.soLieu === "object");
   }
@@ -276,14 +279,21 @@
     catch (_) { return []; }
   }
   function themLichSu(kho, r, t = Date.now()) {
-    const muc = { t, cach: r.cach, lines: r.chu.lines.join(""), dong: r.dong };
-    if (r.tosses) muc.tosses = r.tosses; else muc.soLieu = r.soLieu;
+    const muc = { t, cach: r.cach };
+    if (r.lap) muc.lap = r.lap;
+    if (r.ban) muc.ban = true;
+    else {
+      muc.lines = r.chu.lines.join("");
+      muc.dong = r.dong;
+      if (r.tosses) muc.tosses = r.tosses; else muc.soLieu = r.soLieu;
+    }
     const ds = [muc, ...docLichSu(kho)].slice(0, MAX_LS);
     try { if (kho) kho.setItem(KHOA_LS, JSON.stringify(ds)); } catch (_) { /* bỏ qua */ }
     return ds;
   }
   function moLaiLichSu(x) {
-    return build(x.lines.split("").map(Number), x.dong, { cach: x.cach, t: x.t, ...(x.tosses ? { tosses: x.tosses } : { soLieu: x.soLieu }) });
+    if (x.ban) return x;
+    return build(x.lines.split("").map(Number), x.dong, { cach: x.cach, t: x.t, lap: x.lap, ...(x.tosses ? { tosses: x.tosses } : { soLieu: x.soLieu }) });
   }
   function xoaLichSu(kho) { try { if (kho) kho.removeItem(KHOA_LS); } catch (_) { /* bỏ qua */ } }
 
@@ -327,15 +337,25 @@
 
   const kho = (() => { try { return root.localStorage || null; } catch (_) { return null; } })();
   const gioNgan = (t) => { const d = new Date(t); const p = (n) => String(n).padStart(2, "0"); return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const PP = root.PhuongPhap;
+  function tenDaLuu(x) {
+    if (x.ban) return esc(x.cach);
+    const h = hexagram(x.lines.split("").map(Number));
+    return `Quẻ ${h.so}: ${esc(h.tenDay)}${x.dong.length ? ` · động ${x.dong.join(", ")}` : ""}`;
+  }
   function renderHistory() {
     const o = el("kdHistory");
     if (!o) return;
     const ds = docLichSu(kho);
     o.innerHTML = ds.length ? `<details class="card lich-block"><summary>Quẻ đã lập gần đây (${ds.length}), lưu trên máy này</summary>
-      <ul class="xam-lichsu">${ds.map((x, i) => { const h = hexagram(x.lines.split("").map(Number)); return `<li><button type="button" data-i="${i}">Quẻ ${h.so}: ${esc(h.tenDay)}${x.dong.length ? ` · động ${x.dong.join(", ")}` : ""}</button> <small>${esc(gioNgan(x.t))} · ${esc(x.cach)}</small></li>`; }).join("")}</ul>
+      <ul class="xam-lichsu">${ds.map((x, i) => `<li><button type="button" data-i="${i}">${tenDaLuu(x)}</button> <small>${esc(x.lap ? PP.moTa(x.lap) : gioNgan(x.t))}${x.ban ? "" : " · " + esc(x.cach)}</small></li>`).join("")}</ul>
       <p><button type="button" class="kd-xoa-ls">Xóa lịch sử</button></p></details>` : "";
   }
-  function lapQue(r) { themLichSu(kho, r); renderResult(r); renderHistory(); }
+  function lapQue(r) {
+    themLichSu(kho, r); renderResult(r); renderHistory();
+    el("kdResult").focus({ preventScroll: true });
+    el("kdResult").scrollIntoView?.({ block: "nearest" });
+  }
 
   const H = () => root.KinhDichHao || null;
   const TT = () => root.KinhDichTuong || null;
@@ -384,13 +404,19 @@
   }
 
   function renderResult(r) {
+    if (r.ban) {
+      el("kdResult").innerHTML = PP.hienBan(r.lap);
+      return;
+    }
+    const hoi = r.lap && Object.hasOwn(HOI, r.lap.viec) ? r.lap.viec : "minh";
     const info = r.tosses ? `Kết quả gieo từ hào 1 lên: ${r.tosses.join(", ")} (6 và 9 là hào động).`
       : r.soLieu?.a != null ? `Số trên ${r.soLieu.a}, số dưới ${r.soLieu.b}, giờ ${r.soLieu.gio}.`
       : `Số năm ${r.soLieu.nam}, tháng ${r.soLieu.thang}, ngày ${r.soLieu.ngay}, giờ ${r.soLieu.gio}.`;
-    const doc = loiCanDoc(r), ng = root.LichNgayTot ? napGiap(r, ngayGio(new Date(r.t || Date.now()))) : null;
+    const doc = loiCanDoc(r), ng = root.LichNgayTot ? napGiap(r, r.lap ? PP.thoiDiem(r.lap.luc) : ngayGio(new Date(r.t ?? Date.now()))) : null;
     el("kdResult").innerHTML = `
       <section class="card lich-block">
         <h2>${esc(r.cach)}</h2>
+        ${r.lap ? `<p>${esc(PP.moTa(r.lap))}</p>${PP.chiTiet(r.lap, esc)}` : ""}
         <p>${esc(info)} Hào động: ${r.dong.length ? r.dong.join(", ") : "không có"}.</p>
         <div class="kd-grid">
           ${hexCard("Quẻ chủ (hiện tại)", r.chu, r.dong)}
@@ -407,12 +433,13 @@
         ${viecHtml(r.chu.so)}
         ${ng ? `<details class="kd-nap in-mo"><summary>Xem kỹ hơn theo lục hào</summary>
           <label>Bạn hỏi về việc gì
-            <select id="kdHoi">${Object.entries(HOI).map(([k, v]) => `<option value="${k}">${esc(v[0])}</option>`).join("")}</select>
+            <select id="kdHoi">${Object.entries(HOI).map(([k, v]) => `<option value="${k}"${k === hoi ? " selected" : ""}>${esc(v[0])}</option>`).join("")}</select>
           </label>
-          <div id="kdHoiKet" aria-live="polite">${viecDangHoi(ng, "minh")}</div>
+          <div id="kdHoiKet" aria-live="polite">${viecDangHoi(ng, hoi)}</div>
           ${bangNapGiap(ng)}
           <p class="lich-note">Cách xem gọn: tìm hào đại diện cho việc đang hỏi, rồi xét sức của nó theo tháng, ngày và các hào động. Chỉ để tham khảo.</p>
         </details>` : ""}
+        <p class="lich-note">Chỉ để tham khảo.</p>
       </section>`;
     el("kdHoi")?.addEventListener("change", (e) => { el("kdHoiKet").innerHTML = viecDangHoi(ng, e.target.value); });
   }
@@ -464,24 +491,27 @@
     el("kdThuyetQuai")?.addEventListener("toggle", moThuyetQuai);
     el("kdHeTuThuong")?.addEventListener("toggle", moHeTu);
     el("kdHeTuHa")?.addEventListener("toggle", moHeTu);
-    el("kdTimeButton").addEventListener("click", () => {
-      const p = ngayGio(new Date());
-      lapQue(maiHoaThoiGian(p.yearChi, p.lunar.month, p.lunar.day, p.hourChi));
-    });
+    const lapCu = PP.init(lapQue);
+    el("kdTimeButton").addEventListener("click", () => lapCu(p => maiHoaThoiGian(p.yearChi, p.lunar.month, p.lunar.day, p.hourChi)));
     el("kdNumberForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const a = Number(el("kdNumA").value), b = Number(el("kdNumB").value);
       if (!(Number.isInteger(a) && Number.isInteger(b) && a > 0 && b > 0)) return;
-      lapQue(maiHoaTheoSo(a, b, ngayGio(new Date()).hourChi));
+      lapCu(p => maiHoaTheoSo(a, b, p.hourChi));
     });
-    el("kdCoinButton").addEventListener("click", () => lapQue(gieoDongXu()));
+    el("kdCoinButton").addEventListener("click", () => lapCu(() => gieoDongXu()));
     const o = el("kdHistory");
     if (o) o.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       if (b.classList.contains("kd-xoa-ls")) { xoaLichSu(kho); renderHistory(); return; }
       const x = docLichSu(kho)[Number(b.dataset.i)];
-      if (x) { renderResult(moLaiLichSu(x)); el("kdResult").scrollIntoView?.({ block: "start" }); }
+      if (x) {
+        PP.khoiPhuc(x.lap);
+        renderResult(moLaiLichSu(x));
+        el("kdResult").focus({ preventScroll: true });
+        el("kdResult").scrollIntoView?.({ block: "start" });
+      }
     });
     renderHistory();
     el("kdSearch").addEventListener("input", renderList);
