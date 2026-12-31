@@ -107,7 +107,8 @@ test("đủ số lượng, đúng trường và có nguồn cho từng mục", (
 });
 
 test("loại di tích, mã khấn và liên kết nơi thờ hợp lệ", () => {
-  const siteIds = new Set(data.diTich.map(({ ma }) => ma));
+  // Vài nơi thờ nằm ở tệp mở rộng (bản đầy đủ hơn), trang gộp hai tệp trước khi dùng.
+  const siteIds = new Set([...data.diTich, ...require("../dinh-den-chua-mo-rong.js").diTich].map(({ ma }) => ma));
   for (const site of data.diTich) {
     assert.ok(loai.has(site.loai), site.ma);
     assert.ok(khan.has(site.khan), site.ma);
