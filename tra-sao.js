@@ -54,7 +54,10 @@
   // Gom mọi mục về một dạng: { id, nhom, ten, phu, noi, y[[nhãn, lời]] }
   function tatCa(chart) {
     const Y = root.YNghiaSao, L = root.LuanCung, P = root.PhuTinhCung, C = root.CachCuc, B = root.BatTuMoRong, M = root.LaSoMoRong, co = trongLaSo(chart), ds = [];
-    const them = (nhom, ten, phu, y, noi = "") => ds.push({ nhom, ten, phu, noi, y: y.filter(([, t]) => t).map(([k, t]) => [k, cau(t)]) });
+    const them = (nhom, ten, phu, y, noi = "") => ds.push({
+      nhom, ten, phu, noi,
+      y: y.filter(([, t]) => t).map(([k, t]) => [k, k.endsWith("Nguồn") ? t : cau(t)]),
+    });
     // Lời riêng từng cung: chính tinh, Tứ Hóa, các bộ phụ tinh đi đôi, rồi tới phụ tinh lẻ và vòng Tràng Sinh.
     const theoCung = (ten, nhom) => {
       if (P?.CO_DINH?.[ten]) return [[`Ở cung ${P.CO_DINH[ten][0]}`, P.CO_DINH[ten][1]]];
@@ -96,7 +99,7 @@
     for (const c of sach ? cach : cach.slice(0, C?.SO_CACH_GOC ?? cach.length)) {
       bang.set(c.ma, { c, muc: [] });
     }
-    for (const x of sach?.DANH_SACH || []) {
+    for (const x of [...(sach?.DANH_SACH || []), ...(sach?.BO_SUNG || [])]) {
       const id = x.ma || x.trung || x.stt;
       if (!bang.has(id)) bang.set(id, { muc: [] });
       bang.get(id).muc.push(x);
