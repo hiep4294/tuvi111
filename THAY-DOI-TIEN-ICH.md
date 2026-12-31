@@ -2,12 +2,23 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v2.33 — Thêm 12 di tích và 1 lễ hội
+## v2.35 — Thêm 13 di tích và 1 lễ hội
 
 - Thêm đền Nà Phả ở Hà Vị (Cẩm Giàng), đền Slấn Slảnh ở Phủ Thông và lễ hội Slam Chiêm ở Hiệp Lực (mùng 8 tháng Giêng), Thái Nguyên.
 - Ở Phan Thiết (Lâm Đồng): dinh Vạn Thủy Tú thờ cá Ông (di tích quốc gia năm 1996), đình làng An Hải (Phú Hài), đình Tú Luông, đình Lạc Đạo và chùa Hưng Long; đình làng Phú Hội (di tích quốc gia) và đình An Hòa, ngôi đình cổ nhất Đà Lạt (1925).
-- Ở Gia Lai (Bình Định cũ): lăng Ông Nam Hải Xương Lý, lăng Ông Nam Hải Nhơn Hải (kèm lễ cầu ngư) và chùa Bà Nước Mặn.
+- Ở Gia Lai (Bình Định cũ): lăng Ông Nam Hải Xương Lý, Trường Lăng ở Lý Hòa, lăng Ông Nam Hải Nhơn Hải (kèm lễ cầu ngư) và chùa Bà Nước Mặn.
 - Mọi mục ghi nguồn và nhãn Chưa xác minh.
+
+## v2.34 — Thêm phương pháp trong tab Kinh Dịch
+
+- Chọn giờ Việt Nam và việc muốn hỏi. Xem lại quẻ cũ và bàn mới trong cùng lịch sử trên máy.
+- Tiểu Lục Nhâm hiện ba bước bấm. Đại Lục Nhâm có bàn 12 cung và Kỳ Môn thời gia có bàn 9 ô.
+- Gieo cỏ thi, lập Mai Hoa theo chữ hoặc theo vật và hướng đều xem được nạp giáp.
+
+## v2.33 — Xem theo việc trong tab Tuổi hợp & ngũ hành
+
+- Chọn việc để xem tuổi, so các năm, tìm ngày và chuyển sang Ngày tốt với thông tin đã điền.
+- Xem giờ và hướng xuất hành mùng 1 đến mùng 10. So từng cặp khi hùn vốn hoặc xem cho cả nhà.
 
 ## v2.32 — So giờ sinh theo dáng người và tính cách
 
