@@ -2971,7 +2971,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "2.36";
+const WEB_VERSION = "2.37";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3916,7 +3916,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.36").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.37").catch(()=>{});
 });
 
 
@@ -7115,7 +7115,7 @@ try { (function () {
   const VAN_HAN = "van-han.js?v=1.0.133593874";
   const DU_LIEU_CO = "dinh-den-chua-co.js?v=1.0.94963783";
   const VAN_TE_CO = "van-te-co.js?v=1.0.253392592";
-  const DU_LIEU_MO_RONG = "dinh-den-chua-mo-rong.js?v=1.0.264874542";
+  const DU_LIEU_MO_RONG = "dinh-den-chua-mo-rong.js?v=1.0.90580993";
   // Di tích lấy từ các danh sách di tích, tách theo miền để mỗi lần thêm chỉ một tệp phải tải lại.
   const DU_LIEU_DS = ["dinh-den-chua-ds-bac.js?v=1.0.46915434", "dinh-den-chua-ds-trung.js?v=1.0.262584422", "dinh-den-chua-ds-nam.js?v=1.0.135478319"];
   const TIEN_ICH_3 = ["huyen-khong.js?v=1.0.266725316", "than-so-hoc.js?v=1.0.44855350", "tien-ich-3-ui.js?v=1.0.217209310"];
@@ -7128,7 +7128,7 @@ try { (function () {
     kinhdich: ["luc-nham.js?v=1.0.44383433", "ky-mon.js?v=1.0.117954500", "phuong-phap-khac.js?v=1.0.79710722", "kinh-dich-hao.js?v=1.0.16482237", "kinh-dich-thoan.js?v=1.0.32048938", "kinh-dich-tuong.js?v=1.0.70094602", "kinh-dich.js?v=1.0.173312680"],
     xinxam: ["giai-xam.js?v=1.0.24943650"],
     vankhan: [VAN_HAN, "van-khan.js?v=1.0.128585232", "hat-van.js?v=1.0.32301426", VAN_TE_CO, "van-co.js?v=1.0.214751996"], // bài cúng sao giải hạn cần bảng sao của van-han.js
-    ditich: ["dinh-den-chua-data.js?v=1.0.169477749", DU_LIEU_CO, DU_LIEU_MO_RONG, ...DU_LIEU_DS, "dinh-den-chua.js?v=1.0.160510003"],
+    ditich: ["dinh-den-chua-data.js?v=1.0.169477749", DU_LIEU_CO, DU_LIEU_MO_RONG, ...DU_LIEU_DS, "dinh-den-chua.js?v=1.0.168651044"],
     vanhan: [VAN_HAN, "van-han-ui.js?v=1.0.168491634"],
     tuoihop: [VAN_HAN, "van-han-ui.js?v=1.0.168491634", "hop-hon.js?v=1.0.126362861", "xem-viec.js?v=1.0.51289907", "xem-viec-ui.js?v=1.0.21310374"],
     huyenkhong: TIEN_ICH_3,

@@ -36,7 +36,7 @@
     return "";
   }
   // Mục mới chỉ có tên trong danh sách, chưa có lịch sử.
-  const soSai = (muc) => /Danh sách chưa ghi niên đại/.test(muc.lichSu || "");
+  const soSai = (muc) => !muc.lichSu || /Danh sách chưa ghi niên đại/.test(muc.lichSu || "");
 
   // ds: các mục lấy từ danh sách di tích (dinh-den-chua-ds-*.js), chỉ là di tích.
   function gopDuLieu(data, co, moRong, ds) {
