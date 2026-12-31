@@ -1,14 +1,15 @@
-const CACHE = "tuvi-battu-web-v2.32-bridge-lich48-lazy-enginejs-tuongphan";
+const CACHE = "tuvi-battu-web-v2.33-bridge-lich48-lazy-enginejs-tuongphan";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./goi-trang.css?v=1.0.41926513",
-  "./goi-trang.js?v=1.0.102149329",
+  "./goi-trang.css?v=1.0.215321956",
+  "./goi-trang.js?v=1.0.230162498",
   "./goi-bo-may.js?v=1.0.77657256",
   "./giao-dien.js?v=1.0.71573027",
-  "./cach-cuc-250.js?v=1.0.60418801",
-  "./tra-sao.js?v=1.0.240133533",
-  "./gio-sinh.js?v=1.0.111260025",
+  "./cach-cuc-250.js?v=1.0.111967886",
+  "./tra-sao.js?v=1.0.75085804",
+  "./voc-dang.js?v=1.0.19612393",
+  "./gio-sinh.js?v=1.0.92818342",
   "./sao-luu.js?v=1.0.180049269",
   "./kinh-dich-hao.js?v=1.0.16482237",
   "./kinh-dich-thoan.js?v=1.0.32048938",
@@ -35,7 +36,7 @@ const CORE_ASSETS = [
   "./xam-huyen-chan.js?v=1.0.87070477",
   "./xam-linh-ky.js?v=1.0.171956266",
   "./van-khan.js?v=1.0.128585232",
-  "./dinh-den-chua-data.js?v=1.0.117458406",
+  "./dinh-den-chua-data.js?v=1.0.258843533",
   "./dinh-den-chua.js?v=1.0.194667671",
   "./hat-van.js?v=1.0.32301426",
   "./van-te-co.js?v=1.0.253392592",
@@ -63,7 +64,7 @@ const CORE_ASSETS = [
 ];
 const OPTIONAL_ASSETS = [
   "./dinh-den-chua-co.js?v=1.0.94963783",
-  "./dinh-den-chua-mo-rong.js?v=1.0.186699350",
+  "./dinh-den-chua-mo-rong.js?v=1.0.16173621",
   "./dinh-den-chua-ds-bac.js?v=1.0.28067192",
   "./dinh-den-chua-ds-trung.js?v=1.0.262584422",
   "./dinh-den-chua-ds-nam.js?v=1.0.135478319",
@@ -223,7 +224,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const isDocument = event.request.mode === "navigate";
-  const isVersionedCore = /\/(index\.html|goi-trang\.js|goi-trang\.css|goi-bo-may\.js|app\.js|cach-cuc\.js|kinh-dich-hao\.js|kinh-dich-thoan\.js|kinh-dich-tuong\.js|la-so-mo-rong\.js|gio-mat-troi\.js|bat-tu-mo-rong\.js|la-so-ui\.js|tong-hop\.js|anh-la-so\.js|nhap-am-lich\.js|gio-cu\.js|cach-cuc-250\.js|tra-sao\.js|gio-sinh\.js|sao-luu\.js|sao-ngay\.js|dong-cong\.js|autonomous\.js|webgpu-failure-guard\.js|offline-summary\.js|hiep-tuvi-ai\.js|hiep-tuvi-knowledge\.js|browser-ai\.js|browser-ai-worker\.js|browser-native-ai\.js|cloud-ai\.js|analysis-choice\.js|bai-ai\.js|ai-lite-router\.js|browser-cpu-ai\.js|browser-cpu-ai-worker\.js|hiep-tuvi-06b\.js|hiep-tuvi-06b-worker\.js|hiep-tuvi-06b-domain\.js|styles\.css|styles-autonomous\.css|styles-lich\.css|styles-dark\.css|giao-dien\.js|lich-ngay-tot\.js|lich-ui\.js|gia-pha\.js|kinh-dich\.js|giai-xam\.js|xam-quan-am\.js|xam-quan-thanh\.js|xam-thien-hau\.js|xam-thien-hau-100\.js|xam-huynh-dai-tien\.js|xam-lu-to\.js|xam-nguyet-lao\.js|xam-giang-dong-vuong\.js|xam-hong-an\.js|xam-chu-sinh-duong\.js|xam-ve-phong\.js|xam-phu-thien\.js|xam-tu-thanh\.js|xam-huyen-chan\.js|van-khan\.js|hat-van\.js|van-han\.js|van-han-ui\.js|hop-hon\.js|xem-viec\.js|xem-viec-ui\.js|phat-giao\.js|huyen-khong\.js|la-ban\.js|la-ban-ui\.js|lo-ban\.js|than-so-hoc\.js|tien-ich-3-ui\.js|chia-se\.js|so-la-so\.js|nhac-nho\.js|tab-a11y\.js|tab-lazy\.js|engine-worker\.js|engine-js-worker\.js|service-worker\.js|engine\.zip)$/.test(url.pathname)
+  const isVersionedCore = /\/(index\.html|goi-trang\.js|goi-trang\.css|goi-bo-may\.js|app\.js|cach-cuc\.js|kinh-dich-hao\.js|kinh-dich-thoan\.js|kinh-dich-tuong\.js|la-so-mo-rong\.js|gio-mat-troi\.js|bat-tu-mo-rong\.js|la-so-ui\.js|tong-hop\.js|anh-la-so\.js|nhap-am-lich\.js|gio-cu\.js|cach-cuc-250\.js|tra-sao\.js|voc-dang\.js|gio-sinh\.js|sao-luu\.js|sao-ngay\.js|dong-cong\.js|autonomous\.js|webgpu-failure-guard\.js|offline-summary\.js|hiep-tuvi-ai\.js|hiep-tuvi-knowledge\.js|browser-ai\.js|browser-ai-worker\.js|browser-native-ai\.js|cloud-ai\.js|analysis-choice\.js|bai-ai\.js|ai-lite-router\.js|browser-cpu-ai\.js|browser-cpu-ai-worker\.js|hiep-tuvi-06b\.js|hiep-tuvi-06b-worker\.js|hiep-tuvi-06b-domain\.js|styles\.css|styles-autonomous\.css|styles-lich\.css|styles-dark\.css|giao-dien\.js|lich-ngay-tot\.js|lich-ui\.js|gia-pha\.js|kinh-dich\.js|giai-xam\.js|xam-quan-am\.js|xam-quan-thanh\.js|xam-thien-hau\.js|xam-thien-hau-100\.js|xam-huynh-dai-tien\.js|xam-lu-to\.js|xam-nguyet-lao\.js|xam-giang-dong-vuong\.js|xam-hong-an\.js|xam-chu-sinh-duong\.js|xam-ve-phong\.js|xam-phu-thien\.js|xam-tu-thanh\.js|xam-huyen-chan\.js|van-khan\.js|hat-van\.js|van-han\.js|van-han-ui\.js|hop-hon\.js|xem-viec\.js|xem-viec-ui\.js|phat-giao\.js|huyen-khong\.js|la-ban\.js|la-ban-ui\.js|lo-ban\.js|than-so-hoc\.js|tien-ich-3-ui\.js|chia-se\.js|so-la-so\.js|nhac-nho\.js|tab-a11y\.js|tab-lazy\.js|engine-worker\.js|engine-js-worker\.js|service-worker\.js|engine\.zip)$/.test(url.pathname)
     || /\/engine-js\/(lich-hnd|am-duong|dia-ban|py|chart-core|bazi|chart|prompts|web-api)\.js$/.test(url.pathname)
     || /\/knowledge\/(stars|minor-stars|all-stars|palaces|combinations|structures|bazi|schools|y-nghia-sao|luan-cung|phu-tinh-cung)\.js$/.test(url.pathname);
   // File có ?v=... là bản cố định: lấy từ cache ngay, chỉ tải mạng khi chưa có.
