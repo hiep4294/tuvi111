@@ -2,6 +2,11 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.39 — Thêm 2 di tích ở Hội An
+
+- Thêm chùa Phước Lâm (Cẩm Hà) và lăng Bà Lồi (Cẩm Thanh) theo hồ sơ lý lịch di tích của Hội An.
+- Mọi mục ghi nguồn và nhãn Chưa xác minh.
+
 ## v2.38 — Lá số 3D
 
 - Nút "Xem 3D" trên lá số: 12 cung là 12 hành tinh bay quanh, Âm Dương ở giữa. Xoay bằng cách kéo, bấm nút hoặc phím mũi tên.
