@@ -265,3 +265,24 @@ test("danh sách dài in 60 mục mỗi lần, bấm Xem thêm và link trực t
   nghe.hashchange();
   assert.ok(ds.children.find((x) => x.dataset.ma === "chua-130").open);
 });
+
+test("lọc lễ hội theo tháng âm lịch đọc từ phần thời gian", () => {
+  const th = (s) => [...DT.thangCua(s)].sort((a, b) => a - b);
+  assert.deepEqual(th("Lễ Kỳ yên 18–19 tháng 3 âm lịch; lễ Cầu bông 9–10 tháng 11 âm lịch"), [3, 11]);
+  assert.deepEqual(th("Mồng 8 tháng Giêng âm lịch"), [1]);
+  assert.deepEqual(th("Rằm tháng Chín; tháng Chạp"), [9, 12]);
+  assert.deepEqual(th("tháng Mười một"), [11]);
+  assert.deepEqual(th("Tháng 4 dương lịch hằng năm (năm 2026 là ngày 4/4)."), []);
+  assert.deepEqual(th("Dolta 29/8 đến 1/9 âm lịch"), [8, 9]);
+  assert.deepEqual(th("Dịp Quốc khánh 2/9."), []);
+  assert.deepEqual(th("Mùng 3 Tết."), [1]);
+  assert.deepEqual(th(""), []);
+  const a = { ma: "le-a", ten: "Lễ A", noi: "Huế", thoiGian: "Rằm tháng Giêng âm lịch" };
+  const b = { ma: "le-b", ten: "Lễ B", noi: "Huế", thoiGian: "Tháng 1 dương lịch" };
+  const c = { ma: "le-c", ten: "Lễ C", noi: "Hà Nội", thoiGian: "" };
+  const d = DT.gopDuLieu({ diTich: [], leHoi: [a, b, c] });
+  assert.deepEqual(DT.loc(d, { loaiMuc: "leHoi", thang: "1" }), [a]);
+  assert.deepEqual(DT.loc(d, { loaiMuc: "leHoi", thang: "1", tinh: "Hà Nội" }), []);
+  assert.deepEqual(DT.loc(d, { loaiMuc: "leHoi" }), [a, b, c]);
+  assert.deepEqual(DT.loc(d, { loaiMuc: "diTich", thang: "1" }), []);
+});

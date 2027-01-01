@@ -2,7 +2,8 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
-## v2.39 — Thêm di tích ở Hội An, Huế và miền Tây
+## v2.39 — Lọc lễ hội theo tháng âm lịch; thêm di tích, lễ hội nhiều tỉnh
+- Mục Lễ hội có thêm ô chọn Tháng âm lịch: chọn tháng Giêng đến tháng Chạp để xem lễ hội trong tháng đó. App đọc tháng từ phần thời gian ghi trong nguồn, bỏ qua tháng ghi dương lịch; lễ hội chưa rõ ngày không hiện khi lọc theo tháng.
 
 - Thêm chùa Phước Lâm (Cẩm Hà) và lăng Bà Lồi (Cẩm Thanh) theo hồ sơ lý lịch di tích của Hội An.
 - Thêm đình làng Thế Lại Thượng (di tích quốc gia năm 1999) và đình làng Lựu Bảo (Kim Long), đình làng An Cựu và đình làng Phù Bài ở Huế.

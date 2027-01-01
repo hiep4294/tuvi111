@@ -35,6 +35,26 @@
     }
     return "";
   }
+  // Tháng âm lịch nêu trong phần thời gian của lễ hội: "tháng Giêng", "rằm tháng 8"...
+  // Bỏ qua tháng ghi kèm "dương lịch". Chỉ đọc chữ "tháng ...", không đoán từ ngày số.
+  const TEN_THANG = { "gieng": 1, "mot": 1, "hai": 2, "ba": 3, "tu": 4, "nam": 5, "sau": 6, "bay": 7, "tam": 8, "chin": 9,
+    "muoi": 10, "muoi mot": 11, "muoi hai": 12, "chap": 12 };
+  const MAU_THANG = /(?<![a-z])thang\s+(muoi mot|muoi hai|muoi|gieng|chap|mot|hai|ba|tu|nam|sau|bay|tam|chin|\d{1,2})(?![a-z0-9])/g;
+  function thangCua(chu) {
+    const s = boDau(chu), ra = new Set();
+    for (const m of s.matchAll(MAU_THANG)) {
+      if (/^[^.;]{0,20}duong lich/.test(s.slice(m.index + m[0].length))) continue;
+      const so = /^\d+$/.test(m[1]) ? Number(m[1]) : TEN_THANG[m[1]];
+      if (so >= 1 && so <= 12) ra.add(so);
+    }
+    // "20/1 âm lịch", "29/8 đến 1/9 âm lịch": tháng đứng sau dấu gạch chéo, có ghi âm lịch ngay sau.
+    for (const m of s.matchAll(/(?<![\d/])\d{1,2}\/(\d{1,2})(?![\d/])(?=[^.;]{0,20}am lich)/g)) {
+      const so = Number(m[1]);
+      if (so >= 1 && so <= 12) ra.add(so);
+    }
+    if (/tet nguyen dan|(?:mung|mong) \d+ tet/.test(s)) ra.add(1);
+    return ra;
+  }
   // Mục mới chỉ có tên trong danh sách, chưa có lịch sử.
   const soSai = (muc) => !muc.lichSu || /Danh sách chưa ghi niên đại/.test(muc.lichSu || "");
 
@@ -62,22 +82,24 @@
         const chu = boDau([m.ten, m.noi, ...(m.tho || []), m.lichSu, m.truyenThuyet, m.leHoi,
           m.hieu, m.suTich, ...noiTho, m.ngayVia, m.chuHan, m.ke, m.yNghia,
           m.thoiGian, m.luuY, NHOM[m.nhom]].filter(Boolean).join(" "));
-        bang.set(m, { chu, xacMinh: trangThai(m.xacMinh), tinh: m.noi ? tinhCua(m.noi) : "" });
+        bang.set(m, { chu, xacMinh: trangThai(m.xacMinh), tinh: m.noi ? tinhCua(m.noi) : "",
+          thang: k === "leHoi" ? thangCua(m.thoiGian) : null });
       }
     }
     chiMuc.set(data, bang);
     return bang;
   }
 
-  function loc(data, { loaiMuc = "diTich", loai = "", nhom = "", xacMinh = "", tinh = "", tim = "" } = {}) {
+  function loc(data, { loaiMuc = "diTich", loai = "", nhom = "", xacMinh = "", tinh = "", thang = "", tim = "" } = {}) {
     if (!data || !Object.prototype.hasOwnProperty.call(VE_MUC, loaiMuc)) return [];
     const ds = data[loaiMuc] || [], bang = lapChiMuc(data);
     const tuKhoa = boDau(tim).trim().split(/\s+/).filter(Boolean);
     return ds.filter((muc) => {
       if (loaiMuc === "diTich" && loai && loai !== "tat-ca" && muc.loai !== loai) return false;
       if (loaiMuc === "tucLe" && nhom && muc.nhom !== nhom) return false;
-      const { chu, xacMinh: nhan, tinh: noi } = bang.get(muc);
+      const { chu, xacMinh: nhan, tinh: noi, thang: cacThang } = bang.get(muc);
       if (tinh && (loaiMuc === "diTich" || loaiMuc === "leHoi") && noi !== tinh) return false;
+      if (thang && loaiMuc === "leHoi" && !cacThang?.has(Number(thang))) return false;
       if (xacMinh && nhan !== xacMinh) return false;
       return tuKhoa.every((tu) => chu.includes(tu));
     });
@@ -153,7 +175,7 @@
       .flatMap((k) => data[k].map((m) => [m.ma, { k, m }])));
 
     const muc = $("dtMuc"), loai = $("dtLoai"), tim = $("dtTim"), ds = $("dtDanhSach");
-    const nhom = $("dtNhom"), xacMinh = $("dtXacMinh"), tinh = $("dtTinh");
+    const nhom = $("dtNhom"), xacMinh = $("dtXacMinh"), tinh = $("dtTinh"), thang = $("dtThang");
     const demTinh = new Map();
     for (const m of data.diTich) { const t = tinhCua(m.noi); demTinh.set(t, (demTinh.get(t) || 0) + 1); }
     tinh?.insertAdjacentHTML("beforeend", TINH.filter((t) => demTinh.has(t)).map((t) => `<option value="${esc(t)}">${esc(t)} (${demTinh.get(t)})</option>`).join(""));
@@ -171,7 +193,9 @@
       $("dtLoaiWrap").hidden = loaiMuc !== "diTich";
       $("dtNhomWrap").hidden = loaiMuc !== "tucLe";
       if ($("dtTinhWrap")) $("dtTinhWrap").hidden = loaiMuc !== "diTich" && loaiMuc !== "leHoi";
-      ketQua = loc(data, { loaiMuc, loai: loai.value, nhom: nhom.value, xacMinh: xacMinh.value, tinh: tinh?.value || "", tim: tim.value });
+      if ($("dtThangWrap")) $("dtThangWrap").hidden = loaiMuc !== "leHoi";
+      ketQua = loc(data, { loaiMuc, loai: loai.value, nhom: nhom.value, xacMinh: xacMinh.value, tinh: tinh?.value || "",
+        thang: loaiMuc === "leHoi" ? thang?.value || "" : "", tim: tim.value });
       if (loaiMuc === "diTich") ketQua.sort((a, b) => soSai(a) - soSai(b));
       $("dtDem").textContent = `${ketQua.length} mục`;
       ds.innerHTML = "";
@@ -185,7 +209,7 @@
     };
     ds.addEventListener("toggle", (e) => { if (e.target.open) napThan(e.target); }, true);
     them.addEventListener("click", () => veThem(ds.children.length + buoc));
-    for (const chon of [muc, loai, nhom, xacMinh, tinh].filter(Boolean)) chon.addEventListener("change", ve);
+    for (const chon of [muc, loai, nhom, xacMinh, tinh, thang].filter(Boolean)) chon.addEventListener("change", ve);
     tim.addEventListener("input", () => {
       clearTimeout(hen);
       hen = setTimeout(ve, 120);
@@ -211,7 +235,7 @@
       const loaiMuc = theoMa.get(ma)?.k;
       if (!loaiMuc) return;
       muc.value = loaiMuc;
-      for (const boLoc of [loai, nhom, xacMinh, tinh, tim].filter(Boolean)) boLoc.value = "";
+      for (const boLoc of [loai, nhom, xacMinh, tinh, thang, tim].filter(Boolean)) boLoc.value = "";
       ve();
       const viTri = ketQua.findIndex((m) => m.ma === ma);
       veThem(buoc * Math.ceil((viTri + 1) / buoc));
@@ -244,6 +268,6 @@
   }
 
   const caThe = (veThan) => (m, ds) => voThe(m, veThan(m, ds));
-  return { boDau, gopDuLieu, tinhCua, TINH, loc, htmlDiTich: caThe(htmlDiTich), htmlThan: caThe(htmlThan),
+  return { boDau, gopDuLieu, tinhCua, thangCua, TINH, loc, htmlDiTich: caThe(htmlDiTich), htmlThan: caThe(htmlThan),
     htmlDienTich: caThe(htmlDienTich), htmlTucLe: caThe(htmlTucLe), htmlLeHoi: caThe(htmlLeHoi), giaiMaLink, ganGiaoDien };
 });
