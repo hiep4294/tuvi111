@@ -16,7 +16,8 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Thêm chùa Aranhứt, chùa Phổ Minh (Vị Thanh), Thiền viện Trúc Lâm Hậu Giang; bổ sung năm xếp hạng đền thờ Bác Hồ Lương Tâm;
 - Thêm lăng mộ và đền thờ Nguyễn Huỳnh Đức, tổ đình Kim Cang, đền tưởng niệm liệt sĩ Trung đoàn 88, đền tưởng niệm Nguyễn Trung Trực ở Vàm Nhựt Tảo (Long An cũ); bổ sung lịch sử chùa Tôn Thạnh, chùa Phước Lâm (Cần Đước);
 - Thêm 4 lễ hội ở Lai Châu: Háu Đoong (người Giáy), Bun Vốc Nặm (người Lào), Kin lẩu khẩu mẩu (người Thái), Ủy la lóng (người Cống);
-- Thêm 3 lễ hội ở Điện Biên: lễ cúng bản của người Thái (di sản quốc gia 2026), Tết té nước Núa Ngam, Tết Khẩu hó Mường Luân; bổ sung năm dựng chùa Giác Linh; ghi chú hai ngày giỗ khác nhau của Thủ khoa Nguyễn Hữu Huân.
+- Thêm 3 lễ hội ở Điện Biên: lễ cúng bản của người Thái (di sản quốc gia 2026), Tết té nước Núa Ngam, Tết Khẩu hó Mường Luân;
+- Thêm 3 lễ hội ở Sơn La: Púng Hiéng (người Dao Tiền), Xên Lẩu Nó (người Thái đen Yên Châu), Xên mường bản Mé Ban; bổ sung năm dựng chùa Giác Linh; ghi chú hai ngày giỗ khác nhau của Thủ khoa Nguyễn Hữu Huân.
 - Mọi mục ghi nguồn và nhãn Chưa xác minh.
 
 ## v2.38 — Lá số 3D
