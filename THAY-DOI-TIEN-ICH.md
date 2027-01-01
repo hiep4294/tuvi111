@@ -19,7 +19,8 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Thêm 4 lễ hội ở Lai Châu: Háu Đoong (người Giáy), Bun Vốc Nặm (người Lào), Kin lẩu khẩu mẩu (người Thái), Ủy la lóng (người Cống);
 - Thêm 3 lễ hội ở Điện Biên: lễ cúng bản của người Thái (di sản quốc gia 2026), Tết té nước Núa Ngam, Tết Khẩu hó Mường Luân;
 - Thêm 3 lễ hội ở Sơn La: Púng Hiéng (người Dao Tiền), Xên Lẩu Nó (người Thái đen Yên Châu), Xên mường bản Mé Ban;
-- Thêm 2 lễ hội ở Tuyên Quang: Lồng tông Chiêm Hóa (người Tày) và lễ hội Động Tiên (Hàm Yên); bổ sung năm dựng chùa Giác Linh; ghi chú hai ngày giỗ khác nhau của Thủ khoa Nguyễn Hữu Huân.
+- Thêm 2 lễ hội ở Tuyên Quang: Lồng tông Chiêm Hóa (người Tày) và lễ hội Động Tiên (Hàm Yên);
+- Bổ sung ngày âm lịch và nghi lễ cho lễ hội chùa Thầy, Dinh Cô Long Hải, Nghinh Ông Thắng Tam; bổ sung nơi tổ chức lễ hội cầu ngư làng Cam Lâm; bổ sung năm dựng chùa Giác Linh; ghi chú hai ngày giỗ khác nhau của Thủ khoa Nguyễn Hữu Huân.
 - Mọi mục ghi nguồn và nhãn Chưa xác minh.
 
 ## v2.38 — Lá số 3D
