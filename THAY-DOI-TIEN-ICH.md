@@ -12,7 +12,8 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Thêm chùa Sắc tứ Linh Thứu (Tiền Giang cũ) và chùa Tổ Đỉa (Bình Dương cũ); bổ sung ngày giỗ âm lịch và năm dựng đền thờ Trương Định.
 - Thêm khu di tích và lễ hội Chiến thắng Rạch Gầm – Xoài Mút; lễ nghinh Ông Vàm Láng ghi thêm ngày lễ nay 9–10 tháng 3 âm lịch.
 - Thêm miếu Bà Chúa Xứ Mỹ Long và lễ hội cúng biển Mỹ Long, đình Long Đức, chùa Áp Sóc, chùa Cò, chùa Hang, đền thờ Bác Hồ Long Đức (Trà Vinh cũ);
-- Thêm 13 nơi ở Sóc Trăng cũ: chùa Som Rong, Sà Lôn (Chén Kiểu), Tà Mơn, Sóc Vồ, Sêrây Cro Săng, Bốn Mặt, Săng Ke, Trà Quýt, La Hán, Peam Buôl Thmây, Champa, chùa Ông Bổn (Hòa An hội quán), miếu Bà Thiên Hậu Vĩnh Châu; bổ sung năm dựng chùa Giác Linh; ghi chú hai ngày giỗ khác nhau của Thủ khoa Nguyễn Hữu Huân.
+- Thêm 13 nơi ở Sóc Trăng cũ: chùa Som Rong, Sà Lôn (Chén Kiểu), Tà Mơn, Sóc Vồ, Sêrây Cro Săng, Bốn Mặt, Săng Ke, Trà Quýt, La Hán, Peam Buôl Thmây, Champa, chùa Ông Bổn (Hòa An hội quán), miếu Bà Thiên Hậu Vĩnh Châu;
+- Thêm chùa Aranhứt, chùa Phổ Minh (Vị Thanh), Thiền viện Trúc Lâm Hậu Giang; bổ sung năm xếp hạng đền thờ Bác Hồ Lương Tâm; bổ sung năm dựng chùa Giác Linh; ghi chú hai ngày giỗ khác nhau của Thủ khoa Nguyễn Hữu Huân.
 - Mọi mục ghi nguồn và nhãn Chưa xác minh.
 
 ## v2.38 — Lá số 3D
