@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co https://*.workers.dev https://baohanh.103-161-17-148.sslip.io https://api.anthropic.com https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <!-- Để trống: dùng cầu nối VPS hiện tại. Muốn ẩn IP máy chủ thì điền địa chỉ Cloudflare Worker, ví dụ https://hiep-tuvi-ai.ten-ban.workers.dev. -->
   <meta name="tuvi-bridge-endpoint" content="">
-  <title>Tử Vi + Bát Tự — Web v2.39</title>
+  <title>Tử Vi + Bát Tự — Web v2.40</title>
   <link rel="icon" type="image/svg+xml" href="icons/bieu-tuong.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/bieu-tuong-192.png">
   <link rel="apple-touch-icon" href="icons/bieu-tuong-180.png">
@@ -24,17 +24,21 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.webmanifest">
   <!-- goi-*.js, goi-trang.css do dong-goi.mjs gộp từ tệp nguồn; sửa tệp nguồn rồi chạy node dong-goi.mjs. -->
-  <link rel="stylesheet" href="goi-trang.css?v=1.0.122644368">
+  <link rel="stylesheet" href="goi-trang.css?v=1.0.235297628">
   <script src="giao-dien.js?v=1.0.71573027"></script>
-  <script src="goi-trang.js?v=1.0.110072883" defer fetchpriority="high"></script>
+  <script src="goi-trang.js?v=1.0.95275877" defer fetchpriority="high"></script>
   <link rel="prefetch" href="goi-bo-may.js?v=1.0.77657256" as="script">
 </head>
 <body>
   <header class="topbar">
     <div>
-      <div data-ban="tuvi-battu-web-v2.39-bridge-lich48-lazy-enginejs-tuongphan" class="eyebrow">WEB v2.39 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
+      <div data-ban="tuvi-battu-web-v2.40-bridge-lich48-lazy-enginejs-tuongphan" class="eyebrow">WEB v2.40 · TÍNH NGAY TRÊN MÁY · AI QUA MÁY TÍNH</div>
       <h1>Tử Vi + Bát Tự</h1>
       <p>Lập lá số và luận đủ 12 cung ngay trên máy của bạn. Muốn AI luận thêm thì bật máy tính ở nhà rồi chọn “AI phân tích”.</p>
+      <div class="tim-nhanh" role="search">
+        <input id="timNhanh" type="search" role="combobox" aria-label="Tìm nhanh một mục" aria-expanded="false" aria-controls="timNhanhDs" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Tìm nhanh: cưới, làm nhà, giỗ, hướng bếp…">
+        <ul id="timNhanhDs" role="listbox" aria-label="Các mục tìm thấy" hidden></ul>
+      </div>
     </div>
     <div class="topbar-phai">
     <button type="button" id="nutGiaoDien" class="nut-giao-dien">Nền: Theo máy</button>
@@ -122,31 +126,43 @@
         <button class="tab-button active" data-tab="chart">Tử Vi + Bát Tự</button>
         <button class="tab-button" data-tab="relations">Quan hệ cung</button>
         <button class="tab-button" data-tab="combined">Tổng hợp</button>
+        <button class="tab-button" data-tab="vanhan">Vận hạn năm</button>
+        <button class="tab-button" data-tab="bautroi">Bầu trời 3D</button>
         <button class="tab-button" data-tab="tracuu">Tra cứu</button>
         <button class="tab-button" data-tab="giosinh">So giờ sinh</button>
+        <button class="tab-button" data-tab="prompt">AI / Prompt</button>
+        <button class="tab-button" data-tab="json">Dữ liệu &amp; sao lưu</button>
         <button class="tab-button" data-tab="ngaytot">Ngày tốt</button>
+        <button class="tab-button" data-tab="tuoihop">Tuổi hợp &amp; ngũ hành</button>
+        <button class="tab-button" data-tab="thanso">Thần số học</button>
         <button class="tab-button" data-tab="huong">Hướng hợp</button>
         <button class="tab-button" data-tab="laban">La bàn</button>
+        <button class="tab-button" data-tab="huyenkhong">Huyền không</button>
         <button class="tab-button" data-tab="giapha">Gia phả &amp; ngày giỗ</button>
         <button class="tab-button" data-tab="kinhdich">Kinh Dịch</button>
         <button class="tab-button" data-tab="xinxam">Giải xăm</button>
         <button class="tab-button" data-tab="vankhan">Văn khấn</button>
         <button class="tab-button" data-tab="ditich">Đình đền chùa</button>
-        <button class="tab-button" data-tab="vanhan">Vận hạn năm</button>
-        <button class="tab-button" data-tab="tuoihop">Tuổi hợp &amp; ngũ hành</button>
-        <button class="tab-button" data-tab="huyenkhong">Huyền không</button>
-        <button class="tab-button" data-tab="thanso">Thần số học</button>
-        <button class="tab-button" data-tab="prompt">AI / Prompt</button>
-        <button class="tab-button" data-tab="json">Dữ liệu &amp; sao lưu</button>
       </nav>
 
       <section id="tab-chart" class="tab-panel active">
         <div id="emptyState" class="empty-state card">
           <h2>Chưa có lá số</h2>
-          <p>Chờ bộ máy sẵn sàng, sau đó nhập ngày giờ sinh và chọn “Lập lá số”.</p>
+          <p>Nhập ngày giờ sinh ở phần Thông tin sinh rồi bấm “Lập lá số”.</p>
+          <h3>Xem được ngay, không cần lá số</h3>
+          <div class="loi-tat">
+            <button type="button" data-mo-tab="ngaytot"><b>Hôm nay</b><span>Ngày âm, giờ tốt, lịch tháng</span></button>
+            <button type="button" data-mo-tab="bautroi"><b>Bầu trời 3D</b><span>Sao, trăng, tiết khí lúc này</span></button>
+            <button type="button" data-mo-tab="laban"><b>La bàn</b><span>8 mặt: nhà, sao năm, nắng, đi đường</span></button>
+            <button type="button" data-mo-tab="tuoihop"><b>Xem tuổi</b><span>Cưới, làm nhà, xông đất, sinh con</span></button>
+            <button type="button" data-mo-tab="vankhan"><b>Văn khấn</b><span>Rằm, giỗ, Tết, khai trương</span></button>
+            <button type="button" data-mo-tab="giapha"><b>Ngày giỗ</b><span>Gia phả và nhắc ngày giỗ</span></button>
+            <button type="button" data-mo-tab="kinhdich"><b>Gieo quẻ</b><span>Kinh Dịch, Lục Nhâm, Kỳ Môn</span></button>
+            <button type="button" data-mo-tab="ditich"><b>Đình đền chùa</b><span>Tìm theo tỉnh, thần được thờ</span></button>
+          </div>
         </div>
         <div id="chartContent" hidden>
-          <div class="update-notice card" id="thongBaoSua" role="note"><span><b>Mới</b>: So giờ sinh có bảng so nhanh và cách nhận ra từng giờ; Đình đền chùa lọc được theo tỉnh.<details><summary>Lá số khác bản cũ?</summary>Các bản tháng 12/2026 đã sửa vị trí Hỏa tinh, Linh tinh (tuổi Tỵ, Dậu, Sửu), Thiên Khôi, Thiên Việt (can Đinh, Mậu, Canh, Nhâm), dòng “Âm dương thuận lý, nghịch lý”, “Bản Mệnh khắc Cục”, sao Quan phủ và tên một số nạp âm. Người sinh ở miền Nam 1960–1975: đồng hồ khi đó nhanh hơn 1 giờ, trang nhắc trừ giờ ngay dưới ô giờ sinh.</details></span><button type="button">Đã hiểu</button></div>
+          <div class="update-notice card" id="thongBaoSua" role="note"><span><b>Mới</b>: tab Bầu trời 3D cho thấy sao, trăng, hành tinh thật lúc bạn sinh; La bàn có 8 mặt, 5 màu và chế độ nghiêng 3D; ô Tìm nhanh ở đầu trang.<details><summary>Lá số khác bản cũ?</summary>Các bản tháng 12/2026 đã sửa vị trí Hỏa tinh, Linh tinh (tuổi Tỵ, Dậu, Sửu), Thiên Khôi, Thiên Việt (can Đinh, Mậu, Canh, Nhâm), dòng “Âm dương thuận lý, nghịch lý”, “Bản Mệnh khắc Cục”, sao Quan phủ và tên một số nạp âm. Người sinh ở miền Nam 1960–1975: đồng hồ khi đó nhanh hơn 1 giờ, trang nhắc trừ giờ ngay dưới ô giờ sinh.</details></span><button type="button">Đã hiểu</button></div>
           <div class="chart-toolbar card">
             <div>
               <strong id="chartTitle">Lá số</strong>
@@ -154,6 +170,7 @@
             </div>
             <div class="toolbar-actions">
               <button id="nut3D" type="button" aria-pressed="false">Xem 3D</button>
+              <button type="button" data-mo-tab="bautroi">Bầu trời lúc sinh</button>
               <button id="gonButton" type="button" aria-pressed="false">Xem gọn</button>
               <button id="anhButton" type="button">Lưu ảnh</button>
               <button id="printButton" type="button">In / Lưu PDF</button>
@@ -176,7 +193,7 @@
                   <span class="section-kicker">LUẬN GIẢI</span>
                   <h2>Luận đủ 12 cung</h2>
                 </div>
-                <span class="tag">v2.39 · LOCAL + AI</span>
+                <span class="tag">v2.40 · LOCAL + AI</span>
               </div>
               <div class="inline-gemini-actions">
                 <button id="runGeminiInlineButton" class="primary-button" type="button">AI tổng hợp lại</button>
@@ -248,6 +265,75 @@
         </div>
         <p class="lich-note th-mo">Tử Vi và Bát Tự là hai cách tính khác nhau. Mục này đặt hai bên cạnh nhau theo từng chủ đề; chỗ khác nhau là để suy nghĩ thêm, không phải lỗi. Chỉ để tham khảo.</p>
         <div id="combinedContent" class="combined-container"></div>
+      </section>
+
+      <section id="tab-bautroi" class="tab-panel" data-khong-in>
+        <section class="card lich-block" aria-label="Bầu trời 3D">
+          <h2 id="btInTen" class="bt-in"></h2>
+          <div class="bt-nhin" role="group" aria-label="Cách nhìn">
+            <button type="button" data-nhin="cau" aria-pressed="true">Thiên cầu</button>
+            <button type="button" data-nhin="dat" aria-pressed="false">Nhìn từ mặt đất</button>
+            <button type="button" data-nhin="he" aria-pressed="false">Hệ Mặt Trời</button>
+          </div>
+          <div id="btKhung" class="bt-khung">
+            <canvas id="btCanvas" tabindex="0" role="img" aria-label="Bầu trời 3D" aria-describedby="btGoiY"></canvas>
+            <p id="btTin" class="bt-tin" role="status"></p>
+            <div class="bt-phong"><button type="button" data-phong="1.25" aria-label="Phóng to">+</button><button type="button" data-phong="0.8" aria-label="Thu nhỏ">−</button></div>
+          </div>
+          <div class="bt-chay">
+            <button id="btChay" type="button" aria-pressed="false">▶ Cho chạy</button>
+            <select id="btToc" aria-label="Tốc độ chạy">
+              <option value="gio">1 giờ mỗi giây</option>
+              <option value="ngay">1 ngày mỗi giây</option>
+              <option value="tuan">10 ngày mỗi giây</option>
+            </select>
+            <button type="button" data-buoc-ngay="-1" aria-label="Lùi 1 ngày">− 1 ngày</button>
+            <button type="button" data-buoc-ngay="1" aria-label="Tới 1 ngày">+ 1 ngày</button>
+            <label class="bt-gio">Giờ <input id="btGio" type="range" min="0" max="1439" step="1"><output id="btGioChu" for="btGio"></output></label>
+          </div>
+          <div class="bt-hien">
+            <label class="lich-check"><input id="btTu" type="checkbox" checked> 28 tú</label>
+            <label class="lich-check"><input id="btTen" type="checkbox" checked> Tên sao</label>
+            <label class="lich-check"><input id="btHoang" type="checkbox" checked> Hoàng đạo, tiết khí</label>
+          </div>
+          <p id="btGoiY" class="lich-note"></p>
+        </section>
+        <form id="btForm" class="card selector-bar lich-form">
+          <button id="btSinh" type="button">Lúc sinh</button>
+          <button id="btNay" type="button">Bây giờ</button>
+          <label>Ngày giờ dương lịch
+            <input id="btLuc" type="datetime-local" min="1600-01-02T00:00" max="2600-12-30T23:59">
+          </label>
+          <label>Nơi xem
+            <select id="btNoi"></select>
+          </label>
+        </form>
+        <div id="btSo" class="bt-so"></div>
+        <section class="card lich-block">
+          <h2>Ngũ hành trên trời</h2>
+          <p>Năm hành được đặt theo tên năm hành tinh mà người xưa thấy bằng mắt thường. Lúc đang xem, chúng ở đây:</p>
+          <div class="vh-scroll"><table class="vh-table bt-bang">
+            <thead><tr><th scope="col">Hành tinh</th><th scope="col">Hành</th><th scope="col">Tên cổ</th><th scope="col">Vị trí</th><th scope="col">Tú</th><th scope="col">Nhìn thấy không</th></tr></thead>
+            <tbody id="btBang"></tbody>
+          </table></div>
+        </section>
+        <details class="card lich-giai-thich">
+          <summary>Sao trong lá số và sao trên trời</summary>
+          <ul>
+            <li><b>Có thật trên trời:</b> Thái Dương là mặt trời, Thái Âm là mặt trăng. Tham Lang, Cự Môn, Lộc Tồn, Văn Khúc, Liêm Trinh, Vũ Khúc, Phá Quân là tên bảy sao của chòm Bắc Đẩu. Thiên Phủ, Thiên Lương, Thiên Cơ, Thiên Đồng, Thiên Tướng, Thất Sát được xếp vào sáu sao Nam Đẩu, tức tú Đẩu. Tử Vi gắn với vùng trời quanh sao Bắc Cực, gọi là Tử Vi viên.</li>
+            <li><b>Không có trên trời:</b> Hóa Lộc, Hóa Kỵ, Tràng Sinh, Đào Hoa, Hồng Loan, Địa Không, Địa Kiếp và phần lớn sao phụ. Đó là ký hiệu tính từ năm, tháng, ngày, giờ.</li>
+            <li><b>Cách an sao không dựa vào vị trí sao thật.</b> Sao Tử Vi được an bằng ngày âm lịch và cục, nên lá số không phải bản đồ bầu trời lúc sinh.</li>
+          </ul>
+        </details>
+        <details class="card lich-giai-thich">
+          <summary>Phần nào là khoa học, phần nào là quan niệm</summary>
+          <ul>
+            <li><b>Đo được, kiểm chứng được:</b> ngày âm lịch tính từ lúc trăng non, tiết khí tính từ vị trí mặt trời, giờ mặt trời thật, hướng Bắc từ và Bắc thật. Tứ Trụ và ngày âm trong app dựa trên các số này.</li>
+            <li><b>Quan niệm văn hóa:</b> ý nghĩa của sao, cung, ngũ hành, hướng nhà, ngày tốt xấu. Chưa có nghiên cứu nào chứng minh chúng báo trước được vận mệnh. Nên xem để suy ngẫm và giữ nếp nhà, không dùng thay cho quyết định y tế, pháp lý hay tiền bạc.</li>
+            <li><b>Độ chính xác của hình này</b> (năm 1600–2600, so với thư viện thiên văn độc lập): mặt trời sai dưới 0,01°, mặt trăng dưới 0,05°, năm hành tinh dưới 0,4°; giờ mọc, lặn sai dưới 2 phút. Núi, nhà cao và thời tiết không được tính.</li>
+          </ul>
+        </details>
+        <p class="lich-note">Vị trí sao: danh mục Hipparcos qua dự án d3-celestial (giấy phép BSD).</p>
       </section>
 
       <section id="tab-tracuu" class="tab-panel" data-khong-in>
@@ -451,12 +537,35 @@
             <p class="lb-do"><b id="lbDo">–</b><span id="lbHuong"></span></p>
             <p id="lbToa" class="lb-toa"></p>
             <p id="lbNhac" class="lb-nhac" role="status"></p>
-            <div id="lbDia" class="lb-dia">
-              <svg id="lbXoay" class="lb-svg lb-xoay" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
-              <svg id="lbYen" class="lb-svg lb-yen" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+            <div id="lbDia" class="lb-dia" tabindex="0" role="slider" aria-label="Hướng đang xem, tính theo độ Bắc từ" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+              <div class="lb-ban" aria-hidden="true">
+                <i class="lb-de"></i>
+                <div id="lbXoay" class="lb-xoay"></div>
+                <svg id="lbYen" class="lb-svg lb-yen" viewBox="-500 -500 1000 1000"></svg>
+              </div>
               <button id="lbBat" class="primary-button lb-bat" type="button" hidden>Bật la bàn</button>
             </div>
             <div id="lbKet" class="lb-ket"></div>
+            <div id="lbChon" class="lb-chon" role="group" aria-label="Chọn mặt la bàn"></div>
+            <p id="lbMoTa" class="lich-note"></p>
+            <form id="lbMatForm" class="lb-matform" hidden>
+              <label data-o="van">Vận của nhà (theo năm xây)
+                <select id="lbVan"></select>
+              </label>
+              <label data-o="nam">Năm xem
+                <input id="lbNamXem" type="number" inputmode="numeric" min="1600" max="2600">
+              </label>
+              <label data-o="noi">Nơi đo
+                <select id="lbNoi"></select>
+              </label>
+            </form>
+            <div class="lb-cong">
+              <button id="lb3D" type="button" aria-pressed="false">Nghiêng 3D</button>
+              <button id="lbLup" type="button" aria-pressed="false">Phóng to vạch</button>
+              <button id="lbToan" type="button" aria-pressed="false">Toàn màn hình</button>
+              <div id="lbMau" class="lb-mausac" role="group" aria-label="Màu mặt la bàn"></div>
+            </div>
+            <label id="lbNgO" class="lb-ng" hidden>Độ nghiêng <input id="lbNg" type="range" min="15" max="65" step="1"></label>
             <div class="lb-nut">
               <button id="lbKhoa" class="primary-button" type="button" hidden>Khóa số đo</button>
               <button id="lbHuyenKhong" type="button">Lập tinh bàn Huyền không</button>
@@ -489,8 +598,9 @@
               <button id="lbTuSinh" type="button">Lấy từ thông tin sinh</button>
               <p id="lbTuoiGhiChu" class="lich-note lb-ghi-chu"></p>
               <label class="lich-check"><input id="lbHan" type="checkbox"> Hiện chữ Hán</label>
-              <label class="lich-check"><input id="lbPhanKim" type="checkbox"> Hiện vòng phân kim dùng được</label>
+              <label id="lbPhanKimO" class="lich-check"><input id="lbPhanKim" type="checkbox"> Hiện vòng phân kim dùng được</label>
             </form>
+            <section id="lbMatTin" class="card lich-block lb-mattin" aria-label="Số liệu của mặt la bàn đang chọn" hidden></section>
             <section id="lbChiTiet" class="card lich-block" aria-label="Chi tiết số đo"></section>
           </div>
         </div>
@@ -507,6 +617,7 @@
         <details class="card lich-giai-thich">
           <summary>Cách đọc đĩa la bàn</summary>
           <ul>
+            <li><b>Chọn mặt:</b> Bát trạch xem hướng theo tuổi; La kinh cổ cho người đã quen la kinh; Huyền không và Sát năm xem sao theo nhà và theo năm; Mặt trời xem giờ nắng vào nhà; Hàng hải dùng khi đi đường, đọc bản đồ.</li>
             <li><b>Tam giác vàng ở trên</b> chỉ hướng đang đo; vạch tối ở dưới là tọa (lưng nhà).</li>
             <li><b>Vòng 8 cung:</b> xanh là hướng tốt, đỏ là hướng xấu theo Bát trạch của tuổi đang xem; càng đậm càng mạnh.</li>
             <li><b>Vòng 24 sơn:</b> chấm xanh là sơn hợp tuổi (Lộc, Quý nhân, Tam hợp…), dấu × đỏ là sơn kỵ tuổi (Xung, Hại, Hình).</li>
@@ -1129,7 +1240,7 @@
 
   <footer>
     <p>Tử Vi và Bát Tự chỉ dùng tham khảo xu hướng; không thay thế tư vấn y tế, tài chính, pháp lý hoặc nghề nghiệp.</p>
-    <p>Web v2.39 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
+    <p>Web v2.40 · Lá số và lời luận tạo ngay trên máy · AI qua máy tính.</p>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

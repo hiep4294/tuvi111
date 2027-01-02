@@ -23,15 +23,16 @@ test("số thập phân hiện ra màn hình dùng dấu phẩy", () => {
   // toFixed ra dấu chấm. Chỗ nào in cho người đọc phải đổi sang dấu phẩy; tọa độ hình vẽ thì được để nguyên.
   const DUOC_PHEP = {
     "la-ban-ui.js": 1, // n1(): tọa độ SVG
+    "la-ban-mat.js": 1, // n1(): tọa độ SVG
   };
-  for (const tep of ["app.js", "la-so-ui.js", "lich-ui.js", "van-han-ui.js", "tien-ich-3-ui.js", "gio-sinh.js", "tong-hop.js", "gia-pha.js", "kinh-dich.js", "van-khan.js", "sao-luu.js", "tra-sao.js", "hop-hon.js", "la-ban.js", "la-ban-ui.js"]) {
+  for (const tep of ["app.js", "la-so-ui.js", "lich-ui.js", "van-han-ui.js", "tien-ich-3-ui.js", "gio-sinh.js", "tong-hop.js", "gia-pha.js", "kinh-dich.js", "van-khan.js", "sao-luu.js", "tra-sao.js", "hop-hon.js", "la-ban.js", "la-ban-ui.js", "la-ban-mat.js", "la-kinh.js", "bau-troi.js"]) {
     const thieu = [...doc(tep).matchAll(/\.toFixed\([^)]*\)(?!\.replace\("\.", ","\))/g)].length;
     assert.equal(thieu, DUOC_PHEP[tep] || 0, `${tep}: còn ${thieu} chỗ toFixed chưa đổi dấu phẩy`);
   }
 });
 
 test("Hướng hợp, So giờ sinh, La bàn tự lấy ngày sinh mỗi lần mở tab, trừ khi người dùng đã sửa", () => {
-  assert.match(doc("lich-ui.js"), /data-tab="huong"\]'\)\?\.addEventListener\("click", layNamSinh\)/);
+  assert.match(doc("lich-ui.js"), /data-tab="huong"\]'\)\?\.addEventListener\("click", \(\) => \{ layNamSinh\(\); renderHuong\(\); \}\)/, "lấy năm sinh xong phải tính luôn, kẻo ô có năm mà khung kết quả vẫn báo thiếu");
   assert.match(doc("lich-ui.js"), /huongTuSua \? null : birthInfo\(\)/);
   assert.match(doc("gio-sinh.js"), /data-tab="giosinh"\]'\)\?\.addEventListener\("click", \(\) => \{ if \(!tuSua\) layTuForm\(\); \}\)/);
   assert.match(doc("la-ban-ui.js"), /tuSua \? null : window\.LichUI\?\.thongTinSinh\?\.\(\)/);

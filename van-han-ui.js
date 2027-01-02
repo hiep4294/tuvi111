@@ -290,6 +290,16 @@
     }
   }
 
+  // Mở tab Vận hạn mà đã biết ngày sinh thì tính luôn; người dùng tự nhập, tự bấm rồi thì giữ kết quả của họ.
+  let daTinh = "";
+  function tuTinh() {
+    prefill();
+    const by = Number(el("vhBirthYear").value), g = Number(el("vhGender").value), y = Number(el("vhYear").value), k = `${by}|${g}|${y}`;
+    if (!el("tab-vanhan").classList.contains("active") || !birthFromForm() || !validYear(by) || !validYear(y) || y < by || k === daTinh) return;
+    daTinh = k;
+    renderVanHan(by, g, y);
+  }
+
   function init() {
     if (!el("vhForm")) return;
     el("vhForm").addEventListener("submit", (e) => {
@@ -297,6 +307,7 @@
       const by = Number(el("vhBirthYear").value), y = Number(el("vhYear").value);
       if (!validYear(by) || !validYear(y)) { notify("Năm chưa hợp lệ"); return; }
       if (y < by) { notify("Năm xem phải từ năm sinh trở đi"); return; }
+      daTinh = `${by}|${Number(el("vhGender").value)}|${y}`;
       renderVanHan(by, Number(el("vhGender").value), y);
     });
     el("vhFromBirth").addEventListener("click", () => {
@@ -313,9 +324,9 @@
       el(id)?.addEventListener("change", (e) => { if (e.isTrusted) edited.add(id); });
     });
     document.querySelectorAll('.tab-button[data-tab="vanhan"], .tab-button[data-tab="tuoihop"]').forEach((btn) => {
-      btn.addEventListener("click", prefill);
+      btn.addEventListener("click", tuTinh);
     });
-    prefill();
+    tuTinh();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

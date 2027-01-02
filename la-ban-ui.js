@@ -1,33 +1,42 @@
-/* Tab "La bàn": đọc cảm biến từ của máy, vẽ đĩa 24 sơn, xem hướng theo tuổi gia chủ. Phép tính ở la-ban.js.
+/* Tab "La bàn": đọc cảm biến từ của máy, xoay đĩa, xem hướng theo tuổi gia chủ. Phép tính ở la-ban.js, các mặt đĩa ở la-ban-mat.js.
  * Cảm biến chỉ chạy khi tab này đang mở và trang đang hiện. Máy không có cảm biến thì kéo đĩa hoặc nhập số độ. */
 (function () {
   "use strict";
-  const B = window.LaBan, L = window.LichNgayTot;
+  const B = window.LaBan, L = window.LichNgayTot, M = window.LaBanMat, H = window.HuyenKhong, T = window.ThienVan;
   const el = (id) => document.getElementById(id);
   const tab = el("tab-laban");
-  if (!B || !L || !tab) return;
+  if (!B || !L || !M || !H || !T || !tab) return;
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const bao = (chu) => (typeof window.toast === "function" ? window.toast(chu) : null);
   const ghi = (id, chu) => { const o = el(id); if (o.textContent !== chu) o.textContent = chu; }; // chỉ ghi khi chữ đổi, đỡ vẽ lại trang
   const RAD = Math.PI / 180, KHOA_LUU = "tuvi.laban", CHO_TIN_HIEU = 4000;
-  const dia = el("lbDia"), xoay = el("lbXoay"), yen = el("lbYen");
+  const dia = el("lbDia"), xoay = el("lbXoay"), yen = el("lbYen"), khungMat = tab.querySelector(".lb-mat");
 
   /* ---------- Trạng thái ---------- */
   let huong = 0; // độ đang hiện, theo Bắc từ
   let coSo = false; // đã có số đo thật, hoặc người dùng tự xoay, tự nhập
   let khoa = "", khoaXau = false; // khác rỗng: số đang đứng yên, và vì sao
   let tuoi = null, tuSua = false; // tuSua: người dùng đã tự sửa ô tuổi
-  let tuyChon = { chuHan: true, phanKim: false };
+  let tuyChon = { chuHan: true, phanKim: false, ba3d: false, lup: false, mat: "battrach", mau: "nga", nghieng: 48 };
   try {
     const o = JSON.parse(localStorage.getItem(KHOA_LUU) || "{}");
-    for (const k of Object.keys(tuyChon)) if (typeof o?.[k] === "boolean") tuyChon[k] = o[k];
+    for (const k of Object.keys(tuyChon)) if (typeof o?.[k] === typeof tuyChon[k]) tuyChon[k] = o[k];
   } catch (_) { /* chưa lưu, hoặc chuỗi lưu hỏng: dùng mặc định */ }
+  tuyChon.nghieng = Math.max(15, Math.min(65, tuyChon.nghieng));
+  const luu = () => { try { localStorage.setItem(KHOA_LUU, JSON.stringify(tuyChon)); } catch (_) { /* hết chỗ hoặc bị chặn: chỉ không nhớ cho lần sau */ } };
+  let mat = M.timMat(tuyChon.mat), noi = T.noi(el("gioThatTinh")?.value || "Hà Nội");
+  const nay = new Date(), hopNam = (o, macDinh) => { const n = Number(o.value); return Number.isInteger(n) && n >= 1600 && n <= 2600 ? n : macDinh; };
+  const NAM_NAY = H.namThangTiet(nay.getDate(), nay.getMonth() + 1, nay.getFullYear()).nam;
+  /** Mọi thứ một mặt la bàn cần để vẽ và viết kết luận. */
+  const boiCanh = (h, s) => ({ h, s, tuoi, chuHan: tuyChon.chuHan, phanKim: tuyChon.phanKim, van: Number(el("lbVan").value) || H.vanCuaNam(NAM_NAY), nam: hopNam(el("lbNamXem"), NAM_NAY), noi, ms: Date.now() });
 
   /* ---------- Cảm biến ---------- */
   // tat | cho (chờ số đầu tiên) | canphep (phải chạm mới hỏi được quyền) | dangdo | tuchoi | khongco
   let tinhTrang = "tat", henGio = 0, ngungNguon = null, soCuoi = null, boLoc = new B.BoLoc(), lanBat = 0;
   const dangDo = () => tinhTrang === "dangdo" && !khoa;
-  const tuXoay = () => tinhTrang === "khongco" || tinhTrang === "tuchoi" || (tinhTrang === "cho" && coSo);
+  // Chrome trên máy tính cũng đòi hỏi quyền dù không có cảm biến, nên dùng chuột thì xoay tay được ngay; điện thoại thì để ngón tay cuộn trang.
+  const coChuot = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+  const tuXoay = () => tinhTrang === "khongco" || (tinhTrang === "canphep" && coChuot) || tinhTrang === "tuchoi" || (tinhTrang === "cho" && coSo);
 
   function datTinhTrang(t) {
     if (t === tinhTrang) return;
@@ -99,57 +108,15 @@
     } catch (_) { muonSang = false; } // máy đang tiết kiệm pin: vẫn đo được, màn hình tự tắt như thường
   }
 
-  /* ---------- Vẽ đĩa: tâm (0,0), bán kính 500, góc 0 ở trên ---------- */
+  /* ---------- Đĩa ---------- */
   const n1 = (x) => Number(x.toFixed(1));
-  const diem = (r, goc) => `${n1(r * Math.sin(goc * RAD))} ${n1(-r * Math.cos(goc * RAD))}`;
-  const vach = (r0, r1, goc) => `M${diem(r0, goc)}L${diem(r1, goc)}`;
-  const quat = (r0, r1, a, b) => `M${diem(r1, a)}A${r1} ${r1} 0 0 1 ${diem(r1, b)}L${diem(r0, b)}A${r0} ${r0} 0 0 0 ${diem(r0, a)}Z`;
-  const chu = (r, goc, lop, noiDung) => `<text class="${lop}" transform="rotate(${goc})translate(0,${-r})" dy=".35em">${noiDung}</text>`;
-  const CHINH = { 0: "Bắc", 90: "Đông", 180: "Nam", 270: "Tây" };
-  const TRONG = 301; // bán kính trong của vành 24 sơn
-
-  function vanhDo() {
-    let nho = "", lon = "", so = "";
-    for (let d = 0; d < 360; d++) {
-      if (d % 10 === 0) lon += vach(460, 486, d); else nho += vach(d % 5 ? 474 : 467, 486, d);
-      if (d % 30 === 0) so += chu(440, d, CHINH[d] ? "lb-chinh" : "lb-so", CHINH[d] || d);
-    }
-    return `<path class="lb-v1" d="${nho}"/><path class="lb-v2" d="${lon}"/>${so}`;
-  }
-  function vanhSon() {
-    let vachSon = "", vachCung = "", noi = "";
-    for (const s of B.SON) {
-      const canh = s.tam + 7.5, han = tuyChon.chuHan;
-      if ((canh - 22.5) % 45 === 0) vachCung += vach(TRONG, 418, canh); else vachSon += vach(TRONG, 418, canh);
-      noi += chu(han ? 391 : 378, s.tam, "lb-son", s.ten) + (han ? chu(354, s.tam, "lb-han", s.han) : "");
-      // Chấm tròn: sơn hợp tuổi. Dấu nhân: sơn kỵ tuổi.
-      const dau = tuoi ? B.dauCuaSon(s, tuoi.canChi) : [], kieu = [dau.some((d) => d.tot) && "hop", dau.some((d) => !d.tot) && "ky"].filter(Boolean);
-      kieu.forEach((k, i) => {
-        const [x, y] = diem(han ? 320 : 334, s.tam + (kieu.length > 1 ? (i ? 2.2 : -2.2) : 0)).split(" ");
-        noi += k === "hop" ? `<circle class="lb-hop" cx="${x}" cy="${y}" r="8"/>` : `<path class="lb-ky" transform="translate(${x},${y})rotate(${s.tam})" d="M-7-7L7 7M7-7L-7 7"/>`;
-      });
-    }
-    return `<path class="lb-v1" d="${vachSon}"/><path class="lb-v3" d="${vachCung}"/>${noi}`;
-  }
-  function vanhPhanKim() {
-    let o = "";
-    for (const s of B.SON) for (const k of [1, 3]) o += quat(408, 416, s.tam - 7.1 + 3 * k, s.tam - 4.9 + 3 * k);
-    return `<path class="lb-pk" d="${o}"/>`;
-  }
-  /** Tám cung: màu là tốt xấu theo tuổi; chưa có tuổi thì để nhạt. */
-  function tamCung() {
-    return B.CUNG.map((c) => {
-      const dn = tuoi?.duNien[c.huong];
-      const hao = c.hao.map((h, i) => { const y = -(143 + i * 15); return h ? `M-27 ${y}H27` : `M-27 ${y}H-6M6 ${y}H27`; }).join("");
-      return `<path class="lb-cung ${dn ? `lb-h${dn.hang}` : "lb-trong"}" d="${quat(118, 294, c.tam - 21.8, c.tam + 21.8)}"/>` +
-        (dn ? chu(261, c.tam, "lb-dn", dn.ten) + chu(222, c.tam, "lb-huong", c.huong) : chu(238, c.tam, "lb-huong lb-to", c.huong)) +
-        `<path class="lb-que" transform="rotate(${c.tam})" d="${hao}"/>`;
-    }).join("");
-  }
-  const KIM = '<path class="lb-bac" d="M0-100L16 0H-16Z"/><path class="lb-nam" d="M0 100L16 0H-16Z"/>';
-  function veDia() {
-    xoay.innerHTML = `<circle class="lb-nen" r="500"/><circle class="lb-v3" r="493"/><circle class="lb-v1" r="486"/>${vanhDo()}<circle class="lb-v2" r="418"/><circle class="lb-v2" r="${TRONG}"/>` +
-      `${tuyChon.phanKim ? vanhPhanKim() : ""}${vanhSon()}${tamCung()}<circle class="lb-tam" r="112"/>${KIM}`;
+  let khoaDia = null;
+  /** Dựng lại đĩa khi mặt, tuổi, năm… đổi. Chỉ xoay thì không dựng lại. */
+  function veDia(bc = boiCanh(huong, B.phanTich(huong, tuoi))) {
+    const k = `${mat.ma}|${tuyChon.chuHan}|${mat.khoa(bc)}`;
+    if (k === khoaDia) return;
+    khoaDia = k;
+    xoay.innerHTML = M.dungDia(mat, bc);
   }
   yen.innerHTML = '<path class="lb-moc" d="M0-458L-20-508H20Z"/><path class="lb-moctoa" d="M0 468L-12 502H12Z"/><circle class="lb-vongbot" r="28"/><circle class="lb-bot" r="17"/>';
   const bot = yen.querySelector(".lb-bot");
@@ -167,7 +134,7 @@
     if (khoa) return [khoa, khoaXau];
     switch (tinhTrang) {
       case "dangdo": { const loi = soCuoi && vanDe(soCuoi); return loi ? [loi[0], true] : [`Chĩa đỉnh máy ra phía trước nhà${taSaiSo(soCuoi)}`, false]; }
-      case "canphep": return ["Chạm “Bật la bàn” rồi chọn Cho phép.", false];
+      case "canphep": return [coChuot ? "Kéo đĩa để xoay hoặc nhập số độ. Máy có cảm biến thì bấm “Bật la bàn”." : "Chạm “Bật la bàn” rồi chọn Cho phép.", false];
       case "tuchoi": return ["ondeviceorientationabsolute" in window
         ? "Trình duyệt đang chặn cảm biến. Vào cài đặt trang web, cho phép cảm biến chuyển động rồi tải lại."
         : "Chưa có quyền đọc cảm biến. Đóng hẳn trang, mở lại rồi chọn Cho phép.", true];
@@ -182,7 +149,7 @@
     choVe = true;
     requestAnimationFrame(() => { choVe = false; ve(); });
   }
-  let khoaChiTiet = null;
+  let khoaChiTiet = null, khoaKet = null;
   function ve() {
     const song = dangDo();
     if (soCuoi && song) {
@@ -191,7 +158,9 @@
     }
     yen.classList.toggle("lb-cobot", tinhTrang === "dangdo");
     dia.classList.toggle("lb-xoaytay", tuXoay() && !khoa);
-    el("lbBat").hidden = tinhTrang !== "canphep" || Boolean(khoa);
+    const nutBat = el("lbBat"), goc = tuXoay() || coSo; // đã xoay tay hoặc có số thì nút ra khỏi đĩa, khỏi che tinh bàn
+    nutBat.hidden = tinhTrang !== "canphep" || Boolean(khoa);
+    if (nutBat.classList.toggle("lb-batnho", goc) !== (nutBat.parentNode !== dia)) goc ? dia.before(nutBat) : dia.append(nutBat);
     el("lbKhoa").hidden = tinhTrang !== "dangdo" && !khoa;
     ghi("lbKhoa", khoa ? "Đo tiếp" : "Khóa số đo");
     const [nhac, xau] = cauNhac();
@@ -200,22 +169,29 @@
     for (const id of ["lbChep", "lbHuyenKhong", "lbIn"]) el(id).disabled = !coSo;
     if (!coSo) {
       ghi("lbDo", "–"); ghi("lbHuong", ""); ghi("lbToa", "");
-      khoaChiTiet = null;
+      khoaChiTiet = khoaKet = null;
+      el("lbMatTin").hidden = true;
       el("lbKet").className = "lb-ket";
       el("lbKet").innerHTML = "<span>Chưa có số đo.</span>";
       el("lbChiTiet").innerHTML = "";
       return;
     }
     // Đang đo thì số lẻ nhảy liên tục nên chỉ hiện số tròn; đứng yên thì mọi chỗ dùng chung số đã làm tròn 0,1°.
-    const h = song ? huong : B.lamTron(huong), s = B.phanTich(h, tuoi);
+    const h = song ? huong : B.lamTron(huong), s = B.phanTich(h, tuoi), bc = boiCanh(h, s);
+    veDia(bc);
     xoay.style.transform = `rotate(${n1(-h)}deg)`;
     ghi("lbDo", song ? `${Math.round(h) % 360}°` : B.doChu(h));
     ghi("lbHuong", s.sonHuong.cung.huong);
     ghi("lbToa", B.taToaHuong(s));
-    const k = `${song}|${song ? `${s.sonHuong.i}${s.tuyen.loai}` : h}|${tuoi?.nam}|${tuoi?.gioi}`;
-    if (k === khoaChiTiet) return;
-    khoaChiTiet = k;
-    veKet(s);
+    dia.setAttribute("aria-valuenow", String(Math.round(h) % 360)); dia.setAttribute("aria-valuetext", `${Math.round(h) % 360} độ, ${s.sonHuong.cung.huong}, sơn ${s.sonHuong.ten}`);
+    const son = `${song}|${song ? `${s.sonHuong.i}${s.tuyen.loai}` : h}|${tuoi?.nam}|${tuoi?.gioi}|${khoaDia}`;
+    // Mặt khác Bát trạch ghi cả số độ trong câu kết luận, nên đang đo thì viết lại theo từng độ.
+    if (mat.ket && `${son}|${Math.round(h)}` !== khoaKet) { khoaKet = `${son}|${Math.round(h)}`; veKetMat(mat.ket(bc)); }
+    if (son === khoaChiTiet) return;
+    khoaChiTiet = son;
+    if (!mat.ket) veKet(s);
+    el("lbMatTin").hidden = !mat.tin;
+    if (mat.tin) el("lbMatTin").innerHTML = mat.tin(bc);
     el("lbChiTiet").innerHTML = song ? '<p class="lich-note">Bấm “Khóa số đo” để giữ số này, xem chi tiết và dùng cho tab Huyền không.</p>' : chiTiet(s);
   }
   const taTuoi = (t) => `${t.gioi === 1 ? "nam" : "nữ"} ${t.tenNam} ${t.nam}, mệnh ${t.menh.ten}`;
@@ -225,6 +201,10 @@
     el("lbKet").innerHTML = (t
       ? `<strong>${esc(t.duNien.ten)}</strong><span>${esc(t.duNien.y)}</span><small>Xem theo ${esc(taTuoi(tuoi))}.</small>`
       : "<strong>Chưa có tuổi</strong><span>Nhập năm sinh gia chủ để biết hướng này tốt hay xấu.</span>") + (y ? `<small class="lb-xau">${esc(y)}.</small>` : "");
+  }
+  function veKetMat(k) {
+    el("lbKet").className = `lb-ket${k.tot === true ? " huong-tot" : k.tot === false ? " huong-xau" : ""}`;
+    el("lbKet").innerHTML = `<strong>${esc(k.ten)}</strong><span>${esc(k.y)}</span>${k.nho ? `<small>${esc(k.nho)}</small>` : ""}`;
   }
   function chiTiet(s) {
     const t = s.theoTuoi, dong = (ten, chinh, phu) => `<dt>${ten}</dt><dd><b>${chinh}</b> ${phu}</dd>`;
@@ -299,7 +279,11 @@
   });
   // Kéo đĩa bằng tay khi không có cảm biến.
   let gocTruoc = 0;
-  const gocCham = (e) => { const o = dia.getBoundingClientRect(); return Math.atan2(e.clientX - o.left - o.width / 2, o.top + o.height / 2 - e.clientY) / RAD; };
+  // Đĩa nghiêng thì chiều dọc trên màn hình bị ép lại; đĩa phóng to thì tâm nằm dưới khung. Tính bù để đĩa bám đúng ngón tay.
+  const gocCham = (e) => {
+    const o = dia.getBoundingClientRect(), tam = tuyChon.lup ? 1.33 : 0.5, ep = tuyChon.ba3d && !tuyChon.lup ? Math.cos(tuyChon.nghieng * RAD) : 1;
+    return Math.atan2(e.clientX - o.left - o.width / 2, (o.top + o.height * tam - e.clientY) / ep) / RAD;
+  };
   dia.addEventListener("pointerdown", (e) => {
     if (!dia.classList.contains("lb-xoaytay") || e.target.closest("button")) return;
     dia.setPointerCapture(e.pointerId);
@@ -308,11 +292,55 @@
   dia.addEventListener("pointermove", (e) => {
     if (!dia.hasPointerCapture(e.pointerId)) return;
     const nay = gocCham(e);
-    huong = B.chuanGoc(huong - (nay - gocTruoc));
+    huong = B.chuanGoc(huong - (nay - gocTruoc)); coSo = true;
     gocTruoc = nay;
     xinVe();
   });
-  dia.addEventListener("pointerup", () => { huong = B.lamTron(huong); });
+  dia.addEventListener("pointerup", () => { if (tuXoay()) { huong = B.lamTron(huong); ve(); } });
+  dia.addEventListener("keydown", (e) => {
+    const b = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 15, PageDown: -15 }[e.key];
+    if (!b || !dia.classList.contains("lb-xoaytay")) return;
+    e.preventDefault();
+    huong = B.lamTron(huong + (e.shiftKey ? b / 10 : b)); coSo = true;
+    ve();
+  });
+
+  /* ---------- Chọn mặt, màu, cách nhìn ---------- */
+  const SAC = { nga: "#fff8ea", den: "#14100a", ngoc: "#0e3a32", dong: "#d8b06a", dem: "#5c0f08" };
+  el("lbChon").innerHTML = M.MAT.map((m) => `<button type="button" data-mat="${m.ma}" title="${esc(m.mota)}">${esc(m.ten)}</button>`).join("");
+  el("lbMau").innerHTML = M.MAU.map(([ma, ten]) => `<button type="button" data-mau="${ma}" aria-label="Màu ${esc(ten.toLowerCase())}" title="${esc(ten)}"><i style="--m:${SAC[ma]}"></i></button>`).join("");
+  function apTuyChon() {
+    const nut = (o, khoaNut, gia) => o.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[khoaNut] === gia)));
+    nut(el("lbChon"), "mat", mat.ma); nut(el("lbMau"), "mau", tuyChon.mau);
+    ghi("lbMoTa", mat.mota);
+    dia.dataset.mau = tuyChon.mau;
+    const nghieng = tuyChon.ba3d && !tuyChon.lup;
+    khungMat.classList.toggle("lb-3d", nghieng); dia.classList.toggle("lb-lup", tuyChon.lup);
+    dia.style.setProperty("--lb-ng", `${tuyChon.nghieng}deg`); el("lbNg").value = String(tuyChon.nghieng);
+    el("lb3D").setAttribute("aria-pressed", String(nghieng)); el("lbLup").setAttribute("aria-pressed", String(tuyChon.lup));
+    el("lbNgO").hidden = !nghieng;
+    el("lbMatForm").hidden = !mat.o.length;
+    el("lbMatForm").querySelectorAll("[data-o]").forEach((o) => { o.hidden = !mat.o.includes(o.dataset.o); });
+    for (const id of ["lbPhanKimO"]) el(id).hidden = mat.ma !== "battrach";
+  }
+  function doiTuyChon(them) { tuyChon = { ...tuyChon, ...them }; mat = M.timMat(tuyChon.mat); luu(); apTuyChon(); veDia(); ve(); }
+  el("lbChon").addEventListener("click", (e) => { const b = e.target.closest("[data-mat]"); if (b) doiTuyChon({ mat: b.dataset.mat }); });
+  el("lbMau").addEventListener("click", (e) => { const b = e.target.closest("[data-mau]"); if (b) doiTuyChon({ mau: b.dataset.mau }); });
+  el("lb3D").addEventListener("click", () => doiTuyChon({ ba3d: !tuyChon.ba3d || tuyChon.lup, lup: false }));
+  el("lbLup").addEventListener("click", () => doiTuyChon({ lup: !tuyChon.lup }));
+  el("lbNg").addEventListener("input", () => doiTuyChon({ nghieng: Number(el("lbNg").value) }));
+  function toanManHinh(bat) {
+    khungMat.classList.toggle("lb-toan", bat); document.body.classList.toggle("lb-khoacuon", bat);
+    khungMat.scrollTop = 0;
+    el("lbToan").setAttribute("aria-pressed", String(bat)); ghi("lbToan", bat ? "Thu nhỏ" : "Toàn màn hình");
+  }
+  el("lbToan").addEventListener("click", () => toanManHinh(!khungMat.classList.contains("lb-toan")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && khungMat.classList.contains("lb-toan")) toanManHinh(false); });
+  el("lbVan").innerHTML = Array.from({ length: 9 }, (_, i) => { const v = H.namCuaVan(i + 1); return `<option value="${i + 1}">Vận ${i + 1} (${v.tu}–${v.den})</option>`; }).join("");
+  el("lbVan").value = String(H.vanCuaNam(NAM_NAY)); el("lbNamXem").value = String(NAM_NAY);
+  el("lbNoi").innerHTML = T.NOI.map((x) => `<option>${esc(x.ten)}</option>`).join(""); el("lbNoi").value = noi.ten;
+  el("lbMatForm").addEventListener("submit", (e) => e.preventDefault());
+  el("lbMatForm").addEventListener("input", () => { noi = T.noi(el("lbNoi").value); khoaChiTiet = khoaKet = null; veDia(); ve(); });
 
   async function chep(chuoi) {
     try { await navigator.clipboard.writeText(chuoi); return true; } catch (_) { /* trình duyệt cũ hoặc chặn: chọn chữ rồi chép */ }
@@ -358,22 +386,23 @@
   for (const [id, k] of [["lbHan", "chuHan"], ["lbPhanKim", "phanKim"]]) {
     el(id).checked = tuyChon[k];
     el(id).addEventListener("change", () => {
-      tuyChon = { ...tuyChon, [k]: el(id).checked };
-      try { localStorage.setItem(KHOA_LUU, JSON.stringify(tuyChon)); } catch (_) { /* hết chỗ hoặc bị chặn: chỉ không nhớ cho lần sau */ }
-      veDia();
+      doiTuyChon({ [k]: el(id).checked });
     });
   }
   document.addEventListener("giapha:changed", veNguoi);
 
   /* ---------- Mở, đóng tab ---------- */
   const dangMo = () => tab.classList.contains("active") && !document.hidden;
-  let daMo = false;
+  let daMo = false, nhipPhut = 0;
   function capNhat() {
     const mo = dangMo();
     if (mo === daMo) return;
     daMo = mo;
     giuSang(mo);
+    if (!tab.classList.contains("active")) toanManHinh(false);
+    clearInterval(nhipPhut);
     if (!mo) { tatCamBien(); return; }
+    nhipPhut = setInterval(() => { if (mat.ma === "mattroi") { khoaChiTiet = khoaKet = null; xinVe(); } }, 60000); // mặt trời đi 1° mỗi 4 phút
     layNamSinh();
     // Máy tính thường không có cảm biến: cho xoay tay ngay, khỏi chờ.
     if (!coSo && !window.matchMedia?.("(pointer: coarse)").matches) coSo = true;
@@ -381,6 +410,7 @@
     ve();
   }
   veNguoi();
+  apTuyChon();
   veDia();
   new MutationObserver(capNhat).observe(tab, { attributes: true, attributeFilter: ["class"] });
   document.addEventListener("visibilitychange", capNhat);
@@ -391,5 +421,5 @@
   else addEventListener("load", moTuLink, { once: true });
   addEventListener("hashchange", moTuLink);
 
-  window.LaBanUI = { xemCho, tinhTrang: () => tinhTrang, doHienTai: () => (coSo ? B.lamTron(huong) : null) };
+  window.LaBanUI = { xemCho, chonMat: (ma) => doiTuyChon({ mat: ma }), tinhTrang: () => tinhTrang, doHienTai: () => (coSo ? B.lamTron(huong) : null) };
 })();

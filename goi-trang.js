@@ -2897,7 +2897,7 @@ try { (function () {
  * 1/7/1955, sau đó giữ UTC+7. Tỉnh từ Quảng Trị trở vào tính là miền Nam (vĩ tuyến 17). Trước 1911 đồng hồ theo giờ địa phương: không tính. */
 (function (root) {
   "use strict";
-  const VERSION = "1.1.0";
+  const VERSION = "1.2.0";
   const TINH = [
     ["An Giang", 105.4], ["Bà Rịa - Vũng Tàu", 107.1], ["Bạc Liêu", 105.7], ["Bắc Giang", 106.2], ["Bắc Kạn", 105.8], ["Bắc Ninh", 106.1], ["Bến Tre", 106.4],
     ["Bình Dương", 106.7], ["Bình Định", 109.2], ["Bình Phước", 106.9], ["Bình Thuận", 108.1], ["Cà Mau", 105.2], ["Cao Bằng", 106.3], ["Cần Thơ", 105.8],
@@ -2909,11 +2909,11 @@ try { (function () {
     ["Sóc Trăng", 106.0], ["Sơn La", 103.9], ["Tây Ninh", 106.1], ["Thái Bình", 106.3], ["Thái Nguyên", 105.8], ["Thanh Hóa", 105.8], ["Thừa Thiên Huế", 107.6],
     ["Tiền Giang", 106.4], ["TP Hồ Chí Minh", 106.7], ["Trà Vinh", 106.3], ["Tuyên Quang", 105.2], ["Vĩnh Long", 106.0], ["Vĩnh Phúc", 105.6], ["Yên Bái", 104.9],
   ];
-  const ngayTrongNam = (y, m, d) => Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 86400000);
-  /** Phương trình thời gian (phút): giờ mặt trời thật trừ giờ mặt trời trung bình. Công thức gần đúng, sai dưới 1 phút. */
+  /** Phương trình thời gian (phút) lúc 12 giờ trưa Việt Nam: giờ mặt trời thật trừ giờ mặt trời trung bình. Công thức Meeus chương 28, sai dưới 0,1 phút. */
   function phuongTrinhTG(y, m, d) {
-    const B = (2 * Math.PI * (ngayTrongNam(y, m, d) - 81)) / 364;
-    return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+    const T = (Date.UTC(y, m - 1, d, 5) / 86400000 + 2440587.5 - 2451545) / 36525, R = Math.PI / 180, { sin, cos } = Math;
+    const L = (280.46646 + 36000.76983 * T) * R, M = (357.52911 + 35999.05029 * T) * R, e = 0.016708634 - 0.000042037 * T, k = Math.tan((23.43929 - 0.0130042 * T) * R / 2) ** 2;
+    return (k * sin(2 * L) - 2 * e * sin(M) + 4 * e * k * sin(M) * cos(2 * L) - k * k / 2 * sin(4 * L) - 1.25 * e * e * sin(2 * M)) / R * 4;
   }
 
   // Mốc đổi múi giờ (giờ đồng hồ lúc đổi) và múi giờ mới. Nguồn: IANA tzdata, vùng Asia/Ho_Chi_Minh.
@@ -2971,7 +2971,7 @@ const soVN = (x, d = 1) => Number(x).toFixed(d).replace(".", ","); // số thậ
 const GEMINI_ENDPOINT_KEY = "tuvi-gemini-worker-endpoint";
 const GEMINI_MODEL_KEY = "tuvi-gemini-model";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
-const WEB_VERSION = "2.39";
+const WEB_VERSION = "2.40";
 
 // Khung địa chi cố định theo thứ tự người dùng chốt.
 // Các cung chức năng và sao chỉ được gán vào khung này, không làm thay đổi vị trí địa chi.
@@ -3916,7 +3916,7 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   initWorker();
   // AI là tùy chọn; chỉ kiểm tra kết nối khi người dùng chủ động yêu cầu.
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.39").catch(()=>{});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("service-worker.js?v=2.40").catch(()=>{});
 });
 
 
@@ -4139,7 +4139,7 @@ try { (function () {
   "use strict";
   const VERSION = "1.0.0";
   const KHOA_GON = "tuvi-xem-gon";
-  const KHOA_THONG_BAO = "tuvi-da-doc-thong-bao", THONG_BAO = "2.36"; // đổi số khi thông báo có nội dung mới
+  const KHOA_THONG_BAO = "tuvi-da-doc-thong-bao", THONG_BAO = "2.40"; // đổi số khi thông báo có nội dung mới
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const khopManHinh = (q) => Boolean(root.matchMedia?.(q)?.matches);
@@ -6096,7 +6096,7 @@ ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${es
     }
     const year = Number(el("huongYear").value);
     if (!Number.isInteger(year) || year < 1600 || year > 2600) {
-      box.innerHTML = `<div class="card lich-empty">Nhập năm sinh âm lịch từ 1600 đến 2600.</div>`;
+      box.innerHTML = `<div class="card lich-empty">${el("huongYear").value.trim() ? "Năm sinh âm lịch phải từ 1600 đến 2600." : "Nhập năm sinh ở trên, hoặc nhập ngày sinh ở phần Thông tin sinh, để biết hướng hợp."}</div>`;
       return;
     }
     const gender = Number(el("huongGender").value);
@@ -6178,7 +6178,7 @@ ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${es
     el("huongDate").value = iso(today);
     layNamSinh();
     ["huongYear", "huongGender"].forEach((id) => el(id).addEventListener("input", () => { huongTuSua = true; }));
-    document.querySelector('.tab-button[data-tab="huong"]')?.addEventListener("click", layNamSinh);
+    document.querySelector('.tab-button[data-tab="huong"]')?.addEventListener("click", () => { layNamSinh(); renderHuong(); });
     el("ngayTotForm").addEventListener("submit", search);
     el("doiDuongForm")?.addEventListener("submit", doiDuong);
     el("doiAmForm")?.addEventListener("submit", doiAm);
@@ -6200,6 +6200,7 @@ ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${es
     el("lichThang")?.addEventListener("keydown", onMonthKey);
     el("huongForm").addEventListener("submit", renderHuong);
     el("huongFromBirth").addEventListener("click", fillFromBirth);
+    ["huongNeed", "huongGender", "huongDate"].forEach((id) => el(id).addEventListener("change", () => renderHuong()));
     el("huongLaBan").addEventListener("click", () => {
       // Tuổi lấy từ khung Thông tin sinh thì tab La bàn tự lấy; tuổi đã sửa hoặc chọn người khác thì chuyển sang.
       const nam = Number(el("huongYear").value), nguoi = huongTuSua && nam >= 1600 && nam <= 2600 ? { lunarBirthYear: nam, gender: Number(el("huongGender").value) } : null;
@@ -7085,8 +7086,9 @@ try { (function () {
     return null;
   }
 
-  // Điện thoại: 19 tab chiếm gần nửa màn hình, nên chia bốn nhóm và chỉ hiện tab của nhóm đang chọn (CSS lo phần ẩn).
-  const NHOM = [["Lá số", ["chart", "relations", "combined", "vanhan", "tracuu", "giosinh", "prompt", "json"]], ["Ngày, tuổi", ["ngaytot", "tuoihop", "thanso"]],
+  // Bốn nhóm. Máy tính: mỗi nhóm một cụm có nhãn. Điện thoại: 20 tab chiếm gần nửa màn hình nên chỉ hiện tab của nhóm đang chọn (CSS lo phần ẩn).
+  // Thứ tự nút trong index.html theo đúng thứ tự ở đây, để phím mũi tên đi đúng như mắt thấy.
+  const NHOM = [["Lá số", ["chart", "relations", "combined", "vanhan", "bautroi", "tracuu", "giosinh", "prompt", "json"]], ["Ngày, tuổi", ["ngaytot", "tuoihop", "thanso"]],
     ["Phong thủy", ["huong", "laban", "huyenkhong"]], ["Lễ, quẻ", ["giapha", "kinhdich", "xinxam", "vankhan", "ditich"]]];
   function chiaNhom(doc, Obs) {
     const nav = doc.querySelector("nav.tabs");
@@ -7096,6 +7098,13 @@ try { (function () {
     hang.setAttribute("role", "group"); hang.setAttribute("aria-label", "Nhóm mục");
     hang.innerHTML = NHOM.map(([ten], i) => `<button type="button" data-nhom="${i}">${ten}</button>`).join("");
     nav.before(hang);
+    for (const [ten, ds] of NHOM) {
+      const cum = doc.createElement("div"), nhan = doc.createElement("span");
+      cum.className = "tab-cum"; cum.setAttribute("role", "presentation");
+      nhan.className = "tab-nhan"; nhan.setAttribute("aria-hidden", "true"); nhan.textContent = ten;
+      cum.append(nhan, ...nut.filter((b) => ds.includes(b.dataset.tab)));
+      nav.append(cum);
+    }
     const cua = (tab) => Math.max(0, NHOM.findIndex(([, ds]) => ds.includes(tab)));
     const hien = (i) => {
       nut.forEach((b) => b.classList.toggle("trong-nhom", cua(b.dataset.tab) === i));
@@ -7107,6 +7116,8 @@ try { (function () {
       if (tab && tab !== tabCu) { tabCu = tab; hien(cua(tab)); }
     };
     hang.addEventListener("click", (e) => { const b = e.target.closest("[data-nhom]"); if (b) hien(Number(b.dataset.nhom)); });
+    // Đổi nhóm ngay trong lúc bấm, không chờ MutationObserver: phím mũi tên sang nhóm khác thì tab mới kịp hiện để nhận con trỏ.
+    nav.addEventListener("click", (e) => { const b = e.target.closest(".tab-button"); if (b) hien(cua(b.dataset.tab)); });
     nav.classList.add("co-nhom");
     theoTab();
     const ob = new Obs(theoTab);
@@ -7136,25 +7147,26 @@ try { (function () {
   // Di tích lấy từ các danh sách di tích, tách theo miền để mỗi lần thêm chỉ một tệp phải tải lại.
   const DU_LIEU_DS = ["dinh-den-chua-ds-bac.js?v=1.0.46915434", "dinh-den-chua-ds-trung.js?v=1.0.262584422", "dinh-den-chua-ds-nam.js?v=1.0.70659994"];
   const LA_SO_3D = "la-so-3d.js?v=1.0.111198766"; // không thuộc tab nào: chỉ nạp khi bấm nút "Xem 3D"
-  const TIEN_ICH_3 = ["huyen-khong.js?v=1.0.266725316", "than-so-hoc.js?v=1.0.44855350", "tien-ich-3-ui.js?v=1.0.217209310"];
+  const TIEN_ICH_3 = ["huyen-khong.js?v=1.0.266725316", "than-so-hoc.js?v=1.0.44855350", "tien-ich-3-ui.js?v=1.0.102725179"];
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
     tracuu: ["cach-cuc-250.js?v=1.0.111967886", "tra-sao.js?v=1.0.75085804"],
+    bautroi: ["thien-van.js?v=1.0.266446835", "sao-troi.js?v=1.0.249832549", "bau-troi.js?v=1.0.116511754"],
     giosinh: ["voc-dang.js?v=1.0.19612393", "gio-sinh-chi-tiet.js?v=1.0.103050523", "gio-sinh.js?v=1.0.40036711"],
     json: ["sao-luu.js?v=1.0.180049269"],
-    laban: [VAN_HAN, "la-ban.js?v=1.0.39446734", "la-ban-ui.js?v=1.0.77058147", "lo-ban.js?v=1.0.218562832"], // nạp âm, ngũ hành lấy của van-han.js
+    laban: [VAN_HAN, TIEN_ICH_3[0], "thien-van.js?v=1.0.266446835", "la-ban.js?v=1.0.39446734", "la-kinh.js?v=1.0.158646382", "la-ban-mat.js?v=1.0.86771572", "la-ban-ui.js?v=1.0.197558863", "lo-ban.js?v=1.0.218562832"], // nạp âm lấy của van-han.js, sao bay của huyen-khong.js, mặt trời của thien-van.js
     kinhdich: ["luc-nham.js?v=1.0.44383433", "ky-mon.js?v=1.0.117954500", "phuong-phap-khac.js?v=1.0.79710722", "kinh-dich-hao.js?v=1.0.16482237", "kinh-dich-thoan.js?v=1.0.32048938", "kinh-dich-tuong.js?v=1.0.70094602", "kinh-dich.js?v=1.0.173312680"],
     xinxam: ["giai-xam.js?v=1.0.24943650"],
     vankhan: [VAN_HAN, "van-khan.js?v=1.0.128585232", "hat-van.js?v=1.0.32301426", VAN_TE_CO, "van-co.js?v=1.0.214751996"], // bài cúng sao giải hạn cần bảng sao của van-han.js
     ditich: ["dinh-den-chua-data.js?v=1.0.169477749", DU_LIEU_CO, DU_LIEU_MO_RONG, ...DU_LIEU_DS, "dinh-den-chua.js?v=1.0.138849683"],
-    vanhan: [VAN_HAN, "van-han-ui.js?v=1.0.168491634"],
-    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.0.168491634", "hop-hon.js?v=1.0.126362861", "xem-viec.js?v=1.0.51289907", "xem-viec-ui.js?v=1.0.21310374"],
+    vanhan: [VAN_HAN, "van-han-ui.js?v=1.0.65963205"],
+    tuoihop: [VAN_HAN, "van-han-ui.js?v=1.0.65963205", "hop-hon.js?v=1.0.126362861", "xem-viec.js?v=1.0.51289907", "xem-viec-ui.js?v=1.0.21310374"],
     huyenkhong: TIEN_ICH_3,
     thanso: TIEN_ICH_3,
   };
   const THEO_HASH = [[/^#xam=/, "xinxam"], [/^#vankhan=/, "vankhan"], [/^#ditich=/, "ditich"], [/^#laban$/, "laban"]];
   // Ít dùng hoặc nặng (di tích gần 3 MB): chỉ nạp khi mở tab. Bộ nhớ ngoại tuyến vẫn lưu sẵn nên mở vẫn nhanh.
-  const KHONG_NAP_NEN = ["tracuu", "giosinh", "ditich"];
+  const KHONG_NAP_NEN = ["tracuu", "giosinh", "ditich", "bautroi"];
   const dangTai = {}, daNap = {};
 
   // Mô-đun dùng chung nhiều tab chỉ gắn thẻ <script> một lần; tải lỗi thì lần mở sau được thử lại.
@@ -7213,6 +7225,157 @@ try { (function () {
   root.TabLazy = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof self !== "undefined" ? self : this);
+
+}).call(self); } catch (loi) { setTimeout(() => { throw loi; }); }
+
+/* tim-nhanh.js */
+try { (function () {
+/* Ô "Tìm nhanh" ở đầu trang: gõ việc cần xem ("cưới", "hướng bếp", "giỗ"…) để tới đúng mục và điền sẵn lựa chọn.
+ * Gõ không dấu cũng được. Ngoài các mục cố định, danh sách lấy thêm từ: việc chọn ngày, việc xem theo tuổi, bài văn khấn. Phím tắt: Ctrl+K hoặc /. */
+(function (root) {
+  "use strict";
+  const VERSION = "1.0.0";
+  const boDau = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  // [tên hiện ra, từ khóa thêm, tab, việc làm sau khi mở: { o: cuộn tới, gia: {id: giá trị}, gui: form bấm hộ, mat: mặt la bàn, nhin: cách nhìn bầu trời }]
+  const MUC = [
+    ["Lập lá số Tử Vi, Bát Tự", "tu tru ngay gio sinh xem so menh van menh 12 cung", "chart"],
+    ["Lá số 3D", "ba chieu hanh tinh", "chart"],
+    ["Quan hệ giữa các cung", "tam hop xung chieu nhi hop giap", "relations"],
+    ["Bảng tổng hợp lá số", "ket luan tom tat", "combined"],
+    ["Vận hạn theo năm", "sao chieu menh la hau ke do tam tai kim lau hoang oc han cung sao giai han nam nay luu nien", "vanhan"],
+    ["Bầu trời lúc sinh, bầu trời bây giờ", "3d sao hanh tinh thien van mat trang mat troi khoa hoc 28 tu chom", "bautroi"],
+    ["Hệ Mặt Trời, 24 tiết khí", "3d hanh tinh trai dat quy dao", "bautroi", { nhin: "he" }],
+    ["Tra cứu sao, cách cục", "y nghia tu dien chinh tinh phu tinh", "tracuu"],
+    ["Không nhớ giờ sinh: so 12 giờ", "tim gio sinh quen khong ro", "giosinh"],
+    ["Hỏi AI, lời nhắc cho AI", "prompt chatgpt gemini claude tri tue nhan tao", "prompt"],
+    ["Sao lưu, chuyển dữ liệu sang máy khác", "backup khoi phuc json xuat nhap", "json"],
+    ["Hôm nay: ngày âm, giờ hoàng đạo", "lich am hom nay can chi gio tot", "ngaytot"],
+    ["Lịch tháng âm dương", "lich van nien hoang dao hac dao", "ngaytot", { o: "lichThang" }],
+    ["Đổi ngày âm sang dương, dương sang âm", "chuyen lich quy doi", "ngaytot", { o: "doiNgayTitle" }],
+    ["Tuổi hợp nhau: vợ chồng, làm ăn", "xem tuoi ket hon yeu hop tuoi doi tac", "tuoihop", { o: "thForm" }],
+    ["So hai lá số (hợp hôn)", "vo chong cuoi ket hon hai nguoi", "tuoihop", { o: "hhForm" }],
+    ["Tuổi làm nhà", "xay nha dong tho kim lau hoang oc tam tai muon tuoi", "tuoihop", { o: "lnForm" }],
+    ["Tuổi xông đất", "xong nha tet dau nam", "tuoihop", { o: "xdForm" }],
+    ["Chọn năm sinh con", "de con tuoi con hop bo me", "tuoihop", { o: "scForm" }],
+    ["Màu, số, tên hợp ngũ hành", "mau xe mau ao dat ten con so dien thoai menh kim moc thuy hoa tho phong thuy", "tuoihop", { o: "nhForm" }],
+    ["Thần số học", "so chu dao ngay sinh ten pytago numerology", "thanso"],
+    ["Hướng nhà, hướng cửa theo tuổi", "bat trach huong hop cung menh dong tu tay tu", "huong", { gia: { huongNeed: "nha" }, gui: "huongForm" }],
+    ["Hướng bếp", "dat bep tao quan", "huong", { gia: { huongNeed: "bep" }, gui: "huongForm" }],
+    ["Hướng giường ngủ", "dau giuong phong ngu", "huong", { gia: { huongNeed: "giuong" }, gui: "huongForm" }],
+    ["Hướng xuất hành hôm nay", "di xa hy than tai than huong tot", "huong", { gia: { huongNeed: "xuathanh" }, gui: "huongForm" }],
+    ["La bàn phong thủy 24 sơn", "do huong nha la kinh bac nam dong tay compa", "laban"],
+    ["La kinh cổ: 72 long, 60 long, 28 tú", "la ban phan kim xuyen son thau dia nhan ban thien ban", "laban", { mat: "lakinh" }],
+    ["Thái Tuế, Tam sát, Ngũ Hoàng của năm", "sat phuong dong tho sua nha la ban huong ky", "laban", { mat: "sat" }],
+    ["Giờ nắng chiếu vào nhà", "huong nang mat troi la ban nong tay", "laban", { mat: "mattroi" }],
+    ["La bàn đi đường, hàng hải", "phuong vi ly giac bac that ban do", "laban", { mat: "hanghai" }],
+    ["Thước Lỗ Ban", "lo ban kich thuoc cua ban tho 52 42 38", "laban", { o: "lbanForm" }],
+    ["Huyền không phi tinh", "sao bay van 9 tinh ban nha", "huyenkhong"],
+    ["Gia phả, cây dòng họ", "ong ba to tien ho hang", "giapha"],
+    ["Ngày giỗ sắp tới, nhắc giỗ", "gio chap dam gio cung com", "giapha"],
+    ["Gieo quẻ Kinh Dịch", "boi que xin que luc hao mai hoa", "kinhdich"],
+    ["Lục Nhâm, Kỳ Môn, xem nhanh một việc", "tieu luc nham khong minh doi that lac mat do", "kinhdich", { o: "kdPhuongPhap" }],
+    ["Giải xăm", "xin xam the quan am quan thanh", "xinxam"],
+    ["Văn khấn", "bai cung le khan vai ram mung mot", "vankhan"],
+    ["Hát văn, sớ, văn cúng cổ", "chau van hau dong so", "vankhan", { o: "hvBai" }],
+    ["Đình, đền, chùa, lễ hội", "di tich mieu phu than thanh dia chi", "ditich"],
+  ].map(([ten, tu, tab, lam]) => ({ ten, tu, tab, lam: lam || {} }));
+  const BO_QUA = new Set("xem khi nao cho cua la gi toi muon can nen co khong duoc o dau the coi tra cuu bai".split(" "));
+
+  /** Mục lấy từ các mô-đun đã nạp. */
+  function mucThem() {
+    const ds = [];
+    for (const [k, v] of Object.entries(root.LichNgayTot?.MUC_DICH || {})) ds.push({ ten: `Ngày tốt: ${v.ten}`, tu: "chon ngay dep gio lanh", tab: "ngaytot", lam: { gia: { ngayTotPurpose: k }, gui: "ngayTotForm", o: "ngayTotForm" } });
+    for (const [k, v] of Object.entries(root.XemViec?.VIEC || {})) ds.push({ ten: `Xem tuổi: ${v.ten}`, tu: "nam nay tuoi viec", tab: "tuoihop", lam: { gia: { xvViec: k }, o: "xvForm" } });
+    for (const b of root.VanKhan?.BAI || []) ds.push({ ten: `Văn khấn: ${b.ten}`, tu: "bai cung le khan", tab: "vankhan", lam: { gia: { vkLoai: b.ma } } });
+    return ds;
+  }
+  const tachTu = (s) => String(s || "").normalize("NFC").toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  /** Điểm khớp của một mục với các từ đã gõ; 0 là không khớp. coDau: các từ gõ có dấu, trùng cả dấu thì hơn ("cưới" không phải "cuối"). */
+  function diem(m, tu, coDau = []) {
+    const ten = ` ${m._ten ??= boDau(m.ten)} `, them = ` ${m._tu ??= boDau(m.tu)} `, goc = (m._goc ??= tachTu(m.ten));
+    let d = m.lam && !/^(Ngày tốt|Xem tuổi|Văn khấn): /.test(m.ten) ? 0.5 : 0, du = 0;
+    for (const t of tu) { const x = ten.includes(` ${t}`) ? 5 : them.includes(` ${t}`) ? 3 : 0; if (x) { d += x + ((x === 5 ? ten : them).includes(` ${t} `) ? 1 : 0); du++; } }
+    for (const t of coDau) if (goc.includes(t)) d += 4;
+    if (!du) return 0;
+    const cum = tu.join(" ");
+    if (tu.length > 1 && ten.includes(` ${cum}`)) d += 6; else if (tu.length > 1 && them.includes(` ${cum}`)) d += 3;
+    return d + (du === tu.length ? 100 : 0) - ten.length / 200;
+  }
+  /** Tên có từ đọc không dấu thì trùng, nhưng dấu khác hẳn chữ đã gõ: "cuối năm" khi đang tìm "cưới". */
+  const saiDau = (m, coDau) => coDau.some((t) => { const k = boDau(t), c = m._goc.filter((x) => boDau(x).startsWith(k)); return c.length > 0 && !c.some((x) => x.startsWith(t)); });
+  function tim(chuoi, ds = [...MUC, ...mucThem()], toiDa = 8) {
+    const het = boDau(chuoi).split(" ").filter(Boolean), loc = het.filter((t) => !BO_QUA.has(t)), tu = loc.length ? loc : het;
+    if (!tu.length) return [];
+    const coDau = tachTu(chuoi).filter((t) => boDau(t) !== t && tu.includes(boDau(t)));
+    let kq = ds.map((m, i) => ({ m, d: diem(m, tu, coDau), i })).filter((x) => x.d > 0).sort((a, b) => b.d - a.d || a.i - b.i);
+    const dung = coDau.length ? kq.filter((x) => !saiDau(x.m, coDau)) : kq; if (dung.length) kq = dung;
+    const du = kq.filter((x) => x.d > 90);
+    return Object.assign((du.length ? du : kq).slice(0, toiDa).map((x) => x.m), { du: du.length > 0 }); // du: có mục chứa đủ mọi từ đã gõ
+  }
+
+  const api = { VERSION, MUC, boDau, tim };
+  root.TimNhanh = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (typeof document === "undefined") return;
+
+  const el = (id) => document.getElementById(id);
+  /** Mở mục đã chọn: chuyển tab, chờ mô-đun nạp xong rồi điền lựa chọn. */
+  async function mo(m) {
+    const L = m.lam;
+    try { await root.TabLazy.mo(m.tab); } catch (_) { root.toast?.("Chưa tải được mục này, hãy kiểm tra mạng rồi thử lại."); return; }
+    for (const [id, v] of Object.entries(L.gia || {})) { const o = el(id); if (o && o.value !== v) { o.value = v; o.dispatchEvent(new Event("input", { bubbles: true })); o.dispatchEvent(new Event("change", { bubbles: true })); } }
+    if (L.gui) el(L.gui)?.requestSubmit();
+    if (L.mat) root.LaBanUI?.chonMat(L.mat);
+    if (L.nhin) document.querySelector(`#tab-bautroi [data-nhin="${L.nhin}"]`)?.click();
+    if (L.o) { const o = el(L.o); o?.closest("details")?.setAttribute("open", ""); (o?.closest(".card") || o)?.scrollIntoView({ block: "start" }); }
+  }
+  function khoiDong() {
+    const o = el("timNhanh"), hop = el("timNhanhDs");
+    if (!o || !hop) return;
+    const nut = (t) => document.querySelector(`.tab-button[data-tab="${t}"]`)?.textContent.trim() || "";
+    let ds = [], chon = -1;
+    const dong = () => { hop.hidden = true; o.setAttribute("aria-expanded", "false"); o.removeAttribute("aria-activedescendant"); chon = -1; };
+    function danhDau(i) {
+      chon = ds.length ? (i + ds.length) % ds.length : -1;
+      [...hop.children].forEach((li, k) => { li.setAttribute("aria-selected", String(k === chon)); if (k === chon) { o.setAttribute("aria-activedescendant", li.id); li.scrollIntoView({ block: "nearest" }); } });
+    }
+    function ve() {
+      const chu = o.value.trim();
+      if (!chu) return dong();
+      ds = tim(chu);
+      // Không có mục nào đúng hẳn thì vẫn tra được chữ đó trong từ điển sao và danh sách di tích.
+      const tra = chu.length < 2 ? [] : [{ ten: `Tra “${chu}” trong từ điển sao, cách cục`, tab: "tracuu", lam: { gia: { tcTim: chu } } }, { ten: `Tìm đình, đền, chùa “${chu}”`, tab: "ditich", lam: { gia: { dtTim: chu } } }];
+      ds = ds.du ? [...ds, ...tra] : [...tra, ...ds.slice(0, 3)];
+      hop.replaceChildren(...ds.map((m, i) => {
+        const li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("small");
+        li.id = `timNhanh${i}`; li.setAttribute("role", "option"); li.dataset.i = String(i);
+        b.textContent = m.ten; s.textContent = nut(m.tab); li.append(b, s);
+        return li;
+      }));
+      hop.hidden = false; o.setAttribute("aria-expanded", "true");
+      danhDau(0);
+    }
+    const di = (i) => { const m = ds[i]; if (!m) return; o.value = ""; dong(); o.blur(); mo(m); };
+    o.addEventListener("focus", () => { for (const t of ["tuoihop", "vankhan"]) root.TabLazy?.tai(t).then(() => { if (!hop.hidden) ve(); }, () => {}); if (o.value) ve(); });
+    o.addEventListener("input", ve);
+    o.addEventListener("blur", () => setTimeout(dong, 150));
+    o.addEventListener("keydown", (e) => {
+      if (e.isComposing) return; // đang gõ dấu tiếng Việt bằng bộ gõ
+      if (e.key === "Escape") { o.value = ""; dong(); } else if (hop.hidden) return;
+      else if (e.key === "ArrowDown") danhDau(chon + 1); else if (e.key === "ArrowUp") danhDau(chon - 1); else if (e.key === "Enter") di(chon); else return;
+      e.preventDefault();
+    });
+    hop.addEventListener("pointerdown", (e) => e.preventDefault()); // giữ con trỏ trong ô để danh sách chưa đóng trước khi bấm trúng
+    hop.addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) di(Number(li.dataset.i)); });
+    document.addEventListener("keydown", (e) => {
+      const dangGo = e.target.closest?.("input,textarea,select,[contenteditable]");
+      if (!((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !dangGo))) return;
+      e.preventDefault(); o.focus(); o.scrollIntoView({ block: "nearest" });
+    });
+  }
+  api.mo = mo;
+  root.addEventListener("DOMContentLoaded", khoiDong);
+})(typeof window !== "undefined" ? window : globalThis);
 
 }).call(self); } catch (loi) { setTimeout(() => { throw loi; }); }
 
