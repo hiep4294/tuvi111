@@ -2,6 +2,9 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## Dữ liệu bổ sung sau v2.40
+- Lễ hội: thêm ngày âm lịch, nghi lễ và nguồn cho đua ghe Ngo Sóc Trăng (rằm tháng Mười, dịp Ok Om Bok); thêm nơi thờ, nghi lễ cho lễ hội Văn Thánh Miếu Vĩnh Long (nguồn chưa nêu ngày âm).
+
 ## v2.40 — Bầu trời 3D, la bàn 8 mặt, tìm nhanh
 
 - Tab mới "Bầu trời 3D": bầu trời thật ở 63 tỉnh, thành lúc sinh, lúc này hoặc lúc tự chọn (1600–2600). Ba cách nhìn: thiên cầu, đứng dưới đất nhìn lên, hệ Mặt Trời với vành 24 tiết khí. Có 1018 sao, 28 tú, Bắc Đẩu, mặt trăng đúng pha, năm hành tinh ứng với ngũ hành. Kèm phần nói rõ đâu là khoa học, đâu là quan niệm.
