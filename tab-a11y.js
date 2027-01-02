@@ -51,7 +51,7 @@
   }
 
   // Điện thoại: 19 tab chiếm gần nửa màn hình, nên chia bốn nhóm và chỉ hiện tab của nhóm đang chọn (CSS lo phần ẩn).
-  const NHOM = [["Lá số", ["chart", "relations", "combined", "vanhan", "tracuu", "giosinh", "prompt", "json"]], ["Ngày, tuổi", ["ngaytot", "tuoihop", "thanso"]],
+  const NHOM = [["Lá số", ["chart", "relations", "combined", "vanhan", "bautroi", "tracuu", "giosinh", "prompt", "json"]], ["Ngày, tuổi", ["ngaytot", "tuoihop", "thanso"]],
     ["Phong thủy", ["huong", "laban", "huyenkhong"]], ["Lễ, quẻ", ["giapha", "kinhdich", "xinxam", "vankhan", "ditich"]]];
   function chiaNhom(doc, Obs) {
     const nav = doc.querySelector("nav.tabs");

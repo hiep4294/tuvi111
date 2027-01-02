@@ -721,32 +721,31 @@ button.lich-badge { border: 0; font-family: inherit; line-height: 1.4; cursor: p
 .lb-xoay { will-change: transform; }
 .lb-yen { pointer-events: none; }
 .lb-bat { position: absolute; inset: 0; margin: auto; width: 176px; height: 56px; border-radius: 28px; font-size: 17px; box-shadow: 0 0 0 6px rgba(255, 255, 255, .85); }
-.lb-svg text { text-anchor: middle; fill: var(--ink); -webkit-user-select: none; user-select: none; }
+.lb-svg text { text-anchor: middle; fill: var(--lb-muc); -webkit-user-select: none; user-select: none; }
 .lb-svg .lb-so { font-size: 25px; font-weight: 600; }
 .lb-svg .lb-chinh { font-size: 31px; font-weight: 800; }
 .lb-svg .lb-son { font-size: 35px; font-weight: 800; }
-.lb-svg .lb-han { font-family: "Han La Ban", serif; font-size: 32px; fill: var(--accent); }
+.lb-svg .lb-han { font-family: "Han La Ban", serif; font-size: 32px; fill: var(--lb-nhan); }
 .lb-svg .lb-dn { font-size: 30px; font-weight: 800; fill: #fff; }
 .lb-svg .lb-huong { font-size: 31px; fill: #fff; }
-.lb-svg .lb-to { font-size: 32px; font-weight: 800; fill: var(--ink); }
-.lb-nen, .lb-tam { fill: var(--paper); }
-.lb-v1, .lb-v2, .lb-v3, .lb-que { fill: none; stroke: #8a5a3c; }
+.lb-svg .lb-to { font-size: 32px; font-weight: 800; fill: var(--lb-muc); }
+.lb-nen { fill: var(--lb-nen); }
+.lb-v1, .lb-v2, .lb-v3, .lb-que { fill: none; stroke: var(--lb-net); }
 .lb-v1 { stroke-width: 2; }
 .lb-v2 { stroke-width: 3.5; }
 .lb-v3 { stroke-width: 6; }
-.lb-pk { fill: #a93a25; }
-.lb-hop { fill: #137a51; }
-.lb-ky { fill: none; stroke: #a93a25; stroke-width: 5.5; stroke-linecap: round; }
-.lb-trong { fill: #f1e4cf; }
-.lb-que { stroke: #fff; stroke-width: 6.5; }
-.lb-trong ~ .lb-que { stroke: #8a5a3c; }
+.lb-pk { fill: var(--lb-ky); }
+.lb-hop { fill: var(--lb-tot); }
+.lb-ky { fill: none; stroke: var(--lb-ky); stroke-width: 5.5; stroke-linecap: round; }
+.lb-trong { fill: var(--lb-diu); }
+.lb-cung:not(.lb-trong) ~ .lb-que { stroke: #fff; }
 .lb-h1 { fill: #04583a; } .lb-h2 { fill: #0a6b45; } .lb-h3 { fill: #137a51; } .lb-h4 { fill: #2a8159; }
 .lb-h5 { fill: #b9503a; } .lb-h6 { fill: #a93a25; } .lb-h7 { fill: #932917; } .lb-h8 { fill: #76160c; }
 .lb-bac { fill: #d3311b; }
-.lb-nam { fill: #5a4236; }
-.lb-moc { fill: #f2b01e; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
-.lb-moctoa { fill: var(--ink); }
-.lb-vongbot, .lb-bot { display: none; fill: none; stroke: var(--ink); stroke-width: 3; }
+.lb-nam { fill: #8d99a6; }
+.lb-moc { fill: #f2b01e; stroke: var(--lb-muc); stroke-width: 6; stroke-linejoin: round; }
+.lb-moctoa { fill: var(--lb-muc); }
+.lb-vongbot, .lb-bot { display: none; fill: none; stroke: var(--lb-muc); stroke-width: 3; }
 .lb-cobot :is(.lb-vongbot, .lb-bot) { display: inline; }
 .lb-bot { fill: #f2b01e; }
 .lb-ket { display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; justify-content: center; gap: 2px 8px; min-height: 84px; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; }
@@ -759,6 +758,7 @@ button.lich-badge { border: 0; font-family: inherit; line-height: 1.4; cursor: p
 .lb-loi, .lb-ghi-chu { flex: 1 1 100%; margin: 0; font-size: 14px; }
 .lb-loi { color: var(--bad); }
 .lb-loi:empty, .lb-ghi-chu:empty, #lbChiTiet:empty { display: none; }
+.lb-mattin h2 { margin-top: 0; }
 #lbChiTiet .lich-note { margin: 0; }
 /* Điện thoại: chi tiết số đo nằm ngay dưới đĩa, các ô nhập ở sau. */
 @media (max-width: 860px) {

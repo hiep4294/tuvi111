@@ -15,9 +15,10 @@
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
     tracuu: ["cach-cuc-250.js?v=1.0.111967886", "tra-sao.js?v=1.0.75085804"],
+    bautroi: ["thien-van.js?v=1.0.266446835", "sao-troi.js?v=1.0.249832549", "bau-troi.js?v=1.0.230998309"],
     giosinh: ["voc-dang.js?v=1.0.19612393", "gio-sinh-chi-tiet.js?v=1.0.103050523", "gio-sinh.js?v=1.0.40036711"],
     json: ["sao-luu.js?v=1.0.180049269"],
-    laban: [VAN_HAN, "la-ban.js?v=1.0.39446734", "la-ban-ui.js?v=1.0.77058147", "lo-ban.js?v=1.0.218562832"], // nạp âm, ngũ hành lấy của van-han.js
+    laban: [VAN_HAN, TIEN_ICH_3[0], "thien-van.js?v=1.0.266446835", "la-ban.js?v=1.0.39446734", "la-kinh.js?v=1.0.158646382", "la-ban-mat.js?v=1.0.106680326", "la-ban-ui.js?v=1.0.15509441", "lo-ban.js?v=1.0.218562832"], // nạp âm lấy của van-han.js, sao bay của huyen-khong.js, mặt trời của thien-van.js
     kinhdich: ["luc-nham.js?v=1.0.44383433", "ky-mon.js?v=1.0.117954500", "phuong-phap-khac.js?v=1.0.79710722", "kinh-dich-hao.js?v=1.0.16482237", "kinh-dich-thoan.js?v=1.0.32048938", "kinh-dich-tuong.js?v=1.0.70094602", "kinh-dich.js?v=1.0.173312680"],
     xinxam: ["giai-xam.js?v=1.0.24943650"],
     vankhan: [VAN_HAN, "van-khan.js?v=1.0.128585232", "hat-van.js?v=1.0.32301426", VAN_TE_CO, "van-co.js?v=1.0.214751996"], // bài cúng sao giải hạn cần bảng sao của van-han.js
@@ -29,7 +30,7 @@
   };
   const THEO_HASH = [[/^#xam=/, "xinxam"], [/^#vankhan=/, "vankhan"], [/^#ditich=/, "ditich"], [/^#laban$/, "laban"]];
   // Ít dùng hoặc nặng (di tích gần 3 MB): chỉ nạp khi mở tab. Bộ nhớ ngoại tuyến vẫn lưu sẵn nên mở vẫn nhanh.
-  const KHONG_NAP_NEN = ["tracuu", "giosinh", "ditich"];
+  const KHONG_NAP_NEN = ["tracuu", "giosinh", "ditich", "bautroi"];
   const dangTai = {}, daNap = {};
 
   // Mô-đun dùng chung nhiều tab chỉ gắn thẻ <script> một lần; tải lỗi thì lần mở sau được thử lại.

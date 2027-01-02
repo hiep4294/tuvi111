@@ -31,10 +31,10 @@ test("63 tỉnh, kinh độ trong khoảng 102°–110° Đông, không trùng t
   for (const [t, kd] of G.TINH) assert.ok(kd >= 102 && kd <= 110, t);
 });
 
-test("ví dụ tính tay: Điện Biên 103° ngày 15/3/1990 lúc 00:05 thành 23:47 ngày 14/3", () => {
-  // Kinh độ: (103 − 105) × 4 = −8 phút. Theo mùa giữa tháng 3 khoảng −9,7 phút. Tổng −18 phút.
+test("ví dụ tính tay: Điện Biên 103° ngày 15/3/1990 lúc 00:05 thành 23:48 ngày 14/3", () => {
+  // Kinh độ: (103 − 105) × 4 = −8 phút. Theo mùa ngày 15/3/1990 là −9,1 phút (astronomy-engine cũng ra −9,1; công thức gần đúng trước v2.40 ra −9,7). Tổng −17 phút.
   const h = G.hieuChinh({ year: 1990, month: 3, day: 15, hour: 0, minute: 5 }, G.kinhDoTinh("Điện Biên"));
-  assert.deepEqual([h.year, h.month, h.day, h.hour, h.minute, h.lech, h.kinhDo], [1990, 3, 14, 23, 47, -18, -8]);
+  assert.deepEqual([h.year, h.month, h.day, h.hour, h.minute, h.lech, h.kinhDo], [1990, 3, 14, 23, 48, -17, -8]);
   // Khánh Hòa 109,2° đầu tháng 11: +16,8 + 16,4 ≈ +33 phút.
   const k = G.hieuChinh({ year: 2000, month: 11, day: 3, hour: 23, minute: 40 }, G.kinhDoTinh("Khánh Hòa"));
   assert.deepEqual([k.day, k.hour], [4, 0]);

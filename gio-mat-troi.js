@@ -7,7 +7,7 @@
  * 1/7/1955, sau đó giữ UTC+7. Tỉnh từ Quảng Trị trở vào tính là miền Nam (vĩ tuyến 17). Trước 1911 đồng hồ theo giờ địa phương: không tính. */
 (function (root) {
   "use strict";
-  const VERSION = "1.1.0";
+  const VERSION = "1.2.0";
   const TINH = [
     ["An Giang", 105.4], ["Bà Rịa - Vũng Tàu", 107.1], ["Bạc Liêu", 105.7], ["Bắc Giang", 106.2], ["Bắc Kạn", 105.8], ["Bắc Ninh", 106.1], ["Bến Tre", 106.4],
     ["Bình Dương", 106.7], ["Bình Định", 109.2], ["Bình Phước", 106.9], ["Bình Thuận", 108.1], ["Cà Mau", 105.2], ["Cao Bằng", 106.3], ["Cần Thơ", 105.8],
@@ -19,11 +19,11 @@
     ["Sóc Trăng", 106.0], ["Sơn La", 103.9], ["Tây Ninh", 106.1], ["Thái Bình", 106.3], ["Thái Nguyên", 105.8], ["Thanh Hóa", 105.8], ["Thừa Thiên Huế", 107.6],
     ["Tiền Giang", 106.4], ["TP Hồ Chí Minh", 106.7], ["Trà Vinh", 106.3], ["Tuyên Quang", 105.2], ["Vĩnh Long", 106.0], ["Vĩnh Phúc", 105.6], ["Yên Bái", 104.9],
   ];
-  const ngayTrongNam = (y, m, d) => Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 86400000);
-  /** Phương trình thời gian (phút): giờ mặt trời thật trừ giờ mặt trời trung bình. Công thức gần đúng, sai dưới 1 phút. */
+  /** Phương trình thời gian (phút) lúc 12 giờ trưa Việt Nam: giờ mặt trời thật trừ giờ mặt trời trung bình. Công thức Meeus chương 28, sai dưới 0,1 phút. */
   function phuongTrinhTG(y, m, d) {
-    const B = (2 * Math.PI * (ngayTrongNam(y, m, d) - 81)) / 364;
-    return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+    const T = (Date.UTC(y, m - 1, d, 5) / 86400000 + 2440587.5 - 2451545) / 36525, R = Math.PI / 180, { sin, cos } = Math;
+    const L = (280.46646 + 36000.76983 * T) * R, M = (357.52911 + 35999.05029 * T) * R, e = 0.016708634 - 0.000042037 * T, k = Math.tan((23.43929 - 0.0130042 * T) * R / 2) ** 2;
+    return (k * sin(2 * L) - 2 * e * sin(M) + 4 * e * k * sin(M) * cos(2 * L) - k * k / 2 * sin(4 * L) - 1.25 * e * e * sin(2 * M)) / R * 4;
   }
 
   // Mốc đổi múi giờ (giờ đồng hồ lúc đổi) và múi giờ mới. Nguồn: IANA tzdata, vùng Asia/Ho_Chi_Minh.

@@ -2897,7 +2897,7 @@ try { (function () {
  * 1/7/1955, sau đó giữ UTC+7. Tỉnh từ Quảng Trị trở vào tính là miền Nam (vĩ tuyến 17). Trước 1911 đồng hồ theo giờ địa phương: không tính. */
 (function (root) {
   "use strict";
-  const VERSION = "1.1.0";
+  const VERSION = "1.2.0";
   const TINH = [
     ["An Giang", 105.4], ["Bà Rịa - Vũng Tàu", 107.1], ["Bạc Liêu", 105.7], ["Bắc Giang", 106.2], ["Bắc Kạn", 105.8], ["Bắc Ninh", 106.1], ["Bến Tre", 106.4],
     ["Bình Dương", 106.7], ["Bình Định", 109.2], ["Bình Phước", 106.9], ["Bình Thuận", 108.1], ["Cà Mau", 105.2], ["Cao Bằng", 106.3], ["Cần Thơ", 105.8],
@@ -2909,11 +2909,11 @@ try { (function () {
     ["Sóc Trăng", 106.0], ["Sơn La", 103.9], ["Tây Ninh", 106.1], ["Thái Bình", 106.3], ["Thái Nguyên", 105.8], ["Thanh Hóa", 105.8], ["Thừa Thiên Huế", 107.6],
     ["Tiền Giang", 106.4], ["TP Hồ Chí Minh", 106.7], ["Trà Vinh", 106.3], ["Tuyên Quang", 105.2], ["Vĩnh Long", 106.0], ["Vĩnh Phúc", 105.6], ["Yên Bái", 104.9],
   ];
-  const ngayTrongNam = (y, m, d) => Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 86400000);
-  /** Phương trình thời gian (phút): giờ mặt trời thật trừ giờ mặt trời trung bình. Công thức gần đúng, sai dưới 1 phút. */
+  /** Phương trình thời gian (phút) lúc 12 giờ trưa Việt Nam: giờ mặt trời thật trừ giờ mặt trời trung bình. Công thức Meeus chương 28, sai dưới 0,1 phút. */
   function phuongTrinhTG(y, m, d) {
-    const B = (2 * Math.PI * (ngayTrongNam(y, m, d) - 81)) / 364;
-    return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+    const T = (Date.UTC(y, m - 1, d, 5) / 86400000 + 2440587.5 - 2451545) / 36525, R = Math.PI / 180, { sin, cos } = Math;
+    const L = (280.46646 + 36000.76983 * T) * R, M = (357.52911 + 35999.05029 * T) * R, e = 0.016708634 - 0.000042037 * T, k = Math.tan((23.43929 - 0.0130042 * T) * R / 2) ** 2;
+    return (k * sin(2 * L) - 2 * e * sin(M) + 4 * e * k * sin(M) * cos(2 * L) - k * k / 2 * sin(4 * L) - 1.25 * e * e * sin(2 * M)) / R * 4;
   }
 
   // Mốc đổi múi giờ (giờ đồng hồ lúc đổi) và múi giờ mới. Nguồn: IANA tzdata, vùng Asia/Ho_Chi_Minh.
@@ -7086,7 +7086,7 @@ try { (function () {
   }
 
   // Điện thoại: 19 tab chiếm gần nửa màn hình, nên chia bốn nhóm và chỉ hiện tab của nhóm đang chọn (CSS lo phần ẩn).
-  const NHOM = [["Lá số", ["chart", "relations", "combined", "vanhan", "tracuu", "giosinh", "prompt", "json"]], ["Ngày, tuổi", ["ngaytot", "tuoihop", "thanso"]],
+  const NHOM = [["Lá số", ["chart", "relations", "combined", "vanhan", "bautroi", "tracuu", "giosinh", "prompt", "json"]], ["Ngày, tuổi", ["ngaytot", "tuoihop", "thanso"]],
     ["Phong thủy", ["huong", "laban", "huyenkhong"]], ["Lễ, quẻ", ["giapha", "kinhdich", "xinxam", "vankhan", "ditich"]]];
   function chiaNhom(doc, Obs) {
     const nav = doc.querySelector("nav.tabs");
@@ -7140,9 +7140,10 @@ try { (function () {
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
     tracuu: ["cach-cuc-250.js?v=1.0.111967886", "tra-sao.js?v=1.0.75085804"],
+    bautroi: ["thien-van.js?v=1.0.266446835", "sao-troi.js?v=1.0.249832549", "bau-troi.js?v=1.0.230998309"],
     giosinh: ["voc-dang.js?v=1.0.19612393", "gio-sinh-chi-tiet.js?v=1.0.103050523", "gio-sinh.js?v=1.0.40036711"],
     json: ["sao-luu.js?v=1.0.180049269"],
-    laban: [VAN_HAN, "la-ban.js?v=1.0.39446734", "la-ban-ui.js?v=1.0.77058147", "lo-ban.js?v=1.0.218562832"], // nạp âm, ngũ hành lấy của van-han.js
+    laban: [VAN_HAN, TIEN_ICH_3[0], "thien-van.js?v=1.0.266446835", "la-ban.js?v=1.0.39446734", "la-kinh.js?v=1.0.158646382", "la-ban-mat.js?v=1.0.106680326", "la-ban-ui.js?v=1.0.15509441", "lo-ban.js?v=1.0.218562832"], // nạp âm lấy của van-han.js, sao bay của huyen-khong.js, mặt trời của thien-van.js
     kinhdich: ["luc-nham.js?v=1.0.44383433", "ky-mon.js?v=1.0.117954500", "phuong-phap-khac.js?v=1.0.79710722", "kinh-dich-hao.js?v=1.0.16482237", "kinh-dich-thoan.js?v=1.0.32048938", "kinh-dich-tuong.js?v=1.0.70094602", "kinh-dich.js?v=1.0.173312680"],
     xinxam: ["giai-xam.js?v=1.0.24943650"],
     vankhan: [VAN_HAN, "van-khan.js?v=1.0.128585232", "hat-van.js?v=1.0.32301426", VAN_TE_CO, "van-co.js?v=1.0.214751996"], // bài cúng sao giải hạn cần bảng sao của van-han.js
@@ -7154,7 +7155,7 @@ try { (function () {
   };
   const THEO_HASH = [[/^#xam=/, "xinxam"], [/^#vankhan=/, "vankhan"], [/^#ditich=/, "ditich"], [/^#laban$/, "laban"]];
   // Ít dùng hoặc nặng (di tích gần 3 MB): chỉ nạp khi mở tab. Bộ nhớ ngoại tuyến vẫn lưu sẵn nên mở vẫn nhanh.
-  const KHONG_NAP_NEN = ["tracuu", "giosinh", "ditich"];
+  const KHONG_NAP_NEN = ["tracuu", "giosinh", "ditich", "bautroi"];
   const dangTai = {}, daNap = {};
 
   // Mô-đun dùng chung nhiều tab chỉ gắn thẻ <script> một lần; tải lỗi thì lần mở sau được thử lại.
