@@ -78,7 +78,7 @@
 .bt-so>section{margin:0}
 .bt-bang td:first-child i{display:inline-block;width:11px;height:11px;margin-right:6px;border:1px solid #8a7a66;border-radius:50%;vertical-align:-1px}
 @media (max-width:680px){.bt-nhin button{padding:6px 4px;font-size:14px}}
-@media print{.bt-khung,.bt-nhin,.bt-chay,.bt-hien{display:none!important}}`;
+.bt-in{display:none}@media print{.bt-in{display:block}.bt-phong,.bt-tin,.bt-nhin,.bt-chay,.bt-hien,#btGoiY{display:none!important}}`;
   const kieu = document.createElement("style"); kieu.textContent = CSS; document.head.append(kieu);
 
   let ms = Date.now(), noi = T.noi("Hà Nội"), nhin = "cau", hien = { tu: true, ten: true, hoang: true }, chonVat = "";
@@ -319,6 +319,7 @@
     tinVat();
     if (nhanh) return;
     const { troi, trang, pha } = du, lech = du.gioThat - gio, lechThat = lech > 720 ? lech - 1440 : lech < -720 ? lech + 1440 : lech;
+    el("btInTen").textContent = `Bầu trời ở ${noi.ten}, ${hai(d.hour)}:${hai(d.minute)} ngày ${d.day}/${d.month}/${d.year}`;
     ve2.setAttribute("aria-label", `${NHIN[nhin]} lúc ${hai(d.hour)}:${hai(d.minute)} ngày ${d.day}/${d.month}/${d.year} ở ${noi.ten}. Mặt trời hướng ${huong8(troi.huong)}, ${doCao(troi.cao)}. Mặt trăng hướng ${huong8(trang.huong)}, ${doCao(trang.cao)}.`);
     el("btSo").innerHTML = `
       <section class="card lich-block"><h2>Mặt trời</h2><dl class="lich-facts">

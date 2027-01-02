@@ -323,6 +323,6 @@ html.toi .lb-dia{--lb-diu:#3a302b;--lb-net:#a98563;--lb-tot:#5fd39b;--lb-ky:#ff8
 body.lb-khoacuon{overflow:hidden}
 .lb-dia:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px;border-radius:12px}
 @media (prefers-reduced-motion:reduce){.lb-3d .lb-ban{transition:none}}
-@media print{.lb-chon,.lb-cong,.lb-matform,.lb-ng,.lb-vach,.lb-de{display:none!important}.lb-ban,.lb-lop,.lb-yen{transform:none!important}}`;
+@media print{.lb-chon,.lb-cong,.lb-matform,.lb-ng,.lb-vach,.lb-de{display:none!important}.lb-ban,.lb-lop,.lb-yen{transform:none!important}.lb-mat .lb-dia{aspect-ratio:1!important;perspective:none!important}.lb-mat .lb-ban{inset:0!important;width:100%!important;height:100%!important}}`;
   const kieu = document.createElement("style"); kieu.textContent = CSS; document.head.append(kieu);
 })(typeof window !== "undefined" ? window : globalThis);

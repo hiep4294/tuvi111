@@ -2,6 +2,16 @@
 
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
+## v2.40 — Bầu trời 3D, la bàn 8 mặt, tìm nhanh
+
+- Tab mới "Bầu trời 3D": bầu trời thật ở 63 tỉnh, thành lúc sinh, lúc này hoặc lúc tự chọn (1600–2600). Ba cách nhìn: thiên cầu, đứng dưới đất nhìn lên, hệ Mặt Trời với vành 24 tiết khí. Có 1018 sao, 28 tú, Bắc Đẩu, mặt trăng đúng pha, năm hành tinh ứng với ngũ hành. Kèm phần nói rõ đâu là khoa học, đâu là quan niệm.
+- La bàn có tám mặt: Bát trạch, La kinh cổ (ba bàn châm, 72 long, 60 long, 28 tú), Huyền không, Sát năm, Mặt trời (giờ nắng chiếu mặt tiền, kiểm la bàn bằng mặt trời), Hoàng tuyền, Hàng hải, Tối giản. Năm màu, nghiêng 3D, phóng to vạch đọc, toàn màn hình; máy nhớ lựa chọn.
+- Ô "Tìm nhanh" ở đầu trang (Ctrl+K hoặc /): gõ việc cần xem, có dấu hay không dấu, để tới đúng mục và điền sẵn.
+- Máy tính: tab chia bốn nhóm có nhãn. Chưa có lá số thì có lối tắt tới các mục xem được ngay.
+- Hướng hợp, Vận hạn năm, Thần số học tính luôn khi mở nếu đã có ngày sinh. Trước đây Hướng hợp báo thiếu năm dù ô đã có năm.
+- Sửa: giờ mặt trời thật dùng phương trình thời gian chính xác hơn (trước lệch tới 1,4 phút, nay dưới 0,1 phút), nên người sinh sát ranh giờ có thể đổi 1 phút.
+- Vị trí thiên thể đối chiếu với thư viện astronomy-engine, độ từ thiên với mô hình WMM2025 (dùng được tới năm 2030).
+
 ## v2.38 — Lá số 3D
 
 - Nút "Xem 3D" trên lá số: 12 cung là 12 hành tinh bay quanh, Âm Dương ở giữa. Xoay bằng cách kéo, bấm nút hoặc phím mũi tên.

@@ -34,7 +34,9 @@
   // tat | cho (chờ số đầu tiên) | canphep (phải chạm mới hỏi được quyền) | dangdo | tuchoi | khongco
   let tinhTrang = "tat", henGio = 0, ngungNguon = null, soCuoi = null, boLoc = new B.BoLoc(), lanBat = 0;
   const dangDo = () => tinhTrang === "dangdo" && !khoa;
-  const tuXoay = () => tinhTrang === "khongco" || tinhTrang === "tuchoi" || (tinhTrang === "cho" && coSo);
+  // Chrome trên máy tính cũng đòi hỏi quyền dù không có cảm biến, nên dùng chuột thì xoay tay được ngay; điện thoại thì để ngón tay cuộn trang.
+  const coChuot = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+  const tuXoay = () => tinhTrang === "khongco" || (tinhTrang === "canphep" && coChuot) || tinhTrang === "tuchoi" || (tinhTrang === "cho" && coSo);
 
   function datTinhTrang(t) {
     if (t === tinhTrang) return;
@@ -132,7 +134,7 @@
     if (khoa) return [khoa, khoaXau];
     switch (tinhTrang) {
       case "dangdo": { const loi = soCuoi && vanDe(soCuoi); return loi ? [loi[0], true] : [`Chĩa đỉnh máy ra phía trước nhà${taSaiSo(soCuoi)}`, false]; }
-      case "canphep": return ["Chạm “Bật la bàn” rồi chọn Cho phép.", false];
+      case "canphep": return [coChuot ? "Kéo đĩa để xoay hoặc nhập số độ. Máy có cảm biến thì bấm “Bật la bàn”." : "Chạm “Bật la bàn” rồi chọn Cho phép.", false];
       case "tuchoi": return ["ondeviceorientationabsolute" in window
         ? "Trình duyệt đang chặn cảm biến. Vào cài đặt trang web, cho phép cảm biến chuyển động rồi tải lại."
         : "Chưa có quyền đọc cảm biến. Đóng hẳn trang, mở lại rồi chọn Cho phép.", true];
@@ -156,7 +158,9 @@
     }
     yen.classList.toggle("lb-cobot", tinhTrang === "dangdo");
     dia.classList.toggle("lb-xoaytay", tuXoay() && !khoa);
-    el("lbBat").hidden = tinhTrang !== "canphep" || Boolean(khoa);
+    const nutBat = el("lbBat"), goc = tuXoay() || coSo; // đã xoay tay hoặc có số thì nút ra khỏi đĩa, khỏi che tinh bàn
+    nutBat.hidden = tinhTrang !== "canphep" || Boolean(khoa);
+    if (nutBat.classList.toggle("lb-batnho", goc) !== (nutBat.parentNode !== dia)) goc ? dia.before(nutBat) : dia.append(nutBat);
     el("lbKhoa").hidden = tinhTrang !== "dangdo" && !khoa;
     ghi("lbKhoa", khoa ? "Đo tiếp" : "Khóa số đo");
     const [nhac, xau] = cauNhac();
@@ -288,7 +292,7 @@
   dia.addEventListener("pointermove", (e) => {
     if (!dia.hasPointerCapture(e.pointerId)) return;
     const nay = gocCham(e);
-    huong = B.chuanGoc(huong - (nay - gocTruoc));
+    huong = B.chuanGoc(huong - (nay - gocTruoc)); coSo = true;
     gocTruoc = nay;
     xinVe();
   });

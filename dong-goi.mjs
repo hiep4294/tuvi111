@@ -18,7 +18,7 @@ export const TRANG = [
   "knowledge/structures.js", "knowledge/bazi.js", "knowledge/schools.js", "hiep-tuvi-knowledge.js", "knowledge/y-nghia-sao.js", "knowledge/luan-cung.js", "knowledge/phu-tinh-cung.js",
   "cach-cuc.js", "la-so-mo-rong.js", "bat-tu-mo-rong.js", "gio-mat-troi.js", "app.js", "tong-hop.js", "la-so-ui.js", "anh-la-so.js",
   "sao-ngay.js", "dong-cong.js", "lich-ngay-tot.js", "nhap-am-lich.js", "gio-cu.js", "phat-giao.js", "lich-ui.js", "gia-pha.js", "chia-se.js",
-  "so-la-so.js", "nhac-nho.js", "tab-a11y.js", "tab-lazy.js", "hiep-tuvi-ai.js", "autonomous.js", "webgpu-failure-guard.js", "offline-summary.js",
+  "so-la-so.js", "nhac-nho.js", "tab-a11y.js", "tab-lazy.js", "tim-nhanh.js", "hiep-tuvi-ai.js", "autonomous.js", "webgpu-failure-guard.js", "offline-summary.js",
   "cloud-ai.js", "analysis-choice.js", "bai-ai.js", "ai-lite-router.js",
 ];
 export const KIEU = ["styles.css", "styles-autonomous.css", "styles-lich.css", "styles-dark.css"];

@@ -50,7 +50,8 @@
     return null;
   }
 
-  // Điện thoại: 19 tab chiếm gần nửa màn hình, nên chia bốn nhóm và chỉ hiện tab của nhóm đang chọn (CSS lo phần ẩn).
+  // Bốn nhóm. Máy tính: mỗi nhóm một cụm có nhãn. Điện thoại: 20 tab chiếm gần nửa màn hình nên chỉ hiện tab của nhóm đang chọn (CSS lo phần ẩn).
+  // Thứ tự nút trong index.html theo đúng thứ tự ở đây, để phím mũi tên đi đúng như mắt thấy.
   const NHOM = [["Lá số", ["chart", "relations", "combined", "vanhan", "bautroi", "tracuu", "giosinh", "prompt", "json"]], ["Ngày, tuổi", ["ngaytot", "tuoihop", "thanso"]],
     ["Phong thủy", ["huong", "laban", "huyenkhong"]], ["Lễ, quẻ", ["giapha", "kinhdich", "xinxam", "vankhan", "ditich"]]];
   function chiaNhom(doc, Obs) {
@@ -61,6 +62,13 @@
     hang.setAttribute("role", "group"); hang.setAttribute("aria-label", "Nhóm mục");
     hang.innerHTML = NHOM.map(([ten], i) => `<button type="button" data-nhom="${i}">${ten}</button>`).join("");
     nav.before(hang);
+    for (const [ten, ds] of NHOM) {
+      const cum = doc.createElement("div"), nhan = doc.createElement("span");
+      cum.className = "tab-cum"; cum.setAttribute("role", "presentation");
+      nhan.className = "tab-nhan"; nhan.setAttribute("aria-hidden", "true"); nhan.textContent = ten;
+      cum.append(nhan, ...nut.filter((b) => ds.includes(b.dataset.tab)));
+      nav.append(cum);
+    }
     const cua = (tab) => Math.max(0, NHOM.findIndex(([, ds]) => ds.includes(tab)));
     const hien = (i) => {
       nut.forEach((b) => b.classList.toggle("trong-nhom", cua(b.dataset.tab) === i));
@@ -72,6 +80,8 @@
       if (tab && tab !== tabCu) { tabCu = tab; hien(cua(tab)); }
     };
     hang.addEventListener("click", (e) => { const b = e.target.closest("[data-nhom]"); if (b) hien(Number(b.dataset.nhom)); });
+    // Đổi nhóm ngay trong lúc bấm, không chờ MutationObserver: phím mũi tên sang nhóm khác thì tab mới kịp hiện để nhận con trỏ.
+    nav.addEventListener("click", (e) => { const b = e.target.closest(".tab-button"); if (b) hien(cua(b.dataset.tab)); });
     nav.classList.add("co-nhom");
     theoTab();
     const ob = new Obs(theoTab);

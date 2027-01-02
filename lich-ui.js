@@ -343,7 +343,7 @@ ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${es
     }
     const year = Number(el("huongYear").value);
     if (!Number.isInteger(year) || year < 1600 || year > 2600) {
-      box.innerHTML = `<div class="card lich-empty">Nhập năm sinh âm lịch từ 1600 đến 2600.</div>`;
+      box.innerHTML = `<div class="card lich-empty">${el("huongYear").value.trim() ? "Năm sinh âm lịch phải từ 1600 đến 2600." : "Nhập năm sinh ở trên, hoặc nhập ngày sinh ở phần Thông tin sinh, để biết hướng hợp."}</div>`;
       return;
     }
     const gender = Number(el("huongGender").value);
@@ -425,7 +425,7 @@ ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${es
     el("huongDate").value = iso(today);
     layNamSinh();
     ["huongYear", "huongGender"].forEach((id) => el(id).addEventListener("input", () => { huongTuSua = true; }));
-    document.querySelector('.tab-button[data-tab="huong"]')?.addEventListener("click", layNamSinh);
+    document.querySelector('.tab-button[data-tab="huong"]')?.addEventListener("click", () => { layNamSinh(); renderHuong(); });
     el("ngayTotForm").addEventListener("submit", search);
     el("doiDuongForm")?.addEventListener("submit", doiDuong);
     el("doiAmForm")?.addEventListener("submit", doiAm);
@@ -447,6 +447,7 @@ ${a.kyKhac?.length ? `        <dt>Kỵ khác</dt><dd>${a.kyKhac.map((k) => `${es
     el("lichThang")?.addEventListener("keydown", onMonthKey);
     el("huongForm").addEventListener("submit", renderHuong);
     el("huongFromBirth").addEventListener("click", fillFromBirth);
+    ["huongNeed", "huongGender", "huongDate"].forEach((id) => el(id).addEventListener("change", () => renderHuong()));
     el("huongLaBan").addEventListener("click", () => {
       // Tuổi lấy từ khung Thông tin sinh thì tab La bàn tự lấy; tuổi đã sửa hoặc chọn người khác thì chuyển sang.
       const nam = Number(el("huongYear").value), nguoi = huongTuSua && nam >= 1600 && nam <= 2600 ? { lunarBirthYear: nam, gender: Number(el("huongGender").value) } : null;

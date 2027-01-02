@@ -9,7 +9,7 @@
   "use strict";
   const VERSION = "1.0.0";
   const KHOA_GON = "tuvi-xem-gon";
-  const KHOA_THONG_BAO = "tuvi-da-doc-thong-bao", THONG_BAO = "2.36"; // đổi số khi thông báo có nội dung mới
+  const KHOA_THONG_BAO = "tuvi-da-doc-thong-bao", THONG_BAO = "2.40"; // đổi số khi thông báo có nội dung mới
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const khopManHinh = (q) => Boolean(root.matchMedia?.(q)?.matches);
