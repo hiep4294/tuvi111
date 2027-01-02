@@ -102,12 +102,19 @@
 
   /* ---------- Dụng cụ vẽ ---------- */
   let oChu = [], vatVe = [];
-  function chu(t, x, y, { mau = "#dfe6ff", co = 12, dam = false, batBuoc = false, giua = false, vien = true } = {}) {
+  function chu(t, x, y, { mau = "#dfe6ff", co = 12, dam = false, batBuoc = false, giua = false, vien = true, cach = 9 } = {}) {
     if (!(x > -60 && x < rong + 60 && y > -20 && y < caoK + 20)) return;
     g.font = `${dam ? 700 : 500} ${co}px system-ui, sans-serif`;
-    const w = g.measureText(t).width, h = co * 1.15, thu = giua ? [[-w / 2, 0], [-w / 2, h], [-w / 2, -h]] : [[9, 0], [-w - 9, 0], [-w / 2, -14], [-w / 2, 15]];
-    let cho = thu.find(([dx, dy]) => { const a = x + dx - 2, b = y + dy - h / 2; return a > 0 && a + w + 4 < rong && !oChu.some((o) => a < o[2] && a + w + 4 > o[0] && b < o[3] && b + h > o[1]); });
-    if (!cho) { if (!batBuoc) return; cho = thu[0]; }
+    const w = g.measureText(t).width, h = co * 1.15, thu = giua ? [[-w / 2, 0], [-w / 2, h], [-w / 2, -h]] : [[cach, 0], [-w - cach, 0], [-w / 2, -cach - 5], [-w / 2, cach + 6]];
+    const trong = ([dx, dy]) => { const a = x + dx - 2, b = y + dy - h / 2; return a > 0 && a + w + 4 < rong && !oChu.some((o) => a < o[2] && a + w + 4 > o[0] && b < o[3] && b + h > o[1]); };
+    let cho = thu.find(trong), xa = false;
+    if (!cho) {
+      if (!batBuoc) return;
+      // Các vật chụm vào nhau: đẩy tên ra xa dần tới chỗ trống rồi kẻ một nét nối về vật.
+      for (let r = cach + 14; r < cach + 90 && !cho; r += 12) for (let i = 0; i < 12 && !cho; i++) { const cx = cos(i * 30 * RAD) * r, o = [cx < -1 ? cx - w : cx > 1 ? cx : -w / 2, sin(i * 30 * RAD) * r]; if (trong(o)) { cho = o; xa = true; } }
+      cho = cho || thu[0];
+      if (xa) { g.strokeStyle = mau; g.lineWidth = 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + min(max(0, cho[0]), cho[0] + w), y + cho[1]); g.stroke(); }
+    }
     const a = x + cho[0], b = y + cho[1];
     oChu.push([a - 2, b - h / 2, a + w + 2, b + h / 2]);
     g.textBaseline = "middle"; g.textAlign = "left";
@@ -211,7 +218,7 @@
 
     HUONG8.forEach((h, i) => { if (ngoai && i % 2) return; const r = ngoai ? 1.1 : 1, p = ch([sin(i * 45 * RAD) * r, cos(i * 45 * RAD) * r, ngoai ? 0 : -0.035]); if (p) chu(h, p.x, p.y, { mau: i ? "#cdeed4" : "#ffb4a4", co: i % 2 ? 12 : 15, dam: true, batBuoc: true, giua: true }); });
     // Vật thể lớn: xa trước, gần sau.
-    const choTroi = ch(vTroi);
+    const choTroi = ch(vTroi), nhanVat = [];
     vat.map((o) => ({ ...o, p: ch(o.v) })).filter((o) => o.p && (ngoai || o.v[2] > -0.02)).sort((a, b) => b.p.sau - a.p.sau).forEach((o) => {
       const { x, y } = o.p, an = o.v[2] < 0, k = o.p.k; let r = 5;
       if (x < -30 || x > rong + 30 || y < -30 || y > caoK + 30) return;
@@ -222,8 +229,10 @@
       if (chonVat === o.ma) vongChon(x, y, r);
       g.globalAlpha = 1;
       ghiVat(o.ma, x, y, `${o.ten}${o.hanh ? `, hành ${o.hanh}` : ""}`);
-      chu(o.ten, x, y, { mau: an ? "#a9b2cf" : o.ma === "troi" ? "#ffe08a" : "#fff", co: ngoai ? 12.5 : 14, dam: true, batBuoc: true });
+      oChu.push([x - r, y - r, x + r, y + r]);
+      nhanVat.push([o.ten, x, y, { mau: an ? "#a9b2cf" : o.ma === "troi" ? "#ffe08a" : "#fff", co: ngoai ? 12.5 : 14, dam: true, batBuoc: true, cach: r + 4 }]);
     });
+    for (const n of nhanVat.reverse()) chu(...n); // vật gần trước, xa sau
     if (hien.hoang) for (let k = 0; k < 24; k += rong > 620 ? 1 : 3) { const v = dua(T.tuHoangDao(k * 15, 0, e)), p = (ngoai ? true : v[2] > 0) && ch(v); if (p && !(ngoai && p.sau > 0.25)) chu(T.TIET[k], p.x, p.y, { mau: v[2] < 0 ? "#a08c55" : "#f5d98c", co: 11 }); }
     if (hien.ten) {
       const dau = bo.dau[0][3], p = (ngoai || dua(dau)[2] > 0) && ch(dua(dau)); if (p && !(ngoai && p.sau > 0.3)) chu("Bắc Đẩu", p.x, p.y, { mau: "#8feaff", co: 13, dam: true });
@@ -251,8 +260,9 @@
     const kinhDat = Math.atan2(cho.dat[1], cho.dat[0]) / RAD, tam = ch([0, 0, 0]);
     duong([tam, vanh(kinhDat)], "rgba(255,214,120,.55)", 1.2, [5, 5]);
     const ve1 = [{ ma: "troi", p: tam }, ...ten.map((x) => ({ ma: x, p: ch(cho[x]) }))].sort((x, y) => y.p.sau - x.p.sau);
+    const nhanVat = [];
     for (const { ma, p: q } of ve1) {
-      if (ma === "troi") { const r = 15 * q.k * sqrt(m.zoom); quang(q.x, q.y, r, "rgba(255,196,84,.9)", r * 3.6); g.fillStyle = "#fff2c0"; g.beginPath(); g.arc(q.x, q.y, r, 0, 2 * PI); g.fill(); ghiVat("troi", q.x, q.y, "Mặt trời"); if (rong > 560) chu("Mặt trời", q.x, q.y + r + 8, { mau: "#ffe08a", dam: true, giua: true }); continue; }
+      if (ma === "troi") { const r = 15 * q.k * sqrt(m.zoom); quang(q.x, q.y, r, "rgba(255,196,84,.9)", r * 3.6); g.fillStyle = "#fff2c0"; g.beginPath(); g.arc(q.x, q.y, r, 0, 2 * PI); g.fill(); ghiVat("troi", q.x, q.y, "Mặt trời"); oChu.push([q.x - r, q.y - r, q.x + r, q.y + r]); if (rong > 560) chu("Mặt trời", q.x, q.y + r + 8, { mau: "#ffe08a", dam: true, giua: true }); continue; }
       const hanh = T.HANH_TINH.find((x) => x.ma === ma), mau = MAU_HE[ma] || MAU_HANH[hanh.hanh], r = CO[ma] * q.k * sqrt(m.zoom), dx = tam.x - q.x, dy = tam.y - q.y, l = Math.hypot(dx, dy) || 1;
       if (ma === "tho") { g.strokeStyle = "#e9cf8d"; g.lineWidth = 3; g.beginPath(); g.ellipse(q.x, q.y, r * 1.9, r * 1.9 * abs(sp) * 0.8 + 1, -0.25, PI, 2 * PI); g.stroke(); }
       cau(q.x, q.y, r, mau, [dx / l, dy / l]);
@@ -262,8 +272,10 @@
         g.strokeStyle = "rgba(220,226,255,.4)"; g.lineWidth = 0.8; g.beginPath(); g.ellipse(q.x, q.y, xa, xa * abs(sp), 0, 0, 2 * PI); g.stroke(); cau(tx, ty, 3.2, "#e9e6d6", [dx / l, dy / l]);
       }
       if (chonVat === ma) vongChon(q.x, q.y, r);
-      const nhan = TEN_HE[ma] || hanh.ten; ghiVat(ma, q.x, q.y, nhan); chu(nhan, q.x + (ma === "tho" ? r : 0), q.y, { mau: ma === "dat" ? "#a8d2ff" : "#fff", dam: true, co: 12.5, batBuoc: true });
+      const nhan = TEN_HE[ma] || hanh.ten; ghiVat(ma, q.x, q.y, nhan); oChu.push([q.x - r, q.y - r, q.x + r, q.y + r]);
+      nhanVat.push([nhan, q.x, q.y, { mau: ma === "dat" ? "#a8d2ff" : "#fff", dam: true, co: 12.5, batBuoc: true, cach: (ma === "tho" ? r * 1.9 : r) + 4 }]);
     }
+    for (const n of nhanVat.reverse()) chu(...n);
     const nay = floor(T.v360(kinhDat - 180) / 15);
     for (let k = 0; k < 24; k++) { const q = vanh(k * 15 + 180, 12.9), chinh = k === nay; if (chinh || rong > 620 || k % 3 === 0) chu(T.TIET[k], q.x, q.y, { mau: chinh ? "#fff" : "#e0c377", co: chinh ? 14 : 11, dam: chinh, batBuoc: chinh, giua: true }); }
   }

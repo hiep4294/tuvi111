@@ -15,7 +15,7 @@
   // Mỗi nhóm nạp lần lượt từ trái sang phải: phần tính toán trước, giao diện sau.
   const NHOM = {
     tracuu: ["cach-cuc-250.js?v=1.0.111967886", "tra-sao.js?v=1.0.75085804"],
-    bautroi: ["thien-van.js?v=1.0.266446835", "sao-troi.js?v=1.0.249832549", "bau-troi.js?v=1.0.98682763"],
+    bautroi: ["thien-van.js?v=1.0.266446835", "sao-troi.js?v=1.0.249832549", "bau-troi.js?v=1.0.116511754"],
     giosinh: ["voc-dang.js?v=1.0.19612393", "gio-sinh-chi-tiet.js?v=1.0.103050523", "gio-sinh.js?v=1.0.40036711"],
     json: ["sao-luu.js?v=1.0.180049269"],
     laban: [VAN_HAN, TIEN_ICH_3[0], "thien-van.js?v=1.0.266446835", "la-ban.js?v=1.0.39446734", "la-kinh.js?v=1.0.158646382", "la-ban-mat.js?v=1.0.86771572", "la-ban-ui.js?v=1.0.197558863", "lo-ban.js?v=1.0.218562832"], // nạp âm lấy của van-han.js, sao bay của huyen-khong.js, mặt trời của thien-van.js

@@ -14,6 +14,8 @@ test("việc thường hỏi ra đúng mục đầu tiên, có dấu hay không 
   for (const [q, ten] of [["cưới", "Xem tuổi: Cưới hỏi"], ["giỗ", "Ngày giỗ sắp tới, nhắc giỗ"], ["hướng bếp", "Hướng bếp"], ["huong bep", "Hướng bếp"], ["làm nhà", "Tuổi làm nhà"], ["lo ban", "Thước Lỗ Ban"], ["la bàn", "La bàn phong thủy 24 sơn"],
     ["đổi ngày âm", "Đổi ngày âm sang dương, dương sang âm"], ["thai tue", "Thái Tuế, Tam sát, Ngũ Hoàng của năm"], ["xông đất", "Tuổi xông đất"], ["tử vi", "Lập lá số Tử Vi, Bát Tự"], ["rằm tháng bảy", "Văn khấn: Vu Lan, Rằm tháng Bảy (gia tiên)"], ["khai trương ngày tốt", "Ngày tốt: Khai trương, ký kết, giao dịch"]]) assert.equal(dau(q), ten, q);
   assert.deepEqual([...T.tim("")], []); assert.deepEqual([...T.tim("   ")], []); assert.deepEqual([...T.tim("zzz qqq")], []);
+  assert.ok(!T.tim("cưới").some((m) => /cuối/.test(m.ten)), "gõ có dấu thì không lẫn từ khác dấu"); assert.ok(T.tim("giỗ").every((m) => !/\bgiờ/i.test(m.ten)));
+  assert.ok(T.tim("cư").some((m) => /Cưới/.test(m.ten)), "gõ dở vẫn ra"); assert.ok(T.tim("huớng bếp").length, "bỏ dấu sai chỗ vẫn tìm được");
   assert.equal(T.tim("cưới").du, true); assert.equal(T.tim("tham lang").du, false, "không có mục chứa đủ hai từ thì ưu tiên tra từ điển sao");
 });
 

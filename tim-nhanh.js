@@ -60,20 +60,24 @@
   const tachTu = (s) => String(s || "").normalize("NFC").toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
   /** Điểm khớp của một mục với các từ đã gõ; 0 là không khớp. coDau: các từ gõ có dấu, trùng cả dấu thì hơn ("cưới" không phải "cuối"). */
   function diem(m, tu, coDau = []) {
-    const ten = ` ${m._ten ??= boDau(m.ten)} `, them = ` ${m._tu ??= boDau(m.tu)} `, goc = (m._goc ??= new Set(tachTu(m.ten)));
+    const ten = ` ${m._ten ??= boDau(m.ten)} `, them = ` ${m._tu ??= boDau(m.tu)} `, goc = (m._goc ??= tachTu(m.ten));
     let d = m.lam && !/^(Ngày tốt|Xem tuổi|Văn khấn): /.test(m.ten) ? 0.5 : 0, du = 0;
     for (const t of tu) { const x = ten.includes(` ${t}`) ? 5 : them.includes(` ${t}`) ? 3 : 0; if (x) { d += x + ((x === 5 ? ten : them).includes(` ${t} `) ? 1 : 0); du++; } }
-    for (const t of coDau) if (goc.has(t)) d += 4;
+    for (const t of coDau) if (goc.includes(t)) d += 4;
     if (!du) return 0;
     const cum = tu.join(" ");
     if (tu.length > 1 && ten.includes(` ${cum}`)) d += 6; else if (tu.length > 1 && them.includes(` ${cum}`)) d += 3;
     return d + (du === tu.length ? 100 : 0) - ten.length / 200;
   }
+  /** Tên có từ đọc không dấu thì trùng, nhưng dấu khác hẳn chữ đã gõ: "cuối năm" khi đang tìm "cưới". */
+  const saiDau = (m, coDau) => coDau.some((t) => { const k = boDau(t), c = m._goc.filter((x) => boDau(x).startsWith(k)); return c.length > 0 && !c.some((x) => x.startsWith(t)); });
   function tim(chuoi, ds = [...MUC, ...mucThem()], toiDa = 8) {
     const het = boDau(chuoi).split(" ").filter(Boolean), loc = het.filter((t) => !BO_QUA.has(t)), tu = loc.length ? loc : het;
     if (!tu.length) return [];
     const coDau = tachTu(chuoi).filter((t) => boDau(t) !== t && tu.includes(boDau(t)));
-    const kq = ds.map((m, i) => ({ m, d: diem(m, tu, coDau), i })).filter((x) => x.d > 0).sort((a, b) => b.d - a.d || a.i - b.i), du = kq.filter((x) => x.d > 90);
+    let kq = ds.map((m, i) => ({ m, d: diem(m, tu, coDau), i })).filter((x) => x.d > 0).sort((a, b) => b.d - a.d || a.i - b.i);
+    const dung = coDau.length ? kq.filter((x) => !saiDau(x.m, coDau)) : kq; if (dung.length) kq = dung;
+    const du = kq.filter((x) => x.d > 90);
     return Object.assign((du.length ? du : kq).slice(0, toiDa).map((x) => x.m), { du: du.length > 0 }); // du: có mục chứa đủ mọi từ đã gõ
   }
 
