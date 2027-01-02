@@ -3,6 +3,7 @@
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
 ## v2.39 — Lọc lễ hội theo tháng âm lịch; thêm di tích, lễ hội nhiều tỉnh
+- Lọc lễ hội: thêm lựa chọn "Tháng này và tháng sau" theo lịch âm hôm nay (giờ Việt Nam), ghi rõ tên hai tháng; gộp được nhiều tháng khi lọc.
 - Mục Lễ hội có thêm ô chọn Tháng âm lịch: chọn tháng Giêng đến tháng Chạp để xem lễ hội trong tháng đó. App đọc tháng từ phần thời gian ghi trong nguồn, bỏ qua tháng ghi dương lịch; lễ hội chưa rõ ngày không hiện khi lọc theo tháng.
 
 - Thêm chùa Phước Lâm (Cẩm Hà) và lăng Bà Lồi (Cẩm Thanh) theo hồ sơ lý lịch di tích của Hội An.

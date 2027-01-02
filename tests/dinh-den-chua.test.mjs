@@ -283,6 +283,15 @@ test("lọc lễ hội theo tháng âm lịch đọc từ phần thời gian", (
   const d = DT.gopDuLieu({ diTich: [], leHoi: [a, b, c] });
   assert.deepEqual(DT.loc(d, { loaiMuc: "leHoi", thang: "1" }), [a]);
   assert.deepEqual(DT.loc(d, { loaiMuc: "leHoi", thang: "1", tinh: "Hà Nội" }), []);
+  assert.deepEqual(DT.loc(d, { loaiMuc: "leHoi", thang: "12,1" }), [a]);
+  assert.deepEqual(DT.loc(d, { loaiMuc: "leHoi", thang: "2,3" }), []);
+  // Tháng sắp tới tính theo giờ Việt Nam: 17:30 UTC ngày 31/12 đã là 1/1 ở Việt Nam.
+  const goi = [];
+  const L = { solarToLunar: (dd, mm, yy) => { goi.push([dd, mm, yy]); return { month: 12 }; } };
+  assert.equal(DT.thangSapToi(new Date(Date.UTC(2026, 11, 31, 17, 30)), L), "12,1");
+  assert.deepEqual(goi[0], [1, 1, 2027]);
+  assert.equal(DT.thangSapToi(new Date(), null), "");
+  assert.equal(DT.thangSapToi(new Date(), { solarToLunar: () => ({ month: 0 }) }), "");
   assert.deepEqual(DT.loc(d, { loaiMuc: "leHoi" }), [a, b, c]);
   assert.deepEqual(DT.loc(d, { loaiMuc: "diTich", thang: "1" }), []);
 });

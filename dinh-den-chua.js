@@ -55,6 +55,16 @@
     if (/tet nguyen dan|(?:mung|mong) \d+ tet/.test(s)) ra.add(1);
     return ra;
   }
+  // Tháng âm lịch hiện tại và tháng sau, theo giờ Việt Nam (UTC+7), dạng "11,12" để lọc lễ hội sắp tới.
+  // Tháng nhuận tính như tháng thường cùng số. Thiếu bộ đổi lịch thì trả "".
+  function thangSapToi(bayGio, L) {
+    if (!L || typeof L.solarToLunar !== "function") return "";
+    const vn = new Date(bayGio.getTime() + 7 * 3600e3);
+    const am = L.solarToLunar(vn.getUTCDate(), vn.getUTCMonth() + 1, vn.getUTCFullYear());
+    const m = Number(am && am.month);
+    if (!(m >= 1 && m <= 12)) return "";
+    return `${m},${m % 12 + 1}`;
+  }
   // Mục mới chỉ có tên trong danh sách, chưa có lịch sử.
   const soSai = (muc) => !muc.lichSu || /Danh sách chưa ghi niên đại/.test(muc.lichSu || "");
 
@@ -99,7 +109,7 @@
       if (loaiMuc === "tucLe" && nhom && muc.nhom !== nhom) return false;
       const { chu, xacMinh: nhan, tinh: noi, thang: cacThang } = bang.get(muc);
       if (tinh && (loaiMuc === "diTich" || loaiMuc === "leHoi") && noi !== tinh) return false;
-      if (thang && loaiMuc === "leHoi" && !cacThang?.has(Number(thang))) return false;
+      if (thang && loaiMuc === "leHoi" && !String(thang).split(",").some((t) => cacThang?.has(Number(t)))) return false;
       if (xacMinh && nhan !== xacMinh) return false;
       return tuKhoa.every((tu) => chu.includes(tu));
     });
@@ -176,6 +186,16 @@
 
     const muc = $("dtMuc"), loai = $("dtLoai"), tim = $("dtTim"), ds = $("dtDanhSach");
     const nhom = $("dtNhom"), xacMinh = $("dtXacMinh"), tinh = $("dtTinh"), thang = $("dtThang");
+    // Lựa chọn "tháng này và tháng sau": ghi rõ tên hai tháng âm; bỏ đi nếu chưa có bộ đổi lịch.
+    const chonSapToi = thang?.querySelector('option[value="sap-toi"]');
+    if (chonSapToi) {
+      const hai = thangSapToi(new Date(), root.LichNgayTot);
+      if (!hai) chonSapToi.remove();
+      else {
+        const ten = hai.split(",").map((t) => thang.querySelector(`option[value="${t}"]`)?.textContent.replace(/^Tháng /, "")).filter(Boolean);
+        chonSapToi.textContent = `Tháng này và tháng sau (${ten.join(", ")})`;
+      }
+    }
     const demTinh = new Map();
     for (const m of data.diTich) { const t = tinhCua(m.noi); demTinh.set(t, (demTinh.get(t) || 0) + 1); }
     tinh?.insertAdjacentHTML("beforeend", TINH.filter((t) => demTinh.has(t)).map((t) => `<option value="${esc(t)}">${esc(t)} (${demTinh.get(t)})</option>`).join(""));
@@ -195,7 +215,8 @@
       if ($("dtTinhWrap")) $("dtTinhWrap").hidden = loaiMuc !== "diTich" && loaiMuc !== "leHoi";
       if ($("dtThangWrap")) $("dtThangWrap").hidden = loaiMuc !== "leHoi";
       ketQua = loc(data, { loaiMuc, loai: loai.value, nhom: nhom.value, xacMinh: xacMinh.value, tinh: tinh?.value || "",
-        thang: loaiMuc === "leHoi" ? thang?.value || "" : "", tim: tim.value });
+        thang: loaiMuc === "leHoi" ? (thang?.value === "sap-toi" ? thangSapToi(new Date(), root.LichNgayTot) : thang?.value || "") : "",
+        tim: tim.value });
       if (loaiMuc === "diTich") ketQua.sort((a, b) => soSai(a) - soSai(b));
       $("dtDem").textContent = `${ketQua.length} mục`;
       ds.innerHTML = "";
@@ -268,6 +289,6 @@
   }
 
   const caThe = (veThan) => (m, ds) => voThe(m, veThan(m, ds));
-  return { boDau, gopDuLieu, tinhCua, thangCua, TINH, loc, htmlDiTich: caThe(htmlDiTich), htmlThan: caThe(htmlThan),
+  return { boDau, gopDuLieu, tinhCua, thangCua, thangSapToi, TINH, loc, htmlDiTich: caThe(htmlDiTich), htmlThan: caThe(htmlThan),
     htmlDienTich: caThe(htmlDienTich), htmlTucLe: caThe(htmlTucLe), htmlLeHoi: caThe(htmlLeHoi), giaiMaLink, ganGiaoDien };
 });
