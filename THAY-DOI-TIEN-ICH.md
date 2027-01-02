@@ -3,7 +3,7 @@
 Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gia phả, sổ lá số) chỉ lưu trên máy người dùng.
 
 ## Dữ liệu bổ sung sau v2.40
-- Lễ hội: thêm ngày âm lịch, nghi lễ và nguồn cho đua ghe Ngo Sóc Trăng (rằm tháng Mười, dịp Ok Om Bok); thêm nơi thờ, nghi lễ cho lễ hội Văn Thánh Miếu Vĩnh Long (nguồn chưa nêu ngày âm); đền Quang Trung Thanh Hóa mùng 5–6 tháng Giêng; nghi lễ đền Độc Cước; Làm Chay Tầm Vu thêm nguồn thứ hai; chùa Kim Phong núi Thần Đinh mùng 4 tháng Giêng; Nguyên Tiêu Hội An 14–16 tháng Giêng.
+- Lễ hội: thêm ngày âm lịch, nghi lễ và nguồn cho đua ghe Ngo Sóc Trăng (rằm tháng Mười, dịp Ok Om Bok); thêm nơi thờ, nghi lễ cho lễ hội Văn Thánh Miếu Vĩnh Long (nguồn chưa nêu ngày âm); đền Quang Trung Thanh Hóa mùng 5–6 tháng Giêng; nghi lễ đền Độc Cước; Làm Chay Tầm Vu thêm nguồn thứ hai; chùa Kim Phong núi Thần Đinh mùng 4 tháng Giêng; Nguyên Tiêu Hội An 14–16 tháng Giêng; đền Thái Vi 14–16 tháng Ba.
 
 ## v2.40 — Bầu trời 3D, la bàn 8 mặt, tìm nhanh
 

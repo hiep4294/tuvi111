@@ -3,7 +3,7 @@ const CORE_ASSETS = [
   "./",
   "./index.html",
   "./goi-trang.css?v=1.0.235297628",
-  "./goi-trang.js?v=1.0.213891771",
+  "./goi-trang.js?v=1.0.55039412",
   "./goi-bo-may.js?v=1.0.77657256",
   "./giao-dien.js?v=1.0.71573027",
   "./thien-van.js?v=1.0.266446835",
@@ -74,7 +74,7 @@ const CORE_ASSETS = [
 ];
 const OPTIONAL_ASSETS = [
   "./dinh-den-chua-co.js?v=1.0.94963783",
-  "./dinh-den-chua-mo-rong.js?v=1.0.91024895",
+  "./dinh-den-chua-mo-rong.js?v=1.0.152982264",
   "./dinh-den-chua-ds-bac.js?v=1.0.46915434",
   "./dinh-den-chua-ds-trung.js?v=1.0.262584422",
   "./dinh-den-chua-ds-nam.js?v=1.0.70659994",
