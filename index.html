@@ -26,7 +26,7 @@
   <!-- goi-*.js, goi-trang.css do dong-goi.mjs gộp từ tệp nguồn; sửa tệp nguồn rồi chạy node dong-goi.mjs. -->
   <link rel="stylesheet" href="goi-trang.css?v=1.0.235297628">
   <script src="giao-dien.js?v=1.0.71573027"></script>
-  <script src="goi-trang.js?v=1.0.216124348" defer fetchpriority="high"></script>
+  <script src="goi-trang.js?v=1.0.95275877" defer fetchpriority="high"></script>
   <link rel="prefetch" href="goi-bo-may.js?v=1.0.77657256" as="script">
 </head>
 <body>
@@ -955,6 +955,24 @@
           </label>
           <label id="dtTinhWrap">Tỉnh, thành (tên mới)
             <select id="dtTinh"><option value="">Tất cả</option></select>
+          </label>
+          <label id="dtThangWrap" hidden>Tháng âm lịch
+            <select id="dtThang">
+              <option value="">Tất cả</option>
+              <option value="sap-toi">Tháng này và tháng sau</option>
+              <option value="1">Tháng Giêng</option>
+              <option value="2">Tháng Hai</option>
+              <option value="3">Tháng Ba</option>
+              <option value="4">Tháng Tư</option>
+              <option value="5">Tháng Năm</option>
+              <option value="6">Tháng Sáu</option>
+              <option value="7">Tháng Bảy</option>
+              <option value="8">Tháng Tám</option>
+              <option value="9">Tháng Chín</option>
+              <option value="10">Tháng Mười</option>
+              <option value="11">Tháng Mười một</option>
+              <option value="12">Tháng Chạp</option>
+            </select>
           </label>
           <label id="dtNhomWrap" hidden>Nhóm tục lệ
             <select id="dtNhom">

@@ -3,7 +3,7 @@ const CORE_ASSETS = [
   "./",
   "./index.html",
   "./goi-trang.css?v=1.0.235297628",
-  "./goi-trang.js?v=1.0.216124348",
+  "./goi-trang.js?v=1.0.95275877",
   "./goi-bo-may.js?v=1.0.77657256",
   "./giao-dien.js?v=1.0.71573027",
   "./thien-van.js?v=1.0.266446835",
@@ -45,7 +45,7 @@ const CORE_ASSETS = [
   "./xam-linh-ky.js?v=1.0.171956266",
   "./van-khan.js?v=1.0.128585232",
   "./dinh-den-chua-data.js?v=1.0.169477749",
-  "./dinh-den-chua.js?v=1.0.168651044",
+  "./dinh-den-chua.js?v=1.0.138849683",
   "./hat-van.js?v=1.0.32301426",
   "./van-te-co.js?v=1.0.253392592",
   "./van-co.js?v=1.0.214751996",
@@ -74,10 +74,10 @@ const CORE_ASSETS = [
 ];
 const OPTIONAL_ASSETS = [
   "./dinh-den-chua-co.js?v=1.0.94963783",
-  "./dinh-den-chua-mo-rong.js?v=1.0.90580993",
+  "./dinh-den-chua-mo-rong.js?v=1.0.16887196",
   "./dinh-den-chua-ds-bac.js?v=1.0.46915434",
   "./dinh-den-chua-ds-trung.js?v=1.0.262584422",
-  "./dinh-den-chua-ds-nam.js?v=1.0.135478319",
+  "./dinh-den-chua-ds-nam.js?v=1.0.70659994",
 ];
 // Pyodide (~13 MB) nằm trong cache riêng theo phiên bản Pyodide, nên mỗi lần
 // cập nhật app không phải tải lại 13 MB này.

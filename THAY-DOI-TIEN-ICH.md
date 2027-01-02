@@ -12,6 +12,28 @@ Mọi tính năng mới chạy hoàn toàn trên trình duyệt. Dữ liệu (gi
 - Sửa: giờ mặt trời thật dùng phương trình thời gian chính xác hơn (trước lệch tới 1,4 phút, nay dưới 0,1 phút), nên người sinh sát ranh giờ có thể đổi 1 phút.
 - Vị trí thiên thể đối chiếu với thư viện astronomy-engine, độ từ thiên với mô hình WMM2025 (dùng được tới năm 2030).
 
+## v2.39 — Lọc lễ hội theo tháng âm lịch; thêm di tích, lễ hội nhiều tỉnh
+- Lọc lễ hội: thêm lựa chọn "Tháng này và tháng sau" theo lịch âm hôm nay (giờ Việt Nam), ghi rõ tên hai tháng; gộp được nhiều tháng khi lọc.
+- Mục Lễ hội có thêm ô chọn Tháng âm lịch: chọn tháng Giêng đến tháng Chạp để xem lễ hội trong tháng đó. App đọc tháng từ phần thời gian ghi trong nguồn, bỏ qua tháng ghi dương lịch; lễ hội chưa rõ ngày không hiện khi lọc theo tháng.
+
+- Thêm chùa Phước Lâm (Cẩm Hà) và lăng Bà Lồi (Cẩm Thanh) theo hồ sơ lý lịch di tích của Hội An.
+- Thêm đình làng Thế Lại Thượng (di tích quốc gia năm 1999) và đình làng Lựu Bảo (Kim Long), đình làng An Cựu và đình làng Phù Bài ở Huế.
+- Thêm đình Bình Hòa (Giồng Trôm) và đình Phú Tự (Bến Tre cũ); bổ sung ngày lễ đình Phú Lễ, địa chỉ và hạng di tích đình Tân Thạch.
+- Thêm đền thờ Trung tướng Đồng Văn Cống; bổ sung ngày lễ chùa Hội Tôn, sự tích đình Rắn, ngày và nghi lễ hội Nghinh Ông Bình Đại.
+- Thêm đình Tân Đông (Gò Công Đông), đình Trung Gò Công, lăng Ông Nam Hải Vàm Láng, lễ nghinh Ông Vàm Láng, lăng Hoàng Gia (Phạm Đăng Hưng) và lăng thân sinh Tả quân Lê Văn Duyệt; bổ sung lịch sử đền thờ Phan Văn Trị.
+- Thêm chùa Sắc tứ Linh Thứu (Tiền Giang cũ) và chùa Tổ Đỉa (Bình Dương cũ); bổ sung ngày giỗ âm lịch và năm dựng đền thờ Trương Định.
+- Thêm khu di tích và lễ hội Chiến thắng Rạch Gầm – Xoài Mút; lễ nghinh Ông Vàm Láng ghi thêm ngày lễ nay 9–10 tháng 3 âm lịch.
+- Thêm miếu Bà Chúa Xứ Mỹ Long và lễ hội cúng biển Mỹ Long, đình Long Đức, chùa Áp Sóc, chùa Cò, chùa Hang, đền thờ Bác Hồ Long Đức (Trà Vinh cũ);
+- Thêm 13 nơi ở Sóc Trăng cũ: chùa Som Rong, Sà Lôn (Chén Kiểu), Tà Mơn, Sóc Vồ, Sêrây Cro Săng, Bốn Mặt, Săng Ke, Trà Quýt, La Hán, Peam Buôl Thmây, Champa, chùa Ông Bổn (Hòa An hội quán), miếu Bà Thiên Hậu Vĩnh Châu;
+- Thêm chùa Aranhứt, chùa Phổ Minh (Vị Thanh), Thiền viện Trúc Lâm Hậu Giang; bổ sung năm xếp hạng đền thờ Bác Hồ Lương Tâm;
+- Thêm lăng mộ và đền thờ Nguyễn Huỳnh Đức, tổ đình Kim Cang, đền tưởng niệm liệt sĩ Trung đoàn 88, đền tưởng niệm Nguyễn Trung Trực ở Vàm Nhựt Tảo (Long An cũ); bổ sung lịch sử chùa Tôn Thạnh, chùa Phước Lâm (Cần Đước);
+- Thêm 4 lễ hội ở Lai Châu: Háu Đoong (người Giáy), Bun Vốc Nặm (người Lào), Kin lẩu khẩu mẩu (người Thái), Ủy la lóng (người Cống);
+- Thêm 3 lễ hội ở Điện Biên: lễ cúng bản của người Thái (di sản quốc gia 2026), Tết té nước Núa Ngam, Tết Khẩu hó Mường Luân;
+- Thêm 3 lễ hội ở Sơn La: Púng Hiéng (người Dao Tiền), Xên Lẩu Nó (người Thái đen Yên Châu), Xên mường bản Mé Ban;
+- Thêm 2 lễ hội ở Tuyên Quang: Lồng tông Chiêm Hóa (người Tày) và lễ hội Động Tiên (Hàm Yên);
+- Bổ sung ngày âm lịch và nghi lễ cho lễ hội chùa Thầy, Dinh Cô Long Hải, Nghinh Ông Thắng Tam; bổ sung nơi tổ chức lễ hội cầu ngư làng Cam Lâm; bổ sung ngày và nghi lễ lễ hội đền Du Yến, lễ hội Xương Giang, lễ hội Mường Khô, lễ hội đình Tường Phiêu, hội làng La Phù, lễ hội làng Keo (Gia Lâm), hội diều Bá Dương Nội, lễ hội Tiên Công, đình Quan Lạn, đền Đông Cuông, đền Cửa Ông, đình Trà Cổ, hội thề đền Đồng Cổ, chùa Nành, đền Sái, đình Vòng, Kỳ Yên đình Dĩ An, đền Dạ Trạch, đền Đa Hòa, đình thần Nguyễn Trung Trực (Rạch Giá), Bạch Đằng (Quảng Yên), vật cầu nước làng Vân, Tiên Lục, nữ tướng Lê Chân, vía Bà Chúa Xứ núi Sam, Côn Sơn, Kiếp Bạc, làng Lệ Mật, làng Triều Khúc, đền Trần Nam Định, rước cộ Bà chợ Được, Hải Thượng Lãn Ông, đền Mai Bảng, Yên Thế, Kỳ yên đình Bình Thủy, Nghinh Ông Trần Đề, chùa Bà Đanh, Bơi Đăm, Kỳ yên đình Gia Lộc, Phài Lừa, chùa Bắc Nga, hát Chèo Tàu Tổng Gối, đền Đậu An, Thái bình xướng ca, đền Nguyễn Cảnh Hoan, chùa Ông Biên Hòa, đình Vạn Ninh, chùa Ông Văn Lâm, Bổng Điền, xuống đồng Phong Cốc, Dinh Thầy Thím, đền Bà Triệu, Mường Xia, đình Hùng Lô, chùa Bà Nước Mặn, Kỳ yên đình Tân An, chùa Bái Đính, Vu lan Thắng hội, Làm Chay Tầm Vu, Vía Bà Ngũ Hành Long Thượng, báo bản Nộn Khê, Lồng tồng Ba Bể, đền Thanh Liệt; thêm đền Nàng Han và lễ hội Nàng Han ở Lai Châu (rằm tháng Hai); nghi lễ múa rắn lột đình Trường Lâm; thêm lễ hội vật trâu giằng búa (Chí Tiên); bổ sung năm dựng chùa Giác Linh; ghi chú hai ngày giỗ khác nhau của Thủ khoa Nguyễn Hữu Huân.
+- Mọi mục ghi nguồn và nhãn Chưa xác minh.
+
 ## v2.38 — Lá số 3D
 
 - Nút "Xem 3D" trên lá số: 12 cung là 12 hành tinh bay quanh, Âm Dương ở giữa. Xoay bằng cách kéo, bấm nút hoặc phím mũi tên.
